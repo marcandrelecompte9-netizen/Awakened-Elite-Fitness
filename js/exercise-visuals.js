@@ -1733,7 +1733,8 @@ var EXERCISE_IMAGES_V3 = {
   "Swing léger au kettlebell": "Swing_leger_au_kettlebell.webp",
   "Good morning au kettlebell": "Good_morning_au_kettlebell.webp",
   "Cercles d'épaules aux haltères légers": "Cercles_d_epaules_aux_halteres_legers.webp",
-  "Soulevé de terre roumain léger": "Souleve_de_terre_roumain_leger.webp"
+  "Soulevé de terre roumain léger": "Souleve_de_terre_roumain_leger.webp",
+  "Fentes marchées légères": "Fentes_marchees_legeres.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
