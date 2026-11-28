@@ -1724,7 +1724,16 @@ var EXERCISE_IMAGES_V3 = {
   "Rotations externes à l'élastique": "Rotations_externes_a_l_elastique.webp",
   "Marche latérale avec élastique": "Marche_laterale_avec_elastique.webp",
   "Pont fessier élastique aux genoux": "Pont_fessier_elastique_aux_genoux.webp",
-  "Passages d'épaules à l'élastique": "Passages_d_epaules_a_l_elastique.webp"
+  "Passages d'épaules à l'élastique": "Passages_d_epaules_a_l_elastique.webp",
+  "Tirage visage à l'élastique": "Tirage_visage_a_l_elastique.webp",
+  "Curl léger à l'élastique": "Curl_leger_a_l_elastique.webp",
+  "Extension triceps à l'élastique": "Extension_triceps_a_l_elastique.webp",
+  "Halo au kettlebell": "Halo_au_kettlebell.webp",
+  "Squat gobelet léger avec pause": "Squat_gobelet_leger_avec_pause.webp",
+  "Swing léger au kettlebell": "Swing_leger_au_kettlebell.webp",
+  "Good morning au kettlebell": "Good_morning_au_kettlebell.webp",
+  "Cercles d'épaules aux haltères légers": "Cercles_d_epaules_aux_halteres_legers.webp",
+  "Soulevé de terre roumain léger": "Souleve_de_terre_roumain_leger.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
