@@ -1734,7 +1734,17 @@ var EXERCISE_IMAGES_V3 = {
   "Good morning au kettlebell": "Good_morning_au_kettlebell.webp",
   "Cercles d'épaules aux haltères légers": "Cercles_d_epaules_aux_halteres_legers.webp",
   "Soulevé de terre roumain léger": "Souleve_de_terre_roumain_leger.webp",
-  "Fentes marchées légères": "Fentes_marchees_legeres.webp"
+  "Fentes marchées légères": "Fentes_marchees_legeres.webp",
+  "Développé Arnold léger": "Developpe_Arnold_leger.webp",
+  "Curl marteau léger": "Curl_marteau_leger.webp",
+  "Pompes inclinées sur haltères": "Pompes_inclinees_sur_halteres.webp",
+  "Squat bâton au-dessus de la tête": "Squat_baton_au_dessus_de_la_tete.webp",
+  "Charnière de hanche au bâton": "Charniere_de_hanche_au_baton.webp",
+  "Pompes coudes serrés sur genoux": "Knee_Close_Grip_Push_Up.webp",
+  "Sphinx push-up": "Sphinx_Push_Up.webp",
+  "Extension triceps sur table": "Bodyweight_Triceps_Extension.webp",
+  "Pompes hindoues": "Hindu_Push_Up.webp",
+  "Pompes pique sur genoux": "Kneeling_Pike_Push_Up.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
