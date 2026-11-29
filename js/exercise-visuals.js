@@ -1744,7 +1744,17 @@ var EXERCISE_IMAGES_V3 = {
   "Sphinx push-up": "Sphinx_Push_Up.webp",
   "Extension triceps sur table": "Bodyweight_Triceps_Extension.webp",
   "Pompes hindoues": "Hindu_Push_Up.webp",
-  "Pompes pique sur genoux": "Kneeling_Pike_Push_Up.webp"
+  "Pompes pique sur genoux": "Kneeling_Pike_Push_Up.webp",
+  "Shoulder taps en planche": "Plank_Shoulder_Taps.webp",
+  "Marche au mur (wall walk)": "Wall_Walk.webp",
+  "Curl au sac à dos": "Backpack_Curl.webp",
+  "Curl ischio glissé sur serviette": "Towel_Slide_Leg_Curl.webp",
+  "Pont fessier marché": "Glute_Bridge_Walkout.webp",
+  "Shrugs au sac à dos": "Backpack_Shrug.webp",
+  "Face pull à la serviette (porte)": "Towel_Face_Pull.webp",
+  "Essorage de serviette": "Towel_Wring.webp",
+  "Sauts de grenouille": "Frog_Jumps.webp",
+  "Équilibre sur une jambe": "Single_Leg_Balance.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
