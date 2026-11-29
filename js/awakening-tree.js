@@ -418,7 +418,41 @@
   window.AWAK_QUALITIES_META = Q.map(function (q) { return { id: q.id, ic: q.ic, nm: q.nm, col: q.col }; });
 
   // ── Share card : « Je suis [Archétype] » avec l'arbre dessiné ──
+  // v1879 : la carte est préparée à l'ouverture du panneau ; le clic partage tout de suite
+  // (sinon le partage arrive trop tard après le geste et le téléphone le refuse en silence).
+  var _carteBlob = null, _carteCbs = null;
+  function _partagerBlob(blob) {
+    var file = new File([blob], 'mon-arbre-awakened.png', { type: 'image/png' });
+    var telecharger = function () {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mon-arbre-awakened.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      if (typeof showToast === 'function') showToast('Image de ton arbre enregistrée');
+    };
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'Mon Arbre de l\u2019Éveil' }).catch(function (e) {
+        if (!e || e.name !== 'AbortError') telecharger();
+      });
+    } else telecharger();
+  }
+  function _preparerCarte(cb) {
+    if (_carteBlob) { if (cb) cb(_carteBlob); return; }
+    if (_carteCbs) { if (cb) _carteCbs.push(cb); return; }
+    _carteCbs = cb ? [cb] : [];
+    _dessinerCarte(function (blob) {
+      _carteBlob = blob; var l = _carteCbs || []; _carteCbs = null;
+      l.forEach(function (f) { try { f(blob); } catch (e) { _awkE(e); } });
+    });
+  }
+  window.awakPreparerCarteArbre = function () { _carteBlob = null; _carteCbs = null; _preparerCarte(); };
   function awakShareTree() {
+    if (_carteBlob) { _partagerBlob(_carteBlob); return; }
+    if (typeof showToast === 'function') showToast('Préparation de l\u2019image…');
+    _preparerCarte(_partagerBlob);
+  }
+  function _dessinerCarte(fini) {
     try {
       var counts = awakComputeQualities();
       var t = treeSVG(counts);
@@ -431,7 +465,7 @@
       // fond + halo
       ctx.fillStyle = '#0D0D0D'; ctx.fillRect(0, 0, W, H);
       var g = ctx.createRadialGradient(W / 2, H * 0.42, 60, W / 2, H * 0.42, 620);
-      g.addColorStop(0, 'rgba(34,197,94,0.10)'); g.addColorStop(1, 'rgba(34,197,94,0)');
+      g.addColorStop(0, 'rgba(96,168,240,0.12)'); g.addColorStop(1, 'rgba(96,168,240,0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       // entête
       ctx.textAlign = 'center';
@@ -442,29 +476,28 @@
       ctx.fillText(A.name, W / 2, 178);
       ctx.fillStyle = RANK_COL[ri]; ctx.font = '800 30px sans-serif';
       ctx.fillText('RANG ' + RANKS[ri] + '  ·  ' + A.sub.toUpperCase(), W / 2, 228);
-      // arbre (SVG → image)
-      var svgStr = t.svg.replace('<svg ', '<svg width="840" height="945" ');
-      var img = new Image();
-      img.onload = function () {
-        ctx.drawImage(img, (W - 840) / 2, 268, 840, 945);
-        // footer
+      // arbre : le fond (image) est dessiné à part — une image externe dans un SVG-image
+      // n'est jamais chargée ; et le SVG doit porter xmlns, sinon il ne se charge pas du tout.
+      var X0 = (W - 840) / 2, Y0 = 268;
+      var svgStr = t.svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="945" ');
+      var finir = function () {
         ctx.fillStyle = '#64748b'; ctx.font = '800 24px sans-serif';
         ctx.fillText('A W A K E N E D', W / 2, H - 56);
-        canvas.toBlob(function (blob) {
-          if (!blob) return;
-          var file = new File([blob], 'mon-arbre-awakened.png', { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            navigator.share({ files: [file], title: 'Mon Arbre de l\u2019Éveil' }).catch(function () {});
-          } else {
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'mon-arbre-awakened.png';
-            a.click();
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-          }
-        }, 'image/png');
+        canvas.toBlob(function (blob) { if (blob) fini(blob); }, 'image/png');
       };
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      var arbre = function () {
+        var img = new Image();
+        img.onload = function () { try { ctx.drawImage(img, X0, Y0, 840, 945); } catch (e) { _awkE(e); } finir(); };
+        img.onerror = finir;
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+      };
+      var bg = new Image();
+      bg.onload = function () {
+        try { ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(X0, Y0, 840, 945, 28) : ctx.rect(X0, Y0, 840, 945); ctx.clip(); ctx.drawImage(bg, X0, Y0, 840, 945); ctx.restore(); } catch (e) { _awkE(e); }
+        arbre();
+      };
+      bg.onerror = arbre;
+      bg.src = 'images/tree_bg.webp';
     } catch (e) { _awkE(e); }
   }
   window.awakShareTree = awakShareTree;
@@ -570,6 +603,7 @@
       if (btn) btn.addEventListener('click', function () { overlay.remove(); });
       var shareBtn = document.getElementById('awkShareBtn');
       if (shareBtn) shareBtn.addEventListener('click', function () { awakShareTree(); });
+      try { window.awakPreparerCarteArbre(); } catch (e) { _awkE(e); }
       // Célébration : la séance fait littéralement pousser l'arbre sous les yeux
       if (beforeSVG) {
         setTimeout(function () {
