@@ -1764,7 +1764,17 @@ var EXERCISE_IMAGES_V3 = {
   "Sautillements en garde": "Boxing_Guard_Bounce.webp",
   "Rafale de directs": "Straight_Punch_Flurry.webp",
   "Crochets + esquive": "Hooks_And_Slip.webp",
-  "Genoux hauts en garde": "Guard_High_Knees.webp"
+  "Genoux hauts en garde": "Guard_High_Knees.webp",
+  "Uppercuts rapides": "Fast_Uppercuts.webp",
+  "Shadow en mouvement": "Moving_Shadowboxing.webp",
+  "Garde et pas chassés": "Guard_Shuffle_Steps.webp",
+  "Rouler sous un crochet (bobbing)": "Bob_And_Weave.webp",
+  "Parades (blocages)": "Boxing_Blocks.webp",
+  "Pivots et angles": "Pivots_And_Angles.webp",
+  "Esquive et riposte": "Slip_And_Counter.webp",
+  "Shadow défensif": "Defensive_Shadowboxing.webp",
+  "Sac — directs (1-2)": "Heavy_Bag_Jab_Cross.webp",
+  "Sac — crochets au corps": "Heavy_Bag_Body_Hooks.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
