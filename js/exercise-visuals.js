@@ -1754,7 +1754,17 @@ var EXERCISE_IMAGES_V3 = {
   "Face pull à la serviette (porte)": "Towel_Face_Pull.webp",
   "Essorage de serviette": "Towel_Wring.webp",
   "Sauts de grenouille": "Frog_Jumps.webp",
-  "Équilibre sur une jambe": "Single_Leg_Balance.webp"
+  "Équilibre sur une jambe": "Single_Leg_Balance.webp",
+  "Sautillements sur une jambe": "Single_Leg_Hops.webp",
+  "Marelle sur place": "Hopscotch_In_Place.webp",
+  "Sauts latéraux par-dessus une ligne": "Line_Lateral_Jumps.webp",
+  "Skipping (pas sautés)": "Skipping.webp",
+  "Étoile sautée": "Star_Jump.webp",
+  "Pompes au mur": "Wall_Push_Up.webp",
+  "Sautillements en garde": "Boxing_Guard_Bounce.webp",
+  "Rafale de directs": "Straight_Punch_Flurry.webp",
+  "Crochets + esquive": "Hooks_And_Slip.webp",
+  "Genoux hauts en garde": "Guard_High_Knees.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
