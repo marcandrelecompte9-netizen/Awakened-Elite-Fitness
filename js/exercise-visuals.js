@@ -1783,7 +1783,14 @@ var EXERCISE_IMAGES_V3 = {
   "Shrugs en appui (dips au sol)": "Floor_Dip_Shrug.webp",
   "Curl isométrique (auto-résistance)": "Isometric_Self_Curl.webp",
   "Curl isométrique table": "Table_Isometric_Curl.webp",
-  "Rowing australien": "Australian_Pull_Up.webp"
+  "Rowing australien": "Australian_Pull_Up.webp",
+  "Rowing australien pieds surélevés": "Feet_Elevated_Australian_Pull_Up.webp",
+  "Superman rowing": "Superman_Row.webp",
+  "Scapular pull-ups": "Scapular_Pull_Up.webp",
+  "Abduction machine (fessiers)": "Abduction_machine__fessiers_.webp",
+  "Adduction machine (intérieur)": "Adduction_machine__intérieur_.webp",
+  "Archer push-ups": "Archer_push_ups.webp",
+  "Atlas Stone Lift (levée de pierre)": "Atlas_Stone_Lift__levée_de_pierre_.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
