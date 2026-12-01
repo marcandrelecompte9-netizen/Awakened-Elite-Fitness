@@ -1774,7 +1774,16 @@ var EXERCISE_IMAGES_V3 = {
   "Esquive et riposte": "Slip_And_Counter.webp",
   "Shadow défensif": "Defensive_Shadowboxing.webp",
   "Sac — directs (1-2)": "Heavy_Bag_Jab_Cross.webp",
-  "Sac — crochets au corps": "Heavy_Bag_Body_Hooks.webp"
+  "Sac — crochets au corps": "Heavy_Bag_Body_Hooks.webp",
+  "Sac — combo 1-2-3-2": "Heavy_Bag_Combo.webp",
+  "Sac — rafales 20/10": "Heavy_Bag_Flurries.webp",
+  "Sac — mouvement et combos": "Heavy_Bag_Movement.webp",
+  "Shrugs élastique": "Band_Shrug.webp",
+  "Pont scapulaire": "Scapular_Bridge.webp",
+  "Shrugs en appui (dips au sol)": "Floor_Dip_Shrug.webp",
+  "Curl isométrique (auto-résistance)": "Isometric_Self_Curl.webp",
+  "Curl isométrique table": "Table_Isometric_Curl.webp",
+  "Rowing australien": "Australian_Pull_Up.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
