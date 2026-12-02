@@ -1790,7 +1790,14 @@ var EXERCISE_IMAGES_V3 = {
   "Abduction machine (fessiers)": "Abduction_machine__fessiers_.webp",
   "Adduction machine (intérieur)": "Adduction_machine__intérieur_.webp",
   "Archer push-ups": "Archer_push_ups.webp",
-  "Atlas Stone Lift (levée de pierre)": "Atlas_Stone_Lift__levée_de_pierre_.webp"
+  "Atlas Stone Lift (levée de pierre)": "Atlas_Stone_Lift__levée_de_pierre_.webp",
+  "Ball back extension": "Ball_back_extension.webp",
+  "Ball chest press": "Ball_chest_press.webp",
+  "Ball crunch": "Ball_crunch.webp",
+  "Ball leg raise": "Ball_leg_raise.webp",
+  "Ball pike": "Ball_Pike.webp",
+  "Ball planche": "Ball_planche.webp",
+  "Ball push-up": "Ball_push_up.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
