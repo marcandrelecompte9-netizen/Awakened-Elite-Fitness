@@ -1804,7 +1804,13 @@ var EXERCISE_IMAGES_V3 = {
   "Banded Squats": "Banded_Squats.webp",
   "Barbell Row prise large": "Barbell_Row_prise_large.webp",
   "Battle ropes gym": "Battle_ropes_gym.webp",
-  "Bear crawl": "Bear_crawl.webp"
+  "Bear crawl": "Bear_crawl.webp",
+  "Bear Crawl (marche de l'ours)": "Bear_Crawl__marche_de_l_ours_.webp",
+  "Bent-over row prise large": "Bent-over_row_prise_large.webp",
+  "Bicep Curl machine": "Biceps_curl_machine.webp",
+  "Bounding (bondissements)": "Bounding__bondissements_.webp",
+  "Box Jump - Emphasis Mollets": "Box_Jump_Emphasis_Mollets.webp",
+  "Box Jump sur banc/muret": "Box_Jump_sur_banc_muret.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
