@@ -181,7 +181,7 @@
   }
   function blocMur() {
     var tous = moments(); if (!tous.length) return '';
-    var m = moi(), vus = tous.slice(0, 6);
+    var m = moi(), vus = tous.slice(0, 3);   // v1886 : 3 derniers (le reste : tuile Journal)
     var h = vus.map(function (it, i) {
       var r = {}; try { r = AwakFamilyFeed.reactionsFor(it.id) || {}; } catch (e) { r = {}; }
       var soi = it.pid === m;
@@ -234,27 +234,41 @@
       + '</div></div>';
   }
 
-  // ── 3. Plus ──
-  function ligne(fn, icone, t, d, c) {
-    return '<button type="button" onclick="' + fn + '" style="display:flex;align-items:center;gap:12px;width:100%;min-height:0;padding:13px 14px;cursor:pointer;font-family:inherit;text-align:left;background:none;border:none;border-top:1px solid rgba(255,255,255,0.06);color:#fff;border-radius:0;">'
-      + '<span style="flex-shrink:0;display:inline-flex;">' + ic(icone, 20, c || BLEU) + '</span>'
-      + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.9em;font-weight:800;color:#f1f5f9;">' + t + '</span>'
-      + '<span style="display:block;font-size:0.7em;color:#94a3b8;margin-top:1px;">' + d + '</span></span>'
-      + '<span style="flex-shrink:0;color:#5b6779;font-size:1.2em;">›</span></button>';
+  // ── 3. Plus ── v1886 : tuiles en grille (2 colonnes) avec un résumé vivant
+  function tuile(fn, icone, t, d, c, accent) {
+    return '<button type="button" onclick="' + fn + '" style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:0;padding:13px 13px 12px;border-radius:16px;cursor:pointer;font-family:inherit;text-align:left;'
+      + 'background:linear-gradient(155deg,' + c + '1f 0%,#12161c 62%);border:1px solid ' + c + (accent ? '80' : '33') + ';color:#fff;">'
+      + '<span aria-hidden="true" style="position:absolute;right:-14px;bottom:-16px;opacity:0.10;">' + ic(icone, 74, c) + '</span>'
+      + '<span style="width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:' + c + '24;border:1px solid ' + c + '55;">' + ic(icone, 20, c) + '</span>'
+      + '<span style="position:relative;min-width:0;width:100%;"><span style="display:block;font-size:0.9em;font-weight:900;color:#f1f5f9;line-height:1.2;">' + t + '</span>'
+      + '<span style="display:block;font-size:0.7em;color:' + (accent ? c : '#94a3b8') + ';font-weight:' + (accent ? '800' : '600') + ';margin-top:3px;line-height:1.3;">' + d + '</span></span></button>';
   }
-  function blocPlus(plusieurs, aEnfant, apres) {
-    var l = '';
-    // v1782 : « Notre ciel » et la constellation de la semaine sont retirés de l'onglet
-    if (plusieurs && window.AwakFamJours && AwakFamJours.ouvrir && ((AwakFamJours.lire().jours || []).length)) { var jr = ''; try { jr = AwakFamJours.resume ? AwakFamJours.resume() : ''; } catch (e) { jr = ''; } l += ligne('AwakFamJours.ouvrir()', 'calendrier', 'Nos jours en famille', esc(jr || 'Vos jours et votre heure')); }
-    if (aEnfant && window.AwakEtoiles) l += ligne('AwakEtoiles.ouvrirParent()', 'etoile', 'Étoiles et récompenses', 'Demandes, semaine des enfants, règles', AMBRE);
-    if (plusieurs && typeof window.AwakEnsembleOpen === 'function') l += ligne('AwakEnsembleOpen()', 'trophee', 'Défis', 'Objectif commun, duels');
-    if (plusieurs && typeof window.AwakFamBadgesOpen === 'function') l += ligne('AwakFamBadgesOpen()', 'couronne', 'Badges', 'Ceux de la famille');
-    if (plusieurs && typeof window.AwakFamilyManage === 'function') l += ligne('AwakFamilyManage()', 'groupe', 'Liens de famille', 'Qui est qui pour toi');
-    if (!l && !apres) return '';
+  function blocPlus(plusieurs, aEnfant) {
+    var L = [];
+    if (aEnfant && window.AwakEtoiles) {
+      var att = 0; try { profils().forEach(function (p) { var e = estEnfant(p.id) ? etoiles(p.id) : null; if (e && e.attente) att += e.attente; }); } catch (e) { _e(e); }
+      L.push(tuile('AwakEtoiles.ouvrirParent()', 'etoile', 'Étoiles', att ? att + ' demande' + (att > 1 ? 's' : '') + ' à voir' : 'Récompenses et règles', AMBRE, att > 0));
+    }
+    if (plusieurs && typeof window.AwakEnsembleOpen === 'function') {
+      var nd = 0;
+      try { if (window.AwakFamilyGoal && AwakFamilyGoal.status && AwakFamilyGoal.status()) nd++; } catch (e) { _e(e); }
+      try { if (window.AwakFamilyChallenge && AwakFamilyChallenge.coopStatus && AwakFamilyChallenge.coopStatus()) nd++; } catch (e) { _e(e); }
+      try { nd += ((window.AwakFamilyChallenge && AwakFamilyChallenge.myChallenges ? AwakFamilyChallenge.myChallenges() : []) || []).filter(function (x) { return x && !x.ended; }).length; } catch (e) { _e(e); }
+      L.push(tuile('AwakEnsembleOpen()', 'trophee', 'Défis', nd ? nd + ' en cours' : 'Lancer un défi', '#f472b6', !nd));
+    }
+    if (plusieurs && typeof window.AwakFamBadgesOpen === 'function') {
+      var bd = ''; try { var B = window.AwakFamBadges ? AwakFamBadges() : []; if (B.length) bd = B.filter(function (x) { return x.obtenu; }).length + ' / ' + B.length + ' obtenus'; } catch (e) { _e(e); }
+      L.push(tuile('AwakFamBadgesOpen()', 'couronne', 'Badges', bd || 'Ceux de la famille', AMBRE));
+    }
+    if (plusieurs && window.AwakFamJours && AwakFamJours.ouvrir && (AwakFamJours.lire().jours || []).length) {
+      var jr = ''; try { jr = AwakFamJours.resume ? AwakFamJours.resume() : ''; } catch (e) { jr = ''; }
+      L.push(tuile('AwakFamJours.ouvrir()', 'calendrier', 'Nos jours', esc(jr), BLEU));
+    }
+    if (plusieurs && typeof window.AwakFamilyManage === 'function') L.push(tuile('AwakFamilyManage()', 'groupe', 'Liens de famille', profils().length + ' membres', '#a78bfa'));
+    if (plusieurs && typeof window.AwakFamilyFeedOpen === 'function') L.push(tuile('AwakFamilyFeedOpen()', 'liste', 'Journal', 'Qui a fait quoi', '#94a3b8'));
+    if (!L.length) return '';
     return '<div id="awakFamPlus" style="margin-bottom:14px;">' + titre('PLUS')
-      + (apres ? '<div style="margin-bottom:9px;">' + apres + '</div>' : '')
-      + (l ? '<div style="background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;margin-top:-1px;"><div style="margin-top:-1px;">' + l + '</div></div>' : '')
-      + '</div>';
+      + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;">' + L.join('') + '</div></div>';
   }
 
   function blocJours() {
@@ -287,7 +301,7 @@
     // v1885 : jours en famille pas encore choisis → pastilles directement dans la page
     try { if (plusieurs) h += blocJours(); } catch (e) { _e(e); }
     if (plusieurs) { try { h += blocMur(); } catch (e) { _e(e); } }
-    h += blocPlus(plusieurs, aEnfant, '');
+    h += blocPlus(plusieurs, aEnfant);
     if (!plusieurs) h += '<div style="padding:4px 6px 14px;font-size:0.8em;color:#94a3b8;line-height:1.5;text-align:center;">Ajoute un enfant, un conjoint ou un ami : chacun a son profil, et vous bougez ensemble.</div>';
     return h;
   }
