@@ -500,9 +500,13 @@
           return '<div style="padding:12px 10px;border-radius:13px;text-align:center;'
             + 'background:' + (x.obtenu ? 'rgba(251,191,36,0.10)' : 'rgba(255,255,255,0.03)') + ';'
             + 'border:1px solid ' + (x.obtenu ? 'rgba(251,191,36,0.45)' : 'rgba(255,255,255,0.08)') + ';">'
-            + '<div style="width:40px;height:40px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;'
+            // v1889 : médaille illustrée (images/famille/badge_<id>.webp) ; grisée tant qu'elle n'est pas obtenue
+            + '<div style="position:relative;width:68px;height:68px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;'
             +   'background:' + (x.obtenu ? 'rgba(251,191,36,0.18)' : 'rgba(255,255,255,0.04)') + ';'
-            +   (x.obtenu ? 'box-shadow:0 0 14px rgba(251,191,36,0.35);' : '') + '">' + _ic(FB_ICO[x.id] || 'etoile', 20, x.obtenu ? '#fbbf24' : '#64748b') + '</div>'
+            +   (x.obtenu ? 'box-shadow:0 0 16px rgba(251,191,36,0.4);' : '') + '">' + _ic(FB_ICO[x.id] || 'etoile', 24, x.obtenu ? '#fbbf24' : '#64748b')
+            +   '<img src="images/famille/badge_' + x.id + '.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" style="position:absolute;inset:-4px;width:76px;height:76px;object-fit:contain;'
+            +     (x.obtenu ? 'filter:drop-shadow(0 0 8px rgba(251,191,36,0.45));' : 'filter:grayscale(1) brightness(0.55);opacity:0.75;') + '">'
+            + '</div>'
             + '<div style="font-size:0.68em;font-weight:900;color:' + (x.obtenu ? '#fde68a' : '#cbd5e1') + ';">' + x.nom + '</div>'
             + '<div style="font-size:0.56em;color:#94a3b8;margin-top:3px;line-height:1.3;min-height:2.6em;">' + x.desc + '</div>'
             + '<div style="height:5px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;margin-top:6px;">'
