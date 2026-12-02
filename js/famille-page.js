@@ -332,17 +332,64 @@
       + '<span style="flex-shrink:0;color:' + c + ';font-size:1.15em;">›</span></button>';
   }
 
+  function historique(pid) {
+    var raw = null;
+    try { raw = localStorage.getItem('profile_' + pid + '_workoutHistory'); if (!raw && pid === moi()) raw = localStorage.getItem('workoutHistory'); } catch (e) { raw = null; }
+    var l = []; try { l = JSON.parse(raw || '[]') || []; } catch (e) { l = []; }
+    return l.map(function (e) {
+      var ts = e && e.date ? Date.parse(e.date) : (e && e.id ? +e.id : 0);
+      var min = parseInt(e && (e.duration || (e.workoutData && e.workoutData.duration)), 10) || 0;
+      if (min > 600) min = Math.round(min / 60);   // secondes → minutes
+      return { ts: ts || 0, min: min, nom: (e && (e.workoutName || e.name || (e.workoutData && e.workoutData.name))) || 'Séance' };
+    }).filter(function (x) { return x.ts > 0; }).sort(function (a, b) { return b.ts - a.ts; });
+  }
+  function chiffre(v, t, c) {
+    return '<div style="padding:9px 6px;border-radius:12px;background:rgba(13,16,22,0.65);border:1px solid rgba(255,255,255,0.07);text-align:center;">'
+      + '<div style="font-size:1.15em;font-weight:900;color:' + c + ';line-height:1.1;white-space:nowrap;">' + v + '</div>'
+      + '<div style="font-size:0.6em;color:#94a3b8;font-weight:700;margin-top:3px;">' + t + '</div></div>';
+  }
+  function carreAction(fn, icone, t, d, c) {
+    return '<button type="button" onclick="' + fn + '" style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:0;padding:12px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;background:linear-gradient(155deg,' + c + '1c,#12161c 70%);border:1px solid ' + c + '40;color:#fff;">'
+      + '<span style="width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:' + c + '22;">' + ic(icone, 19, c) + '</span>'
+      + '<span style="min-width:0;"><span style="display:block;font-size:0.86em;font-weight:900;">' + t + '</span>'
+      + '<span style="display:block;font-size:0.66em;color:#94a3b8;margin-top:2px;">' + d + '</span></span></button>';
+  }
   // Fiche d'un membre : tout ce qui le concerne au même endroit
   function membre(pid) {
     var p = profils().filter(function (x) { return x && x.id === pid; })[0]; if (!p) return;
     var soi = pid === moi(), kid = estEnfant(pid), s = semaine(pid), et = kid && !soi ? etoiles(pid) : null;
     var q = String(pid).replace(/'/g, '');
     var age = 0; try { if (typeof window.awakAgeDe === 'function') age = window.awakAgeDe(pid); } catch (e) { age = 0; }
-    var h = '<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">'
-      + '<span style="display:block;width:72px;height:72px;border-radius:50%;overflow:hidden;flex-shrink:0;">' + avatar(p.avatar, 72) + '</span>'
-      + '<div style="flex:1;min-width:0;"><div style="font-size:1.3em;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(soi ? (p.name || 'Toi') : (p.name || 'Membre')) + '</div>'
-      + '<div style="font-size:0.76em;color:#94a3b8;font-weight:700;margin:2px 0 8px;">' + (soi ? 'Ton profil' : (kid ? 'Enfant' + (age ? ' · ' + age + ' ans' : '') : 'Membre de la famille')) + ' · ' + (s.seances ? s.seances + ' séance' + (s.seances > 1 ? 's' : '') + ' cette semaine' : 'pas encore bougé cette semaine') + '</div>'
-      + points(s.jours, 24) + '</div></div>';
+    // v1893 : en-tête illustré (anneau de la semaine + couronne), 3 chiffres, dernières séances
+    var nb = s.jours.filter(Boolean).length, ok = nb >= CIBLE, H = historique(pid), lim = Date.now() - 7 * 86400000;
+    var min7 = 0; H.forEach(function (x) { if (x.ts >= lim) min7 += x.min; });
+    var der = H[0];
+    var role = soi ? 'Ton profil' : (kid ? 'Enfant' + (age ? ' · ' + age + ' ans' : '') : 'Membre de la famille');
+    var h = '<div style="position:relative;overflow:hidden;margin:-4px -4px 12px;padding:16px 14px 14px;border-radius:18px;background:radial-gradient(130% 120% at 0% 0%,rgba(96,168,240,0.30) 0%,rgba(96,168,240,0.06) 50%,#12161c 85%);border:1px solid rgba(96,168,240,0.3);">'
+      + '<div style="display:flex;align-items:center;gap:14px;">'
+      +   '<span style="position:relative;flex-shrink:0;display:block;width:92px;height:92px;">' + anneau(s.jours, 92, 6)
+      +     '<span style="position:absolute;left:11px;top:11px;width:70px;height:70px;border-radius:50%;overflow:hidden;">' + avatar(p.avatar, 70) + '</span>'
+      +     (ok ? '<span aria-hidden="true" style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);line-height:0;filter:drop-shadow(0 0 6px rgba(251,191,36,0.8));">' + ic('couronne', 24, AMBRE) + '</span>' : '')
+      +   '</span>'
+      +   '<div style="flex:1;min-width:0;"><div style="font-family:var(--font-display),sans-serif;font-size:1.4em;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(soi ? (p.name || 'Toi') : (p.name || 'Membre')) + '</div>'
+      +   '<div style="font-size:0.74em;color:#93c5fd;font-weight:800;margin:1px 0 9px;">' + role + '</div>'
+      +   points(s.jours, 22) + '</div>'
+      + '</div>'
+      + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px;">'
+      +   chiffre(nb + '<span style="font-size:0.6em;color:#94a3b8;"> / ' + CIBLE + '</span>', 'jours actifs', ok ? AMBRE : '#fff')
+      +   chiffre(String(min7), 'min en 7 jours', '#fff')
+      +   chiffre(der ? ilYA(der.ts).replace('il y a ', '') : '—', 'dernière séance', '#fff')
+      + '</div></div>';
+    if (H.length) {
+      h += '<div style="font-size:0.62em;font-weight:900;letter-spacing:2px;color:' + BLEU + ';margin:2px 2px 7px;">' + (soi ? 'TES' : 'SES') + ' DERNIÈRES SÉANCES</div>'
+        + '<div style="border-radius:14px;background:#12161c;border:1px solid rgba(255,255,255,0.07);margin-bottom:12px;overflow:hidden;">'
+        + H.slice(0, 3).map(function (x, i) {
+          return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;' + (i ? 'border-top:1px solid rgba(255,255,255,0.06);' : '') + '">'
+            + '<span style="flex-shrink:0;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(96,168,240,0.14);">' + ic('halter', 15, BLEU) + '</span>'
+            + '<span style="flex:1;min-width:0;font-size:0.84em;font-weight:800;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(x.nom) + '</span>'
+            + '<span style="flex-shrink:0;font-size:0.7em;color:#94a3b8;font-weight:700;text-align:right;">' + (x.min ? x.min + ' min · ' : '') + ilYA(x.ts) + '</span></div>';
+        }).join('') + '</div>';
+    }
     if (et) {
       var pr = et.prochaine;
       h += '<div style="padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,#1c1607,#11131a);border:1px solid rgba(251,191,36,0.3);margin-bottom:10px;">'
@@ -360,10 +407,12 @@
       h += action('AwakFamPage.fermer();showProfileSelectionModal()', 'groupe', 'Changer de profil', 'Passer à un autre membre');
       if (typeof window.AwakEnsembleOpen === 'function' && profils().length > 1) h += action('AwakFamPage.fermer();AwakEnsembleOpen()', 'trophee', 'Défi d\'équipe', 'Un objectif commun pour la famille');
     } else {
-      h += action('AwakFamPage.fermer();AwakConstAction(\'nudge\',\'' + q + '\')', 'coeur', 'Encourager', 'Un petit mot pour lui donner envie', ORANGE)
-        + action('AwakFamPage.fermer();AwakConstAction(\'games\',\'' + q + '\')', 'manette', 'Jouer à deux', 'Un jeu ou une séance ensemble')
-        + action('AwakFamPage.fermer();AwakConstAction(\'challenge\',\'' + q + '\')', 'epee', kid ? 'Lancer un défi' : 'Lancer un duel', kid ? 'Qui bougera le plus de jours cette semaine ?' : 'Qui en fera le plus cette semaine ?')
-        + action('AwakFamPage.fermer();switchProfile(\'' + q + '\')', 'personne', 'Passer à son profil', 'Ouvrir l\'app comme ' + esc(p.name || 'ce membre'));
+      h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">'
+        + carreAction('AwakFamPage.fermer();AwakConstAction(\'nudge\',\'' + q + '\')', 'coeur', 'Encourager', 'Un petit mot', ORANGE)
+        + carreAction('AwakFamPage.fermer();AwakConstAction(\'games\',\'' + q + '\')', 'manette', 'Jouer à deux', 'Jeu ou séance', BLEU)
+        + carreAction('AwakFamPage.fermer();AwakConstAction(\'challenge\',\'' + q + '\')', 'epee', kid ? 'Lancer un défi' : 'Lancer un duel', 'Qui en fera le plus ?', '#f472b6')
+        + carreAction('AwakFamPage.fermer();switchProfile(\'' + q + '\')', 'personne', 'Son profil', 'Ouvrir l\'app', '#a78bfa')
+        + '</div>';
     }
     h += '<button type="button" onclick="AwakFamPage.fermer()" style="width:100%;min-height:0;margin-top:4px;padding:13px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:0.9em;font-weight:800;background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.14);">Fermer</button>';
     if (kid && !soi && typeof window.awakSupprimerProfilEnfant === 'function') {
