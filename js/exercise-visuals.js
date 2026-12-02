@@ -1810,7 +1810,14 @@ var EXERCISE_IMAGES_V3 = {
   "Bicep Curl machine": "Biceps_curl_machine.webp",
   "Bounding (bondissements)": "Bounding__bondissements_.webp",
   "Box Jump - Emphasis Mollets": "Box_Jump_Emphasis_Mollets.webp",
-  "Box Jump sur banc/muret": "Box_Jump_sur_banc_muret.webp"
+  "Box Jump sur banc/muret": "Box_Jump_sur_banc_muret.webp",
+  "Broad Jump (saut en longueur)": "Broad_Jump__saut_en_longueur_.webp",
+  "Burpees légers": "Burpees_légers.webp",
+  "Burpees": "Burpees.webp",
+  "Cable biceps curl": "Cable_biceps_curl.webp",
+  "Cable Crunch": "Cable_Crunch.webp",
+  "Cable Fly": "Cable_Fly.webp",
+  "Cable Fly haut vers bas": "Cable_Fly_haut_vers_bas.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
