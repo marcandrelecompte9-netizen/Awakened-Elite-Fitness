@@ -1797,7 +1797,14 @@ var EXERCISE_IMAGES_V3 = {
   "Ball leg raise": "Ball_leg_raise.webp",
   "Ball pike": "Ball_Pike.webp",
   "Ball planche": "Ball_planche.webp",
-  "Ball push-up": "Ball_push_up.webp"
+  "Ball push-up": "Ball_push_up.webp",
+  "Ball wall squat": "Ball_wall_squat.webp",
+  "Band Pull Apart": "Band_Pull_Apart.webp",
+  "Banded Deadlift": "Banded_Deadlift.webp",
+  "Banded Squats": "Banded_Squats.webp",
+  "Barbell Row prise large": "Barbell_Row_prise_large.webp",
+  "Battle ropes gym": "Battle_ropes_gym.webp",
+  "Bear crawl": "Bear_crawl.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
