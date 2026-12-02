@@ -66,15 +66,34 @@
   }
   function rond(p) {
     var m = moi(), soi = p.id === m, s = semaine(p.id), kid = estEnfant(p.id), et = kid ? etoiles(p.id) : null, auj = !!s.jours[iAuj()];
-    var nb = s.jours.filter(Boolean).length;
-    return '<button type="button" data-fam-membre="' + esc(p.id) + '" onclick="AwakFamPage.membre(\'' + esc(p.id) + '\')" aria-label="' + esc(soi ? 'Toi' : (p.name || 'Membre')) + ', ' + nb + ' jour' + (nb > 1 ? 's' : '') + ' sur 7' + (auj ? ', a bougé aujourd\'hui' : '') + '" style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;min-height:0;padding:0;background:none;border:none;cursor:pointer;font-family:inherit;">'
+    var nb = s.jours.filter(Boolean).length, ok = nb >= CIBLE;
+    return '<button type="button" data-fam-membre=""' + esc(p.id) + '" onclick="AwakFamPage.membre(\'' + esc(p.id) + '\')" aria-label="' + esc(soi ? 'Toi' : (p.name || 'Membre')) + ', ' + nb + ' jour' + (nb > 1 ? 's' : '') + ' sur 7' + (auj ? ', a bougé aujourd\'hui' : '') + '" style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;min-height:0;padding:0;background:none;border:none;cursor:pointer;font-family:inherit;">'
       + '<span style="position:relative;display:block;width:78px;height:78px;">' + anneau(s.jours, 78, 5)
       +   '<span style="position:absolute;left:9px;top:9px;width:60px;height:60px;border-radius:50%;overflow:hidden;' + (auj ? 'animation:awkFamPouls 2.2s ease-out infinite;' : 'filter:saturate(0.55) brightness(0.8);') + '">' + avatar(p.avatar, 60) + '</span>'
       +   (et && et.attente ? '<span style="position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:' + AMBRE + ';color:#1c1607;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #0d1016;">' + et.attente + '</span>' : '')
       +   (et ? '<span style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:2px;padding:1px 7px;border-radius:99px;background:#1c1607;border:1px solid rgba(251,191,36,0.5);color:#fde68a;font-size:11px;font-weight:900;white-space:nowrap;">' + et.solde + ic('etoile', 10, AMBRE) + '</span>' : '')
       + '</span>'
+      +   (ok ? '<span aria-hidden="true" style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 0 5px rgba(251,191,36,0.7));">' + ic('couronne', 20, AMBRE) + '</span>' : '')
+      + '</span>'
       + '<span style="max-width:78px;font-size:0.8em;font-weight:900;color:' + (auj ? '#fff' : '#cbd5e1') + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' + (et ? 'margin-top:3px;' : '') + '">' + esc(soi ? 'Toi' : (p.name || 'Membre')) + '</span>'
+      // v1885 : compteur lisible (jours actifs / objectif) au lieu de l'anneau seul
+      + '<span style="margin-top:-3px;font-size:0.7em;font-weight:900;color:' + (ok ? '#fde68a' : (nb ? '#93c5fd' : '#64748b')) + ';">' + Math.min(nb, 7) + '/' + CIBLE + '</span>'
       + '</button>';
+  }
+  // v1885 : qui a bougé quel jour — une ligne par membre, 7 pastilles
+  function grille(ordre) {
+    var m = moi(), a = iAuj();
+    var tete = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><span style="width:66px;flex-shrink:0;"></span><span style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">'
+      + JOURS.map(function (j, i) { return '<span style="text-align:center;font-size:10px;font-weight:900;color:' + (i === a ? '#93c5fd' : '#5b6779') + ';">' + j + '</span>'; }).join('') + '</span><span style="width:30px;flex-shrink:0;"></span></div>';
+    return '<div style="margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.07);">' + tete + ordre.map(function (p) {
+      var s = semaine(p.id), nb = s.jours.filter(Boolean).length, ok = nb >= CIBLE;
+      return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">'
+        + '<span style="width:66px;flex-shrink:0;font-size:0.74em;font-weight:800;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(p.id === m ? 'Toi' : (p.name || 'Membre')) + '</span>'
+        + '<span style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">' + s.jours.map(function (on, i) {
+          return '<span style="height:14px;border-radius:5px;' + (on ? 'background:' + BLEU + ';box-shadow:0 0 6px rgba(96,168,240,0.5);' : 'background:rgba(255,255,255,' + (i > a ? '0.03' : '0.07') + ');' + (i === a ? 'outline:1px solid rgba(96,168,240,0.55);' : '')) + '"></span>';
+        }).join('') + '</span>'
+        + '<span style="width:30px;flex-shrink:0;text-align:right;font-size:0.72em;font-weight:900;color:' + (ok ? '#fde68a' : '#94a3b8') + ';">' + nb + '/' + CIBLE + '</span></div>';
+    }).join('') + '</div>';
   }
   function heros(ordre) {
     var m = moi(), fait = 0, but = CIBLE * ordre.length, sansAuj = [], sansSem = [];
@@ -90,12 +109,12 @@
     var phrase, cible = null;
     if (fini) phrase = 'Objectif de la semaine atteint. Toute la famille a bougé ' + CIBLE + ' jours ou plus.';
     else if (!sansAuj.length) phrase = 'Tout le monde a bougé aujourd\'hui !';
-    else if (sansSem.length && sansSem.length < ordre.length) { phrase = 'Il manque ' + liste(sansSem) + ' cette semaine.'; cible = sansSem.filter(function (p) { return p.id !== m; })[0]; }
+    else if (sansSem.length && sansSem.length < ordre.length) { phrase = 'Pas encore bougé cette semaine : ' + liste(sansSem) + '.'; cible = sansSem.filter(function (p) { return p.id !== m; })[0]; }
     else if (sansAuj.length < ordre.length) { phrase = 'Pas encore bougé aujourd\'hui : ' + liste(sansAuj) + '.'; cible = sansAuj.filter(function (p) { return p.id !== m; })[0]; }
     else phrase = 'Personne n\'a encore bougé aujourd\'hui. Qui commence ?';
     // v1784 : bandeau illustré (images/famille/bandeau.webp) — l'anneau sur la moitié sombre, la famille à droite
     return '<div id="awakFamHeros" style="border-radius:20px;margin-bottom:16px;overflow:hidden;background:#141d33;border:1px solid rgba(96,168,240,0.3);">'
-      + '<div style="position:relative;height:168px;background:#1b2a4a url(images/famille/bandeau.webp) 100% 50%/cover no-repeat;">'
+      + '<div style="position:relative;height:clamp(168px,30vw,300px);background:#1b2a4a url(images/famille/bandeau.webp) 100% 15%/cover no-repeat;">'
       +   '<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,19,34,0.55) 0%,rgba(13,19,34,0.15) 48%,rgba(13,19,34,0) 60%),linear-gradient(180deg,rgba(20,29,51,0) 62%,#141d33 100%);"></div>'
       +   '<div style="position:absolute;left:5.5%;top:18px;width:' + T + 'px;height:' + T + 'px;">'
       +   '<svg width="' + T + '" height="' + T + '" viewBox="0 0 ' + T + ' ' + T + '" style="transform:rotate(-90deg);" aria-hidden="true">'
@@ -113,7 +132,7 @@
       +     '<div style="flex:1;min-width:0;"><div style="font-size:1em;font-weight:800;color:#f1f5f9;line-height:1.35;">' + esc(phrase.charAt(0).toUpperCase() + phrase.slice(1)) + '</div>'
       +     '<div style="font-size:0.72em;color:#8fa0b8;font-weight:700;line-height:1.35;margin-top:3px;">Objectif : ' + CIBLE + ' jours actifs chacun.</div></div>'
       +     (cible ? '<button type="button" onclick="AwakConstAction(\'nudge\',\'' + String(cible.id).replace(/'/g, '') + '\')" style="flex-shrink:0;min-height:0;padding:10px 13px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:0.8em;font-weight:900;display:inline-flex;align-items:center;gap:7px;background:rgba(251,146,60,0.14);color:#fdba74;border:1px solid rgba(251,146,60,0.5);max-width:46%;">' + ic('coeur', 15, ORANGE) + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Encourager ' + esc(cible.name || '') + '</span></button>' : '')
-      +   '</div></div></div>';
+      +   '</div>' + grille(ordre) + '</div></div>';
   }
   function blocMembres(liste, nbMax) {
     styles();
@@ -199,7 +218,7 @@
   function grosBouton(fn, icone, t, d, plein, image) {
     return '<button type="button" onclick="' + fn + '" style="position:relative;display:block;min-width:0;min-height:0;padding:0 !important;overflow:hidden;border-radius:18px;cursor:pointer;font-family:inherit;text-align:left;'
       + 'background:#16233f;border:1px solid rgba(96,168,240,0.4);color:#fff;">'
-      + '<img src="images/famille/' + image + '.webp" alt="" loading="lazy" style="display:block;width:100%;' + (plein ? 'height:150px;' : 'aspect-ratio:1200/800;') + 'object-fit:cover;object-position:50% 12%;" onerror="this.style.display=\'none\'">'
+      + '<img src="images/famille/' + image + '.webp" alt="" loading="lazy" style="display:block;width:100%;' + (plein ? 'height:clamp(150px,34vw,320px);' : 'aspect-ratio:1200/800;') + 'object-fit:cover;object-position:50% 8%;" onerror="this.style.display=\'none\'">'
       + '<span style="display:block;position:relative;margin-top:-30px;padding:30px 12px 13px;background:linear-gradient(180deg,rgba(22,35,63,0) 0,#16233f 30px);">'
       +   '<span style="display:flex;align-items:center;gap:7px;font-size:0.98em;font-weight:900;">' + ic(icone, 17, '#bfdbfe') + t + '</span>'
       +   '<span style="display:block;font-size:0.7em;color:#b6c4d8;margin-top:3px;line-height:1.35;">' + d + '</span></span></button>';
@@ -226,7 +245,7 @@
   function blocPlus(plusieurs, aEnfant, apres) {
     var l = '';
     // v1782 : « Notre ciel » et la constellation de la semaine sont retirés de l'onglet
-    if (plusieurs && window.AwakFamJours && AwakFamJours.ouvrir) { var jr = ''; try { jr = AwakFamJours.resume ? AwakFamJours.resume() : ''; } catch (e) { jr = ''; } l += ligne('AwakFamJours.ouvrir()', 'calendrier', 'Nos jours en famille', esc(jr || 'Vos jours et votre heure')); }
+    if (plusieurs && window.AwakFamJours && AwakFamJours.ouvrir && ((AwakFamJours.lire().jours || []).length)) { var jr = ''; try { jr = AwakFamJours.resume ? AwakFamJours.resume() : ''; } catch (e) { jr = ''; } l += ligne('AwakFamJours.ouvrir()', 'calendrier', 'Nos jours en famille', esc(jr || 'Vos jours et votre heure')); }
     if (aEnfant && window.AwakEtoiles) l += ligne('AwakEtoiles.ouvrirParent()', 'etoile', 'Étoiles et récompenses', 'Demandes, semaine des enfants, règles', AMBRE);
     if (plusieurs && typeof window.AwakEnsembleOpen === 'function') l += ligne('AwakEnsembleOpen()', 'trophee', 'Défis', 'Objectif commun, duels');
     if (plusieurs && typeof window.AwakFamBadgesOpen === 'function') l += ligne('AwakFamBadgesOpen()', 'couronne', 'Badges', 'Ceux de la famille');
@@ -238,6 +257,21 @@
       + '</div>';
   }
 
+  function blocJours() {
+    if (!window.AwakFamJours || !AwakFamJours.lire) return '';
+    var o = AwakFamJours.lire(), J = o.jours || [];
+    if (J.length && !window._awkFamJoursEdit) return '';
+    return '<div id="awakFamJoursVite" style="margin-bottom:16px;padding:13px 14px;border-radius:16px;background:#12161c;border:1px solid rgba(96,168,240,0.25);">'
+      + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">' + ic('calendrier', 18, BLEU) + '<span style="font-size:0.92em;font-weight:900;color:#fff;">Vos jours pour bouger ensemble</span></div>'
+      + '<div style="font-size:0.72em;color:#94a3b8;margin-bottom:10px;">Touche les jours : ils apparaîtront dans l\'agenda de chacun.</div>'
+      + '<div style="display:flex;gap:5px;">' + JOURS.map(function (j, i) {
+        var on = J.indexOf(i) >= 0;
+        return '<button type="button" onclick="window._awkFamJoursEdit=1;AwakFamJours.basculer(' + i + ');if(window.renderFamilyTab)renderFamilyTab();" aria-pressed="' + on + '" style="flex:1;min-width:0;min-height:40px;padding:0;border-radius:11px;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.86em;'
+          + (on ? 'background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#fff;border:none;' : 'background:rgba(255,255,255,0.04);color:#94a3b8;border:1px solid rgba(255,255,255,0.12);') + '">' + j + '</button>';
+      }).join('') + '</div>'
+      + (J.length ? '<button type="button" onclick="window._awkFamJoursEdit=0;if(window.renderFamilyTab)renderFamilyTab();" style="margin-top:9px;width:100%;min-height:0;padding:9px;border-radius:11px;cursor:pointer;font-family:inherit;font-size:0.8em;font-weight:900;background:rgba(96,168,240,0.12);color:#bfdbfe;border:1px solid rgba(96,168,240,0.4);">C\'est bon</button>' : '')
+      + '</div>';
+  }
   function render(ctx) {
     ctx = ctx || {};
     var liste = profils(), m = moi(), nbMax = window.AWAK_MAX_PROFILS || 8;
@@ -248,10 +282,12 @@
     try { if (window.AwakEtoiles && AwakEtoiles.bandeauParent) h += AwakEtoiles.bandeauParent(); } catch (e) { _e(e); }
     h += blocMembres(liste, nbMax);
     if (plusieurs) h += blocEnsemble(aEnfant);
+    // v1885 : défis / objectif commun en cours remontés sous « À faire ensemble »
+    try { if (plusieurs && ctx.sky && ctx.sky.enCours) { var ec = ctx.sky.enCours(); if (ec) h += '<div id="awakFamEnCours" style="margin-bottom:16px;">' + ec + '</div>'; } } catch (e) { _e(e); }
+    // v1885 : jours en famille pas encore choisis → pastilles directement dans la page
+    try { if (plusieurs) h += blocJours(); } catch (e) { _e(e); }
     if (plusieurs) { try { h += blocMur(); } catch (e) { _e(e); } }
-    var apres = '';
-    try { if (plusieurs && ctx.sky && ctx.sky.enCours) apres = ctx.sky.enCours(); } catch (e) { _e(e); }
-    h += blocPlus(plusieurs, aEnfant, apres);
+    h += blocPlus(plusieurs, aEnfant, '');
     if (!plusieurs) h += '<div style="padding:4px 6px 14px;font-size:0.8em;color:#94a3b8;line-height:1.5;text-align:center;">Ajoute un enfant, un conjoint ou un ami : chacun a son profil, et vous bougez ensemble.</div>';
     return h;
   }

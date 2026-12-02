@@ -791,7 +791,7 @@ function renderFamilyTab() {
             + '<div style="padding:4px 20px 22px;margin-top:-34px;position:relative;background:linear-gradient(180deg,rgba(22,35,63,0) 0,#16233f 34px);">'
             + '<div style="font-size:1.15em;font-weight:900;color:#fff;margin-bottom:6px;padding-top:30px;">La famille se construit à plusieurs</div>'
             + '<p style="font-size:0.84em;color:#b6c4d8;line-height:1.5;margin:0 0 16px;">Crée un profil pour chaque membre de ta famille. Vous pourrez bouger ensemble, vous encourager et relever des défis.</p>'
-            + '<button onclick="if(typeof showCreateProfileModal===\'function\')showCreateProfileModal();else showProfileSelectionModal()" style="padding:13px 24px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:900;font-size:0.92em;font-family:inherit;">Ajouter un membre</button>'
+            + '<button onclick="if(typeof showCreateProfileModal===\'function\')showCreateProfileModal();else showProfileSelectionModal()" style="padding:13px 24px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#fff;font-weight:900;font-size:0.92em;font-family:inherit;">Ajouter un membre</button>'
             + '</div></div>';
         container.innerHTML = html;
         return;
