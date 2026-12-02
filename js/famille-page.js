@@ -49,7 +49,7 @@
       + '@keyframes awkFamSeg{from{opacity:0;transform:scale(0.6)}to{opacity:1;transform:scale(1)}}'
       + '@keyframes awkFamPouls{0%,100%{box-shadow:0 0 0 0 rgba(96,168,240,0.55)}50%{box-shadow:0 0 0 7px rgba(96,168,240,0)}}'
       + '@keyframes awkFamEntre{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}'
-      + '#awakFamRonds{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}#awakFamRonds::-webkit-scrollbar{display:none;}'
+      + '#awakFamRonds{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}#awakFamRonds::-webkit-scrollbar{display:none;}'
       + '.awk-fam-moment{animation:awkFamEntre .4s ease-out both;}'
       + '@media(prefers-reduced-motion:reduce){#familyContainer *{animation:none!important;}}';
     document.head.appendChild(st);
@@ -67,13 +67,13 @@
   function rond(p) {
     var m = moi(), soi = p.id === m, s = semaine(p.id), kid = estEnfant(p.id), et = kid ? etoiles(p.id) : null, auj = !!s.jours[iAuj()];
     var nb = s.jours.filter(Boolean).length, ok = nb >= CIBLE;
-    return '<button type="button" data-fam-membre=""' + esc(p.id) + '" onclick="AwakFamPage.membre(\'' + esc(p.id) + '\')" aria-label="' + esc(soi ? 'Toi' : (p.name || 'Membre')) + ', ' + nb + ' jour' + (nb > 1 ? 's' : '') + ' sur 7' + (auj ? ', a bougé aujourd\'hui' : '') + '" style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;min-height:0;padding:0;background:none;border:none;cursor:pointer;font-family:inherit;">'
+    return '<button type="button" data-fam-membre=""' + esc(p.id) + '" onclick="AwakFamPage.membre(\'' + esc(p.id) + '\')" aria-label="' + esc(soi ? 'Toi' : (p.name || 'Membre')) + ', ' + nb + ' jour' + (nb > 1 ? 's' : '') + ' sur 7' + (auj ? ', a bougé aujourd\'hui' : '') + '" style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;min-height:0;padding:0;background:none;border:none;cursor:pointer;font-family:inherit;overflow:visible !important;">'
       + '<span style="position:relative;display:block;width:78px;height:78px;">' + anneau(s.jours, 78, 5)
       +   '<span style="position:absolute;left:9px;top:9px;width:60px;height:60px;border-radius:50%;overflow:hidden;' + (auj ? 'animation:awkFamPouls 2.2s ease-out infinite;' : 'filter:saturate(0.55) brightness(0.8);') + '">' + avatar(p.avatar, 60) + '</span>'
       +   (et && et.attente ? '<span style="position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:' + AMBRE + ';color:#1c1607;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #0d1016;">' + et.attente + '</span>' : '')
       +   (et ? '<span style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:2px;padding:1px 7px;border-radius:99px;background:#1c1607;border:1px solid rgba(251,191,36,0.5);color:#fde68a;font-size:11px;font-weight:900;white-space:nowrap;">' + et.solde + ic('etoile', 10, AMBRE) + '</span>' : '')
       + '</span>'
-      +   (ok ? '<span aria-hidden="true" style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 0 5px rgba(251,191,36,0.7));">' + ic('couronne', 20, AMBRE) + '</span>' : '')
+      +   (ok ? '<span aria-hidden="true" style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);line-height:0;filter:drop-shadow(0 0 5px rgba(251,191,36,0.7));">' + ic('couronne', 20, AMBRE) + '</span>' : '')
       + '</span>'
       + '<span style="max-width:78px;font-size:0.8em;font-weight:900;color:' + (auj ? '#fff' : '#cbd5e1') + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' + (et ? 'margin-top:3px;' : '') + '">' + esc(soi ? 'Toi' : (p.name || 'Membre')) + '</span>'
       // v1885 : compteur lisible (jours actifs / objectif) au lieu de l'anneau seul
