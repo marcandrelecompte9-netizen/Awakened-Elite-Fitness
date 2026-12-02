@@ -175,7 +175,10 @@
   function pastille(cle, taille) {
     var l = LOOK[cle] || ['etoile', '#fb923c'];
     return '<span style="width:' + taille + 'px;height:' + taille + 'px;border-radius:' + Math.round(taille * 0.32) + 'px;flex-shrink:0;display:flex;align-items:center;justify-content:center;'
-      + 'background:' + l[1] + '33;border:2px solid ' + l[1] + '88;">' + ic(l[0], Math.round(taille * 0.52), l[1]) + '</span>';
+      + 'background:' + l[1] + '33;border:2px solid ' + l[1] + '88;position:relative;overflow:hidden;">' + ic(l[0], Math.round(taille * 0.52), l[1])
+      // v1894 : illustration images/jeux/enfant_<cle>.webp si elle existe
+      + '<img src="images/jeux/enfant_' + cle + '.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">'
+      + '</span>';
   }
   var FOND = 'position:fixed;inset:0;z-index:11000;overflow-y:auto;background:radial-gradient(circle at 50% 12%,#1e3a5f,#0b1220 70%);'
     + 'padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;';

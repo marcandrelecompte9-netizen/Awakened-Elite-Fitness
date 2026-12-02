@@ -33,7 +33,14 @@
   function ic(nom, taille, couleur) {
     try { return window.AwakIcon ? window.AwakIcon.get(nom, taille || 18, couleur) : ''; } catch (e) { return ''; }
   }
-  function icJeu(id, taille, couleur) { return ic(ICONES[id] || 'manette', taille, couleur); }
+  // v1894 : image illustrée images/jeux/jeu_<id>.webp par-dessus le pictogramme ; si elle manque, le pictogramme reste
+  function icJeu(id, taille, couleur) {
+    var t = taille || 18;
+    return '<span style="position:relative;display:inline-block;width:' + t + 'px;height:' + t + 'px;line-height:0;vertical-align:middle;flex-shrink:0;">'
+      + ic(ICONES[id] || 'manette', t, couleur)
+      + '<img src="images/jeux/jeu_' + id + '.webp" alt="" aria-hidden="true" loading="lazy" onload="if(this.previousElementSibling)this.previousElementSibling.style.visibility=\'hidden\'" onerror="this.remove()" style="position:absolute;left:-30%;top:-30%;width:160%;height:160%;object-fit:contain;">'
+      + '</span>';
+  }
 
   // ── CATALOGUE ──────────────────────────────────────────────────────
   var GAMES = {
