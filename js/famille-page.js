@@ -235,37 +235,41 @@
   }
 
   // ── 3. Plus ── v1886 : tuiles en grille (2 colonnes) avec un résumé vivant
-  function tuile(fn, icone, t, d, c, accent) {
-    return '<button type="button" onclick="' + fn + '" style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:0;padding:13px 13px 12px;border-radius:16px;cursor:pointer;font-family:inherit;text-align:left;'
+  // v1887 : image d'illustration (images/famille/tuile_<nom>.webp) en haut à droite, fondue ;
+  // si elle manque, la tuile garde son grand pictogramme en filigrane.
+  function tuile(fn, icone, t, d, c, accent, img) {
+    return '<button type="button" onclick="' + fn + '" style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:118px;padding:13px 13px 12px;border-radius:16px;cursor:pointer;font-family:inherit;text-align:left;'
       + 'background:linear-gradient(155deg,' + c + '1f 0%,#12161c 62%);border:1px solid ' + c + (accent ? '80' : '33') + ';color:#fff;">'
       + '<span aria-hidden="true" style="position:absolute;right:-14px;bottom:-16px;opacity:0.10;">' + ic(icone, 74, c) + '</span>'
-      + '<span style="width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:' + c + '24;border:1px solid ' + c + '55;">' + ic(icone, 20, c) + '</span>'
-      + '<span style="position:relative;min-width:0;width:100%;"><span style="display:block;font-size:0.9em;font-weight:900;color:#f1f5f9;line-height:1.2;">' + t + '</span>'
+      + (img ? '<img src="images/famille/tuile_' + img + '.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;'
+        + '-webkit-mask-image:linear-gradient(200deg,#000 25%,rgba(0,0,0,0.35) 60%,transparent 85%);mask-image:linear-gradient(200deg,#000 25%,rgba(0,0,0,0.35) 60%,transparent 85%);pointer-events:none;">' : '')
+      + '<span style="position:relative;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(13,16,22,0.7);border:1px solid ' + c + '55;">' + ic(icone, 20, c) + '</span>'
+      + '<span style="position:relative;min-width:0;width:100%;margin-top:auto;text-shadow:0 1px 6px rgba(0,0,0,0.9);"><span style="display:block;font-size:0.9em;font-weight:900;color:#f1f5f9;line-height:1.2;">' + t + '</span>'
       + '<span style="display:block;font-size:0.7em;color:' + (accent ? c : '#94a3b8') + ';font-weight:' + (accent ? '800' : '600') + ';margin-top:3px;line-height:1.3;">' + d + '</span></span></button>';
   }
   function blocPlus(plusieurs, aEnfant) {
     var L = [];
     if (aEnfant && window.AwakEtoiles) {
       var att = 0; try { profils().forEach(function (p) { var e = estEnfant(p.id) ? etoiles(p.id) : null; if (e && e.attente) att += e.attente; }); } catch (e) { _e(e); }
-      L.push(tuile('AwakEtoiles.ouvrirParent()', 'etoile', 'Étoiles', att ? att + ' demande' + (att > 1 ? 's' : '') + ' à voir' : 'Récompenses et règles', AMBRE, att > 0));
+      L.push(tuile('AwakEtoiles.ouvrirParent()', 'etoile', 'Étoiles', att ? att + ' demande' + (att > 1 ? 's' : '') + ' à voir' : 'Récompenses et règles', AMBRE, att > 0, 'etoiles'));
     }
     if (plusieurs && typeof window.AwakEnsembleOpen === 'function') {
       var nd = 0;
       try { if (window.AwakFamilyGoal && AwakFamilyGoal.status && AwakFamilyGoal.status()) nd++; } catch (e) { _e(e); }
       try { if (window.AwakFamilyChallenge && AwakFamilyChallenge.coopStatus && AwakFamilyChallenge.coopStatus()) nd++; } catch (e) { _e(e); }
       try { nd += ((window.AwakFamilyChallenge && AwakFamilyChallenge.myChallenges ? AwakFamilyChallenge.myChallenges() : []) || []).filter(function (x) { return x && !x.ended; }).length; } catch (e) { _e(e); }
-      L.push(tuile('AwakEnsembleOpen()', 'trophee', 'Défis', nd ? nd + ' en cours' : 'Lancer un défi', '#f472b6', !nd));
+      L.push(tuile('AwakEnsembleOpen()', 'trophee', 'Défis', nd ? nd + ' en cours' : 'Lancer un défi', '#f472b6', !nd, 'defis'));
     }
     if (plusieurs && typeof window.AwakFamBadgesOpen === 'function') {
       var bd = ''; try { var B = window.AwakFamBadges ? AwakFamBadges() : []; if (B.length) bd = B.filter(function (x) { return x.obtenu; }).length + ' / ' + B.length + ' obtenus'; } catch (e) { _e(e); }
-      L.push(tuile('AwakFamBadgesOpen()', 'couronne', 'Badges', bd || 'Ceux de la famille', AMBRE));
+      L.push(tuile('AwakFamBadgesOpen()', 'couronne', 'Badges', bd || 'Ceux de la famille', AMBRE, false, 'badges'));
     }
     if (plusieurs && window.AwakFamJours && AwakFamJours.ouvrir && (AwakFamJours.lire().jours || []).length) {
       var jr = ''; try { jr = AwakFamJours.resume ? AwakFamJours.resume() : ''; } catch (e) { jr = ''; }
-      L.push(tuile('AwakFamJours.ouvrir()', 'calendrier', 'Nos jours', esc(jr), BLEU));
+      L.push(tuile('AwakFamJours.ouvrir()', 'calendrier', 'Nos jours', esc(jr), BLEU, false, 'jours'));
     }
-    if (plusieurs && typeof window.AwakFamilyManage === 'function') L.push(tuile('AwakFamilyManage()', 'groupe', 'Liens de famille', profils().length + ' membres', '#a78bfa'));
-    if (plusieurs && typeof window.AwakFamilyFeedOpen === 'function') L.push(tuile('AwakFamilyFeedOpen()', 'liste', 'Journal', 'Qui a fait quoi', '#94a3b8'));
+    if (plusieurs && typeof window.AwakFamilyManage === 'function') L.push(tuile('AwakFamilyManage()', 'groupe', 'Liens de famille', profils().length + ' membres', '#a78bfa', false, 'liens'));
+    if (plusieurs && typeof window.AwakFamilyFeedOpen === 'function') L.push(tuile('AwakFamilyFeedOpen()', 'liste', 'Journal', 'Qui a fait quoi', '#94a3b8', false, 'journal'));
     if (!L.length) return '';
     return '<div id="awakFamPlus" style="margin-bottom:14px;">' + titre('PLUS')
       + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;">' + L.join('') + '</div></div>';
