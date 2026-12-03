@@ -194,7 +194,7 @@
       var j = JEUX[k];
       return '<button onclick="AwakKidsDetail(\'' + k + '\')" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 8px 12px;min-height:0;border-radius:20px;cursor:pointer;font-family:inherit;'
         + 'background:rgba(255,255,255,0.05);border:2px solid ' + (LOOK[k] ? LOOK[k][1] : '#fb923c') + '55;">'
-        + pastille(k, 56)
+        + pastille(k, 84)
         + '<span style="font-size:15px;font-weight:900;color:#fff;line-height:1.2;">' + esc(j.nom) + '</span>'
         + '<span style="font-size:12px;font-weight:800;color:#94a3b8;">' + (j.duree * j.manches) + ' min</span>'
         + '</button>';
@@ -240,7 +240,7 @@
       +   '<button onclick="document.getElementById(\'awakKidsDetail\')?.remove()" style="' + RETOUR + '">Retour</button>'
       + '</div>'
       + '<div style="text-align:center;margin-bottom:16px;">'
-      +   '<div style="display:flex;justify-content:center;">' + pastille(cle, 92) + '</div>'
+      +   '<div style="display:flex;justify-content:center;">' + pastille(cle, 140) + '</div>'
       +   '<div style="font-size:26px;font-weight:900;color:#fff;margin-top:10px;line-height:1.15;">' + esc(j.nom) + '</div>'
       +   '<div style="font-size:16px;font-weight:800;color:#bae6fd;margin-top:6px;">' + esc(j.pitch) + '</div>'
       +   '<div style="display:inline-flex;gap:8px;margin-top:10px;">'
