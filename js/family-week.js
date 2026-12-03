@@ -328,12 +328,16 @@
         + '<div style="font-size:0.6em;font-weight:900;letter-spacing:2px;color:' + ROSE + ';">BOUGER ENSEMBLE</div>'
         + '<div style="font-size:1.08em;font-weight:900;color:#fff;margin:4px 0 4px;">Qui est là ?</div>'
         + '<div style="font-size:0.74em;color:#a3b1c2;margin-bottom:12px;">La séance sera enregistrée chez chaque membre coché.</div>'
-        + '<div style="display:flex;flex-direction:column;gap:7px;">' + tous.map(function (p) {
+        // v1898 : portraits côte à côte (prénom dessous), coche en pastille
+        + '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px;padding:6px 0 2px;">' + tous.map(function (p) {
             var on = !!choisis[p.id], estMoi = p.id === me;
-            return '<button type="button" data-qui="' + esc(p.id) + '" style="display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;cursor:' + (estMoi ? 'default' : 'pointer') + ';font-family:inherit;text-align:left;min-height:auto;'
-              + (on ? 'background:rgba(236,72,153,0.12);border:1.5px solid ' + ROSE + ';' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);opacity:0.7;') + '">'
-              + avatar(p.avatar, 32) + '<span style="flex:1;font-size:0.88em;font-weight:800;color:#f1f5f9;">' + esc(estMoi ? (p.name || 'Toi') + ' (toi)' : (p.name || 'Membre')) + '</span>'
-              + '<span style="width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;' + (on ? 'background:' + ROSE + ';' : 'border:1.5px solid rgba(255,255,255,0.25);') + '">' + (on && window.AwakIcon ? AwakIcon.get('valide', 14, '#fff') : '') + '</span></button>';
+            return '<button type="button" data-qui="' + esc(p.id) + '" style="display:flex;flex-direction:column;align-items:center;gap:6px;width:70px;min-width:0;min-height:0;padding:0;background:none;border:none;overflow:visible !important;cursor:' + (estMoi ? 'default' : 'pointer') + ';font-family:inherit;' + (on ? '' : 'opacity:0.45;') + '">'
+              + '<span style="position:relative;display:block;width:64px;height:64px;border-radius:50%;box-sizing:border-box;padding:3px;' + (on ? 'background:' + ROSE + ';box-shadow:0 0 14px rgba(236,72,153,0.5);' : 'background:rgba(255,255,255,0.15);') + '">'
+              +   '<span style="display:block;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#12161c;">' + avatar(p.avatar, 58) + '</span>'
+              +   '<span style="position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #12161c;' + (on ? 'background:' + ROSE + ';' : 'background:#334155;') + '">' + (on && window.AwakIcon ? AwakIcon.get('valide', 12, '#fff') : '') + '</span>'
+              + '</span>'
+              + '<span style="max-width:70px;font-size:0.76em;font-weight:800;color:' + (on ? '#f1f5f9' : '#94a3b8') + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(estMoi ? 'Toi' : (p.name || 'Membre')) + '</span>'
+              + '</button>';
           }).join('') + '</div>'
         + '<button type="button" data-go style="width:100%;margin-top:14px;padding:13px;border:none;border-radius:13px;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.92em;color:#fff;background:linear-gradient(135deg,#ec4899,#be185d);">C\'est parti · ' + n + ' membre' + (n > 1 ? 's' : '') + '</button>'
         + '<button type="button" data-annuler style="width:100%;margin-top:8px;padding:10px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:700;font-size:0.8em;color:#94a3b8;background:transparent;border:1px solid rgba(255,255,255,0.1);min-height:auto;">Annuler</button>'
