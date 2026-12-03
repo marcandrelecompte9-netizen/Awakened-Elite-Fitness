@@ -869,13 +869,40 @@
       unite = (unite || '').replace(/^\s*reps?/i, ef.unite).replace(/reps/i, ef.unite);
       if (!/seconde/i.test(unite)) unite = ef.unite;
     }
+    // v1899 : exercice en secondes → bouton qui lance le minuteur de l'exercice
+    var enSec = /seconde/i.test(unite || '') && +val > 0;
     return img
       + '<div style="font-size:1.05em;font-weight:900;color:#fff;margin-bottom:3px;">' + esc(nom) + '</div>'
-      + '<div style="font-size:2.2em;font-weight:900;color:#60a8f0;line-height:1;">' + val + '</div>'
-      + '<div style="font-size:0.75em;color:#94a3b8;margin-bottom:16px;">' + esc(unite)
+      + '<div id="awakTenirVal" style="font-size:2.2em;font-weight:900;color:#60a8f0;line-height:1;">' + val + '</div>'
+      + '<div style="font-size:0.75em;color:#94a3b8;margin-bottom:' + (enSec ? '10' : '16') + 'px;">' + esc(unite)
       + (typeof ex !== 'string' && estUnilat(ex) ? ' <b style="color:#93c5fd;">par côté</b>' : '') + '</div>'
+      + (enSec ? '<button id="awakTenirBtn" type="button" onclick="AwakGamesTenir(' + (+val) + ')" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:0;margin:0 auto 16px;padding:10px 20px;border-radius:99px;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.86em;'
+          + 'background:rgba(96,168,240,0.14);color:#bfdbfe;border:1.5px solid rgba(96,168,240,0.55);">' + ic('chrono', 17, '#93c5fd') + 'Lancer le minuteur</button>' : '')
       + autreLigne;
   }
+  // Minuteur d'un exercice à tenir (indépendant du chrono du jeu)
+  var tenir = null;
+  window.AwakGamesTenir = function (sec) {
+    if (tenir) { clearInterval(tenir.t); tenir = null; }
+    var v = document.getElementById('awakTenirVal'), b = document.getElementById('awakTenirBtn');
+    if (!v || !b) return;
+    var fin = Date.now() + sec * 1000;
+    b.disabled = true; b.style.opacity = '0.6'; b.textContent = 'En cours…';
+    var bip = function (f) { try { var A = window.AudioContext || window.webkitAudioContext; if (!A) return; var c = new A(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = 0.12; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.15); } catch (e) { _awkE(e); } };
+    tenir = { t: setInterval(function () {
+      var vv = document.getElementById('awakTenirVal'), bb = document.getElementById('awakTenirBtn');
+      if (!vv || vv !== v) { clearInterval(tenir.t); tenir = null; return; }   // l'écran a changé
+      var r = Math.max(0, Math.ceil((fin - Date.now()) / 1000));
+      if (+vv.textContent !== r && r > 0 && r <= 3) bip(660);
+      vv.textContent = r; vv.style.color = r <= 3 ? '#fbbf24' : '#60a8f0';
+      if (r <= 0) {
+        clearInterval(tenir.t); tenir = null; bip(990);
+        try { if (navigator.vibrate) navigator.vibrate([150, 70, 150]); } catch (e) { _awkE(e); }
+        vv.textContent = 'Terminé'; vv.style.color = '#fde68a';
+        if (bb) { bb.disabled = false; bb.style.opacity = '1'; bb.innerHTML = ic('chrono', 17, '#93c5fd') + 'Relancer (' + sec + ' s)'; }
+      }
+    }, 200) };
+  };
   function bouton(fn, txt, cyan) {
     var fond = cyan ? 'linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#032027' : 'linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#fff';
     return '<button onclick="' + fn + '" style="width:100%;padding:15px;border:none;border-radius:12px;cursor:pointer;background:' + fond + ';font-weight:900;font-size:0.95em;">' + txt + '</button>';
