@@ -1817,7 +1817,13 @@ var EXERCISE_IMAGES_V3 = {
   "Cable biceps curl": "Cable_biceps_curl.webp",
   "Cable Crunch": "Cable_Crunch.webp",
   "Cable Fly": "Cable_Fly.webp",
-  "Cable Fly haut vers bas": "Cable_Fly_haut_vers_bas.webp"
+  "Cable Fly haut vers bas": "Cable_Fly_haut_vers_bas.webp",
+  "Cable Kickbacks": "Cable_Kickbacks.webp",
+  "Cable Pull Through": "Cable_Pull_Through.webp",
+  "Cable Romanian Deadlift": "Cable_Romanian_Deadlift.webp",
+  "Cable Shrug": "Cable_Shrug.webp",
+  "Calf Raises debout": "Calf_Raises_debout.webp",
+  "Calf Raises une jambe": "Calf_Raises_une_jambe.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
