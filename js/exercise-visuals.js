@@ -1823,7 +1823,12 @@ var EXERCISE_IMAGES_V3 = {
   "Cable Romanian Deadlift": "Cable_Romanian_Deadlift.webp",
   "Cable Shrug": "Cable_Shrug.webp",
   "Calf Raises debout": "Calf_Raises_debout.webp",
-  "Calf Raises une jambe": "Calf_Raises_une_jambe.webp"
+  "Calf Raises une jambe": "Calf_Raises_une_jambe.webp",
+  "Calf Stretch & Raise": "Calf_Stretch___Raise.webp",
+  "Chat-dos rond": "Chat_dos_rond.webp",
+  "Clean and press": "Clean_and_press.webp",
+  "Close-grip Bench Press": "Close-Grip_Bench_Press.webp",
+  "Coup de pied latéral en série": "Coup_de_pied_latéral_en_série.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
