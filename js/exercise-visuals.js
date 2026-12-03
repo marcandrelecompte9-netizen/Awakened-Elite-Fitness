@@ -1828,7 +1828,10 @@ var EXERCISE_IMAGES_V3 = {
   "Chat-dos rond": "Chat_dos_rond.webp",
   "Clean and press": "Clean_and_press.webp",
   "Close-grip Bench Press": "Close-Grip_Bench_Press.webp",
-  "Coup de pied latéral en série": "Coup_de_pied_latéral_en_série.webp"
+  "Coup de pied latéral en série": "Coup_de_pied_latéral_en_série.webp",
+  "Crow pose (corbeau)": "Crow_pose__corbeau_.webp",
+  "Crunch abdominaux machine": "Crunch_abdominaux_machine.webp",
+  "Crunch classique": "Crunch_classique.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
