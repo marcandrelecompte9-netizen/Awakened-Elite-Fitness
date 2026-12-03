@@ -38,7 +38,7 @@
     var t = taille || 18;
     return '<span style="position:relative;display:inline-block;width:' + t + 'px;height:' + t + 'px;line-height:0;vertical-align:middle;flex-shrink:0;">'
       + ic(ICONES[id] || 'manette', t, couleur)
-      + '<img src="images/jeux/jeu_' + id + '.webp" alt="" aria-hidden="true" loading="lazy" onload="if(this.previousElementSibling)this.previousElementSibling.style.visibility=\'hidden\'" onerror="this.remove()" style="position:absolute;left:-30%;top:-30%;width:160%;height:160%;object-fit:contain;">'
+      + '<img src="images/jeux/jeu_' + id + '.webp" alt="" aria-hidden="true" loading="lazy" onload="if(this.previousElementSibling)this.previousElementSibling.style.visibility=\'hidden\'" onerror="this.remove()" style="position:absolute;left:-20%;top:-20%;width:140%;height:140%;object-fit:contain;">'
       + '</span>';
   }
 
@@ -1864,7 +1864,7 @@
       +     '<div style="font-size:0.78em;color:#94a3b8;">' + duos.length + ' formats pour se pousser mutuellement.</div>'
       +   '</div>'
       + '</div>'
-      + '<button onclick="AwakGamesOpenFamilyPicker()" style="width:100%;margin-top:14px;padding:13px;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;border-radius:13px;color:#04121f;font-weight:900;font-size:0.92em;cursor:pointer;">Jouer à deux ▸</button>'
+      + '<button onclick="AwakGamesOpenFamilyPicker()" style="width:100%;margin-top:14px;padding:13px;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);border:none;border-radius:13px;color:#fff;font-weight:900;font-size:0.92em;cursor:pointer;">Jouer à deux ▸</button>'
       + '</div>';
   }
 
