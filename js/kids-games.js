@@ -403,6 +403,13 @@
     if (tic) { clearInterval(tic); tic = null; }
     if (!partie) return;
     var minActifs = (partie.actif || 0) / 60;   // v1755 : anti-triche — les pauses ne comptent pas
+    // v1909 : moins d'une minute de jeu → rien n'est enregistré (avant : 3 s = une séance d'1 min)
+    if ((partie.actif || 0) < 60) {
+      partie = null;
+      document.getElementById('awakKidsPlay')?.remove();
+      try { if (typeof global.showToast === 'function') global.showToast('Partie trop courte : joue au moins 1 minute pour qu\'elle compte', 'info', 3000); } catch (e) { _awkE(e); }
+      return;
+    }
     var minutes = Math.max(1, Math.round(minActifs));
     var jeu = partie.jeu;
     document.getElementById('awakKidsPlay')?.remove();

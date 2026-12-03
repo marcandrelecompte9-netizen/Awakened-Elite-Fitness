@@ -1340,8 +1340,9 @@
     // Les tenues et déplacements sont en secondes : ils ne comptent pas comme répétitions.
     var totalReps = partie.journal.reduce(function (s, x) { return s + ((x.unite && /seconde/i.test(x.unite)) || !x.moi ? 0 : (x.reps || 0)); }, 0);   // v1566 : les tiennes
     partie.totalDeux = partie.journal.reduce(function (s, x) { return s + ((x.unite && /seconde/i.test(x.unite)) ? 0 : (x.reps || 0)); }, 0);
+    var _vide = !partie.journal.length;   // v1909 : arrêtée avant le 1er exercice → pas de séance enregistrée
     try {
-      if (typeof window.saveWorkoutToHistory === 'function') {
+      if (!_vide && typeof window.saveWorkoutToHistory === 'function') {
         // Répétitions du profil actif par exercice (completedSets) : le Bingo
         // (100 répétitions, 50 squats…) et les stats voient ce qui a été fait.
         var noms = {};
@@ -1361,7 +1362,7 @@
     } catch (e) { _awkE(e); }
     // v1567 : la partie aussi chez le PARTENAIRE (profil de l'appareil) : ses
     // répétitions et son résultat. Pas d'XP pour lui (seul le profil actif joue).
-    try { enregistrerPartenaire(minutes); } catch (e) { _awkE(e); }
+    try { if (!_vide) enregistrerPartenaire(minutes); } catch (e) { _awkE(e); }
     // v1693 : étoiles des enfants — le joueur (profil enfant) et le partenaire enfant d'un jeu à deux
     try {
       if (partie.comptee && window.AwakEtoiles) {
