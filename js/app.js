@@ -192,7 +192,78 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 }, 700);
                 return true;
             }
-            return { defer: defer, anyOpen: anyOpen, horsCombat: horsCombat, enCombat: enCombat };
+            return { defer: defer, anyOpen: anyOpen, horsCombat: horsCombat, enCombat: enCombat, attente: function () { return queue.length; } };
+        })();
+
+        // ========== v1902 : AU LANCEMENT, UNE SEULE FENÊTRE ==========
+        // Après quelques jours d'absence, 5-6 scènes s'enchaînaient avant de pouvoir
+        // commencer (Failles brisées, nouvelle Faille, réaction, récap, histoire…).
+        // Pendant les 45 s qui suivent l'ouverture, seule la PREMIÈRE s'affiche ; la
+        // suivante est mise de côté (cachée, ce qui bloque aussi la file AwakCine) et un
+        // bandeau discret propose de les voir. Rien n'est perdu : « Voir » les rejoue
+        // une à une, dans l'ordre.
+        (function () {
+            const IDS = ['storyEventOverlay','storyOverlay','awakSystemOverlay','awakSystemCardOverlay','heroReactionOverlay',
+                'awakCompanionMeetingOverlay','awakEveilOverlay','awakRankUpOverlay','awakLevelUpOverlay','awakCharLevelUpOverlay',
+                'missionStoryOverlay','awakEvtEchappe','awakSubBossVaincuOverlay','awakSeuilOverlay','awakLootChestOverlay',
+                'awakCompanionRiftOverlay','awakNarrativeRiftOverlay','weeklyRecapOverlay'];
+            const T0 = Date.now(), FENETRE = 45000;
+            let vus = 0, libre = false;
+            const caches = [];
+            function bandeau() {
+                let b = document.getElementById('awkAbsenceBandeau');
+                const n = caches.length + ((window.AwakCine && AwakCine.attente) ? AwakCine.attente() : 0);
+                if (!caches.length) { if (b) b.remove(); return; }
+                if (!b) {
+                    b = document.createElement('button');
+                    b.id = 'awkAbsenceBandeau'; b.type = 'button';
+                    b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);min-height:0;padding:10px 16px 10px 12px;border-radius:99px;cursor:pointer;font-family:inherit;color:#fff;'
+                        + 'background:linear-gradient(135deg,rgba(29,95,168,0.96),rgba(96,168,240,0.96));border:1px solid rgba(191,219,254,0.5);box-shadow:0 10px 30px rgba(0,0,0,0.5);';
+                    b.onclick = liberer;
+                    document.body.appendChild(b);
+                }
+                b.innerHTML = (window.AwakIcon ? AwakIcon.get('faille', 18, '#fff') : '')
+                    + '<span style="font-size:0.84em;font-weight:800;white-space:nowrap;">Pendant ton absence · ' + n + ' événement' + (n > 1 ? 's' : '') + '</span>'
+                    + '<span style="font-size:0.8em;font-weight:900;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,0.2);">Voir</span>';
+            }
+            function liberer() {
+                libre = true;
+                const b = document.getElementById('awkAbsenceBandeau'); if (b) b.remove();
+                const el = caches.shift();
+                if (el) { el.style.display = el.dataset.awkDisp || ''; if (el.dataset.awkOvf) document.body.style.overflow = el.dataset.awkOvf; }
+                // les autres cachées (rares : hors file AwakCine) suivent une à une
+                if (caches.length) {
+                    const iv = setInterval(function () {
+                        const visible = IDS.some(function (id) { const e = document.getElementById(id); return e && e.style.display !== 'none'; });
+                        if (visible) return;
+                        const n = caches.shift();
+                        if (!n) { clearInterval(iv); return; }
+                        if (document.body.contains(n)) n.style.display = n.dataset.awkDisp || '';
+                    }, 400);
+                }
+            }
+            function voir(n) {
+                if (libre || !n || n.nodeType !== 1 || IDS.indexOf(n.id) < 0) return;
+                if (Date.now() - T0 > FENETRE) { libre = true; return; }
+                try { if (document.body.classList.contains('in-session')) return; } catch (e) { _awkE(e); }
+                if (!vus) { vus = 1; return; }              // la première passe
+                n.dataset.awkDisp = n.style.display || '';
+                n.dataset.awkOvf = document.body.style.overflow || '';
+                n.style.display = 'none';
+                document.body.style.overflow = '';
+                caches.push(n);
+                bandeau();
+            }
+            function demarrer() {
+                if (!document.body) return setTimeout(demarrer, 50);
+                const mo = new MutationObserver(function (L) {
+                    L.forEach(function (m) { m.addedNodes && m.addedNodes.forEach(voir); });
+                    if (caches.length && !libre) bandeau();
+                    if (libre && !caches.length) mo.disconnect();
+                });
+                mo.observe(document.body, { childList: true });
+            }
+            demarrer();
         })();
 
         // ========== TOAST NOTIFICATION SYSTEM ==========
@@ -23284,7 +23355,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1901" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1902" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25089,7 +25160,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // erreur qu'en v859/v861 : il faut que l'image reste plus
                 // CLAIRE que le fond sur lequel on la pose.
                 +   'background-color:#07080b;'
-                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1901);'
+                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1902);'
                 // ⚠️ Format 4:3 (1000×750) — COMPROMIS volontaire.
                 // La carte change de forme selon l'écran : portrait sur mobile
                 // (~360×620), paysage sur desktop (~763×430). Une image taillée
@@ -25142,7 +25213,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1901" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1902" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.8"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -25958,7 +26029,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.62) 0px,rgba(7,8,11,0.5) ' + Math.round(G * 0.25) + 'px,rgba(7,8,11,0.55) ' + Math.round(G * 0.78) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/salle_bg_v6.webp?v=1901)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.62) 0px,rgba(7,8,11,0.5) ' + Math.round(G * 0.25) + 'px,rgba(7,8,11,0.55) ' + Math.round(G * 0.78) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/salle_bg_v6.webp?v=1902)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31460,7 +31531,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // GitHub Pages, qui peut resservir l'ancien fichier sous le même
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1901");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1902");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -45486,7 +45557,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1901';
+                    let ver = 'v0.95.1902';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -45664,7 +45735,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1901" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1902" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -45755,7 +45826,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1901);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1902);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -45822,7 +45893,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1901);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1902);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48296,7 +48367,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1901");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1902");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
