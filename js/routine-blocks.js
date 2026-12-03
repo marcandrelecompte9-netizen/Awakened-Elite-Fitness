@@ -656,6 +656,15 @@
       // Drapeau : empêche onNext de rattraper ce skip et de rearmer le groupe.
       setTimeout(function () {
         if (b.getExIdx() !== _fin) return;   // v1559 : « Suivant » a déjà avancé → pas de 2e saut (le repos sautait)
+        // v1908 : repos AVANT l'exercice qui suit le superset (avant : on y sautait aussitôt)
+        try {
+          var _w = b.getWorkout(), _nx = _w && _w.exercises[_fin + 1], _exA = _w && _w.exercises[st.members[0]];
+          var _rS = (_exA && _exA.repos) || (_w && _w.restBetweenSets) || b.globalRest() || (_exA && _exA.rest) || 60;
+          if (_nx && !_nx.isRest && !_nx.isInfo && !_w._isAssaut && _rS > 0 && typeof window.awakReposEntreExos === 'function') {
+            window.awakReposEntreExos(_rS, _nx);
+            return;
+          }
+        } catch (e) { _awkE(e); }
         window._awakSSBypass = true;
         try { b.skipExercise(); } finally { window._awakSSBypass = false; }
       }, 700);

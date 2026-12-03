@@ -262,6 +262,24 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                     if (libre && !caches.length) mo.disconnect();
                 });
                 mo.observe(document.body, { childList: true });
+                // v1908 : les scènes mises de côté bloquaient la file AwakCine pour toute la
+                // session (montée de rang après la séance jamais affichée si on ignorait le
+                // bandeau). Pendant une séance : bandeau caché ; à la fin : elles se rejouent.
+                let enS = document.body.classList.contains('in-session');
+                new MutationObserver(function () {
+                    const now = document.body.classList.contains('in-session');
+                    if (now === enS) return; enS = now;
+                    const b = document.getElementById('awkAbsenceBandeau'); if (b) b.style.display = now ? 'none' : 'flex';
+                    if (!now && caches.length) {
+                        // on attend que l'écran « Bravo » soit quitté
+                        const iv = setInterval(function () {
+                            if (document.body.classList.contains('in-session') || !caches.length) { clearInterval(iv); return; }
+                            const cv = document.getElementById('completionView');
+                            if (cv && !cv.classList.contains('hidden') && cv.offsetHeight > 0) return;
+                            clearInterval(iv); liberer();
+                        }, 1000);
+                    }
+                }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
             }
             demarrer();
         })();
@@ -23355,7 +23373,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1907" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1908" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25160,7 +25178,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // erreur qu'en v859/v861 : il faut que l'image reste plus
                 // CLAIRE que le fond sur lequel on la pose.
                 +   'background-color:#07080b;'
-                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1907);'
+                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1908);'
                 // ⚠️ Format 4:3 (1000×750) — COMPROMIS volontaire.
                 // La carte change de forme selon l'écran : portrait sur mobile
                 // (~360×620), paysage sur desktop (~763×430). Une image taillée
@@ -25213,7 +25231,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1907" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1908" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.8"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26028,7 +26046,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1907)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1908)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -29301,6 +29319,17 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         // ⏱ SÉRIES MINUTÉES (routine) : on refait le chrono N fois, avec repos.
                         if (typeof _awakTimerSetNext === 'function' && _awakTimerSetNext()) return;
                         _awakFeteExoCourant(true);   // ⭐ v1223
+                        // v1908 : routine — repos AVANT l'exercice suivant après un exercice minuté (comme en reps, v1864)
+                        try {
+                            const _exT = currentWorkout && currentWorkout.exercises[currentExerciseIndex];
+                            const _nxT = currentWorkout && currentWorkout.exercises[currentExerciseIndex + 1];
+                            const _ssT = window.AwakSS && typeof window.AwakSS.inGroup === 'function' && window.AwakSS.inGroup();
+                            const _rT = _exT && ((exerciseRestOverrides[_exT.name]) || _exT.repos || _exT.recoRest || currentWorkout.restBetweenSets || globalRestSeconds);
+                            if (currentWorkout.fromRoutine && _exT && !_exT.isRest && !_exT.isInfo && !_ssT && _nxT && !_nxT.isRest && !_nxT.isInfo && !currentWorkout._isAssaut && _rT > 0) {
+                                awakReposEntreExos(_rT, _nxT);
+                                return;
+                            }
+                        } catch (e) { _awkE(e); }
                         // ⚡ SUPERSET : un exercice minuté membre d'un superset
                         // doit revenir au suivant du groupe (A → B → C → A…),
                         // pas sauter directement à l'exercice d'après.
@@ -30996,7 +31025,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
             // Compter le skip pour la qualité de drop (si vrai exercice)
             const _curEx = currentWorkout?.exercises?.[currentExerciseIndex];
-            if (_curEx && !_curEx.isRest && !_curEx.isInfo) _workoutSkipCount++;
+            // v1908 : un exercice FAIT (séries validées ou chrono fini) n'est pas un « passé »
+            if (_curEx && !_curEx.isRest && !_curEx.isInfo && window._awakExoFeteCle !== currentExerciseIndex + ':' + (workoutStartTime || 0)) _workoutSkipCount++;
 
             // Nettoyer le timer de repos inter-séries si actif
             if (setRestInterval) { clearInterval(setRestInterval); setRestInterval = null; }
@@ -31530,7 +31560,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // GitHub Pages, qui peut resservir l'ancien fichier sous le même
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1907");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1908");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -38692,7 +38722,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 try { _duoSeries = !!(window.AwakDuo && AwakDuo.actif() && AwakDuo.aDesSeries()); } catch (e) { _awkE(e); }
                 // v1764 : enfant → pas de fenêtre « séance vide » : la séance se termine et son écran Bravo lui dit qu'il n'a pas d'étoile
                 try { if (_w && window.AwakKid && AwakKid.enfant()) _w._awakVideOk = true; } catch (e) { _awkE(e); }
-                if (_w && !_w._awakVideOk && !_nbS && !_duoSeries && _min < 3 && !_w._isRift && !_w._isHunt && !_w._isAssaut && !_w._isFinalBoss && typeof showConfirm === 'function') {
+                if (_w && !_w._awakVideOk && !_nbS && !(_w._etoiles > 0) && !_duoSeries && _min < 3 && !_w._isRift && !_w._isHunt && !_w._isAssaut && !_w._isFinalBoss && typeof showConfirm === 'function') {
                     if (_w._awakVideOuvert) return;   // v1545 : une seule fenêtre, même après plusieurs touches
                     _w._awakVideOuvert = true;
                     showConfirm('Aucune série n\'a été validée. Cette séance ne sera pas enregistrée.', () => {
@@ -45556,7 +45586,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1907';
+                    let ver = 'v0.95.1908';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -45734,7 +45764,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1907" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1908" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -45825,7 +45855,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1907);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1908);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -45892,7 +45922,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1907);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1908);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -47209,7 +47239,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 + _icoBox(ico, coul)
                 + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.95em;font-weight:800;">' + titre + '</span>'
                 + '<span style="display:block;color:#94a3b8;font-size:0.74em;line-height:1.4;margin-top:2px;">' + desc + '</span></span>'
-                + _ico('fleche', 18, '#64748b') + '</button>';
+                + '<span aria-hidden="true" style="color:#64748b;font-size:1.5em;line-height:1;flex-shrink:0;">›</span></button>';   // v1908 : l'icône « fleche » n'existe pas
             const _GOAL_ICO = { weight_loss: ['flamme', '#fb923c'], muscle_gain: ['muscle', '#60a8f0'], endurance: ['course', '#22d3ee'],
                                 strength: ['halter', '#a78bfa'], fitness: ['eclair', '#fbbf24'], flexibility: ['repos', '#5eead4'], hybride: ['course', '#f472b6'] };
             const goalCards = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">' + Object.entries(userGoals).map(([id, g]) => {
@@ -48366,7 +48396,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1907");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1908");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
