@@ -705,7 +705,7 @@
           + '<div style="font-size:0.68em;color:#94a3b8;margin-bottom:8px;">' + esc(tient) + ' a tenu la planche ?</div>'
           + '<div style="display:flex;gap:8px;">'
           +   '<button onclick="AwakGamesGainage(true)" style="flex:1;padding:13px 6px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#fbbf24,#d97706);color:#3b2606;font-weight:900;font-size:0.84em;">Tenue jusqu\'au bout</button>'
-          +   '<button onclick="AwakGamesGainage(false)" style="flex:1;padding:13px 6px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:900;font-size:0.84em;">Lâchée avant</button>'
+          +   '<button onclick="AwakGamesGainage(false)" style="flex:1;padding:13px 6px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#fff;font-weight:900;font-size:0.84em;">Lâchée avant</button>'
           + '</div>';
       }
     },
@@ -769,7 +769,7 @@
       + '<div style="display:flex;gap:8px;">'
       + noms.map(function (n, i) {
           return '<button onclick="AwakGamesGagne(' + i + ')" style="flex:1;min-width:0;padding:13px 6px;border:none;border-radius:12px;cursor:pointer;'
-            + (or ? 'background:linear-gradient(135deg,#fbbf24,#d97706);color:#3b2606;' : 'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;')
+            + (or ? 'background:linear-gradient(135deg,#fbbf24,#d97706);color:#3b2606;' : 'background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#fff;')
             + 'font-weight:900;font-size:0.84em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;justify-content:center;">' + tete(n, 26) + '</button>';
         }).join('')
       + '</div>';
@@ -818,7 +818,9 @@
     // Hauteur pilotée par CSS (classe .awak-jeu-img) : grande sur un écran
     // normal, réduite sur les petits téléphones pour que le bouton d'action
     // reste visible sans défilement.
-    return '<div class="awak-jeu-img" style="width:100%;border-radius:14px;overflow:hidden;margin-bottom:12px;background:#0a0e18;'
+    // v1897 : image 2:1 (début | fin) → cadre à sa forme exacte, sans bandes vides
+    var large = window.awakImg21 && window.awakImg21(src);
+    return '<div class="awak-jeu-img' + (large ? ' awak-jeu-img21' : '') + '" style="width:100%;border-radius:14px;overflow:hidden;margin-bottom:12px;background:#0a0e18;'
       + (hauteur ? 'height:' + hauteur + 'px;' : '') + '">' + img + '</div>';
   }
 
@@ -875,7 +877,7 @@
       + autreLigne;
   }
   function bouton(fn, txt, cyan) {
-    var fond = cyan ? 'linear-gradient(135deg,#22d3ee,#0891b2);color:#032027' : 'linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f';
+    var fond = cyan ? 'linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#032027' : 'linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#fff';
     return '<button onclick="' + fn + '" style="width:100%;padding:15px;border:none;border-radius:12px;cursor:pointer;background:' + fond + ';font-weight:900;font-size:0.95em;">' + txt + '</button>';
   }
   function encart(titre, contenu) {
@@ -1454,13 +1456,15 @@
     if (!host) {
       host = document.createElement('div');
       host.id = 'awakGameOverlay';
-      host.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;';
+      host.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:100000;display:flex;align-items:stretch;justify-content:center;padding:0;';   // v1897 : plein écran
       document.body.appendChild(host);
     }
     return host;
   }
   function panneau(contenu, large) {
-    return '<div style="background:linear-gradient(160deg,#171922,#0d0d12);border:1px solid rgba(255,255,255,0.10);border-radius:22px;padding:24px;max-width:' + (large || 400) + 'px;width:100%;text-align:center;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.6);">' + contenu + '</div>';
+    // v1897 : le jeu occupe tout l'écran (le contenu reste centré, largeur max sur ordinateur)
+    return '<div class="awak-jeu-panneau" style="background:linear-gradient(160deg,#171922,#0d0d12);width:100%;max-width:' + Math.max(large || 0, 640) + 'px;min-height:100%;box-sizing:border-box;text-align:center;overflow-y:auto;'
+      + 'padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;">' + contenu + '</div>';
   }
 
   function afficher() {
@@ -1799,7 +1803,7 @@
       +     '<p style="margin:0;color:#94a3b8;font-size:0.82em;">' + nb + ' formats ludiques, adaptés à ton matériel et ta forme.</p>'
       +   '</div>'
       + '</div>'
-      + '<button onclick="AwakGamesOpenPicker()" style="width:100%;margin-top:14px;padding:14px;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;border-radius:14px;color:#04121f;font-weight:900;font-size:0.95em;cursor:pointer;">Choisir un jeu ›</button>'
+      + '<button onclick="AwakGamesOpenPicker()" style="width:100%;margin-top:14px;padding:14px;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);border:none;border-radius:14px;color:#04121f;font-weight:900;font-size:0.95em;cursor:pointer;">Choisir un jeu ›</button>'
       + '</div>';
   }
 

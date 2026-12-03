@@ -7001,9 +7001,11 @@ body.dark-mode .awak-carte {
    nettement, en la réduisant sur les écrans courts pour que le bouton
    d'action reste atteignable sans défiler.
    ═══════════════════════════════════════════════════════════════════ */
-.awak-jeu-img { height: 200px; }
-@media (max-height: 780px) { .awak-jeu-img { height: 180px; } }
-@media (max-height: 680px) { .awak-jeu-img { height: 160px; } }
+.awak-jeu-img { height: min(46vh, 460px); }   /* v1897 : jeux plein écran, image d'exercice grande */
+@media (max-height: 680px) { .awak-jeu-img { height: 38vh; } }
+#awakGameOverlay { overflow-y: auto; }
+.awak-jeu-img.awak-jeu-img21 { height: auto !important; aspect-ratio: 2 / 1; }
+@media (max-width: 600px) { .awak-jeu-img.awak-jeu-img21 { width: calc(100% + 36px) !important; margin-left: -18px; border-radius: 0 !important; } }
 
 /* ═══════════════════════════════════════════════════════════════════
    DÉFILEMENT DES MODALES SUR TÉLÉPHONE (v653)
