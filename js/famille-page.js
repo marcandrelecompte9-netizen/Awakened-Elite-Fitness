@@ -348,11 +348,14 @@
       + '<div style="font-size:1.15em;font-weight:900;color:' + c + ';line-height:1.1;white-space:nowrap;">' + v + '</div>'
       + '<div style="font-size:0.6em;color:#94a3b8;font-weight:700;margin-top:3px;">' + t + '</div></div>';
   }
-  function carreAction(fn, icone, t, d, c) {
-    return '<button type="button" onclick="' + fn + '" style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:0;padding:12px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;background:linear-gradient(155deg,' + c + '1c,#12161c 70%);border:1px solid ' + c + '40;color:#fff;">'
-      + '<span style="width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:' + c + '22;">' + ic(icone, 19, c) + '</span>'
-      + '<span style="min-width:0;"><span style="display:block;font-size:0.86em;font-weight:900;">' + t + '</span>'
-      + '<span style="display:block;font-size:0.66em;color:#94a3b8;margin-top:2px;">' + d + '</span></span></button>';
+  // v1904 : image d'illustration (images/famille/action_<img>.webp), fondue vers le texte
+  function carreAction(fn, icone, t, d, c, img) {
+    return '<button type="button" onclick="' + fn + '" style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:112px;padding:12px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;background:linear-gradient(155deg,' + c + '1c,#12161c 70%);border:1px solid ' + c + '40;color:#fff;">'
+      + (img ? '<img src="images/famille/action_' + img + '.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;pointer-events:none;'
+        + '-webkit-mask-image:linear-gradient(200deg,#000 25%,rgba(0,0,0,0.35) 60%,transparent 88%);mask-image:linear-gradient(200deg,#000 25%,rgba(0,0,0,0.35) 60%,transparent 88%);">' : '')
+      + '<span style="position:relative;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(13,16,22,0.7);border:1px solid ' + c + '55;">' + ic(icone, 19, c) + '</span>'
+      + '<span style="position:relative;min-width:0;margin-top:auto;text-shadow:0 1px 6px rgba(0,0,0,0.9);"><span style="display:block;font-size:0.86em;font-weight:900;">' + t + '</span>'
+      + '<span style="display:block;font-size:0.66em;color:#cbd5e1;margin-top:2px;">' + d + '</span></span></button>';
   }
   // Fiche d'un membre : tout ce qui le concerne au même endroit
   function membre(pid) {
@@ -404,14 +407,16 @@
         + '</div></div>';
     }
     if (soi) {
-      h += action('AwakFamPage.fermer();showProfileSelectionModal()', 'groupe', 'Changer de profil', 'Passer à un autre membre');
-      if (typeof window.AwakEnsembleOpen === 'function' && profils().length > 1) h += action('AwakFamPage.fermer();AwakEnsembleOpen()', 'trophee', 'Défi d\'équipe', 'Un objectif commun pour la famille');
+      h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">'
+        + carreAction('AwakFamPage.fermer();showProfileSelectionModal()', 'groupe', 'Changer de profil', 'Un autre membre', '#a78bfa', 'changer')
+        + ((typeof window.AwakEnsembleOpen === 'function' && profils().length > 1) ? carreAction('AwakFamPage.fermer();AwakEnsembleOpen()', 'trophee', 'Défi d\'équipe', 'Objectif commun', '#f472b6', 'equipe') : '')
+        + '</div>';
     } else {
       h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">'
-        + carreAction('AwakFamPage.fermer();AwakConstAction(\'nudge\',\'' + q + '\')', 'coeur', 'Encourager', 'Un petit mot', ORANGE)
-        + carreAction('AwakFamPage.fermer();AwakConstAction(\'games\',\'' + q + '\')', 'manette', 'Jouer à deux', 'Jeu ou séance', BLEU)
-        + carreAction('AwakFamPage.fermer();AwakConstAction(\'challenge\',\'' + q + '\')', 'epee', kid ? 'Lancer un défi' : 'Lancer un duel', 'Qui en fera le plus ?', '#f472b6')
-        + carreAction('AwakFamPage.fermer();switchProfile(\'' + q + '\')', 'personne', 'Son profil', 'Ouvrir l\'app', '#a78bfa')
+        + carreAction('AwakFamPage.fermer();AwakConstAction(\'nudge\',\'' + q + '\')', 'coeur', 'Encourager', 'Un petit mot', ORANGE, 'encourager')
+        + carreAction('AwakFamPage.fermer();AwakConstAction(\'games\',\'' + q + '\')', 'manette', 'Jouer à deux', 'Jeu ou séance', BLEU, 'jouer')
+        + carreAction('AwakFamPage.fermer();AwakConstAction(\'challenge\',\'' + q + '\')', 'epee', kid ? 'Lancer un défi' : 'Lancer un duel', 'Qui en fera le plus ?', '#f472b6', 'duel')
+        + carreAction('AwakFamPage.fermer();switchProfile(\'' + q + '\')', 'personne', 'Son profil', 'Ouvrir l\'app', '#a78bfa', 'profil')
         + '</div>';
     }
     h += '<button type="button" onclick="AwakFamPage.fermer()" style="width:100%;min-height:0;margin-top:4px;padding:13px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:0.9em;font-weight:800;background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.14);">Fermer</button>';
