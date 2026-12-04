@@ -1831,7 +1831,27 @@ var EXERCISE_IMAGES_V3 = {
   "Coup de pied latéral en série": "Coup_de_pied_latéral_en_série.webp",
   "Crow pose (corbeau)": "Crow_pose__corbeau_.webp",
   "Crunch abdominaux machine": "Crunch_abdominaux_machine.webp",
-  "Crunch classique": "Crunch_classique.webp"
+  "Crunch classique": "Crunch_classique.webp",
+  "Crunch oblique": "Crunch_oblique.webp",
+  "Cuisses internes (adducteurs)": "Cuisses_internes__adducteurs_.webp",
+  "Curl 21s": "Curl_21s.webp",
+  "Curl alternés": "Curl_alternés.webp",
+  "Curl barre": "Curl_barre.webp",
+  "Curl barre EZ": "Curl_barre_EZ.webp",
+  "Curl biceps haltères": "Curl_biceps_haltères.webp",
+  "Curl câble barre droite": "Curl_câble_barre_droite.webp",
+  "Curl câble unilatéral": "Curl_câble_unilatéral.webp",
+  "Curl concentré": "Curl_concentré.webp",
+  "Curl élastique": "Biceps_curl_élastique.webp",
+  "Curl incliné": "Curl_incliné.webp",
+  "Curl Marteau": "Curl_Marteau.webp",
+  "Curl pupitre": "Curl_pupitre.webp",
+  "Curl sur banc incliné": "Curl_sur_banc_incliné.webp",
+  "Curl Zottman": "Curl_Zottman.webp",
+  "Dead Hang (suspension)": "Dead_Hang__suspension_.webp",
+  "Decline Sit-up": "Decline_Sit-up.webp",
+  "Développé Arnold": "Développé_Arnold.webp",
+  "Développé couché barre": "Développé_couché_barre.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
