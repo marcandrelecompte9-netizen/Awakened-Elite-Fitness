@@ -1106,92 +1106,26 @@
     var mine = myRelations();
     var linkable = linkableProfiles();
 
-    // Liste des membres liés
-    var rows = mine.map(function (r) {
-      return '<div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.05);">'
-        + '<div style="flex-shrink:0;">' + _av(r.member.avatar, 32) + '</div>'
-        + '<div style="flex:1;min-width:0;">'
-        +   '<div style="font-size:0.92em;font-weight:800;color:#fff;">' + esc(r.member.name) + '</div>'
-        +   '<div style="font-size:0.74em;color:#ec4899;font-weight:700;display:flex;align-items:center;gap:5px;">' + _ic(r.relation.ico, 13, '#ec4899') + esc(r.relation.label) + '</div>'
-        +   (function () {
-              // 📊 Trois chiffres pour donner une identité au membre — sans classement.
-              var ws = memberWeekStats(r.member.id);
-              // 🧒 Profil enfant : pas de décompte des autres — on dit
-              // seulement s'ils ont bougé, sans chiffre à comparer.
-              var _enf = false;
-              try {
-                  _enf = !!(window.AwakYouth && typeof window.AwakYouth.isChild === 'function'
-                            && window.AwakYouth.isChild());
-              } catch (e) { _awkE(e); }
-              if (!ws.seances) return '<div style="font-size:0.68em;color:#8391a7;margin-top:2px;">Pas encore de séance cette semaine</div>';
-              if (_enf) return '<div style="font-size:0.68em;color:#4ade80;margin-top:2px;">🏋️ A bougé cette semaine</div>';
-              return '<div style="font-size:0.68em;color:#94a3b8;margin-top:2px;">'
-                + '🏋️ ' + ws.seances + ' séance' + (ws.seances > 1 ? 's' : '')
-                + '<span style="color:#7c8aa0;"> · </span>'
-                + '🔥 ' + ws.joursActifs + ' jour' + (ws.joursActifs > 1 ? 's' : '')
-                + '</div>';
-            })()
-        + '</div>'
-        + '<button onclick="AwakFamilyEdit(\'' + r.member.id + '\')" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;border-radius:9px;padding:6px 11px;font-size:0.72em;font-weight:700;cursor:pointer;">Modifier</button>'
-        + '</div>';
-    }).join('');
-
-    if (!mine.length) {
-      rows = '<div style="font-size:0.78em;color:#8391a7;text-align:center;padding:14px 0;">Aucun lien pour l\'instant. Ajoute un membre de ta famille ci-dessous.</div>';
-    }
-
-
-    // 📊 RÉCAP HEBDO — vue d'ensemble immédiate de l'état de la famille.
-    // Sans ça, on voit la liste des membres mais aucune idée de la dynamique
-    // collective : qui bouge, combien de séances, où en est l'objectif.
-    var recap = '';
-    try {
-      var _debut = Date.now() - 7 * 24 * 60 * 60 * 1000;
-      var _ids = mine.map(function (r) { return r.member.id; });
-      _ids.push(me);
-      var _seances = 0, _joursActifs = {};
-      _ids.forEach(function (pid) {
-        var h = [];
-        try {
-          var raw = localStorage.getItem('profile_' + pid + '_workoutHistory');
-          if (!raw && pid === me) raw = localStorage.getItem('workoutHistory');
-          h = raw ? JSON.parse(raw) : [];
-        } catch (e) { h = []; }
-        (h || []).forEach(function (w) {
-          var t = w && w.date ? Date.parse(w.date) : (w && w.id ? w.id : 0);
-          if (t >= _debut) {
-            _seances++;
-            _joursActifs[new Date(t).toDateString()] = true;
-          }
-        });
-      });
-      var _pct = null;
-      try {
-        if (window.AwakFamilyGoal && typeof window.AwakFamilyGoal.status === 'function') {
-          var _st = window.AwakFamilyGoal.status();
-          if (_st && typeof _st.pct === 'number') _pct = Math.round(_st.pct);
-        }
-      } catch (e) { _awkE(e); }
-      var _bits = ['🏋️ ' + _seances + ' séance' + (_seances > 1 ? 's' : ''),
-                   '🔥 ' + Object.keys(_joursActifs).length + ' jour' + (Object.keys(_joursActifs).length > 1 ? 's' : '') + ' actif' + (Object.keys(_joursActifs).length > 1 ? 's' : '')];
-      if (_pct !== null) _bits.push('🎯 ' + _pct + ' % de l\'objectif');
-      recap = '<div style="background:rgba(236,72,153,0.06);border:1px solid rgba(236,72,153,0.16);border-radius:12px;padding:9px 12px;margin-bottom:12px;">'
-        + '<div style="font-size:0.6em;color:#ec4899;font-weight:800;letter-spacing:1px;margin-bottom:4px;">CETTE SEMAINE</div>'
-        + '<div style="font-size:0.78em;color:#e2e8f0;">' + _bits.join('<span style="color:#7c8aa0;"> · </span>') + '</div>'
-        + '</div>';
-    } catch (e) { recap = ''; }
-
-    // Boutons d'ajout pour les profils encore liables
-    var addBlock = '';
-    if (linkable.length) {
-      var chips = linkable.map(function (p) {
-        return '<button onclick="AwakFamilyEdit(\'' + p.id + '\')" style="display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px dashed rgba(236,72,153,0.4);border-radius:10px;cursor:pointer;background:rgba(236,72,153,0.06);color:#e2e8f0;font-size:0.78em;font-weight:700;">'
-          + _av(p.avatar, 22) + ' ' + esc(p.name) + ' <span style="color:#ec4899;">+</span></button>';
-      }).join('');
-      addBlock = '<div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);">'
-        + '<div style="font-size:0.72em;color:#94a3b8;font-weight:700;margin-bottom:9px;">Préciser le lien (facultatif) :</div>'
-        + '<div style="display:flex;gap:8px;flex-wrap:wrap;">' + chips + '</div></div>';
-    }
+    // v1910 : juste les ronds des profils avec leur nom (plus de décompte de séances,
+    // déjà répété ailleurs). Toucher un rond = préciser / modifier le lien.
+    var rond = function (mb, rel) {
+      var lie = !!rel;
+      var sous = (rel && !rel.implicite) ? rel.label : '';
+      return '<button type="button" onclick="AwakFamilyEdit(\'' + mb.id + '\')" aria-label="' + esc(mb.name) + (sous ? ', ' + esc(sous) : '') + '" '
+        + 'style="display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;min-height:0 !important;padding:0 !important;background:none;border:none;cursor:pointer;font-family:inherit;">'
+        + '<span style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;overflow:hidden;box-sizing:border-box;'
+        +   'border:2px solid rgba(236,72,153,0.5);background:rgba(255,255,255,0.03);">' + _av(mb.avatar, 58) + '</span>'
+        + '<span style="max-width:78px;font-size:0.8em;font-weight:900;color:#f1f5f9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(mb.name) + '</span>'
+        + (sous ? '<span style="margin-top:-4px;max-width:78px;font-size:0.66em;font-weight:800;color:#f9a8d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(sous) + '</span>' : '')
+        + '</button>';
+    };
+    var _vus = {};
+    var ronds = mine.map(function (r) { _vus[r.member.id] = 1; return rond(r.member, r.relation); })
+      .concat(linkable.filter(function (p) { return !_vus[p.id]; }).map(function (p) { return rond(p, null); })).join('');
+    var rows = ronds
+      ? '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;padding:4px 0 2px;">' + ronds + '</div>'
+      : '<div style="font-size:0.78em;color:#8391a7;text-align:center;padding:14px 0;">Aucun autre profil pour l\'instant.</div>';
+    var recap = '', addBlock = '';
 
     return '<div style="background:linear-gradient(160deg,#1a1018,#0d0d12);border:1px solid rgba(236,72,153,0.25);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 24px rgba(236,72,153,0.08);">'
       + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">'
