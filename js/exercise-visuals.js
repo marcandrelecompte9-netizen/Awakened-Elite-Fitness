@@ -1860,7 +1860,8 @@ var EXERCISE_IMAGES_V3 = {
   "Dips pectoraux": "Dips_pectoraux.webp",
   "Dips sur banc": "Dips_sur_banc.webp",
   "Dips sur barres parallèles": "Dips_sur_barres_parallèles.webp",
-  "Dips triceps": "Dips_Triceps.webp"
+  "Dips triceps": "Dips_Triceps.webp",
+  "Développé couché haltères": "Developpe_couche_halteres.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
