@@ -1851,7 +1851,16 @@ var EXERCISE_IMAGES_V3 = {
   "Dead Hang (suspension)": "Dead_Hang__suspension_.webp",
   "Decline Sit-up": "Decline_Sit-up.webp",
   "Développé Arnold": "Développé_Arnold.webp",
-  "Développé couché barre": "Développé_couché_barre.webp"
+  "Développé couché barre": "Développé_couché_barre.webp",
+  "Développé décliné barre": "Développé_décliné_barre.webp",
+  "Développé incliné barre": "Développé_incliné_barre.webp",
+  "Développé incliné machine": "Développé_incliné_machine.webp",
+  "Développé militaire haltères": "Développé_militaire_haltères.webp",
+  "Devil Press": "Devil_Press.webp",
+  "Dips pectoraux": "Dips_pectoraux.webp",
+  "Dips sur banc": "Dips_sur_banc.webp",
+  "Dips sur barres parallèles": "Dips_sur_barres_parallèles.webp",
+  "Dips triceps": "Dips_Triceps.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
