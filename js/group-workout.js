@@ -426,21 +426,17 @@
       if (window.AwakDuo && AwakDuo.actif()) { var d = AwakDuo.lire(); label = 'Duo avec ' + d.nom; sub = 'Sa séance : ' + d.nomSeance + ' · lance la tienne'; }
       else if (window.AwakDuo && AwakDuo.mode() === 'duo' && nb > 1) { sub = 'Choisis la séance de ton partenaire'; }
     } catch (e) { _awkE(e); }
-    return '<button onclick="AwakGroupOpen()" style="'
-      + 'width:100%;margin:8px 0 14px;background:linear-gradient(135deg,rgba(34,211,238,0.13) 0%,rgba(8,145,178,0.09) 100%);color:white;border:1px solid rgba(103,232,249,0.34);'
-      + 'border-radius:14px;padding:13px 16px;font-size:0.95em;font-weight:800;cursor:pointer;'
-      + 'box-shadow:0 4px 18px rgba(34,211,238,0.3);position:relative;overflow:hidden;'
-      + 'text-align:left;display:flex;align-items:center;gap:11px;min-height:92px;">'
-      // v1838 : image en bandeau à droite (images/accueil/groupe.webp), fondue vers la gauche
+    // v1914 : même bandeau que « Réveil du corps » / « Où as-tu mal ? » (home-pro.js bandeau())
+    var C = '#60a8f0';
+    return '<button class="ahp-row ahp-band" onclick="AwakGroupOpen()" style="position:relative;overflow:hidden;width:100%;min-height:92px;display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 10px;text-align:left;border-radius:16px;border:1px solid ' + C + '33;background:#11151c;cursor:pointer;font-family:inherit;">'
       + '<span aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:62%;background:url(images/accueil/groupe.webp) 70% 35%/cover no-repeat;-webkit-mask-image:linear-gradient(270deg,#000 40%,transparent 100%);mask-image:linear-gradient(270deg,#000 40%,transparent 100%);"></span>'
-      + '<span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,30,0.92) 30%,rgba(10,22,30,0.3) 70%,rgba(10,22,30,0.05));"></span>'
-      + '<div style="position:relative;flex-shrink:0;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(34,211,238,0.18);">' + _ico('groupe', 22, '#cffafe') + '</div>'
-      + '<div style="position:relative;flex:1;min-width:0;text-shadow:0 1px 4px #000;">'
-      +   '<div style="font-size:0.6em;letter-spacing:2px;opacity:0.9;font-weight:700;">ENSEMBLE</div>'
-      +   '<div style="font-size:0.95em;font-weight:900;line-height:1.2;margin-top:2px;">' + label + '</div>'
-      +   '<div style="font-size:0.68em;opacity:0.85;margin-top:2px;">' + sub + '</div>'
-      + '</div>'
-      + '<div style="position:relative;flex-shrink:0;color:#a5f3fc;font-size:1.3em;">›</div>'
+      + '<span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,#11151c 30%,rgba(17,21,28,0.35) 70%,rgba(17,21,28,0.05));"></span>'
+      + '<span class="ahp-ic" style="position:relative;background:' + C + '24;">' + _ico('groupe', 18, C) + '</span>'
+      + '<span style="position:relative;flex:1;min-width:0;">'
+      +   '<span style="display:block;font-size:0.98em;font-weight:900;color:#f1f5f9;text-shadow:0 1px 4px #000;">' + label + '</span>'
+      +   '<span style="display:block;font-size:0.76em;color:#cbd5e1;margin-top:3px;line-height:1.35;text-shadow:0 1px 3px #000;max-width:62%;">' + sub + '</span>'
+      + '</span>'
+      + '<span style="position:relative;color:#cbd5e1;font-size:1.3em;">›</span>'
       + '</button>';
   }
 
