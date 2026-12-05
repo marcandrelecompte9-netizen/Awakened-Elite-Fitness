@@ -460,16 +460,16 @@
     var partenaire = parts.filter(function (p) { return !p.self && p.kind === 'profile'; })[0] || null;
     if (duo && partenaire) avail = [];   // v1601 : duo = 2 personnes
     var titreSection = function (t) {
-      return '<div style="font-size:0.62em;color:#67e8f9;font-weight:900;letter-spacing:1.4px;margin:16px 0 8px;">' + t + '</div>';
+      return '<div style="font-size:0.62em;color:#93c5fd;font-weight:900;letter-spacing:1.4px;margin:16px 0 8px;">' + t + '</div>';
     };
 
     // ── Participants ──
     var partRows = parts.map(function (p) {
       var badge = p.kind === 'guest' ? 'Invité' : (p.self ? 'Toi' : 'Profil');
-      var badgeCoul = p.kind === 'guest' ? '#fbbf24' : (p.self ? '#67e8f9' : '#60a8f0');
+      var badgeCoul = p.kind === 'guest' ? '#fbbf24' : (p.self ? '#93c5fd' : '#60a8f0');
       var rm = p.self ? '' :
         '<button onclick="AwakGroupRemove(\'' + p.id + '\')" aria-label="Retirer" style="flex-shrink:0;width:34px;height:34px;min-height:auto;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);color:#f87171;border-radius:10px;cursor:pointer;">' + _CROIX + '</button>';
-      return '<div style="display:flex;align-items:center;gap:11px;padding:9px 10px;margin-bottom:6px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;">'
+      return '<div style="display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;">'
         + _av(p.avatar, 34)
         + '<div style="flex:1;min-width:0;"><div style="font-size:0.9em;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(p.name) + '</div>'
         + '<div style="font-size:0.66em;font-weight:800;color:' + badgeCoul + ';letter-spacing:0.4px;">' + badge + '</div></div>'
@@ -480,10 +480,10 @@
     var availBlock = '';
     if (avail.length) {
       var tuiles = avail.map(function (p) {
-        return '<button onclick="AwakGroupAddProfile(\'' + p.id + '\')" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:auto;padding:8px 10px;border:1px dashed rgba(103,232,249,0.35);border-radius:12px;cursor:pointer;background:rgba(34,211,238,0.05);color:#e2e8f0;font-size:0.8em;font-weight:800;text-align:left;">'
+        return '<button onclick="AwakGroupAddProfile(\'' + p.id + '\')" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:auto;padding:8px 10px;border:1px dashed rgba(147,197,253,0.35);border-radius:12px;cursor:pointer;background:rgba(96,168,240,0.05);color:#e2e8f0;font-size:0.8em;font-weight:800;text-align:left;">'
           + _av(p.avatar, 26)
           + '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(p.name) + '</span>'
-          + '<span style="color:#67e8f9;display:inline-flex;flex-shrink:0;">' + _PLUS + '</span></button>';
+          + '<span style="color:#93c5fd;display:inline-flex;flex-shrink:0;">' + _PLUS + '</span></button>';
       }).join('');
       availBlock = titreSection(duo ? 'CHOISIS TON PARTENAIRE' : 'AJOUTER UN PROFIL')
         + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">' + tuiles + '</div>';
@@ -495,7 +495,7 @@
     var segMode = function (m, t, sous) {
       var on = (m === 'duo') === duo;
       return '<button onclick="AwakGroupMode(\'' + m + '\')" style="flex:1;min-width:0;min-height:auto;padding:9px 8px;border-radius:11px;cursor:pointer;text-align:center;'
-        + (on ? 'background:rgba(34,211,238,0.14);border:1.5px solid rgba(34,211,238,0.6);color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);color:#a3b1c2;') + '">'
+        + (on ? 'background:rgba(96,168,240,0.14);border:1.5px solid rgba(96,168,240,0.6);color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);color:#a3b1c2;') + '">'
         + '<div style="font-size:0.82em;font-weight:900;">' + t + '</div><div style="font-size:0.62em;font-weight:700;opacity:0.8;margin-top:1px;">' + sous + '</div></button>';
     };
     var modeBlock = '<div style="display:flex;gap:7px;margin-top:14px;">' + segMode('meme', 'Même séance', 'tout le monde pareil') + segMode('duo', 'Chacun sa séance', 'à deux, ta séance + la sienne') + '</div>';
@@ -512,11 +512,11 @@
           try { return AwakDuo.bloque(partenaire.id, f || e); } catch (x) { return false; }
         }).length;
         return '<button onclick="AwakGroupDuoChoisir(\'' + source + '\',decodeURIComponent(\'' + encodeURIComponent(String(r.id)).replace(/'/g, '%27') + '\'))" style="display:flex;align-items:center;gap:9px;width:100%;min-height:auto;padding:10px 11px;margin-bottom:6px;border-radius:11px;cursor:pointer;text-align:left;'
-          + (on ? 'background:rgba(34,211,238,0.12);border:1.5px solid rgba(34,211,238,0.6);' : 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);') + '">'
+          + (on ? 'background:rgba(96,168,240,0.12);border:1.5px solid rgba(96,168,240,0.6);' : 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);') + '">'
           + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.84em;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(r.name || 'Routine') + '</span>'
           + '<span style="display:block;font-size:0.66em;color:#8391a7;font-weight:700;">' + (source === 'prog' ? 'Prochaine séance de son programme · ' : source === 'star' ? 'Séance du jour de son mentor · ' : '') + nb + ' exercice' + (nb > 1 ? 's' : '')
           + (nbBl ? ' · <span style="color:#fbbf24;">' + nbBl + ' déconseillé' + (nbBl > 1 ? 's' : '') + ' pour ' + esc(partenaire.name) + '</span>' : '') + '</span></span>'
-          + (on ? '<span style="color:#22d3ee;display:inline-flex;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>' : '')
+          + (on ? '<span style="color:#60a8f0;display:inline-flex;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>' : '')
           + '</button>';
       };
       var verrou = enSeance();
@@ -534,14 +534,9 @@
         + (miennes.length ? '<div style="font-size:0.6em;color:#8391a7;font-weight:900;letter-spacing:1.2px;margin:10px 0 6px;">OU UNE DE TES ROUTINES</div>' + miennes.map(function (r) { return ligne(r, 'moi'); }).join('') : '');
     }
 
-    var champ = 'flex:1;min-width:0;box-sizing:border-box;height:44px;padding:0 12px !important;border-radius:11px;border:1px solid rgba(103,232,249,0.28) !important;background:rgba(255,255,255,0.04) !important;color:#fff;font-size:0.88em;';
+    var champ = 'flex:1;min-width:0;box-sizing:border-box;height:44px;padding:0 12px !important;border-radius:11px;border:1px solid rgba(147,197,253,0.28) !important;background:rgba(255,255,255,0.04) !important;color:#fff;font-size:0.88em;';
 
-    return '<div style="display:flex;align-items:center;gap:12px;">'
-      +   '<div style="width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(34,211,238,0.14);border:1px solid rgba(103,232,249,0.35);">' + _ico('groupe', 22, '#a5f3fc') + '</div>'
-      +   '<div style="flex:1;min-width:0;"><div style="font-size:0.6em;color:#67e8f9;font-weight:900;letter-spacing:1.4px;">SÉANCE À PLUSIEURS</div>'
-      +   '<div style="font-size:1.12em;font-weight:900;color:#fff;line-height:1.2;">Qui participe ?</div></div>'
-      +   '<button onclick="AwakGroupClose()" aria-label="Fermer" style="flex-shrink:0;width:36px;height:36px;min-height:auto;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#94a3b8;border-radius:10px;cursor:pointer;">' + _CROIX + '</button>'
-      + '</div>'
+    return ''
       + modeBlock
       + titreSection('PARTICIPANTS · ' + n)
       + partRows
@@ -551,29 +546,34 @@
       + (duo ? '' : titreSection('INVITER UNE PERSONNE NON INSCRITE')
       + '<div style="display:flex;gap:7px;align-items:center;">'
       +   '<input id="awakGuestName" type="text" placeholder="Prénom de l\'invité" onkeydown="if(event.key===\'Enter\')AwakGroupAddGuest()" style="' + champ + '">'
-      +   '<button onclick="AwakGroupAddGuest()" aria-label="Ajouter l\'invité" style="flex-shrink:0;width:44px;height:44px;min-height:auto;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(103,232,249,0.4);border-radius:11px;cursor:pointer;background:rgba(34,211,238,0.18);color:#cffafe;">' + _PLUS + '</button>'
+      +   '<button onclick="AwakGroupAddGuest()" aria-label="Ajouter l\'invité" style="flex-shrink:0;width:44px;height:44px;min-height:auto;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(147,197,253,0.4);border-radius:11px;cursor:pointer;background:rgba(96,168,240,0.18);color:#dbeafe;">' + _PLUS + '</button>'
       + '</div>'
       + '<div style="font-size:0.68em;color:#8391a7;margin-top:14px;line-height:1.45;">Chaque profil saisit ses propres séries et garde la séance dans son historique. Les invités s\'entraînent avec vous : rien n\'est enregistré pour eux.</div>')
       + '<div style="display:flex;gap:8px;margin-top:16px;">'
       +   (n > 1 ? '<button onclick="AwakGroupReset()" style="flex:1;min-height:auto;padding:12px 8px;border:1px solid rgba(255,255,255,0.1);border-radius:12px;cursor:pointer;background:rgba(255,255,255,0.04);color:#94a3b8;font-weight:800;font-size:0.82em;">Repasser en solo</button>' : '')
-      +   '<button onclick="AwakGroupClose()" style="flex:2;min-height:auto;padding:12px 8px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;font-weight:900;font-size:0.9em;box-shadow:0 4px 16px rgba(34,211,238,0.35);">' + (duo && partenaire ? ((window.AwakDuo && AwakDuo.actif()) ? 'Valider · Duo avec ' + esc(partenaire.name) : 'Fermer') : (n > 1 ? 'Valider · ' + n + ' participants' : 'Fermer')) + '</button>'
+      +   '<button onclick="AwakGroupClose()" style="flex:2;min-height:auto;padding:12px 8px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);color:#fff;font-weight:900;font-size:0.9em;">' + (duo && partenaire ? ((window.AwakDuo && AwakDuo.actif()) ? 'Valider · Duo avec ' + esc(partenaire.name) : 'Fermer') : (n > 1 ? 'Valider · ' + n + ' participants' : 'Fermer')) + '</button>'
       + '</div>';
   }
 
   // v1844 : bandeau illustré en haut de la fenêtre (même image que l'accueil)
   function _bandeauGroupe() {
-    return '<div aria-hidden="true" style="position:relative;height:140px;margin:-18px -16px 12px;border-radius:20px 20px 0 0;overflow:hidden;background:#101826;">'
+    // v1913 : même présentation que « Routine matinale » (grande image, titre posé dessus)
+    return '<div aria-hidden="true" style="position:relative;height:170px;margin:-20px -16px 0;border-radius:20px 20px 0 0;overflow:hidden;background:#101826;">'
       + '<img src="images/accueil/groupe.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:78% 30%;display:block;" onerror="this.remove()">'
-      + '<span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,31,0) 45%,#16121f 100%);"></span></div>';
+      + '<span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,21,0) 40%,#0f1115 100%);"></span>'
+      + '<span style="position:absolute;top:8px;left:50%;margin-left:-20px;width:40px;height:4px;background:rgba(255,255,255,0.45);border-radius:99px;"></span></div>'
+      + '<div style="margin:-34px 2px 4px;position:relative;">'
+      +   '<h3 style="margin:0 0 4px;color:#fff;font-size:1.3em;">Séance à plusieurs</h3>'
+      +   '<p style="margin:0;font-size:0.8em;color:#a3a3a3;line-height:1.5;">Entraîne-toi avec ta famille ou un ami. Choisis qui participe.</p></div>';
   }
   function _renderModal() {
     var existing = document.getElementById('awakGroupModal');
     if (existing) { existing.querySelector('.awak-group-card').innerHTML = _bandeauGroupe() + _modalContent(); return; }
     var overlay = document.createElement('div');
     overlay.id = 'awakGroupModal';
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:flex-end;justify-content:center;padding:0;box-sizing:border-box;';
     overlay.onclick = function (e) { if (e.target === overlay) AwakGroupClose(); };
-    overlay.innerHTML = '<div class="awak-group-card" style="background:linear-gradient(160deg,#16121f,#0d0d12);border:1px solid rgba(34,211,238,0.3);border-radius:20px;padding:18px 16px !important;max-width:400px;width:100%;box-sizing:border-box;max-height:88vh;overflow-y:auto;overflow-x:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.6);">'
+    overlay.innerHTML = '<div class="awak-group-card" style="background:#0f1115;border:1px solid rgba(255,255,255,0.06);border-radius:20px 20px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom)) !important;max-width:480px;width:100%;box-sizing:border-box;max-height:88vh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;">'
       + _bandeauGroupe() + _modalContent() + '</div>';
     document.body.appendChild(overlay);
   }

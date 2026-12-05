@@ -308,28 +308,33 @@
     overlay.id = 'awakPainModal';
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:flex-end;justify-content:center;padding:0;';
     overlay.onclick = function (e) { if (e.target === overlay) _closeModal(); };
-    overlay.innerHTML = '<div style="background:linear-gradient(160deg,#1a1410,#0d0d12);border-top:1px solid rgba(245,158,11,0.35);border-radius:22px 22px 0 0;padding:22px;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,0.6);">'
-      // v1837 : bandeau illustré (même image que l'accueil)
-      + '<div aria-hidden="true" style="position:relative;height:140px;margin:-22px -22px 10px;border-radius:22px 22px 0 0;overflow:hidden;background:#101826;">'
+    // v1913 : même présentation que « Routine matinale » — grande image, titre posé dessus,
+    // carte sombre sobre, pied de fenêtre en liens texte.
+    var AC = '#fdba74';
+    overlay.innerHTML = '<div style="background:#0f1115;border:1px solid rgba(255,255,255,0.06);border-radius:20px 20px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom)) !important;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;">'
+      + '<div aria-hidden="true" style="position:relative;height:170px;margin:-20px -16px 0;border-radius:20px 20px 0 0;overflow:hidden;background:#141210;">'
       +   '<img src="images/accueil/douleur.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:78% 25%;display:block;" onerror="this.remove()">'
-      +   '<span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,16,0) 45%,#18130f 100%);"></span></div>'
-      + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:5px;">'
-      +   '<svg viewBox="0 0 24 24" width="24" height="24" style="flex-shrink:0;" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#ef4444"/></svg>'
-      +   '<div style="flex:1;"><div style="font-size:1.1em;font-weight:900;color:#fff;">Où as-tu mal ?</div>'
-      +   '<div style="font-size:0.76em;color:#94a3b8;">Sélectionne les zones à éviter aujourd\'hui.</div></div>'
+      +   '<span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,21,0) 40%,#0f1115 100%);"></span>'
+      +   '<span style="position:absolute;top:8px;left:50%;margin-left:-20px;width:40px;height:4px;background:rgba(255,255,255,0.45);border-radius:99px;"></span>'
+      + '</div>'
+      + '<div style="margin:-34px 2px 6px;position:relative;">'
+      +   '<h3 style="margin:0 0 4px;color:#fff;font-size:1.3em;">Où as-tu mal ?</h3>'
+      +   '<p style="margin:0;font-size:0.8em;color:#a3a3a3;line-height:1.5;">Touche les zones à éviter aujourd\'hui. Tes séances s\'adaptent.</p>'
       + '</div>'
       + (window._mmpBodyBlock
             ? '<div id="mmpBodyHost" style="margin:12px 0 4px;">' + window._mmpBodyBlock() + '</div>'
-              + '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:6px 0 14px;">' + extraChips + '</div>'
-            : '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0;">' + chips + '</div>')
-      + '<div style="font-size:0.72em;color:#8391a7;line-height:1.4;margin-bottom:14px;">Les séances générées éviteront ces zones, y compris les exercices qui les sollicitent indirectement. Pense à consulter un professionnel si la douleur est forte ou dure.</div>'
-      + '<div style="padding:10px 12px;margin-bottom:14px;border-radius:11px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);">'
-      +   '<div style="font-size:0.76em;color:#7dd3fc;font-weight:700;margin-bottom:4px;">🛡️ Blessure ou pause forcée ?</div>'
-      +   '<div style="font-size:0.72em;color:#94a3b8;line-height:1.4;margin-bottom:8px;">Le mode récupération gèle ta progression RPG le temps de guérir — aucune perte d\'XP.</div>'
-      +   '<button onclick="AwakPainCloseModal(); if(window.AwakRecoveryOffer) AwakRecoveryOffer();" style="width:100%;padding:9px;border:none;border-radius:9px;cursor:pointer;background:rgba(56,189,248,0.15);color:#7dd3fc;font-weight:700;font-size:0.78em;">En savoir plus</button>'
+              + '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 12px;">' + extraChips + '</div>'
+            : '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;">' + chips + '</div>')
+      + '<button onclick="AwakPainCloseModal(); if(window.AwakRecoveryOffer) AwakRecoveryOffer();" style="width:100%;text-align:left;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:13px 14px !important;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:12px;font-family:inherit;min-height:0 !important;">'
+      +   '<div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:0.95em;color:#f1f5f9;">Blessure ou pause forcée ?</div>'
+      +   '<div style="font-size:0.74em;color:#94a3b8;line-height:1.4;margin-top:2px;">Le mode récupération gèle ta progression le temps de guérir, sans perte d\'XP.</div></div>'
+      +   '<div style="flex-shrink:0;color:' + AC + ';opacity:0.7;font-size:1.2em;">›</div>'
+      + '</button>'
+      + '<div style="font-size:0.7em;color:#7c8696;line-height:1.45;margin:4px 4px 0;">Les exercices qui sollicitent ces zones, même indirectement, sont évités. Consulte un professionnel si la douleur est forte ou dure.</div>'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 4px;">'
+      +   '<button onclick="AwakPainClear()" style="background:none;border:none;color:' + AC + ';font-weight:700;font-size:0.82em;cursor:pointer;padding:8px 0 !important;min-height:0 !important;">Aucune douleur</button>'
+      +   '<button onclick="AwakPainCloseModal()" style="background:none;border:none;color:#e2e8f0;font-weight:800;font-size:0.86em;cursor:pointer;padding:8px 0 !important;min-height:0 !important;">Terminé</button>'
       + '</div>'
-      + '<button onclick="AwakPainClear()" style="width:100%;padding:11px;border:none;border-radius:11px;cursor:pointer;background:rgba(255,255,255,0.05);color:#94a3b8;font-weight:700;font-size:0.82em;margin-bottom:8px;">Tout réinitialiser (aucune douleur)</button>'
-      + '<button onclick="AwakPainCloseModal()" style="width:100%;padding:13px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:800;font-size:0.9em;">Terminé</button>'
       + '</div>';
     document.body.appendChild(overlay);
     try { _paintBody(); } catch (e) { _awkE(e); }
