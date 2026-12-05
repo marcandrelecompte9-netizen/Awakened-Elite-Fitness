@@ -51,13 +51,18 @@
       var el = els[i];
       if (el.dataset.echOk === '1' || garder(el)) continue;
       var cs = getComputedStyle(el);
-      var t = null, r = null;
+      var t = null, r = null, k = false;
       var aTexte = false;
       for (var n = el.firstChild; n; n = n.nextSibling) { if (n.nodeType === 3 && n.nodeValue.trim()) { aTexte = true; break; } }
       if (aTexte) {
         var px = parseFloat(cs.fontSize);
         var v = taille(px);
         if (v != null && Math.abs(v - px) > 0.2) t = v;
+        // v1916 : sur-titres de section (petites capitales) — même espacement et même graisse partout
+        var txt = el.textContent.trim();
+        if ((v || px) <= 12.5 && txt.length > 2 && txt.length < 48 && /[A-ZÀ-Ü]/.test(txt)
+            && (cs.textTransform === 'uppercase' || txt === txt.toUpperCase()) && /[A-Za-zÀ-ü]{3}/.test(txt)
+            && parseInt(cs.fontWeight, 10) >= 700 && el.children.length <= 2) k = true;
       }
       var rad = cs.borderTopLeftRadius;
       if (rad && rad.indexOf('%') === -1 && rad === cs.borderTopRightRadius && rad === cs.borderBottomLeftRadius && rad === cs.borderBottomRightRadius) {
@@ -65,13 +70,14 @@
         var ra = arrondi(rp);
         if (ra != null && ra !== rp) r = ra;
       }
-      aFaire.push([el, t, r]);
+      aFaire.push([el, t, r, k]);
     }
     // 2) on applique
     for (var j = 0; j < aFaire.length; j++) {
       var a = aFaire[j];
       if (a[1] != null) a[0].style.setProperty('font-size', a[1] + 'px', 'important');
       if (a[2] != null) a[0].style.setProperty('border-radius', a[2] + 'px', 'important');
+      if (a[3]) { a[0].style.setProperty('letter-spacing', '1.4px', 'important'); a[0].style.setProperty('font-weight', '900', 'important'); }
       a[0].dataset.echOk = '1';
     }
   }

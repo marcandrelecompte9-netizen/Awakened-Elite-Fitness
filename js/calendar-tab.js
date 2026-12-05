@@ -439,20 +439,13 @@
   // Une ligne : titre + bouton Mode salle. La bannière reste en fond, très
   // voilée. Plus de coins « console », de halo ni de phrase d'explication.
   function headerHTML(nbMembres) {
+    // v1916 : même en-tête que les autres onglets (sur-titre + titre, barre à gauche)
     return '' +
-      '<div class="card" style="position:relative;overflow:hidden;padding:14px 16px!important;' +
-        // ⚠️ !important obligatoire (voir carte-du-code : .card en dark-mode)
-        'background-color:#0b1016!important;' +
-        "background-image:linear-gradient(90deg,rgba(11,16,22,0.96) 0%,rgba(11,16,22,0.86) 55%,rgba(11,16,22,0.70) 100%),url('images/calendar_banner.webp')!important;" +
-        'background-size:cover,cover!important;background-position:center,center!important;' +
-        'background-repeat:no-repeat,no-repeat!important;border:1px solid rgba(255,255,255,0.06);">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' +
-          '<h2 style="margin:0;flex:1;font-family:var(--font-display);font-size:1.3em;font-weight:800;' +
-            'color:#e8f0f8;line-height:1.1;">Calendrier</h2>' +
-          '<button onclick="awakCalKiosk()" style="flex-shrink:0;background:none;border:1px solid rgba(255,255,255,0.14);' +
-            'color:#cbd5e1;border-radius:99px;padding:6px 12px;font-size:0.7em;font-weight:700;cursor:pointer;font-family:inherit;">' +
-            'Mode salle</button>' +
-        '</div>' +
+      '<div style="display:flex;align-items:center;gap:10px;">' +
+        '<div class="awk-entete" data-echelle-garder style="flex:1;min-width:0;"><div>Agenda</div><h2>Calendrier</h2></div>' +
+        '<button onclick="awakCalKiosk()" style="flex-shrink:0;min-height:0 !important;background:none;border:1px solid rgba(255,255,255,0.14);' +
+          'color:#cbd5e1;border-radius:99px;padding:6px 12px !important;font-size:0.7em;font-weight:700;cursor:pointer;font-family:inherit;">' +
+          'Mode salle</button>' +
       '</div>';
   }
 
