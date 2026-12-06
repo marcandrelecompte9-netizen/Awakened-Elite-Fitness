@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v1931';
+const CACHE_NAME = 'awakened-v1932';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -108,11 +108,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=1931',
-  './icons/icon-192.png?v=1931',
-  './icons/icon-512.png?v=1931',
-  './icons/icon-192-maskable.png?v=1931',
-  './icons/icon-512-maskable.png?v=1931',
+  './manifest.json?v=1932',
+  './icons/icon-192.png?v=1932',
+  './icons/icon-512.png?v=1932',
+  './icons/icon-192-maskable.png?v=1932',
+  './icons/icon-512-maskable.png?v=1932',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -154,6 +154,46 @@ const ASSETS = [
   './images/kid/ex/ex_course.webp',
   './images/kid/ex/ex_crabe.webp',
   './images/kid/ex/ex_etoile.webp',
+  './images/kid/ex/ex_clochepied.webp',
+  './images/kid/ex/ex_rotation_bras.webp',
+  './images/kid/ex/ex_pompes.webp',
+  './images/kid/ex/ex_fente.webp',
+  './images/kid/ex/ex_pont.webp',
+  './images/kid/ex/ex_superman.webp',
+  './images/kid/ex/ex_birddog.webp',
+  './images/kid/ex/ex_deadbug.webp',
+  './images/kid/ex/ex_snowangels.webp',
+  './images/kid/ex/ex_ytw.webp',
+  './images/kid/ex/ex_planche_laterale.webp',
+  './images/kid/ex/ex_mountain.webp',
+  './images/kid/ex/ex_crunch.webp',
+  './images/kid/ex/ex_sumo.webp',
+  './images/kid/ex/ex_chaise_mur.webp',
+  './images/kid/ex/ex_inchworm.webp',
+  './images/kid/ex/ex_marelle.webp',
+  './images/kid/ex/ex_sauts_lateraux.webp',
+  './images/kid/ex/ex_skipping.webp',
+  './images/kid/ex/ex_talons_fesses.webp',
+  './images/kid/ex/ex_pas_chasses.webp',
+  './images/kid/ex/ex_burpee.webp',
+  './images/kid/ex/ex_saut_longueur.webp',
+  './images/kid/ex/ex_navette.webp',
+  './images/kid/ex/ex_avion.webp',
+  './images/kid/ex/ex_talon_pointe.webp',
+  './images/kid/ex/ex_shoulder_taps.webp',
+  './images/kid/ex/ex_pointes.webp',
+  './images/kid/ex/ex_fire_hydrant.webp',
+  './images/kid/ex/ex_donkey.webp',
+  './images/kid/ex/ex_clamshell.webp',
+  './images/kid/ex/ex_pompes_mur.webp',
+  './images/kid/ex/ex_shadow.webp',
+  './images/kid/ex/ex_garde.webp',
+  './images/kid/ex/ex_cercles_bras.webp',
+  './images/kid/ex/ex_chat_vache.webp',
+  './images/kid/ex/ex_pompes_genoux.webp',
+  './images/kid/ex/ex_squat.webp',
+  './images/kid/ex/ex_planche.webp',
+  './images/kid/ex/ex_genoux.webp',
   './images/kid/ex/ex_flamant.webp',
   './images/kid/ex/ex_grenouille.webp',
   './images/kid/ex/ex_kangourou.webp',
@@ -252,7 +292,7 @@ const UI_IMAGES = [
   './images/tree_bg.webp',
 ];
 // Clé de cache d'une image : sans « ?v=NNNN ». Avant, chaque build changeait l'URL
-// (salle_bg_v5.webp?v=1621 → ?v=1931) et ajoutait une copie de plus dans le cache
+// (salle_bg_v5.webp?v=1621 → ?v=1932) et ajoutait une copie de plus dans le cache
 // durable, sans jamais la retirer.
 function cleImage(url) { return url.split('?')[0]; }
 // v1654 : images REMPLACÉES sous le même nom → retirées une fois du cache durable,
