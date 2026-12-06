@@ -2061,7 +2061,7 @@
         window.awakNomFailleAffiche = awakNomFailleAffiche;
         // v1918 : décor illustré propre à chaque Faille (images/failles/<thème>.webp, 720×1279).
         // Repli : l'ancienne brume (faille_ouverte.webp) pour les thèmes sans décor.
-        const AWK_DECORS_FAILLES = ['inverted_reality','hollow_sun','dream_engine','frozen_aurora','bone_colosseum','neon_megacity','whisper_marsh','storm_peak','titan_graveyard','mirror_labyrinth','drowned_palace','clockwork_void','ash_wasteland','glass_cathedral','carnivore_garden','celestial_forge'];
+        const AWK_DECORS_FAILLES = ['frozen_city','organic_desert','underground_ocean','living_hospital','dimensional_train','infinite_library','inverted_reality','hollow_sun','dream_engine','frozen_aurora','bone_colosseum','neon_megacity','whisper_marsh','storm_peak','titan_graveyard','mirror_labyrinth','drowned_palace','clockwork_void','ash_wasteland','glass_cathedral','carnivore_garden','celestial_forge'];
         function awakDecorFaille(rift) {
             try {
                 if (rift) {
