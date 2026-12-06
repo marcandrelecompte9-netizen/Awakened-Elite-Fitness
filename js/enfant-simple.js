@@ -156,9 +156,11 @@
     "Marche de l'ours (à 4 pattes)": 'ex_ours', "Marche de l'ours": 'ex_ours', 'Bear crawl': 'ex_ours', "Bear Crawl (marche de l'ours)": 'ex_ours',
     'Saut du kangourou': 'ex_kangourou',
     'Équilibre sur une jambe': 'ex_flamant', 'Équilibre du flamant rose': 'ex_flamant',
-    'Ramper comme un serpent': 'ex_serpent'
-    // v1925 : 'Course sur place' / 'Course du guépard' retirés — l'image ex_course montrait
-    // le renard qui marche à 4 pattes. À rebrancher quand la nouvelle image arrive.
+    'Ramper comme un serpent': 'ex_serpent',
+    // v1930 : course refaite (debout), crabe et saut en étoile
+    'Course sur place': 'ex_course', 'Course du guépard (sur place)': 'ex_course',
+    'Démarche du crabe': 'ex_crabe', 'Marche du crabe': 'ex_crabe',
+    'Saut en étoile': 'ex_etoile', 'Saut en étoile (jumping jacks)': 'ex_etoile', 'Étoile sautée': 'ex_etoile', 'Jumping jacks': 'ex_etoile'
   };
   var _imgAdulte = null, _imgRenard = null;
   function imagesRenard(k) {
