@@ -136,7 +136,7 @@
   // v1742 : album d'autocollants — un nouvel autocollant par séance (9 à collectionner)
   // v1743 : plusieurs pages — la page suivante s'ouvre quand la page est pleine
   var PAGES = [
-    [['basket','Basket'],['etoile','Étoile'],['medaille','Médaille'],['grenouille','Grenouille'],['fusee','Fusée'],['coeur','Cœur'],['soleil','Soleil'],['velo','Vélo'],['trophee','Trophée']],
+    [['basket','Espadrille'],['etoile','Étoile'],['medaille','Médaille'],['grenouille','Grenouille'],['fusee','Fusée'],['coeur','Cœur'],['soleil','Soleil'],['velo','Vélo'],['trophee','Trophée']],
     [['ballon','Ballon'],['dino','Dino'],['cerfvolant','Cerf-volant'],['planche','Planche'],['arcenciel','Arc-en-ciel'],['corde','Corde à sauter'],['pingouin','Pingouin'],['eclair','Éclair'],['couronne','Couronne']],
     // v1771 : page 3
     [['licorne','Licorne'],['basket2','Ballon de basket'],['planete','Planète'],['tortue','Tortue'],['glace','Cornet de glace'],['sifflet','Sifflet'],['dauphin','Dauphin'],['chrono','Chrono'],['baguette','Baguette magique']]
