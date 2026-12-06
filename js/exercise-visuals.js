@@ -1861,7 +1861,13 @@ var EXERCISE_IMAGES_V3 = {
   "Dips sur banc": "Dips_sur_banc.webp",
   "Dips sur barres parallèles": "Dips_sur_barres_parallèles.webp",
   "Dips triceps": "Dips_Triceps.webp",
-  "Développé couché haltères": "Developpe_couche_halteres.webp"
+  "Développé couché haltères": "Developpe_couche_halteres.webp",
+  "Donkey Calf Raises": "Donkey_Calf_Raises.webp",
+  "Donkey Kicks": "Donkey_Kicks.webp",
+  "Drapeau — appui vertical": "Drapeau___appui_vertical.webp",
+  "Élévations frontales": "Élévations_frontales.webp",
+  "Élévations frontales câble": "Élévations_frontales_câble.webp",
+  "Élévations latérales": "Élévations_latérales.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
