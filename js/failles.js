@@ -2059,6 +2059,21 @@
             return s.charAt(0).toUpperCase() + s.slice(1);
         }
         window.awakNomFailleAffiche = awakNomFailleAffiche;
+        // v1918 : décor illustré propre à chaque Faille (images/failles/<thème>.webp, 720×1279).
+        // Repli : l'ancienne brume (faille_ouverte.webp) pour les thèmes sans décor.
+        const AWK_DECORS_FAILLES = ['inverted_reality','hollow_sun','dream_engine','frozen_aurora','bone_colosseum','neon_megacity','whisper_marsh','storm_peak','titan_graveyard','mirror_labyrinth','drowned_palace','clockwork_void','ash_wasteland','glass_cathedral','carnivore_garden','celestial_forge'];
+        function awakDecorFaille(rift) {
+            try {
+                if (rift) {
+                    if (rift._initiation) return 'images/failles/initiation.webp';
+                    if (rift.companionRiftId === 'rift_marcus' || rift.id === 'rift_marcus') return 'images/failles/arene_brutal.webp';
+                    if (AWK_DECORS_FAILLES.indexOf(rift.themeId) >= 0) return 'images/failles/' + rift.themeId + '.webp';
+                }
+            } catch (e) { _awkE(e); }
+            return 'images/faille_ouverte.webp?v=1622';
+        }
+        window.awakDecorFaille = awakDecorFaille;
+
         function awakOpenRiftBriefing(riftId) {
             const rift = awakGetRiftById(riftId);
             if (!rift) return;
@@ -2109,7 +2124,7 @@
                 <!-- 🌀 En-tête : la brèche elle-même en fond (image déjà utilisée
                      sur l'écran de victoire), voilée pour garder le texte net.
                      L'emoji flotte au-dessus, le rang et le type sont côte à côte. -->
-                <div style="background-color:#07070b;background-image:linear-gradient(180deg,rgba(7,7,11,0.30) 0%,rgba(7,7,11,0.80) 65%,rgba(7,7,11,0.96) 100%), url(images/faille_ouverte.webp?v=1622);background-size:cover,100% auto;background-position:center,center top;background-repeat:no-repeat,no-repeat;padding:26px 22px 22px;border-bottom:1px solid ${theme.color}30;text-align:center;position:relative;border-radius:20px 20px 0 0;overflow:hidden;">
+                <div style="background-color:#07070b;background-image:linear-gradient(180deg,rgba(7,7,11,0.30) 0%,rgba(7,7,11,0.80) 65%,rgba(7,7,11,0.96) 100%), url(${awakDecorFaille(rift)});background-size:cover,cover;background-position:center,center 38%;background-repeat:no-repeat,no-repeat;padding:26px 22px 22px;border-bottom:1px solid ${theme.color}30;text-align:center;position:relative;border-radius:20px 20px 0 0;overflow:hidden;">
                     <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,${theme.color},transparent);"></div>
                     <!-- ⚠️ EMOJI RETIRÉ (v1024) : un emoji système de 3,4 em au
                          centre du briefing cassait le ton — et son rendu change
@@ -2530,7 +2545,7 @@
             modal.innerHTML = `
             <div class="modal-content" style="max-width:540px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid ${theme.color}50;padding:0;overflow:visible;border-radius:20px;max-height:none;margin:auto;display:flex;flex-direction:column;">
                 <!-- Header : vague actuelle -->
-                <div style="background-color:#0a0b12;background-image:linear-gradient(180deg,rgba(10,11,18,0.35) 0%,rgba(10,11,18,0.75) 60%,rgba(10,11,18,0.97) 100%),radial-gradient(60% 50% at 50% 45%,${theme.color}40,transparent 70%),url(images/faille_ouverte.webp?v=1622);background-size:cover,cover,cover;background-position:center;padding:16px 20px 18px;border-bottom:1px solid ${theme.color}35;border-radius:20px 20px 0 0;overflow:hidden;">
+                <div style="background-color:#0a0b12;background-image:linear-gradient(180deg,rgba(10,11,18,0.35) 0%,rgba(10,11,18,0.75) 60%,rgba(10,11,18,0.97) 100%),radial-gradient(60% 50% at 50% 45%,${theme.color}40,transparent 70%),url(${awakDecorFaille(rift)});background-size:cover,cover,cover;background-position:center,center,center 38%;padding:16px 20px 18px;border-bottom:1px solid ${theme.color}35;border-radius:20px 20px 0 0;overflow:hidden;">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                         <span style="font-size:0.6em;color:${theme.color};font-weight:900;letter-spacing:2px;">⚔ VAGUE ${rift.currentWaveIdx + 1} / ${rift.waves.length}${currentWave.isBoss ? ' · BOSS' : ''}</span>
                         <button onclick="awakAbandonRift()" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:10px;padding:5px 10px;font-size:0.7em;font-weight:800;cursor:pointer;">✕ Fuir</button>
