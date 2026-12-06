@@ -984,6 +984,16 @@
     bas: ['Squats au poids du corps', 'Squat sumo', 'Fentes arrière', 'Fentes alternées', 'Pont fessier', 'Wall sit', 'Montées sur pointes', 'Fire hydrant', 'Donkey Kicks', 'Glute Bridge', 'Activation fessiers (clamshell)'],
     tronc: ['Planche courte', 'Planche (gainage)', 'Dead bug', 'Planche latérale (genoux)', 'Crunch classique', 'Dead bug lent', 'Superman dynamique', 'Planche latérale']
   };
+  // v1928 : variantes d'un même mouvement — une seule par séance
+  var FAMILLES = [
+    ['Jumping jacks', 'Étoile sautée', 'Jumping Jacks légers'],
+    ['Montées de genoux légères', 'High knees', 'Montées de genoux sur place'],
+    ['Marche sur place active', 'Marche rapide (Power Walk)'],
+    ['Pont fessier', 'Glute Bridge'], ['Dead bug', 'Dead bug lent'], ['Superman', 'Superman dynamique'],
+    ['Planche courte', 'Planche (gainage)'], ['Planche latérale (genoux)', 'Planche latérale'],
+    ['Fentes arrière', 'Fentes alternées'], ['Pas chassés latéraux', 'Garde et pas chassés'],
+    ['Pompes genoux', 'Pompes classiques', 'Pompes inclinées']
+  ];
   var ORDRE = ['saut', 'bas', 'animal', 'haut', 'equilibre', 'tronc', 'saut', 'bas', 'animal', 'haut', 'tronc', 'saut'];   // v1926 : 1 seul équilibre
   var DUREE = { saut: 35, animal: 35, equilibre: 30, haut: 35, bas: 35, tronc: 25, echauff: 30 };
   function genererSeance() {
@@ -999,7 +1009,9 @@
         var frais = tous.filter(function (e) { return avant.indexOf(e.name) < 0; });
         var pool = frais.length ? frais : tous;
         if (!pool.length) return null;
-        var e = pool[Math.floor(Math.random() * pool.length)]; pris[e.name] = 1; return e;
+        var e = pool[Math.floor(Math.random() * pool.length)]; pris[e.name] = 1;
+        FAMILLES.forEach(function (f) { if (f.indexOf(e.name) >= 0) f.forEach(function (n) { pris[n] = 1; }); });   // v1928 : pas 2 variantes du même mouvement
+        return e;
       };
       var item = function (e, cat) {
         return Object.assign({}, e, { mode: 'timer', duration: DUREE[cat], sets: 1, exerciseType: 'hybrid', type: cat === 'echauff' ? (e.type || 'warmup') : 'exercise', _kidMix: cat });
