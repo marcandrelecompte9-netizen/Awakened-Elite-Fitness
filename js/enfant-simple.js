@@ -1042,7 +1042,15 @@
     ['Pompes genoux', 'Pompes classiques', 'Pompes inclinées']
   ];
   var ORDRE = ['saut', 'bas', 'animal', 'haut', 'equilibre', 'tronc', 'saut', 'bas', 'animal', 'haut', 'tronc', 'saut'];   // v1926 : 1 seul équilibre
-  var DUREE = { saut: 35, animal: 35, equilibre: 30, haut: 35, bas: 35, tronc: 25, echauff: 30 };
+  // v1935 : haut 35 → 30 s et gainage 25 → 20 s ; les postures tenues ont un plafond ; moins de 7 ans : efforts −20 %, pauses +5 s
+  var DUREE = { saut: 35, animal: 35, equilibre: 30, haut: 30, bas: 35, tronc: 20, echauff: 30 };
+  var MAXI = { 'Wall sit': 20, 'Burpees légers': 25, 'Planche (gainage)': 20, 'Planche courte': 20, 'Planche latérale': 20, 'Planche latérale (genoux)': 20, 'Superman': 25 };
+  function petit() { try { var a = window.AwakYouth && AwakYouth._age ? AwakYouth._age() : null; return a !== null && a < 7; } catch (e) { return false; } }
+  function dureeKid(nom, cat) {
+    var d = DUREE[cat]; if (MAXI[nom]) d = Math.min(d, MAXI[nom]);
+    if (petit()) d = Math.max(15, Math.round(d * 0.8 / 5) * 5);
+    return d;
+  }
   function genererSeance() {
     try {
       if (typeof exerciseDatabase === 'undefined') return null;
@@ -1061,14 +1069,14 @@
         return e;
       };
       var item = function (e, cat) {
-        return Object.assign({}, e, { mode: 'timer', duration: DUREE[cat], sets: 1, exerciseType: 'hybrid', type: cat === 'echauff' ? (e.type || 'warmup') : 'exercise', _kidMix: cat });
+        return Object.assign({}, e, { mode: 'timer', duration: dureeKid(e.name, cat), sets: 1, exerciseType: 'hybrid', type: cat === 'echauff' ? (e.type || 'warmup') : 'exercise', _kidMix: cat });
       };
       var ex = [];
       // Échauffement : 2 mouvements doux, enchaînés
       for (var k = 0; k < 2; k++) { var w = trouver('echauff'); if (w) ex.push(item(w, 'echauff')); }
       ex.push({ name: 'Repos', duration: 15, isRest: true, mode: 'timer' });
       var corps = ORDRE.map(function (c) { var e = trouver(c); return e ? item(e, c) : null; }).filter(Boolean);
-      corps.forEach(function (e, i) { ex.push(e); if (i < corps.length - 1) ex.push({ name: 'Repos', duration: 20, isRest: true, mode: 'timer' }); });
+      corps.forEach(function (e, i) { ex.push(e); if (i < corps.length - 1) ex.push({ name: 'Repos', duration: petit() ? 25 : 20, isRest: true, mode: 'timer' }); });
       if (corps.length < 4) return null;
       return { name: 'Séance de jeux', type: 'kids', exercises: ex, _kidsMix: true, targetMuscles: ['Corps entier'], duration: 15 };
     } catch (e) { _e(e); return null; }
