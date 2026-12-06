@@ -268,6 +268,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 8, frac: 0.3 },
         once: true,
         content: {
+            image: 'images/story/chanson.webp',
             speaker: 'nyra',
             title: 'La Chanson',
             pages: [
@@ -438,6 +439,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 17, frac: 0.7 },
         once: true,
         content: {
+            image: 'images/story/cailloux.webp',
             speaker: 'nyra',
             title: 'Collection de Cailloux',
             pages: [
@@ -707,6 +709,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'levelAndNarrativeRift', value: 28, narrativeId: 'first_breach' },
         once: true,
         content: {
+            image: 'images/story/systeme_revelation.webp',
             speaker: 'systeme',
             title: 'Ce que Je Suis',
             pages: [
@@ -742,6 +745,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'levelAndNarrativeRift', value: 29, narrativeId: 'whispering_tower' },
         once: true,
         content: {
+            image: 'images/story/le_nom.webp',
             speaker: 'systeme',
             title: 'Le Nom',
             pages: [
@@ -758,6 +762,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 30, frac: 0.45 },
         once: true,
         content: {
+            image: 'images/story/malgre_tout.webp',
             speaker: 'nyra',
             title: 'Malgré Tout',
             pages: [
@@ -800,6 +805,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 31, frac: 0.7 },
         once: true,
         content: {
+            image: 'images/story/voix_familiere.webp',
             speaker: 'nabdano',
             title: 'La Voix Familière',
             pages: [
@@ -920,6 +926,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 35, frac: 0.7 },
         once: true,
         content: {
+            image: 'images/story/au_bout_du_couloir.webp',
             speaker: 'systeme',
             title: 'Au Bout du Couloir',
             pages: [
@@ -991,6 +998,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 38, frac: 0.65 },
         once: true,
         content: {
+            image: 'images/story/un_visage_revient.webp',
             speaker: 'systeme',
             title: 'Un Visage Revient',
             pages: [
@@ -1465,6 +1473,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 52, frac: 0.2 },
         once: true,
         content: {
+            image: 'images/story/seuil.webp',
             speaker: 'systeme',
             title: 'Le Seuil',
             pages: [
@@ -1621,6 +1630,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'levelAndNarrativeRift', value: 55, narrativeId: 'last_door' },
         once: true,
         content: {
+            image: 'images/story/quatre_epreuves.webp',
             speaker: 'systeme',
             title: 'Les Quatre Épreuves',
             pages: [
