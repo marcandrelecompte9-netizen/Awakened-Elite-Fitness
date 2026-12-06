@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v1938';
+const CACHE_NAME = 'awakened-v1939';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -108,11 +108,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=1938',
-  './icons/icon-192.png?v=1938',
-  './icons/icon-512.png?v=1938',
-  './icons/icon-192-maskable.png?v=1938',
-  './icons/icon-512-maskable.png?v=1938',
+  './manifest.json?v=1939',
+  './icons/icon-192.png?v=1939',
+  './icons/icon-512.png?v=1939',
+  './icons/icon-192-maskable.png?v=1939',
+  './icons/icon-512-maskable.png?v=1939',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -230,7 +230,7 @@ const ASSETS = [
   './images/avatars/kid_16.webp',
   './images/avatars/kid_17.webp',
   './images/avatars/kid_18.webp',
-  './images/avatars/avatar_homme.png',
+  './images/avatars/avatar_homme.webp',
   './images/avatars/avatar_femme.png',
   './js/vendor/chart.umd.min.js',
   './js/vendor/leaflet.js',
@@ -257,7 +257,7 @@ const UI_IMAGES = [
   './images/Coffres/coffre_rare.webp',
   './images/Coffres/coffre_rare_ouvert.webp',
   './images/avatars/avatar_femme.png',
-  './images/avatars/avatar_homme.png',
+  './images/avatars/avatar_homme.webp',
   './images/avatars/portrait_01.webp',
   './images/avatars/portrait_02.webp',
   './images/avatars/portrait_03.webp',
@@ -297,7 +297,7 @@ const UI_IMAGES = [
   './images/tree_bg.webp',
 ];
 // Clé de cache d'une image : sans « ?v=NNNN ». Avant, chaque build changeait l'URL
-// (salle_bg_v5.webp?v=1621 → ?v=1938) et ajoutait une copie de plus dans le cache
+// (salle_bg_v5.webp?v=1621 → ?v=1939) et ajoutait une copie de plus dans le cache
 // durable, sans jamais la retirer.
 function cleImage(url) { return url.split('?')[0]; }
 // v1654 : images REMPLACÉES sous le même nom → retirées une fois du cache durable,
