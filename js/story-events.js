@@ -94,6 +94,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'nyra',
+            image: 'images/story/encoches.webp',
             title: "Les Encoches",
             pages: [
                 "Nyra a commencé à faire des encoches sur un lampadaire. Une par jour d'entraînement. Il y en a sept.",
@@ -144,6 +145,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'esen',
+            image: 'images/story/lacets.webp',
             title: "Les Lacets",
             pages: [
                 "Esen lace ses chaussures. Encore. Nyra s'assoit à côté de lui et fait pareil.",
@@ -626,14 +628,14 @@ const STORY_EVENTS = [
         content: {
             speaker: 'nyra',
             title: 'Le Croissant du Bout',
-            image: 'images/story/n5_boulangerie.webp',
+            image: 'images/story/boulangerie_faille.webp',
             pages: [
                 "La vitrine a retrouvé ses couleurs. Derrière le comptoir, la vendeuse s'arrête, une baguette à la main, et fixe Nyra un long moment.",
                 "« Vous… vous preniez toujours le croissant du bout. Le plus cuit. » Elle fronce les sourcils, comme si le reste lui échappait encore. « Je ne sais plus votre prénom. Mais je sais ça. »",
                 "Nyra hoche la tête trop vite. Dehors, elle marche devant, sans rien dire, pendant tout un pâté de maisons.",
                 "Puis, sans se retourner : « C'est pas rien, le croissant du bout. » Esen la rattrape. « Non. C'est pas rien. »"
             ],
-            siEchec: { faille: 'bakery_fading', pages: [
+            siEchec: { faille: 'bakery_fading', image: 'images/story/mur_propre.webp', pages: [
                 "La Faille s'est refermée toute seule. Sans vous.",
                 "Là où se trouvait la boulangerie, il y a un mur propre. Une plaque de métal vissée dessus, vide.",
                 "Nyra pose la main sur le mur. « C'était ici. Je suis sûre que c'était ici. » Elle cherche le nom de la vendeuse. L'odeur. La couleur de la porte. Rien ne vient.",
@@ -871,6 +873,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'systeme',
+            image: 'images/story/echo.webp',
             title: "L'Écho",
             pages: [
                 "Au fond de la Faille, {partenaire} est assis{pe} par terre, dos au mur. {Il} écoute quelque chose que tu n'entends pas.",
@@ -949,6 +952,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'systeme',
+            image: 'images/story/faux_systeme.webp',
             title: 'Lequel Était Moi',
             pages: [
                 "La seconde voix se tait. Puis elle se défait, lettre par lettre, comme une affiche sous la pluie.",
@@ -1144,6 +1148,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'marcus',
+            image: 'images/story/marcus_sac.webp',
             title: "Quarante-Trois",
             pages: [
                 "Marcus frappe le sac depuis une heure. Il ne compte pas. Il ne s'arrête pas non plus.",
@@ -1198,7 +1203,7 @@ const STORY_EVENTS = [
         content: {
             speaker: 'marchand',
             title: "Le Client",
-            image: 'images/story/marchand.webp',
+            image: 'images/story/marchand_client.webp',
             pages: [
                 "L'échoppe du Marchand est à moitié vide. Les étagères pâlissent par endroits, comme une photo oubliée au soleil.",
                 "« Les affaires ralentissent, » dit-il en souriant. Le sourire ne tient pas. « Plus on approche du centre, moins il y a de clients. Et moins il y a de clients… » Il regarde ses mains. Elles sont un peu transparentes.",
@@ -1236,7 +1241,7 @@ const STORY_EVENTS = [
         content: {
             speaker: 'kira',
             title: "Personne n'est Venu Voir",
-            image: 'images/story/traces.webp',
+            image: 'images/story/kira_traces.webp',
             pages: [
                 "Kira t'entraîne à l'écart, sur une arête de Faille. Elle montre le sol : des traces de pas, profondes, sûres. Tu les reconnais.",
                 "« Je les suis depuis des années, » dit-elle. « Bien avant vous. Je voulais savoir s'il s'était vraiment assis. Ou s'il se cachait. »",
@@ -1303,6 +1308,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'elise',
+            image: 'images/story/elise_veille.webp',
             title: "Une Prescription",
             pagesSi: { nyra: [
                 "Élise te prend à part pendant qu'Esen nettoie sa lame. Pour la troisième fois.",
@@ -1362,6 +1368,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'yuna',
+            image: 'images/story/yuna_noyau.webp',
             title: "Le Noyau",
             pages: [
                 "« Tu veux savoir ce qu'est le Noyau, » dit Yuna. Ce n'est pas une question. Elle ne pose jamais de questions.",
@@ -1431,6 +1438,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'chen',
+            image: 'images/story/chen_systeme.webp',
             title: "Les Voix qui ont Besoin de Nous",
             pages: [
                 "Maître Chen observe longtemps les lettres du Système avant de parler. « Je t'ai déjà vu, toi. Pas toi exactement. Un autre comme toi. »",
@@ -1465,6 +1473,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'nyra',
+            image: 'images/story/chanson_retrouvee.webp',
             title: "La Chanson, Encore",
             pages: [
                 "Plus vous avancez dans le blanc, plus le silence est épais. Puis, au loin, quelque chose le traverse.",
@@ -1729,6 +1738,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'systeme',
+            image: 'images/story/rang_sss_ancre.webp',
             title: "Plus de Lettres",
             pages: [
                 "Le Système affiche SSS, puis plus rien. Il n'y a pas de rang après celui-là.",
@@ -1823,7 +1833,7 @@ const STORY_EVENTS = [
         content: {
             speaker: 'esen',
             title: "Après",
-            image: 'images/story/n27_photo_esen.webp',
+            image: 'images/story/photo_ilia.webp',
             pages: [
                 "Quelques jours ont passé. Les rues reprennent leurs noms, une à une. Ce matin, la boulangère a salué Nyra par son prénom. Nyra a fait semblant de ne pas être émue.",
                 "Esen sort la vieille photo de sa poche. Le visage est revenu. Une jeune fille, un sourire de travers, les cheveux en bataille.",
@@ -2139,9 +2149,12 @@ function storyShowEvent(evt) {
         delete _storyEnFile[evt.id]; storyEventMarkSeen(evt.id);
         try { localStorage.setItem(_STORY_K_SEANCE, String(storyBuildContext().workouts || 0)); } catch (e) { _awkE(e); }
     }
-    const c = evt.content;
+    let c = evt.content;
     const char = STORY_CHARS[c.speaker] || STORY_CHARS.systeme;
     const color = char.color;
+    // v1923 : image propre à la variante ratée (siEchec.image) et image selon le héros joué (imageSi)
+    try { if (c.siEchec && c.siEchec.image && awakNarrativeRiftFailed(c.siEchec.faille)) c = Object.assign({}, c, { image: c.siEchec.image }); } catch (e) { _awkE(e); }
+    try { if (c.imageSi && c.imageSi[awakHerosJoue()]) c = Object.assign({}, c, { image: c.imageSi[awakHerosJoue()] }); } catch (e) { _awkE(e); }
     const image = c.image || char.image; // override possible par event
     const pages = awakHerosPages(c);
     let pageIdx = 0;
@@ -2437,7 +2450,7 @@ function awakMurmureDeclin() {
         localStorage.setItem('awakMurmureJour', jour);
         var pool = p >= 70 ? MURMURES.haut : MURMURES.bas;
         var n = Math.floor(Date.now() / 86400000) % pool.length;
-        storyShowEvent({ id: 'murmure', content: { speaker: 'nabdano', title: 'Une Voix', pages: [
+        storyShowEvent({ id: 'murmure', content: { speaker: 'nabdano', title: 'Une Voix', image: 'images/story/murmure.webp', pages: [
             pool[n],
             "Le Système n'affiche rien. Quelque part, au coin d'une rue, {partenaire} t'attend sur une borne. {Il} ne sait pas encore si tu vas venir."
         ] } });
@@ -2475,7 +2488,10 @@ function awakSceneRetour(jours) {
         var n = parseInt(localStorage.getItem('awakRetoursVus') || '0', 10) || 0;
         localStorage.setItem('awakRetoursVus', String(n + 1));
         storyShowEvent({ id: 'retour', content: { speaker: 'systeme', title: 'Le Retour',
-            image: 'images/story/monde_efface.webp', pages: RETOURS[n % RETOURS.length] } });
+            image: 'images/story/monde_efface.webp',
+            // le partenaire attend : Nyra si on joue Esen, Esen si on joue Nyra
+            imageSi: { esen: 'images/story/retour_borne_nyra.webp', nyra: 'images/story/retour_borne_esen.webp' },
+            pages: RETOURS[n % RETOURS.length] } });
         return true;
     } catch (e) { return false; }
 }
