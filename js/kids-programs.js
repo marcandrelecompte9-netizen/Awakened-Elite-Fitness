@@ -259,7 +259,7 @@
     var p = byId(id); if (!p) return;
     var se = p.sessions[idx]; if (!se) return;
     try { aliasImages(); } catch (e) { _awkE(e); }
-    var exos = [], tours = 2;
+    var exos = [], tours = 3;   // v1936 : 3 tours (≈ 9-10 min ; avant 6-7 min)
     for (var t = 0; t < tours; t++) {
       se.exercises.forEach(function (nom, i) {
         var f = EX[nom] || { d: 30, m: 'Corps entier', t: 'Fais de ton mieux !' };
