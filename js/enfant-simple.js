@@ -975,22 +975,23 @@
   // Mélange à chaque séance : sauts, déplacements d'animaux, équilibre et renforcement
   // (haut, bas, tronc), en alternant effort et calme. Tout vient de la liste enfant validée.
   var MIX = {
-    echauff: ['Marche sur place active', 'Cercles de bras', 'Rotations hanches', 'Jumping Jacks légers', 'Montées de genoux légères'],
+    echauff: ['Marche sur place active', 'Cercles de bras', 'Rotations hanches', 'Jumping Jacks légers', 'Montées de genoux légères', 'Rotations épaules', 'Chat-Vache (Cat-Cow)', 'Marche rapide (Power Walk)', 'Balancements de jambe', 'Rotations tronc'],
     saut: ['Jumping jacks', 'Étoile sautée', 'Sauts de grenouille', 'Marelle sur place', 'Sauts latéraux par-dessus une ligne', 'Skipping (pas sautés)', 'Sautillements sur une jambe', 'High knees', 'Montées de genoux sur place', 'Talons-fesses légers', 'Pas chassés latéraux', 'Burpees légers', 'Broad Jump (saut en longueur)'],
-    animal: ['Bear crawl', 'Marche du crabe', 'Inchworm', 'Mountain climbers lents'],
-    equilibre: ['Équilibre sur une jambe', 'Avion sur une jambe', 'Marche talon-pointe', 'Bird dog'],
+    // v1926 : « animal » = déplacements et jeux (4 → 10 choix ; Inchworm sortait 1 séance sur 2)
+    animal: ['Bear crawl', 'Marche du crabe', 'Inchworm', 'Mountain climbers lents', 'Navette (Shuttle Run)', 'Shadow Boxing', 'Sautillements en garde', 'Garde et pas chassés', 'Déplacements (footwork)', 'Jab – Cross (1-2)'],
+    equilibre: ['Équilibre sur une jambe', 'Avion sur une jambe', 'Marche talon-pointe', 'Bird dog', "Posture de l'arbre"],
     haut: ['Pompes genoux', 'Pompes au mur', 'Pompes inclinées', 'Pompes classiques', 'Superman', 'Snow angels inversés', 'Shoulder taps en planche', 'Y-T-W au sol', 'Nageur au sol'],
-    bas: ['Squats au poids du corps', 'Squat sumo', 'Fentes arrière', 'Fentes alternées', 'Pont fessier', 'Wall sit', 'Montées sur pointes', 'Fire hydrant', 'Donkey Kicks'],
-    tronc: ['Planche courte', 'Planche (gainage)', 'Dead bug', 'Planche latérale (genoux)', 'Crunch classique']
+    bas: ['Squats au poids du corps', 'Squat sumo', 'Fentes arrière', 'Fentes alternées', 'Pont fessier', 'Wall sit', 'Montées sur pointes', 'Fire hydrant', 'Donkey Kicks', 'Glute Bridge', 'Activation fessiers (clamshell)'],
+    tronc: ['Planche courte', 'Planche (gainage)', 'Dead bug', 'Planche latérale (genoux)', 'Crunch classique', 'Dead bug lent', 'Superman dynamique', 'Planche latérale']
   };
-  var ORDRE = ['saut', 'bas', 'animal', 'haut', 'equilibre', 'tronc', 'saut', 'bas', 'animal', 'haut', 'equilibre', 'saut'];
+  var ORDRE = ['saut', 'bas', 'animal', 'haut', 'equilibre', 'tronc', 'saut', 'bas', 'animal', 'haut', 'tronc', 'saut'];   // v1926 : 1 seul équilibre
   var DUREE = { saut: 35, animal: 35, equilibre: 30, haut: 35, bas: 35, tronc: 25, echauff: 30 };
   function genererSeance() {
     try {
       if (typeof exerciseDatabase === 'undefined') return null;
       var db = exerciseDatabase;
       var avant = [];
-      try { ((window.getWorkoutHistory && getWorkoutHistory()) || []).slice(0, 2).forEach(function (w) { (w.exercises || []).forEach(function (e) { avant.push(typeof e === 'string' ? e : e.name); }); }); } catch (e) { _e(e); }
+      try { ((window.getWorkoutHistory && getWorkoutHistory()) || []).slice(0, 4).forEach(function (w) { (w.exercises || []).forEach(function (e) { avant.push(typeof e === 'string' ? e : e.name); }); }); } catch (e) { _e(e); }
       var pris = {};
       var trouver = function (cat) {
         var tous = MIX[cat].map(function (n) { return db.filter(function (e) { return e.name === n; })[0]; })
