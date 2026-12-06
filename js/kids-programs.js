@@ -21,9 +21,9 @@
       focus: 'Force & agilité',
       days: 3,
       sessions: [
-        { name: 'Entraînement du héros', exercises: ['Sauts de grenouille', 'Course sur place', 'Pompes sur les genoux', 'Saut en étoile (jumping jacks)'] },
-        { name: 'Parcours agile', exercises: ['Sauts à cloche-pied', 'Marche de l\'ours (à 4 pattes)', 'Équilibre sur une jambe', 'Course sur place'] },
-        { name: 'Mission force', exercises: ['Squats (chaise invisible)', 'Planche (tenir 10 sec)', 'Montées de genoux', 'Saut en étoile'] }
+        { name: 'Entraînement du héros', exercises: ['Saut en étoile', 'Pompes au mur', 'Squats (chaise invisible)', 'Superman'] },
+        { name: 'Parcours agile', exercises: ['Navette (Shuttle Run)', 'Sauts latéraux par-dessus une ligne', 'Marche de l\'ours', 'Avion sur une jambe'] },
+        { name: 'Mission force', exercises: ['Wall sit', 'Pompes sur les genoux', 'Planche (tenir 10 sec)', 'Broad Jump (saut en longueur)'] }
       ]
     },
     {
@@ -36,8 +36,8 @@
       days: 3,
       sessions: [
         { name: 'Safari matinal', exercises: ['Marche de l\'ours', 'Saut de la grenouille', 'Course du guépard (sur place)', 'Démarche du crabe'] },
-        { name: 'Jungle en folie', exercises: ['Saut du kangourou', 'Équilibre du flamant rose', 'Ramper comme un serpent', 'Saut en étoile'] },
-        { name: 'Grand défi animal', exercises: ['Marche de l\'ours', 'Sauts de grenouille', 'Course sur place', 'Planche (tenir 10 sec)'] }
+        { name: 'Jungle en folie', exercises: ['Saut du kangourou', 'Équilibre du flamant rose', 'Ramper comme un serpent', 'Inchworm'] },
+        { name: 'Grand défi animal', exercises: ['Sauts de grenouille', 'Marche de l\'ours', 'Fire hydrant', 'Superman'] }
       ]
     },
     {
@@ -49,10 +49,10 @@
       focus: 'Agilité & équilibre',
       days: 4,
       sessions: [
-        { name: 'Échauffement ninja', exercises: ['Course sur place', 'Saut en étoile', 'Montées de genoux', 'Rotation des bras'] },
-        { name: 'Sauts furtifs', exercises: ['Sauts à cloche-pied', 'Saut du kangourou', 'Équilibre sur une jambe', 'Sauts de grenouille'] },
-        { name: 'Force du ninja', exercises: ['Squats (chaise invisible)', 'Pompes sur les genoux', 'Planche (tenir 10 sec)', 'Montées de genoux'] },
-        { name: 'Épreuve finale', exercises: ['Marche de l\'ours', 'Saut en étoile', 'Course sur place', 'Équilibre sur une jambe'] }
+        { name: 'Échauffement ninja', exercises: ['Talons-fesses légers', 'Rotation des bras', 'Pas chassés latéraux', 'Montées de genoux'] },
+        { name: 'Sauts furtifs', exercises: ['Sauts à cloche-pied', 'Sauts latéraux par-dessus une ligne', 'Marche talon-pointe', 'Broad Jump (saut en longueur)'] },
+        { name: 'Force du ninja', exercises: ['Squat sumo', 'Shoulder taps en planche', 'Fentes arrière', 'Dead bug'] },
+        { name: 'Épreuve finale', exercises: ['Shadow Boxing', 'Inchworm', 'Avion sur une jambe', 'Mountain climbers lents'] }
       ]
     }
     ,
@@ -65,9 +65,9 @@
       focus: 'Coordination & énergie',
       days: 3,
       sessions: [
-        { name: 'Décollage', exercises: ['Saut en étoile (jumping jacks)', 'Montées de genoux', 'Course sur place', 'Sauts à cloche-pied'] },
-        { name: 'En apesanteur', exercises: ['Équilibre sur une jambe', 'Marche de l\'ours', 'Planche (tenir 10 sec)', 'Rotation des bras'] },
-        { name: 'Retour sur Terre', exercises: ['Squats (chaise invisible)', 'Sauts de grenouille', 'Course sur place', 'Saut en étoile'] }
+        { name: 'Décollage', exercises: ['Saut en étoile (jumping jacks)', 'Montées de genoux', 'Montées sur pointes', 'Squats (chaise invisible)'] },
+        { name: 'En apesanteur', exercises: ['Marche talon-pointe', 'Nageur au sol', 'Dead bug', 'Bird dog'] },
+        { name: 'Retour sur Terre', exercises: ['Marche de l\'ours', 'Sauts de grenouille', 'Planche latérale (genoux)', 'Pont fessier'] }
       ]
     },
     {
@@ -79,9 +79,9 @@
       focus: 'Agilité & force',
       days: 3,
       sessions: [
-        { name: 'À l\'abordage', exercises: ['Sauts de grenouille', 'Marche du crabe', 'Montées de genoux', 'Course sur place'] },
-        { name: 'La vigie', exercises: ['Équilibre sur une jambe', 'Saut à cloche-pied', 'Planche (tenir 10 sec)', 'Saut en étoile'] },
-        { name: 'La chasse au trésor', exercises: ['Marche de l\'ours', 'Saut du kangourou', 'Squats (chaise invisible)', 'Course sur place'] }
+        { name: 'À l\'abordage', exercises: ['Marche du crabe', 'Shadow Boxing', 'Navette (Shuttle Run)', 'Skipping (pas sautés)'] },
+        { name: 'La vigie', exercises: ['Équilibre sur une jambe', 'Montées sur pointes', 'Snow angels inversés', 'Saut à cloche-pied'] },
+        { name: 'La chasse au trésor', exercises: ['Fentes arrière', 'Saut du kangourou', 'Shoulder taps en planche', 'Course sur place'] }
       ]
     },
     {
@@ -93,9 +93,9 @@
       focus: 'Motricité & fun',
       days: 3,
       sessions: [
-        { name: 'Le petit vélociraptor', exercises: ['Course sur place', 'Sauts à cloche-pied', 'Montées de genoux', 'Saut en étoile'] },
-        { name: 'Le grand T-Rex', exercises: ['Squats (chaise invisible)', 'Marche de l\'ours', 'Planche (tenir 10 sec)', 'Sauts de grenouille'] },
-        { name: 'Le troupeau', exercises: ['Saut du kangourou', 'Démarche du crabe', 'Course sur place', 'Équilibre sur une jambe'] }
+        { name: 'Le petit vélociraptor', exercises: ['Course sur place', 'Pas chassés latéraux', 'Talons-fesses légers', 'Sauts à cloche-pied'] },
+        { name: 'Le grand T-Rex', exercises: ['Squat sumo', 'Wall sit', 'Planche (tenir 10 sec)', 'Pont fessier'] },
+        { name: 'Le troupeau', exercises: ['Marche de l\'ours', 'Démarche du crabe', 'Saut du kangourou', 'Avion sur une jambe'] }
       ]
     },
     {
@@ -107,9 +107,9 @@
       focus: 'Rythme & souplesse',
       days: 3,
       sessions: [
-        { name: 'Échauffement en musique', exercises: ['Rotation des bras', 'Montées de genoux', 'Saut en étoile', 'Course sur place'] },
-        { name: 'Chorégraphie', exercises: ['Sauts à cloche-pied', 'Saut du kangourou', 'Équilibre sur une jambe', 'Sauts de grenouille'] },
-        { name: 'Grand spectacle', exercises: ['Saut en étoile', 'Squats (chaise invisible)', 'Marche de l\'ours', 'Montées de genoux'] }
+        { name: 'Échauffement en musique', exercises: ['Rotation des bras', 'Rotations tronc', 'Montées de genoux', 'Talons-fesses légers'] },
+        { name: 'Chorégraphie', exercises: ['Pas chassés latéraux', 'Marelle sur place', 'Skipping (pas sautés)', 'Équilibre sur une jambe'] },
+        { name: 'Grand spectacle', exercises: ['Saut en étoile', 'Fentes arrière', 'Avion sur une jambe', 'Montées sur pointes'] }
       ]
     },
     {
@@ -121,10 +121,10 @@
       focus: 'Endurance & agilité',
       days: 4,
       sessions: [
-        { name: 'Départ de l\'expédition', exercises: ['Course sur place', 'Saut en étoile', 'Montées de genoux', 'Rotation des bras'] },
-        { name: 'Traverser la rivière', exercises: ['Sauts à cloche-pied', 'Saut du kangourou', 'Équilibre sur une jambe', 'Sauts de grenouille'] },
-        { name: 'Grimper la montagne', exercises: ['Squats (chaise invisible)', 'Marche de l\'ours', 'Planche (tenir 10 sec)', 'Montées de genoux'] },
-        { name: 'Le sommet', exercises: ['Saut en étoile', 'Course sur place', 'Démarche du crabe', 'Équilibre sur une jambe'] }
+        { name: 'Départ de l\'expédition', exercises: ['Course sur place', 'Rotation des bras', 'Rotations tronc', 'Skipping (pas sautés)'] },
+        { name: 'Traverser la rivière', exercises: ['Sauts latéraux par-dessus une ligne', 'Marelle sur place', 'Marche talon-pointe', 'Broad Jump (saut en longueur)'] },
+        { name: 'Grimper la montagne', exercises: ['Mountain climbers lents', 'Fentes arrière', 'Montées sur pointes', 'Marche de l\'ours'] },
+        { name: 'Le sommet', exercises: ['Saut en étoile', 'Squats (chaise invisible)', 'Superman', 'Bird dog'] }
       ]
     },
     {
@@ -136,10 +136,10 @@
       focus: 'Force & endurance',
       days: 4,
       sessions: [
-        { name: 'Athlétisme', exercises: ['Course sur place', 'Montées de genoux', 'Saut en étoile', 'Sauts à cloche-pied'] },
-        { name: 'Gymnastique', exercises: ['Équilibre sur une jambe', 'Planche (tenir 10 sec)', 'Rotation des bras', 'Marche de l\'ours'] },
-        { name: 'Sauts', exercises: ['Saut du kangourou', 'Sauts de grenouille', 'Saut en étoile', 'Montées de genoux'] },
-        { name: 'Grande finale', exercises: ['Squats (chaise invisible)', 'Pompes sur les genoux', 'Course sur place', 'Planche (tenir 10 sec)'] }
+        { name: 'Athlétisme', exercises: ['Navette (Shuttle Run)', 'Talons-fesses légers', 'Broad Jump (saut en longueur)', 'Montées de genoux'] },
+        { name: 'Gymnastique', exercises: ['Équilibre sur une jambe', 'Planche latérale (genoux)', 'Pont fessier', 'Inchworm'] },
+        { name: 'Sauts', exercises: ['Saut du kangourou', 'Sauts de grenouille', 'Marelle sur place', 'Saut en étoile'] },
+        { name: 'Grande finale', exercises: ['Squats (chaise invisible)', 'Pompes sur les genoux', 'Shadow Boxing', 'Planche (tenir 10 sec)'] }
       ]
     },
     // v1760 : 10e programme — moment calme (musique Morning Yoga, sans décompte entre les postures)
@@ -170,6 +170,7 @@
   // Fiche simple de chaque exercice (durée en secondes, consignes pour enfant)
   var EX = {
     'Sauts de grenouille':        { d: 30, m: 'Quadriceps', t: 'Accroupis, mains au sol, saute en avant comme une grenouille.' },
+    'Saut de la grenouille':      { d: 30, m: 'Quadriceps', t: 'Accroupis, mains au sol, saute en avant comme une grenouille !' },
     'Course sur place':           { d: 30, m: 'Cardio',     t: 'Cours sans avancer, en levant bien les pieds.' },
     'Pompes sur les genoux':      { d: 20, m: 'Pectoraux',  t: 'Genoux au sol, descends doucement la poitrine puis pousse.' },
     'Saut en étoile (jumping jacks)': { d: 30, m: 'Cardio', t: 'Saute en écartant bras et jambes, puis referme.' },
@@ -189,6 +190,34 @@
     'Saut du kangourou':          { d: 20, m: 'Quadriceps', t: 'Pieds joints, fais de petits bonds comme un kangourou.' },
     'Équilibre du flamant rose':  { d: 30, m: 'Mollets',    t: 'Sur un pied, l\'autre replié, comme un flamant rose.' },
     'Ramper comme un serpent':    { d: 20, m: 'Corps entier', t: 'Allongé sur le ventre, avance en rampant.' },
+    // v1927 : missions variées (exercices de la liste validée moins de 13 ans)
+    'Pompes au mur': { d: 25, m: 'Pectoraux', t: 'Mains sur le mur, approche ta poitrine du mur puis repousse fort.' },
+    'Pont fessier': { d: 30, m: 'Fessiers', t: 'Couché sur le dos, genoux pliés, monte les fesses vers le plafond puis redescends.' },
+    'Superman': { d: 20, m: 'Dos', t: 'Couché sur le ventre, lève les bras et les jambes comme si tu volais.' },
+    'Dead bug': { d: 25, m: 'Abdominaux', t: 'Sur le dos, bras et jambes en l\'air. Allonge un bras et la jambe de l\'autre côté, puis change.' },
+    'Fentes arrière': { d: 30, m: 'Quadriceps', t: 'Fais un grand pas en arrière, plie les genoux, puis reviens. Change de jambe.' },
+    'Wall sit': { d: 20, m: 'Quadriceps', t: 'Dos contre le mur, assieds-toi sur une chaise invisible et tiens bon !' },
+    'Montées sur pointes': { d: 25, m: 'Mollets', t: 'Monte sur la pointe des pieds le plus haut possible, puis redescends doucement.' },
+    'Talons-fesses légers': { d: 30, m: 'Cardio', t: 'Cours sur place en touchant tes fesses avec tes talons.' },
+    'Pas chassés latéraux': { d: 30, m: 'Cardio', t: 'Glisse sur le côté en rapprochant tes pieds, puis repars de l\'autre côté.' },
+    'Marelle sur place': { d: 30, m: 'Cardio', t: 'Saute pieds écartés, puis sur un pied, comme à la marelle.' },
+    'Shadow Boxing': { d: 30, m: 'Cardio', t: 'Donne des coups de poing dans le vide, rapides et légers. On ne touche personne !' },
+    'Navette (Shuttle Run)': { d: 30, m: 'Cardio', t: 'Cours jusqu\'à un repère, touche le sol, et reviens vite.' },
+    'Inchworm': { d: 25, m: 'Corps entier', t: 'La chenille : penche-toi, marche avec les mains jusqu\'à la planche, puis ramène les pieds vers les mains.' },
+    'Mountain climbers lents': { d: 25, m: 'Abdominaux', t: 'En planche sur les mains, ramène un genou vers ta poitrine, puis l\'autre.' },
+    'Bird dog': { d: 30, m: 'Dos', t: 'À quatre pattes, allonge un bras et la jambe de l\'autre côté. Tiens, puis change.' },
+    'Avion sur une jambe': { d: 25, m: 'Équilibre', t: 'Sur un pied, penche-toi en avant, bras écartés comme les ailes d\'un avion.' },
+    'Marche talon-pointe': { d: 30, m: 'Équilibre', t: 'Marche sur une ligne, le talon collé contre les orteils de l\'autre pied.' },
+    'Squat sumo': { d: 30, m: 'Quadriceps', t: 'Pieds très écartés, pointes vers l\'extérieur, descends comme un lutteur sumo.' },
+    'Planche latérale (genoux)': { d: 15, m: 'Abdominaux', t: 'Sur le côté, appuyé sur l\'avant-bras et les genoux, lève les hanches. Change de côté.' },
+    'Snow angels inversés': { d: 25, m: 'Dos', t: 'Couché sur le ventre, fais l\'ange dans la neige avec tes bras.' },
+    'Nageur au sol': { d: 25, m: 'Dos', t: 'Couché sur le ventre, bats des bras et des jambes comme si tu nageais.' },
+    'Broad Jump (saut en longueur)': { d: 20, m: 'Quadriceps', t: 'Pieds joints, balance les bras et saute le plus loin possible. Atterris tout doux.' },
+    'Sauts latéraux par-dessus une ligne': { d: 25, m: 'Mollets', t: 'Saute d\'un côté à l\'autre d\'une ligne, pieds joints.' },
+    'Shoulder taps en planche': { d: 20, m: 'Abdominaux', t: 'En planche sur les mains, touche une épaule avec la main, puis l\'autre.' },
+    'Skipping (pas sautés)': { d: 30, m: 'Cardio', t: 'Sautille en levant un genou à chaque pas.' },
+    'Fire hydrant': { d: 25, m: 'Fessiers', t: 'Le petit chien : à quatre pattes, lève un genou sur le côté. Change de côté.' },
+    'Rotations tronc': { d: 20, m: 'Dos', t: 'Debout, mains sur les hanches, tourne le haut du corps d\'un côté puis de l\'autre.' },
     // Yoga des animaux : postures douces, tenues courtes, sans inversion ni apnée
     'Le chat':              { d: 32, m: 'Dos',         t: 'À quatre pattes, arrondis ton dos comme un chat qui s\'étire, puis creuse-le doucement.' },
     'Le chien tête en bas': { d: 32, m: 'Corps entier', t: 'Mains et pieds au sol, monte les fesses vers le ciel comme un chien qui s\'étire.' },
@@ -217,9 +246,19 @@
     return out;
   }
 
+  // v1927 : noms « enfant » des missions sans image → image de l'exercice équivalent
+  var ALIAS_IMG = { 'Saut en étoile': 'Étoile sautée', 'Saut en étoile (jumping jacks)': 'Jumping jacks',
+    'Squats (chaise invisible)': 'Squats au poids du corps', 'Pompes sur les genoux': 'Pompes genoux',
+    'Planche (tenir 10 sec)': 'Planche courte', 'Démarche du crabe': 'Marche du crabe', 'Rotation des bras': 'Cercles de bras',
+    'Montées de genoux': 'Montées de genoux sur place', 'Sauts à cloche-pied': 'Sautillements sur une jambe', 'Saut à cloche-pied': 'Sautillements sur une jambe' };
+  function aliasImages() {
+    var E = window.EXERCISE_IMAGES; if (!E) return;
+    Object.keys(ALIAS_IMG).forEach(function (n) { if (!E[n] && E[ALIAS_IMG[n]]) E[n] = E[ALIAS_IMG[n]]; });
+  }
   function lancer(id, idx) {
     var p = byId(id); if (!p) return;
     var se = p.sessions[idx]; if (!se) return;
+    try { aliasImages(); } catch (e) { _awkE(e); }
     var exos = [], tours = 2;
     for (var t = 0; t < tours; t++) {
       se.exercises.forEach(function (nom, i) {
