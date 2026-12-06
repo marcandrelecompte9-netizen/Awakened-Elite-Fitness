@@ -1567,6 +1567,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'systeme',
+            image: 'images/story/rang_s_porte.webp',
             title: "L'Exception",
             pages: [
                 "Le Système affiche A. Puis efface la lettre. Puis l'affiche encore, comme s'il n'y croyait pas.",
@@ -1719,6 +1720,7 @@ const STORY_EVENTS = [
         once: true,
         content: {
             speaker: 'systeme',
+            image: 'images/story/rang_ss_personne.webp',
             title: "Personne ne Regarde",
             pages: [
                 "Rang SS. Le Système l'annonce à voix basse, presque pour lui-même.",
