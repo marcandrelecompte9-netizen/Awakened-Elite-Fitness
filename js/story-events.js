@@ -1129,6 +1129,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 42, frac: 0.2 },
         once: true,
         content: {
+            image: 'images/story/dispute.webp',
             speaker: 'nyra',
             title: "La Dispute",
             pages: [
@@ -1167,6 +1168,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 43, frac: 0.4 },
         once: true,
         content: {
+            image: 'images/story/ligne_de_trop.webp',
             speaker: 'systeme',
             title: "Une Ligne de Trop",
             pages: [
@@ -1186,7 +1188,7 @@ const STORY_EVENTS = [
         content: {
             speaker: 'marchand',
             title: "Le Carnet",
-            image: 'images/story/marchand.webp',
+            image: 'images/story/carnet.webp',
             pages: [
                 "Le Marchand feuillette son carnet de commandes. Des pages entières sont barrées, proprement, au crayon.",
                 "« Des clients qui ne reviennent plus, » explique-t-il. « Je raye. Sinon je les attends. »",
@@ -1223,7 +1225,7 @@ const STORY_EVENTS = [
         content: {
             speaker: 'esen',
             title: "Le Coin de la Photo",
-            image: 'images/story/n27_photo_esen.webp',
+            image: 'images/story/coin_photo.webp',
             pages: [
                 "Esen sort la vieille photo, comme chaque soir. Il la regarde à peine, d'habitude. Ce soir, il s'arrête.",
                 "Dans un coin, là où le visage était effacé, il y a une mèche de cheveux. En bataille.",
@@ -1257,6 +1259,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 46, frac: 0.2 },
         once: true,
         content: {
+            image: 'images/story/garcon_parc.webp',
             speaker: 'nyra',
             title: "Le Garçon du Parc",
             pages: [
@@ -1290,6 +1293,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 47, frac: 0.3 },
         once: true,
         content: {
+            image: 'images/story/carte_rallumee.webp',
             speaker: 'systeme',
             title: "Ce que Tu as Rallumé",
             pages: [
@@ -1333,6 +1337,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 47, frac: 0.9 },
         once: true,
         content: {
+            image: 'images/story/esen_rit.webp',
             speaker: 'nyra',
             title: "Esen Rit",
             pages: [
@@ -1350,6 +1355,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 48, frac: 0.8 },
         once: true,
         content: {
+            image: 'images/story/offre.webp',
             speaker: 'nabdano',
             title: "L'Offre",
             pages: [
@@ -1386,6 +1392,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 49, frac: 0.5 },
         once: true,
         content: {
+            image: 'images/story/autres_signaux.webp',
             speaker: 'systeme',
             title: "Les Autres Signaux",
             pages: [
@@ -1403,6 +1410,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 50, frac: 0.7 },
         once: true,
         content: {
+            image: 'images/story/sur_epaule.webp',
             speaker: 'esen',
             title: "Sur l'Épaule",
             pages: [
@@ -1420,6 +1428,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 50, frac: 0.8 },
         once: true,
         content: {
+            image: 'images/story/economie_energie.webp',
             speaker: 'systeme',
             title: "Économie d'Énergie",
             pages: [
@@ -1492,6 +1501,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 53, frac: 0.4 },
         once: true,
         content: {
+            image: 'images/story/une_question.webp',
             speaker: 'nabdano',
             title: "Une Seule Question",
             pages: [
@@ -1511,7 +1521,7 @@ const STORY_EVENTS = [
         content: {
             speaker: 'marchand',
             title: "Le Dernier Stock",
-            image: 'images/story/marchand.webp',
+            image: 'images/story/dernier_stock.webp',
             pages: [
                 "Le Marchand vide ses étagères sur le comptoir. Tout. Les bandes, les fioles, une vieille lame.",
                 "« Prenez. Je ne vends plus, je donne. » Il sourit. « Si vous ne revenez pas, je n'aurai plus de clients, de toute façon. »",
@@ -1649,6 +1659,7 @@ const STORY_EVENTS = [
         condition: function () { try { return localStorage.getItem('awakFinalBossDefeated') !== '1'; } catch (e) { return true; } },
         once: true,
         content: {
+            image: 'images/story/mardi_matin.webp',
             speaker: 'systeme',
             title: "Un Mardi Matin",
             pages: [
@@ -1666,6 +1677,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 60, frac: 0.5 },
         once: true,
         content: {
+            image: 'images/story/deuxieme_lampadaire.webp',
             speaker: 'nyra',
             title: "Un Deuxième Lampadaire",
             pages: [
@@ -1683,6 +1695,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 62, frac: 0.3 },
         once: true,
         content: {
+            image: 'images/story/bandes.webp',
             speaker: 'esen',
             title: "Les Bandes",
             pages: [
@@ -1700,6 +1713,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 64, frac: 0.6 },
         once: true,
         content: {
+            image: 'images/story/court_de_lettres.webp',
             speaker: 'systeme',
             title: "Bientôt à Court de Lettres",
             pages: [
@@ -1861,6 +1875,7 @@ const STORY_EVENTS = [
         condition: function () { try { return localStorage.getItem('awakFinalBossDefeated') === '1'; } catch (e) { return false; } },
         once: true,
         content: {
+            image: 'images/story/ce_qui_reste.webp',
             speaker: 'systeme',
             title: 'Ce qui Reste',
             pages: [
