@@ -161,6 +161,10 @@
     'Course sur place': 'ex_course', 'Course du guépard (sur place)': 'ex_course',
     'Démarche du crabe': 'ex_crabe', 'Marche du crabe': 'ex_crabe',
     'Saut en étoile': 'ex_etoile', 'Saut en étoile (jumping jacks)': 'ex_etoile', 'Étoile sautée': 'ex_etoile', 'Jumping jacks': 'ex_etoile', 'Jumping Jacks légers': 'ex_etoile',
+    // v1933 : échauffement
+    'Marche sur place active': 'ex_marche_place', 'Marche sur place': 'ex_marche_place', 'Marche rapide (Power Walk)': 'ex_marche_place',
+    'Rotations tronc': 'ex_rotation_tronc', 'Rotations épaules': 'ex_rotation_epaules', 'Rotations hanches': 'ex_rotation_hanches', 'Cercles hanche': 'ex_rotation_hanches',
+    'Balancements de jambe': 'ex_balancement_jambe',
     // v1932 : 10 planches du renard (40 exercices)
     'Sauts à cloche-pied': 'ex_clochepied', 'Saut à cloche-pied': 'ex_clochepied', 'Sautillements sur une jambe': 'ex_clochepied',
     'Rotation des bras': 'ex_rotation_bras',
