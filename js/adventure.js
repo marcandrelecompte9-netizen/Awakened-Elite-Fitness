@@ -1592,7 +1592,7 @@ function showRPGEquipmentModal(defaultTab) {
     // ─── Panneau personnage (avatar pleine largeur + emplacements par-dessus) ───
     function renderCharacterPanel() {
         const gender = localStorage.getItem('fitproAvatarGender') || 'homme';
-        const path = gender === 'femme' ? 'images/avatars/avatar_femme.png' : 'images/avatars/avatar_homme.webp';
+        const path = gender === 'femme' ? 'images/avatars/avatar_femme.webp' : 'images/avatars/avatar_homme.webp';
         const toggleIcon = gender === 'femme' ? GENDER_SVG.homme : GENDER_SVG.femme;
 
         function renderFloatingSlot(slot, position) {
