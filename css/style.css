@@ -8735,6 +8735,7 @@ body:has(#completionView:not(.hidden)) .toast-container { top: calc(12px + env(s
     height: auto !important;
     aspect-ratio: 1 / 1;
     max-height: 64vh;
+    max-width: 64vh;   /* v1942 : reste carré quand la hauteur est plafonnée (sinon l'image s'étire) */
     margin: 0 auto;
 }
 #exerciseVisualContent.awak-vis-img > div.awak-vis-carre img { object-fit: contain !important; }
@@ -8752,11 +8753,11 @@ body:has(#completionView:not(.hidden)) .toast-container { top: calc(12px + env(s
    (la 1re série reste visible au-dessus de la barre d'actions sur un téléphone
    ordinaire ; sur les petits écrans, la règle « max-height: 700px » la réduit). */
 #exerciseView #exerciseVisualContent.awak-vis-img:has(> .awak-vis-carre) { height: auto !important; max-height: none !important; padding: 0 !important; }
-#exerciseView #exerciseVisualContent.awak-vis-img > div.awak-vis-carre { height: auto !important; max-height: 50vh; }
+#exerciseView #exerciseVisualContent.awak-vis-img > div.awak-vis-carre { height: auto !important; max-height: 50vh; max-width: 50vh; }
 #exerciseView #exerciseVisualContent.awak-vis-img > div.awak-vis-carre > div:not([style*="absolute"]) { height: 100% !important; }
 #exerciseView #exerciseVisualContent.awak-vis-img > div.awak-vis-carre img { width: 100% !important; height: 100% !important; max-height: none !important; max-width: 100% !important; object-fit: contain !important; }
 @media (max-height: 700px) {
-    #exerciseView[data-mode="reps"] #exerciseVisualContent.awak-vis-img > div.awak-vis-carre { max-height: 34vh; }
+    #exerciseView[data-mode="reps"] #exerciseVisualContent.awak-vis-img > div.awak-vis-carre { max-height: 34vh; max-width: 34vh; }
 }
 /* v1415 : boutons posés sur une image claire (décor de jour) : bien lisibles */
 #exerciseVisualFrame:has(.awak-vis-carre) #pauseBtn { background: rgba(2,5,16,0.82) !important; color: #fff !important; opacity: 1 !important; }
@@ -8813,7 +8814,7 @@ img[src*="images/exercises/"] { filter: saturate(0.82) brightness(1.06); }
 #routinesTab .awk-entete > div:first-child, #historyTab .awk-entete > div:first-child, #familyTab .awk-entete > div:first-child, #settingsTab .awk-entete > div:first-child, #gameTab .awk-entete > div:first-child { font-size: 11px !important; color: var(--awk-cyan-clair, #67e8f9) !important; }
 
 /* ═══ v1425 — aperçu d'exercice (éditeur de routine) : image animée début / fin ═══ */
-#exercisePreviewModal .awak-vis-carre { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 60vh; margin: 0 auto; }
+#exercisePreviewModal .awak-vis-carre { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 60vh; max-width: 60vh; margin: 0 auto; }
 #exercisePreviewModal .awak-anim .awak-ph { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 200% auto; }
 #exercisePreviewModal .awak-anim .awak-ph-a { background-position: 0% 55%; }
 #exercisePreviewModal .awak-anim .awak-ph-b { background-position: 100% 55%; animation: awakPhB 3.2s ease-in-out infinite; }
@@ -8976,7 +8977,7 @@ body.awak-souffle #exerciseView #exerciseVisualContent.awak-vis-img > div.awak-v
    Préc./Suivant. L'image carrée est donc plafonnée plus bas, et les chiffres de
    la série en cours sont plus gros (lisibles à bout de bras, comme Strong/Hevy). */
 @media (max-width: 600px) and (max-height: 940px) {
-    #exerciseView[data-mode="reps"] #exerciseVisualContent.awak-vis-img > div.awak-vis-carre { max-height: 30vh; }
+    #exerciseView[data-mode="reps"] #exerciseVisualContent.awak-vis-img > div.awak-vis-carre { max-height: 30vh; max-width: 30vh; }
 }
 #setsGridPanel .awk-grid-ligne.en-cours input.awak-grid-num,
 body.dark-mode #setsGridPanel .awk-grid-ligne.en-cours input.awak-grid-num {
