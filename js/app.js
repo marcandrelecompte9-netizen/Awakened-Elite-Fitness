@@ -14766,16 +14766,17 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 
                 profileKeys.forEach(key => localStorage.removeItem(key));
                 
-                // Switch to first remaining profile
+                // v1950 : toutes ses données (jeu, Failles, inventaire…) partent avec lui, et on
+                // passe par switchProfile pour CHARGER les données de jeu du profil restant.
+                // Avant : seul currentProfileId changeait → le profil restant héritait du jeu
+                // du profil supprimé (niveau 1, ses Failles), puis l'écrasait au prochain changement.
+                try {
+                    const _pre = 'profile_' + currentProfileId + '_';
+                    Object.keys(localStorage).filter(k => k.indexOf(_pre) === 0 || k.endsWith('_' + currentProfileId)).forEach(k => localStorage.removeItem(k));
+                } catch (e) { _awkE(e); }
                 const firstProfile = updatedProfiles[0];
-                localStorage.setItem('currentProfileId', firstProfile.id);
-                
-                showToast(`🗑️ Profil "${profileName}" supprimé. Rechargement...`, 'success', 2000);
-                
-                // Reload page
-                setTimeout(() => {
-                    location.reload();
-                }, 2000);
+                showToast(`🗑️ Profil "${profileName}" supprimé`, 'success', 2000);
+                setTimeout(() => { switchProfile(firstProfile.id); }, 600);
                 } catch (error) {
                     showToast('❌ Erreur lors de la suppression', 'error', 3000);
                 }
@@ -23377,7 +23378,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1949" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1950" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25182,7 +25183,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // erreur qu'en v859/v861 : il faut que l'image reste plus
                 // CLAIRE que le fond sur lequel on la pose.
                 +   'background-color:#07080b;'
-                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1949);'
+                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1950);'
                 // ⚠️ Format 4:3 (1000×750) — COMPROMIS volontaire.
                 // La carte change de forme selon l'écran : portrait sur mobile
                 // (~360×620), paysage sur desktop (~763×430). Une image taillée
@@ -25235,7 +25236,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1949" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1950" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.8"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26050,7 +26051,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1949)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1950)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31574,7 +31575,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // GitHub Pages, qui peut resservir l'ancien fichier sous le même
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1949");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1950");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -39296,7 +39297,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=1949';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=1950';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -43803,34 +43804,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             return ok;
         }
         
-        // Switch to a profile
-        function switchProfile(profileId) {
-            setTimeout(function () { try { if (window.AwakEtoiles && AwakEtoiles.majNav) AwakEtoiles.majNav(); } catch (e) { _awkE(e); } }, 600);   // v1688 : barre du bas enfant / adulte
-            // 👤 Rafraîchir l'icône de profil immédiatement : updateHomeStats()
-            // ne s'exécute que si l'on est sur l'accueil, or on peut changer de
-            // profil depuis n'importe quel onglet.
-            setTimeout(function () {
-                try { if (typeof awakMajBoutonProfil === 'function') awakMajBoutonProfil(); } catch (e) { _awkE(e); }
-            }, 120);
-            // updateHomeStats appelé automatiquement après reload
-            const profiles = getAllProfiles();
-            const profile = profiles.find(p => p.id === profileId);
-            
-            if (!profile) {
-                showAlert('Profil introuvable.', 'error', 'Erreur');
-                return;
-            }
-            // v1604 : autre profil actif → la séance à plusieurs / le duo repart à zéro
-            // (avant : le nouveau profil restait « partenaire » de lui-même)
-            try { if (profileId !== getCurrentProfileId() && window.AwakGroup && typeof AwakGroup.reset === 'function') AwakGroup.reset(); } catch (e) { _awkE(e); }
-            
-            // 🎮 Données de jeu propres à chaque profil (RPG, items, stats, équipement de gym).
-            // Stockées sous profile_<id>_<clé> ; les clés "principales" sont le set de travail du profil actif.
-            // ⚠️ v553 : les 3 clés de l'Éveil (awakEveilJourney/Offered/Level) étaient
-            // GLOBALES → (a) le parcours d'un profil « fuitait » sur les autres,
-            // (b) awakEveilOffered='1' posé par le 1er profil empêchait DÉFINITIVEMENT
-            // l'offre de l'Éveil sur tout nouveau profil. Isolées ici : switchProfile
-            // supprime la clé si le profil cible ne l'a pas → l'offre réapparaît.
+        // v1950 : liste des données de jeu propres à chaque profil (sortie de switchProfile pour être réutilisée)
+        function awakClesJeu() {
             const GAME_KEYS = ['fitproGameMode','fitproRPG','fitproRPGLifetimeXP','fitproRPGPrestige','fitproRPGClass','fitproRPGXPHistory','fitproRPGSkills','awakSkillRespec','awakSkillRangs','awakSkillRefonte','fitproRPGMilestones','fitproLevelUpLog','fitproAchievements','fitproStatPoints','awakLastRankSeen','awakRiftLastGen','awakEpicIntroSeen','awakGameGuideSeen','awakGameTabIntroSeen','awakFirstContactDone','awakEveilJourney','awakEveilOffered','awakEveilLevel','workoutStats','selectedEquipment','fitpro_inventory','fitpro_equipped','fitpro_daily_drops','fitpro_adventure_enabled'];
             // Préfixes de clés DYNAMIQUES propres au profil (journal narratif : awakStoryEvt_<id> ; indices quotidiens : awakRiftHint_<id>)
             // v1277 : d'autres données PERSONNELLES vivaient dans une clé commune à
@@ -43862,10 +43837,63 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // écrasait le matériel du lieu « Maison » des autres)
                 'fitproLocations', 'fitproActiveLocation', 'fitproSessionMode', 'fitproOutdoorRetire');
             const GAME_KEY_PREFIXES = ['awakStoryEvt_', 'awakRiftHint_', 'awakNarrativeDone_', 'fitproDungeon_', 'awakPlanSource_', 'fitproStorySeen_', 'deloadDismissed_'];
+            return { GAME_KEYS, GAME_KEY_PREFIXES };
+        }
+        window.awakClesJeu = awakClesJeu;
+        // v1950 : RÉPARATION — si la copie sauvegardée du profil actif a PLUS d'XP que les données
+        // de travail, celles-ci viennent d'un autre profil (suppression d'un profil avant v1950) :
+        // on remet les données de jeu du profil. L'XP de vie ne fait que monter, donc une copie
+        // plus haute est forcément la bonne.
+        (function awakReparerJeuProfil() {
+            try {
+                const id = localStorage.getItem('currentProfileId'); if (!id) return;
+                const xpDe = v => { try { const d = JSON.parse(v || 'null'); return (d && d.profile && +d.profile.xp) || 0; } catch (e) { return 0; } };
+                const copie = Math.max(parseInt(localStorage.getItem('profile_' + id + '_fitproRPGLifetimeXP') || '0', 10) || 0, xpDe(localStorage.getItem('profile_' + id + '_fitproRPG')));
+                const travail = Math.max(parseInt(localStorage.getItem('fitproRPGLifetimeXP') || '0', 10) || 0, xpDe(localStorage.getItem('fitproRPG')));
+                if (copie <= travail + 200) return;
+                const { GAME_KEYS, GAME_KEY_PREFIXES } = awakClesJeu();
+                GAME_KEYS.forEach(k => { const v = localStorage.getItem('profile_' + id + '_' + k); if (v !== null) localStorage.setItem(k, v); else localStorage.removeItem(k); });
+                Object.keys(localStorage).filter(k => GAME_KEY_PREFIXES.some(p => k.startsWith(p))).forEach(k => localStorage.removeItem(k));
+                const pre = 'profile_' + id + '_';
+                Object.keys(localStorage).filter(k => k.startsWith(pre) && GAME_KEY_PREFIXES.some(p => k.startsWith(pre + p))).forEach(k => localStorage.setItem(k.substring(pre.length), localStorage.getItem(k)));
+                localStorage.setItem('awakJeuRepare', String(Date.now()));
+            } catch (e) { _awkE(e); }
+        })();
+
+        // Switch to a profile
+        function switchProfile(profileId) {
+            setTimeout(function () { try { if (window.AwakEtoiles && AwakEtoiles.majNav) AwakEtoiles.majNav(); } catch (e) { _awkE(e); } }, 600);   // v1688 : barre du bas enfant / adulte
+            // 👤 Rafraîchir l'icône de profil immédiatement : updateHomeStats()
+            // ne s'exécute que si l'on est sur l'accueil, or on peut changer de
+            // profil depuis n'importe quel onglet.
+            setTimeout(function () {
+                try { if (typeof awakMajBoutonProfil === 'function') awakMajBoutonProfil(); } catch (e) { _awkE(e); }
+            }, 120);
+            // updateHomeStats appelé automatiquement après reload
+            const profiles = getAllProfiles();
+            const profile = profiles.find(p => p.id === profileId);
+            
+            if (!profile) {
+                showAlert('Profil introuvable.', 'error', 'Erreur');
+                return;
+            }
+            // v1604 : autre profil actif → la séance à plusieurs / le duo repart à zéro
+            // (avant : le nouveau profil restait « partenaire » de lui-même)
+            try { if (profileId !== getCurrentProfileId() && window.AwakGroup && typeof AwakGroup.reset === 'function') AwakGroup.reset(); } catch (e) { _awkE(e); }
+            
+            // 🎮 Données de jeu propres à chaque profil (RPG, items, stats, équipement de gym).
+            // Stockées sous profile_<id>_<clé> ; les clés "principales" sont le set de travail du profil actif.
+            // ⚠️ v553 : les 3 clés de l'Éveil (awakEveilJourney/Offered/Level) étaient
+            // GLOBALES → (a) le parcours d'un profil « fuitait » sur les autres,
+            // (b) awakEveilOffered='1' posé par le 1er profil empêchait DÉFINITIVEMENT
+            // l'offre de l'Éveil sur tout nouveau profil. Isolées ici : switchProfile
+            // supprime la clé si le profil cible ne l'a pas → l'offre réapparaît.
+            const { GAME_KEYS, GAME_KEY_PREFIXES } = awakClesJeu();
 
             // 1) Sauver les données de jeu du profil COURANT avant de le quitter
             const prevProfileId = getCurrentProfileId();
-            if (prevProfileId && prevProfileId !== profileId) {
+            // v1950 : profil quitté qui vient d'être supprimé → on ne sauve rien (sinon ses données renaissent)
+            if (prevProfileId && prevProfileId !== profileId && profiles.some(p => p.id === prevProfileId)) {
                 GAME_KEYS.forEach(k => {
                     const v = localStorage.getItem(k);
                     if (v !== null) localStorage.setItem(`profile_${prevProfileId}_${k}`, v);
@@ -45637,7 +45665,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1949';
+                    let ver = 'v0.95.1950';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -45815,7 +45843,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1949" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1950" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -45906,7 +45934,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1949);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1950);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -45973,7 +46001,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1949);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1950);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48447,7 +48475,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1949");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1950");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
