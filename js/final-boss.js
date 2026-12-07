@@ -278,11 +278,11 @@
       "Sa voix se fait tendre. « Tu trembles. Pose un genou à terre. Personne ne te le reprochera. Moi, je ne te le reprocherai jamais. »",
       "Le Système rassemble ce qui lui reste : « Tiens. Sa dernière arme, c'est ton propre doute. Et souviens-toi : tu n'es pas venu seul. »"
     ], '#c084fc', { num: 'ACTE IV', titre: 'La Volonté', ligne: '« Pose un genou à terre. Personne ne te le reprochera. »' }));
-    E.push(ex('Gainage planche', 'Abdominaux', { timer: 60, instructions: ['Corps parfaitement aligné', 'Ne cède pas', 'Respire malgré tout'] , _act:'volonte'}));
-    E.push(ex('Chaise contre le mur', 'Quadriceps', { timer: 60, instructions: ['Cuisses parallèles au sol', 'Dos plaqué', 'Tiens coûte que coûte'] , _act:'volonte'}));
-    E.push(ex('Gainage latéral droit', 'Obliques', { timer: 40, instructions: ['Hanches hautes', 'Corps en ligne'] , _act:'volonte'}));
-    E.push(ex('Gainage latéral gauche', 'Obliques', { timer: 40, instructions: ['Hanches hautes', 'Corps en ligne'] , _act:'volonte'}));
-    E.push(ex('Hollow hold', 'Abdominaux', { timer: 45, instructions: ['Bas du dos collé au sol', 'Jambes et bras tendus'] , _act:'volonte'}));
+    E.push(ex('Gainage planche', 'Abdominaux', { timer: 120, instructions: ['Corps parfaitement aligné', 'Ne cède pas', 'Respire malgré tout'] , _act:'volonte'}));
+    E.push(ex('Chaise contre le mur', 'Quadriceps', { timer: 90, instructions: ['Cuisses parallèles au sol', 'Dos plaqué', 'Tiens coûte que coûte'] , _act:'volonte'}));
+    E.push(ex('Gainage latéral droit', 'Obliques', { timer: 60, instructions: ['Hanches hautes', 'Corps en ligne'] , _act:'volonte'}));
+    E.push(ex('Gainage latéral gauche', 'Obliques', { timer: 60, instructions: ['Hanches hautes', 'Corps en ligne'] , _act:'volonte'}));
+    E.push(ex('Hollow hold', 'Abdominaux', { timer: 60, instructions: ['Bas du dos collé au sol', 'Jambes et bras tendus'] , _act:'volonte'}));
 
     // ── CLIMAX ──
     E.push(story('💥 Climax — Tout donner', [
@@ -292,7 +292,7 @@
     E.push(ex('Burpees finaux', 'Cardio', { timer: 60, instructions: ['Vide le réservoir', 'Chaque rep le fait reculer'] , _act:'climax'}));
     E.push(ex('Pompes maximum', 'Pectoraux', { sets: 2, reps: 25, instructions: ['Autant que possible', 'Forme avant tout'] , _act:'climax'}));
     E.push(ex('Squats maximum', 'Quadriceps', { sets: 2, reps: 30, instructions: ['Profonds', 'Sans t\'arrêter'] , _act:'climax'}));
-    E.push(ex('Gainage final', 'Abdominaux', { timer: 60, instructions: ['Le dernier effort', 'Tiens jusqu\'au bout'] , _act:'climax'}));
+    E.push(ex('Gainage final', 'Abdominaux', { timer: 90, instructions: ['Le dernier effort', 'Tiens jusqu\'au bout'] , _act:'climax'}));
 
     // L'épilogue est joué par l'écran de victoire (awakShowFinalBossVictory) à la fin de la séance.
 
