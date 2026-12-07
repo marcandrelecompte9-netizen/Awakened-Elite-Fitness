@@ -3800,9 +3800,16 @@
             }
 
             // ⬥ BUTIN EXCLUSIF DE FAILLE — chance d'obtenir un item riftOnly du rang de la Faille
-            let riftLoot = null;
+            let riftLoot = null, riftLootBloque = '';
+            // v1943 : les pénalités « drops bloqués » valent aussi pour le butin de Faille
+            // (avant : l'Ombre Fragmentée ou un défi « butin interdit » n'empêchaient rien ici)
             try {
-                if (typeof EQUIPMENT_DATABASE !== 'undefined' && typeof getInventory === 'function') {
+                const _hb = (typeof awakGetActiveHandicaps === 'function') ? awakGetActiveHandicaps() : null;
+                if (_hb && _hb.block_drops) riftLootBloque = 'Un monstre échappé bloque ton butin d\'équipement';
+                else if (typeof window.awkDefiEffets === 'function' && window.awkDefiEffets().ban) riftLootBloque = 'Défi du Système : butin interdit';
+            } catch (e) { _awkE(e); }
+            try {
+                if (!riftLootBloque && typeof EQUIPMENT_DATABASE !== 'undefined' && typeof getInventory === 'function') {
                     // Rareté du butin liée au rang de la Faille (E→common ... S→legendary, avec variance)
                     // SS/SSS étaient absents : leur butin retombait sur 'common'
                     // via le repli — une Faille de rang maximal donnait donc
@@ -3826,7 +3833,9 @@
                     }
                     // Chance de drop selon le grade (meilleur grade = plus de chance)
                     const dropChanceByGrade = { SSS:0.9, SS:0.8, S:0.7, A:0.6, B:0.5, C:0.4, D:0.3, F:0.2 };
-                    if (Math.random() < (dropChanceByGrade[grade] || 0.4)) {
+                    let _chanceB = dropChanceByGrade[grade] || 0.4;
+                    try { const _ce = (typeof getActiveCurseEffects === 'function') ? getActiveCurseEffects() : null; if (_ce && _ce.lootMalus > 0) _chanceB *= (1 - _ce.lootMalus); } catch (e) { _awkE(e); }
+                    if (Math.random() < _chanceB) {
                         let riftPool = EQUIPMENT_DATABASE.filter(i => i.riftOnly && i.rarity === pickRarity);
                         // Repli : si pas d'item riftOnly de cette rareté, élargir au pool général de la rareté
                         if (!riftPool.length) riftPool = EQUIPMENT_DATABASE.filter(i => i.rarity === pickRarity);
@@ -3903,7 +3912,7 @@
                                 </div>
                             </div>
                         </div>`;
-                    })() : ''}
+                    })() : (riftLootBloque ? `<div style="margin-top:12px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.08);border-radius:12px;padding:10px 12px;font-size:0.74em;font-weight:800;color:#fca5a5;">Pas de butin d'équipement — ${riftLootBloque}</div>` : '')}
 
                     ${(mineralDrops && mineralDrops.length && window.AwakEconomy) ? (() => {
                         const MT = window.AwakEconomy.MINERAL_TYPES;
@@ -4115,7 +4124,7 @@
                 emoji: '🌫️',
                 color: '#ef4444',
                 description: 'Elle te suit. Elle copie tes gestes. Mais en retard.',
-                handicap: { type: 'block_drops', label: 'Aucun loot pendant ses entraînements' },
+                handicap: { type: 'block_drops', label: 'Aucun équipement : ni en séance, ni en Faille' },
                 huntDuration: 14,
                 fromTheme: ['dimensional_train', 'underground_ocean']
             }
@@ -4923,7 +4932,7 @@
                         ${handicaps.armure > 0 ? `<div>Monstres +${handicaps.armure}% PV en Faille</div>` : ''}
                         ${handicaps.reduce_xp > 0 ? `<div>📉 XP réduit de ${handicaps.reduce_xp}%</div>` : ''}
                         ${handicaps.reduce_stats > 0 ? `<div>⚔️ -${handicaps.reduce_stats}% dégâts en Faille</div>` : ''}
-                        ${handicaps.block_drops ? `<div>🚫 Aucun loot pendant les séances</div>` : ''}
+                        ${handicaps.block_drops ? `<div>🚫 Aucun équipement (séances et Failles)</div>` : ''}
                     </div>
                 </div>` : ''}
 
