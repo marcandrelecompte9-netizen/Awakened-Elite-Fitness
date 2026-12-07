@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════════
 // 👑 LE MONARQUE DU DÉCLIN — Combat final
-// Un entraînement complet, très avancé (45-60 min, niveau S/SS), structuré
+// Un entraînement complet, très avancé (60-70 min, niveau S/SS), structuré
 // en 7 actes : narration (blocs isInfo) alternée avec des blocs d'exercices.
 // Débloqué après avoir vaincu les 4 sous-bosses (Les Quatre Épreuves).
 // ═══════════════════════════════════════════════════════════════════════
@@ -239,7 +239,7 @@
       "Le Système, d'une voix à peine audible : « Je suis faible, ici. Mais je suis là. Ne t'assois pas. Chaque séance que tu as faite t'a mené jusqu'à lui. »"
     ], '#dc2626'));
     // v1479 : plus d'échauffement — le combat commence directement à l'Acte I.
-    // v1486 : exercices à répétitions en plusieurs séries (3 à l'acte Force, 2 ailleurs) :
+    // v1959 : 4 séries à l'acte Force, 3 ailleurs (fin de jeu = joueur très entraîné) :
     // chaque série est un coup ; une série ratée pèse moins sur l'issue du combat.
 
     // ── ACTE I — LA FORCE ──
@@ -247,30 +247,30 @@
       "Nabdano ne bouge pas. « J'étais plus fort que toi. J'ai porté le monde à bout de bras. La force, ça s'use. »",
       "Le poids du blanc s'abat sur tes épaules. « Prouve-moi que la tienne ne s'use pas. »"
     ], '#ef4444', { num: 'ACTE I', titre: 'La Force', ligne: '« La force, ça s\'use. Prouve-moi que la tienne ne s\'use pas. »' }));
-    E.push(ex('Pompes', 'Pectoraux', { sets: 3, reps: 20, instructions: ['Corps gainé', 'Amplitude complète', 'Contrôle la descente'] , _act:'force'}));
-    E.push(ex('Squats', 'Quadriceps', { sets: 3, reps: 25, instructions: ['Cuisses parallèles', 'Talons ancrés', 'Poitrine haute'] , _act:'force'}));
-    E.push(ex('Fentes dynamiques', 'Quadriceps', { sets: 3, reps: 20, instructions: ['Genou arrière vers le sol', 'Alterne les jambes'] , _act:'force'}));
-    E.push(ex('Pompes diamant', 'Triceps', { sets: 3, reps: 15, instructions: ['Mains rapprochées', 'Coudes près du corps'] , _act:'force'}));
+    E.push(ex('Pompes', 'Pectoraux', { sets: 4, reps: 25, instructions: ['Corps gainé', 'Amplitude complète', 'Contrôle la descente'] , _act:'force'}));
+    E.push(ex('Squats', 'Quadriceps', { sets: 4, reps: 30, instructions: ['Cuisses parallèles', 'Talons ancrés', 'Poitrine haute'] , _act:'force'}));
+    E.push(ex('Fentes dynamiques', 'Quadriceps', { sets: 4, reps: 24, instructions: ['Genou arrière vers le sol', 'Alterne les jambes'] , _act:'force'}));
+    E.push(ex('Pompes diamant', 'Triceps', { sets: 4, reps: 15, instructions: ['Mains rapprochées', 'Coudes près du corps'] , _act:'force'}));
 
     // ── ACTE II — L'ENDURANCE ──
     E.push(story('🌊 Acte II — L\'Endurance', [
       "« Tu tiens encore ? » Pour la première fois, il lève la tête. « Moi aussi, je tenais. Un jour, puis un autre. Ce n'est pas la douleur qui m'a vaincu. C'est la durée. »",
       "L'air devient lourd. Chaque respiration coûte. « Assieds-toi, et tout s'arrête. C'est si simple, d'arrêter. »"
     ], '#0ea5e9', { num: 'ACTE II', titre: 'L\'Endurance', ligne: '« Ce n\'est pas la douleur qui m\'a vaincu. C\'est la durée. »' }));
-    E.push(ex('Burpees', 'Cardio', { timer: 75, instructions: ['Enchaîne sans pause', 'Poitrine au sol', 'Saut explosif en haut'] , _act:'endurance'}));
-    E.push(ex('Mountain climbers', 'Cardio', { timer: 60, instructions: ['Genoux rapides vers la poitrine', 'Hanches basses'] , _act:'endurance'}));
-    E.push(ex('Squats sautés', 'Quadriceps', { timer: 60, instructions: ['Descends en squat', 'Explose vers le haut', 'Réception souple'] , _act:'endurance'}));
-    E.push(ex('Talons-fesses rapides', 'Cardio', { timer: 50, instructions: ['Rythme élevé', 'Bras actifs'] , _act:'endurance'}));
+    E.push(ex('Burpees', 'Cardio', { timer: 90, instructions: ['Enchaîne sans pause', 'Poitrine au sol', 'Saut explosif en haut'] , _act:'endurance'}));
+    E.push(ex('Mountain climbers', 'Cardio', { timer: 75, instructions: ['Genoux rapides vers la poitrine', 'Hanches basses'] , _act:'endurance'}));
+    E.push(ex('Squats sautés', 'Quadriceps', { timer: 75, instructions: ['Descends en squat', 'Explose vers le haut', 'Réception souple'] , _act:'endurance'}));
+    E.push(ex('Talons-fesses rapides', 'Cardio', { timer: 60, instructions: ['Rythme élevé', 'Bras actifs'] , _act:'endurance'}));
 
     // ── ACTE III — L'EXPLOSIVITÉ ──
     E.push(story('⚡ Acte III — L\'Explosivité', [
       "Autour de toi, les rues effacées défilent, de plus en plus vite. « Moi aussi, j'étais régulier. Peux-tu encore être vif quand tout en toi veut ralentir ? »",
       "« C'est dans l'épuisement que se révèle ce que tu es vraiment. »"
     ], '#a855f7', { num: 'ACTE III', titre: 'L\'Explosivité', ligne: '« Peux-tu encore être vif quand tout en toi veut ralentir ? »' }));
-    E.push(ex('Burpees avec saut', 'Cardio', { sets: 2, reps: 15, instructions: ['Explosion maximale au saut', 'Enchaîne'] , _act:'explosivite'}));
-    E.push(ex('Fentes sautées alternées', 'Quadriceps', { sets: 2, reps: 20, instructions: ['Change de jambe en l\'air', 'Réception contrôlée'] , _act:'explosivite'}));
-    E.push(ex('Pompes claquées', 'Pectoraux', { sets: 2, reps: 10, instructions: ['Pousse fort', 'Décolle les mains', 'Si trop dur : pompes explosives'] , _act:'explosivite'}));
-    E.push(ex('Sauts groupés (tuck jumps)', 'Quadriceps', { sets: 2, reps: 15, instructions: ['Genoux vers la poitrine', 'Réception amortie'] , _act:'explosivite'}));
+    E.push(ex('Burpees avec saut', 'Cardio', { sets: 3, reps: 15, instructions: ['Explosion maximale au saut', 'Enchaîne'] , _act:'explosivite'}));
+    E.push(ex('Fentes sautées alternées', 'Quadriceps', { sets: 3, reps: 20, instructions: ['Change de jambe en l\'air', 'Réception contrôlée'] , _act:'explosivite'}));
+    E.push(ex('Pompes claquées', 'Pectoraux', { sets: 3, reps: 10, instructions: ['Pousse fort', 'Décolle les mains', 'Si trop dur : pompes explosives'] , _act:'explosivite'}));
+    E.push(ex('Sauts groupés (tuck jumps)', 'Quadriceps', { sets: 3, reps: 15, instructions: ['Genoux vers la poitrine', 'Réception amortie'] , _act:'explosivite'}));
 
     // ── ACTE IV — LA VOLONTÉ ──
     E.push(story('🛡️ Acte IV — La Volonté', [
@@ -289,9 +289,9 @@
       "Le blanc se fissure. Derrière toi, des pas : " + listeNoms(P.noms) + ". « Tu n'es pas plus fort que moi, » murmure Nabdano. « Tu as juste... refusé d'être seul. »",
       "Le Système, presque un cri : « MAINTENANT. Donne tout ce qu'il te reste — pour toi, et pour lui aussi. »"
     ], '#fbbf24', { num: 'CLIMAX', titre: 'Tout donner', ligne: '« Tu as juste... refusé d\'être seul. »', climax: true }));
-    E.push(ex('Burpees finaux', 'Cardio', { timer: 60, instructions: ['Vide le réservoir', 'Chaque rep le fait reculer'] , _act:'climax'}));
-    E.push(ex('Pompes maximum', 'Pectoraux', { sets: 2, reps: 25, instructions: ['Autant que possible', 'Forme avant tout'] , _act:'climax'}));
-    E.push(ex('Squats maximum', 'Quadriceps', { sets: 2, reps: 30, instructions: ['Profonds', 'Sans t\'arrêter'] , _act:'climax'}));
+    E.push(ex('Burpees finaux', 'Cardio', { timer: 90, instructions: ['Vide le réservoir', 'Chaque rep le fait reculer'] , _act:'climax'}));
+    E.push(ex('Pompes maximum', 'Pectoraux', { sets: 3, reps: 30, instructions: ['Autant que possible', 'Forme avant tout'] , _act:'climax'}));
+    E.push(ex('Squats maximum', 'Quadriceps', { sets: 3, reps: 40, instructions: ['Profonds', 'Sans t\'arrêter'] , _act:'climax'}));
     E.push(ex('Gainage final', 'Abdominaux', { timer: 90, instructions: ['Le dernier effort', 'Tiens jusqu\'au bout'] , _act:'climax'}));
 
     // L'épilogue est joué par l'écran de victoire (awakShowFinalBossVictory) à la fin de la séance.
