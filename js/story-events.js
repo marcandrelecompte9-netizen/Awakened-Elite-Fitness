@@ -409,7 +409,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 15, frac: 0.55 },
         once: true,
         content: {
-            image: 'images/story/monde_efface.webp',
+            image: 'images/story/chambre.webp',
             speaker: 'esen',
             title: 'La Chambre',
             pages: [
@@ -668,7 +668,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'xp', level: 26, frac: 0.45 },
         once: true,
         content: {
-            image: 'images/story/n11_deux_silences.webp',
+            image: 'images/story/nyra_sans_blague.webp',
             speaker: 'nyra',
             title: 'Le Jour Où Elle N\'a Pas Ri',
             pages: [
@@ -694,7 +694,7 @@ const STORY_EVENTS = [
         content: {
             speaker: 'nyra',
             title: 'L\'Inscription, à Deux',
-            image: 'images/story/dos_a_dos.webp',
+            image: 'images/story/inscription_a_deux.webp',
             pages: [
                 "Nyra a vu l'inscription, elle aussi. Pour une fois, elle ne plaisante pas.",
                 "« Quelqu'un d'aussi fort que ça... qui a juste arrêté. » Elle frissonne. « Ça me fait plus peur que tous les monstres. »",
@@ -784,7 +784,7 @@ const STORY_EVENTS = [
         condition: function () { return storyEventSeen('evt_n35_ambiance_nabdano_nom'); },
         once: true,
         content: {
-            image: 'images/story/traces.webp',
+            image: 'images/story/ancre_definition.webp',
             speaker: 'systeme',
             title: 'Ce qu\'est une Ancre',
             pages: [
