@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v1945';
+const CACHE_NAME = 'awakened-v1946';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -108,11 +108,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=1945',
-  './icons/icon-192.png?v=1945',
-  './icons/icon-512.png?v=1945',
-  './icons/icon-192-maskable.png?v=1945',
-  './icons/icon-512-maskable.png?v=1945',
+  './manifest.json?v=1946',
+  './icons/icon-192.png?v=1946',
+  './icons/icon-512.png?v=1946',
+  './icons/icon-192-maskable.png?v=1946',
+  './icons/icon-512-maskable.png?v=1946',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -297,14 +297,17 @@ const UI_IMAGES = [
   './images/tree_bg.webp',
 ];
 // Clé de cache d'une image : sans « ?v=NNNN ». Avant, chaque build changeait l'URL
-// (salle_bg_v5.webp?v=1621 → ?v=1945) et ajoutait une copie de plus dans le cache
+// (salle_bg_v5.webp?v=1621 → ?v=1946) et ajoutait une copie de plus dans le cache
 // durable, sans jamais la retirer.
 function cleImage(url) { return url.split('?')[0]; }
 // v1654 : images REMPLACÉES sous le même nom → retirées une fois du cache durable,
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 1730, fichiers: ['./images/body/body_face.webp', './images/body/body_dos.webp',
+const IMAGES_REMPLACEES = { rev: 1946, fichiers: [
+  // v1946 : scènes du scénario refaites (nouvelle Nyra), renard, onglet Jeu…
+  './"images/exercises/Adduction_machine__int\303\251rieur_.webp"', './"images/exercises/Atlas_Stone_Lift__lev\303\251e_de_pierre_.webp"', './"images/exercises/Biceps_curl_\303\251lastique.webp"', './"images/exercises/Burpees_l\303\251gers.webp"', './"images/exercises/Coup_de_pied_lat\303\251ral_en_s\303\251rie.webp"', './"images/exercises/Curl_altern\303\251s.webp"', './"images/exercises/Curl_biceps_halt\303\250res.webp"', './"images/exercises/Curl_c\303\242ble_barre_droite.webp"', './"images/exercises/Curl_c\303\242ble_unilat\303\251ral.webp"', './"images/exercises/Curl_concentr\303\251.webp"', './"images/exercises/Curl_inclin\303\251.webp"', './"images/exercises/Curl_sur_banc_inclin\303\251.webp"', './"images/exercises/D\303\251velopp\303\251_Arnold.webp"', './"images/exercises/D\303\251velopp\303\251_couch\303\251_barre.webp"', './"images/exercises/D\303\251velopp\303\251_d\303\251clin\303\251_barre.webp"', './"images/exercises/D\303\251velopp\303\251_inclin\303\251_barre.webp"', './"images/exercises/D\303\251velopp\303\251_militaire_halt\303\250res.webp"', './"images/exercises/Dips_sur_barres_parall\303\250les.webp"', './"images/exercises/\303\211l\303\251vations_frontales.webp"', './"images/exercises/\303\211l\303\251vations_frontales_c\303\242ble.webp"', './"images/exercises/\303\211l\303\251vations_lat\303\251rales.webp"', './images/failles/inverted_reality.webp', './images/story/cocasse_1.webp', './images/story/cocasse_2.webp', './images/story/cocasse_3.webp', './images/story/cocasse_4.webp', './images/story/cocasse_5.webp', './images/story/cocasse_6.webp', './images/story/cocasse_7.webp', './images/story/cocasse_8.webp', './images/story/monde_efface.webp', './images/story/rencontre_1.webp', './images/story/rencontre_2.webp', './images/story/rencontre_3.webp', './images/story/rencontre_4.webp', './images/story/rencontre_5.webp', './images/story/rencontre_6.webp', './images/story/rencontre_7.webp', './images/story/rencontre_8.webp',
+  './images/body/body_face.webp', './images/body/body_dos.webp',
   './images/banner_v4.webp', './images/banner_v4_mobile.webp',
   './images/progres/bandeau.webp',
   './images/progres/arbre.webp', './images/progres/analyse.webp', './images/progres/equilibre.webp', './images/progres/records.webp', './images/progres/corps.webp',
@@ -457,7 +460,8 @@ self.addEventListener('fetch', e => {
     caches.match(e.request).then(cached => {
       if (cached) {
         // Refresh en arrière-plan pour les images d'exercices
-        if (url.includes('/images/exercises/')) {
+        // v1946 : aussi les scènes, le renard, les avatars et l'onglet Jeu (souvent remplacés sous le même nom)
+        if (/\/images\/(exercises|story|kid|avatars|Objets|accueil|failles)\//.test(url)) {
           fetch(e.request).then(response => {
             if (response && response.status === 200) {
               caches.open(IMG_CACHE).then(c => c.put(e.request, response));
