@@ -23378,7 +23378,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1950" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1951" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25183,7 +25183,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // erreur qu'en v859/v861 : il faut que l'image reste plus
                 // CLAIRE que le fond sur lequel on la pose.
                 +   'background-color:#07080b;'
-                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1950);'
+                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1951);'
                 // ⚠️ Format 4:3 (1000×750) — COMPROMIS volontaire.
                 // La carte change de forme selon l'écran : portrait sur mobile
                 // (~360×620), paysage sur desktop (~763×430). Une image taillée
@@ -25236,7 +25236,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1950" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1951" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.8"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26051,7 +26051,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1950)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1951)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31575,7 +31575,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // GitHub Pages, qui peut resservir l'ancien fichier sous le même
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1950");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1951");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -34361,6 +34361,14 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     return im;
                 };
                 const _bgLayers = [_mkBgLayer(), _mkBgLayer()];
+                // v1951 : le monde s'efface VRAIMENT — couleurs qui partent et blanc qui gagne depuis les bords
+                const _effa = document.createElement('div');
+                _effa.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2.4s ease;background:radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(236,240,246,0.55) 70%, rgba(248,250,252,0.97) 100%);';
+                overlay.appendChild(_effa);
+                const effacer = (f) => {
+                    _bgLayers.forEach(l => { l.style.filter = f > 0 ? `grayscale(${Math.min(1, f * 1.1).toFixed(2)}) contrast(${(1 - f * 0.35).toFixed(2)}) brightness(${(1 + f * 0.3).toFixed(2)})` : ''; l.style.transition = 'opacity 1.4s ease, filter 2.4s ease'; });
+                    _effa.style.opacity = String((f * 0.75).toFixed(2));
+                };
                 let _bgActive = 0;          // index de la couche visible
                 let _bgToken = 0;
                 const setBeatBg = (src, op) => {
@@ -34446,7 +34454,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // 🖼️ Key-art du titre — facultative (dégradation gracieuse)
                 const titleArt = document.createElement('img');
                 titleArt.src = 'images/story/intro_titre.webp';
-                titleArt.style.cssText = `position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:82%;max-height:72%;z-index:1;opacity:0;transition:opacity 1.5s ease;pointer-events:none;filter:drop-shadow(0 0 40px rgba(6,182,212,0.35));`;
+                titleArt.style.cssText = `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 1.5s ease;pointer-events:none;filter:drop-shadow(0 0 40px rgba(6,182,212,0.35));`;
                 titleArt.onerror = () => { try { titleArt.remove(); } catch(e) { _awkE(e); } };
                 overlay.appendChild(titleArt);
 
@@ -34610,12 +34618,13 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // ── 1) Narration de l'effacement : lignes révélées en cascade ──
                 narrativeBeats.forEach((text, i) => {
                     beats.push({ hold: 7500, render: () => {
-                        setBeatBg(beatImages[i]);
+                        setBeatBg(beatImages[i], 0.75);   // v1951 : image bien visible (avant 0.30)
+                        effacer(narrativeBeats.length > 1 ? i / (narrativeBeats.length - 1) * 0.9 : 0);
                         epiCaption.style.opacity = '0';
                         const lines = String(text).split('\n').map((ln, j) =>
                             `<div style="opacity:0;animation:awakWordIn 0.9s ease ${(j*0.45).toFixed(2)}s forwards;">${fmt(ln)}</div>`
                         ).join('');
-                        stage.innerHTML = `<div style="font-size:1.28em;line-height:1.9;color:#e2e8f0;font-family:'Courier New',monospace;text-shadow:0 2px 14px rgba(0,0,0,0.9);">${lines}</div>`;
+                        stage.innerHTML = `<div style="font-size:1.28em;line-height:1.9;color:#f1f5f9;font-family:'Courier New',monospace;text-shadow:0 2px 14px rgba(0,0,0,0.95),0 0 3px rgba(0,0,0,0.9);background:radial-gradient(closest-side, rgba(4,6,12,0.72) 0%, rgba(4,6,12,0.5) 55%, rgba(4,6,12,0) 100%);padding:48px 30px;">${lines}</div>`;
                         audio.blip();
                     }});
                 });
@@ -34627,7 +34636,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     fissures.forEach(f => { f.style.animation = 'none'; void f.offsetWidth; f.style.animation = `awakFissureGrow 0.7s ease ${f._delay} forwards`; });
                     stage.innerHTML = `<div id="awakBootBox" style="font-family:'Courier New',monospace;color:#4ade80;font-size:1.02em;line-height:2;text-align:left;display:inline-block;min-height:8em;animation:awakBootGlitch 0.9s steps(2) 3;text-shadow:0 0 8px rgba(74,222,128,0.5);"></div>`;
                     const box = stage.querySelector('#awakBootBox');
-                    const lines = ['▸ signal détecté dans le silence', '▸ une présence refuse de s\'effacer', '▸ ancre identifiée', '▸ SYSTÈME D\'ÉVEIL — INITIALISATION…'];
+                    let _nomA = '';
+                    try { const _u = JSON.parse(localStorage.getItem('userProfile') || '{}') || {}; _nomA = _u.name || ((typeof getCurrentProfile === 'function' && getCurrentProfile()) || {}).name || ''; } catch (e) { _awkE(e); }
+                    _nomA = String(_nomA || '').trim().toUpperCase().slice(0, 24);
+                    const lines = ['▸ signal détecté dans le silence', '▸ une présence refuse de s\'effacer', '▸ ancre identifiée' + (_nomA ? ' : ' + _nomA : ''), '▸ SYSTÈME D\'ÉVEIL — INITIALISATION…'];
                     const cursor = '<span style="display:inline-block;width:0.55em;height:1em;vertical-align:-0.15em;background:#60a8f0;animation:awakCursorBlink 0.8s steps(1) infinite;"></span>';
                     let li = 0, ci = 0, doneTxt = '';
                     if (bootTimer) { clearInterval(bootTimer); bootTimer = null; }
@@ -34639,6 +34651,13 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                             li++; ci = 0;
                             audio.blip();
                             if (typeof hapticTap === 'function') hapticTap(15);
+                            // v1951 : le nom du joueur apparaît → éclair, secousse, impact
+                            if (li === 3) {
+                                try { audio.impact(); } catch (e) { _awkE(e); }
+                                if (typeof hapticTap === 'function') hapticTap([60, 30, 120]);
+                                flash.style.animation = 'none'; void flash.offsetWidth; flash.style.animation = 'awakEpicFlash 0.7s ease forwards';
+                                if (!reduceMotion) { overlay.style.animation = 'none'; void overlay.offsetWidth; overlay.style.animation = 'awakShake 0.45s ease 1'; }
+                            }
                             if (li >= lines.length) {
                                 clearInterval(bootTimer); bootTimer = null;
                                 box.innerHTML = doneTxt + cursor;
@@ -34654,7 +34673,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     setBeatBg(null);
                     epiCaption.style.opacity = '0';
                     fissures.forEach(f => { f.style.animation = 'none'; f.style.opacity = '0'; });
-                    if (titleArt && titleArt.parentNode) titleArt.style.opacity = '0.5';
+                    if (titleArt && titleArt.parentNode) titleArt.style.opacity = '0.9';   // v1951 : plein écran
                     flash.style.animation = 'none'; void flash.offsetWidth; flash.style.animation = 'awakEpicFlash 0.9s ease 0.4s forwards';
                     shock.style.animation = 'none'; void shock.offsetWidth; shock.style.animation = 'awakShockwave 1.1s cubic-bezier(0.2,0.8,0.3,1) 0.45s forwards';
                     if (!reduceMotion) { overlay.style.animation = 'none'; void overlay.offsetWidth; overlay.style.animation = 'awakShake 0.5s ease 0.5s 1'; }
@@ -34663,7 +34682,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     ).join('');
                     stage.innerHTML = `
                         <div style="font-size:0.6em;letter-spacing:6px;color:#06b6d4;text-transform:uppercase;margin-bottom:14px;font-family:'Courier New',monospace;opacity:0;animation:awakBeatIn 0.8s ease 1.15s forwards;">▸ tu es éveillé${_e} ◂</div>
-                        <div style="font-size:clamp(1.8em,11vw,3.4em);font-weight:900;letter-spacing:0.04em;white-space:nowrap;color:#fff;animation:awakTitleGlow 2.6s ease 1.3s infinite;">${letters}</div>
+                        <div style="font-size:clamp(2.4em,14vw,5.2em);font-weight:900;letter-spacing:0.05em;white-space:nowrap;color:#fff;animation:awakTitleGlow 2.6s ease 1.3s infinite;">${letters}</div>
                         <div style="margin-top:18px;font-size:0.95em;color:#94a3b8;font-style:italic;opacity:0;animation:awakBeatIn 0.9s ease 1.5s forwards;">Tiens bon. Tu es une Ancre, maintenant.</div>
                         <div style="margin-top:30px;font-size:0.62em;letter-spacing:2px;color:#7c8aa0;opacity:0;animation:awakBeatIn 0.9s ease 2s forwards;">— tape pour continuer —</div>`;
                     setTimeout(() => audio.impact(), 430);
@@ -34692,16 +34711,21 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     { img: 'images/story/intro_duo_separes.webp', text: `*Tu n'es pas seul${_e} à tenir.*\n*Quelque part dans la même ville, quelqu'un d'autre refuse de s'effacer.*\n*Vous ne vous connaissez pas encore.*` },
                     { img: 'images/story/intro_duo_entrainement.webp', text: `*Ceux que le Système choisit rejoignent les AV — l'Association des Veilleurs.*\n*Ils traquent les Failles et les referment.*\n*Leur combat, c'est désormais le tien.*` },
                     // 🎯 Appel à l'action : le jeu commence par un geste RÉEL (→ scène « Première Trace »)
-                    { img: null, text: `*Ici, on ne devient pas fort en appuyant sur un bouton.*\n*Tout commence par un vrai geste.*\n**Ta première séance sera ton premier signal.**` }
+                    { img: 'images/story/victoire_duo.webp', fin: true, text: `*Ici, on ne devient pas fort en appuyant sur un bouton.*\n*Tout commence par un vrai geste.*\n**Ta première séance sera ton premier signal.**` }
                 ];
                 epilogue.forEach(ep => {
-                    beats.push({ hold: 7500, render: () => {
+                    beats.push({ hold: ep.fin ? 30000 : 7500, render: () => {
                         setBeatBg(ep.img, 0.85);
                         if (!ep.img) { stage.innerHTML = ''; epiCaption.style.opacity = '0'; stage.innerHTML = `<div style="font-size:1.12em;line-height:1.9;color:#e2e8f0;font-family:'Courier New',monospace;text-shadow:0 2px 14px rgba(0,0,0,0.9);animation:awakBeatIn 0.9s ease;">${fmt(ep.text)}</div><div style="margin-top:30px;font-size:0.62em;letter-spacing:2px;color:#7c8aa0;opacity:0;animation:awakBeatIn 0.9s ease 1.6s forwards;">— tape pour commencer —</div>`; audio.blip(); return; }
                         if (titleArt && titleArt.parentNode) titleArt.style.opacity = '0';
                         stage.innerHTML = '';
                         epiCaption.style.opacity = '1';
-                        epiCaption.innerHTML = `<div style="font-size:1.05em;line-height:1.7;color:#e2e8f0;font-family:'Courier New',monospace;animation:awakBeatIn 0.9s ease;">${fmt(ep.text)}</div>`;
+                        epiCaption.innerHTML = `<div style="font-size:1.05em;line-height:1.7;color:#e2e8f0;font-family:'Courier New',monospace;animation:awakBeatIn 0.9s ease;">${fmt(ep.text)}</div>`
+                            + (ep.fin ? `<button id="awkIntroGo" type="button" style="pointer-events:auto;position:relative;z-index:7;margin-top:22px;width:100%;max-width:340px;padding:16px 18px;border:0;border-radius:14px;font:900 1em var(--font-display,inherit),sans-serif;letter-spacing:0.5px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#1d5fa8,#60a8f0);box-shadow:0 0 26px rgba(96,168,240,0.55);opacity:0;animation:awakBeatIn 0.8s ease 1.2s forwards;">Lancer ma première séance</button><div style="margin-top:12px;font-size:0.62em;letter-spacing:2px;color:#94a3b8;opacity:0;animation:awakBeatIn 0.8s ease 1.6s forwards;">— ou tape ailleurs pour aller à l'accueil —</div>` : '');
+                        if (ep.fin) {
+                            const _go = epiCaption.querySelector('#awkIntroGo');
+                            if (_go) _go.addEventListener('click', (ev) => { ev.stopPropagation(); window._awkLancerApresIntro = true; finish(); });
+                        }
                         audio.blip();
                     }});
                 });
@@ -34730,7 +34754,16 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     try { localStorage.setItem(AWAKENED_GAMETAB_INTRO_KEY, 'true'); } catch(e) { _awkE(e); } // prologue absorbé
                     _awakEpicIntroActive = false;
                     overlay.style.animation = 'awakFadeIn 0.5s reverse forwards';
-                    setTimeout(() => { try { overlay.remove(); } catch(e) { _awkE(e); } done(); }, 480);
+                    setTimeout(() => {
+                        try { overlay.remove(); } catch(e) { _awkE(e); }
+                        done();
+                        // v1951 : « Lancer ma première séance » → la séance du jour de l'accueil
+                        if (window._awkLancerApresIntro) {
+                            window._awkLancerApresIntro = false;
+                            try { if (typeof switchTab === 'function') switchTab('home'); } catch (e) { _awkE(e); }
+                            setTimeout(() => { try { const b = document.querySelector('#homeTab .ahp-cta:not(.ahp-cta-s)'); if (b) b.click(); } catch (e) { _awkE(e); } }, 500);
+                        }
+                    }, 480);
                 };
                 const next = () => {
                     if (timer) { clearTimeout(timer); timer = null; }
@@ -34738,6 +34771,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     idx++;
                     if (idx >= beats.length) { finish(); return; }
                     setDot(idx);
+                    try { effacer(0); } catch (e) { _awkE(e); }
                     beats[idx].render();
                     timer = setTimeout(next, beats[idx].hold);
                 };
@@ -34757,6 +34791,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             try {
                 if (localStorage.getItem(AWAKENED_EPIC_INTRO_KEY) !== 'true') {
                     awakShowEpicIntro(() => {
+                        if (window._awkLancerApresIntro) return;   // v1951 : la séance d'abord, le guide plus tard
                         if (localStorage.getItem(AWAKENED_GAME_GUIDE_KEY) !== 'true') awakShowGameGuide(() => {});
                     });
                 } else if (localStorage.getItem(AWAKENED_GAME_GUIDE_KEY) !== 'true') {
@@ -39297,7 +39332,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=1950';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=1951';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -45665,7 +45700,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1950';
+                    let ver = 'v0.95.1951';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -45843,7 +45878,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1950" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1951" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -45934,7 +45969,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1950);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1951);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46001,7 +46036,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1950);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1951);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48475,7 +48510,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1950");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1951");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
