@@ -23378,7 +23378,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1954" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1955" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25183,7 +25183,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // erreur qu'en v859/v861 : il faut que l'image reste plus
                 // CLAIRE que le fond sur lequel on la pose.
                 +   'background-color:#07080b;'
-                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1954);'
+                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1955);'
                 // ⚠️ Format 4:3 (1000×750) — COMPROMIS volontaire.
                 // La carte change de forme selon l'écran : portrait sur mobile
                 // (~360×620), paysage sur desktop (~763×430). Une image taillée
@@ -25236,7 +25236,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1954" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1955" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.8"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26051,7 +26051,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1954)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1955)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31575,7 +31575,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // GitHub Pages, qui peut resservir l'ancien fichier sous le même
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1954");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1955");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -34640,8 +34640,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     }});
                 });
 
-                // ── 2) Le Système te remarque — v1954 : fenêtre de notification (avant : lignes vertes en machine à écrire)
-                beats.push({ hold: 9000, render: () => {
+                // ── 2) Le Système te remarque — v1955 : notification épique (ligne qui s'ouvre, frappe, alerte, nom qui frappe, pilier de lumière)
+                beats.push({ hold: 11000, render: () => {
                     setBeatBg(null);
                     epiCaption.style.opacity = '0';
                     fissures.forEach(f => { f.style.animation = 'none'; f.style.opacity = '0'; });
@@ -34649,29 +34649,103 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     try { const _u = JSON.parse(localStorage.getItem('userProfile') || '{}') || {}; _nomA = _u.name || ((typeof getCurrentProfile === 'function' && getCurrentProfile()) || {}).name || ''; } catch (e) { _awkE(e); }
                     _nomA = String(_nomA || '').trim().slice(0, 24);
                     const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-                    const coin = (pos) => `<span style="position:absolute;${pos};width:14px;height:14px;border-color:#60a8f0;border-style:solid;border-width:0;"></span>`;
-                    const ligne = (t, d) => `<div style="opacity:0;animation:awakBeatIn 0.7s ease ${d}s forwards;color:#cbd5e1;font-size:0.95em;line-height:1.6;">${t}</div>`;
+                    const B = '#60a8f0';
+                    const coin = (pos) => `<span style="position:absolute;${pos};width:18px;height:18px;border-color:#93c5fd;border-style:solid;border-width:0;filter:drop-shadow(0 0 6px ${B});"></span>`;
+                    // Particules qui montent (fond)
+                    let parts = '';
+                    for (let k = 0; k < 18; k++) {
+                        const x = (k * 53 + 7) % 100, d = (k * 0.37) % 4, du = 3.5 + (k % 5) * 0.6, sz = 2 + (k % 3);
+                        parts += `<span style="position:absolute;left:${x}%;bottom:-10px;width:${sz}px;height:${sz * 6}px;border-radius:2px;background:linear-gradient(180deg,rgba(147,197,253,0),rgba(147,197,253,0.85));opacity:0;animation:awkNfRise ${du}s linear ${d.toFixed(2)}s infinite;"></span>`;
+                    }
+                    // Nom : lettre par lettre, chaque lettre « frappe »
+                    const nomHtml = _nomA ? esc(_nomA).split(/(&[a-z]+;|.)/).filter(Boolean).map((c, k) =>
+                        `<span style="display:inline-block;opacity:0;animation:awakLetterIn 0.5s cubic-bezier(0.2,0.9,0.2,1) ${(4.25 + k * 0.06).toFixed(2)}s forwards;">${c === ' ' ? '&nbsp;' : c}</span>`).join('') : '';
+                    const stat = (lbl, val, d) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 2px;border-bottom:1px dashed rgba(96,168,240,0.25);opacity:0;animation:awkNfSlide 0.5s ease ${d}s forwards;"><span style="color:#7c9cc4;letter-spacing:2px;font-size:0.72em;font-weight:800;">${lbl}</span><span style="color:#e2e8f0;font-weight:900;font-size:0.8em;letter-spacing:1px;">${val}</span></div>`;
                     stage.innerHTML = `
-                        <div style="position:relative;display:inline-block;width:min(92%,420px);padding:22px 22px 24px;border:1px solid rgba(96,168,240,0.55);border-radius:6px;background:linear-gradient(180deg,rgba(10,22,42,0.92),rgba(6,12,24,0.94));box-shadow:0 0 40px rgba(96,168,240,0.35),inset 0 0 30px rgba(96,168,240,0.12);text-align:center;opacity:0;transform:scale(0.92);animation:awakBeatIn 0.6s ease 0.15s forwards;">
-                            ${coin('top:-1px;left:-1px;border-top-width:3px;border-left-width:3px')}${coin('top:-1px;right:-1px;border-top-width:3px;border-right-width:3px')}${coin('bottom:-1px;left:-1px;border-bottom-width:3px;border-left-width:3px')}${coin('bottom:-1px;right:-1px;border-bottom-width:3px;border-right-width:3px')}
-                            <div style="display:inline-block;padding:4px 14px;border:1px solid rgba(96,168,240,0.6);border-radius:4px;font-size:0.68em;letter-spacing:4px;font-weight:900;color:#93c5fd;margin-bottom:16px;">NOTIFICATION</div>
-                            ${ligne('Un signal persiste dans le silence.', 0.7)}
-                            ${ligne('Une présence refuse de s\'effacer.', 1.6)}
-                            <div style="height:1px;margin:16px 10%;background:linear-gradient(90deg,transparent,rgba(96,168,240,0.7),transparent);opacity:0;animation:awakBeatIn 0.6s ease 2.4s forwards;"></div>
-                            <div style="opacity:0;animation:awakBeatIn 0.6s ease 2.6s forwards;font-size:0.7em;letter-spacing:3px;color:#60a8f0;font-weight:800;">ANCRE IDENTIFIÉE</div>
-                            ${_nomA ? `<div style="margin-top:8px;opacity:0;animation:awakLetterIn 0.7s cubic-bezier(0.2,0.9,0.2,1) 3.1s forwards;font-size:clamp(1.6em,8vw,2.3em);font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 0 18px rgba(96,168,240,0.9),0 0 40px rgba(96,168,240,0.5);">${esc(_nomA)}</div>` : ''}
-                            <div style="margin-top:18px;opacity:0;animation:awakBeatIn 0.7s ease 4.3s forwards;font-size:0.82em;color:#e2e8f0;">Tu as été choisi${_e} par le <b style="color:#93c5fd;">Système</b>.</div>
+                        <style>
+                            @keyframes awkNfRise { 0%{transform:translateY(0);opacity:0} 15%{opacity:0.9} 100%{transform:translateY(-110vh);opacity:0} }
+                            @keyframes awkNfLine { 0%{transform:scaleX(0);opacity:1} 100%{transform:scaleX(1);opacity:1} }
+                            @keyframes awkNfLineOut { to{opacity:0} }
+                            @keyframes awkNfOpen { 0%{transform:scaleY(0.012);opacity:1} 100%{transform:scaleY(1);opacity:1} }
+                            @keyframes awkNfScan { 0%{top:-30%} 100%{top:130%} }
+                            @keyframes awkNfPulse { 0%,100%{box-shadow:0 0 0 0 rgba(96,168,240,0.7),0 0 18px rgba(96,168,240,0.8)} 50%{box-shadow:0 0 0 10px rgba(96,168,240,0),0 0 28px rgba(96,168,240,1)} }
+                            @keyframes awkNfGlitch { 0%{opacity:0;transform:translateX(0)} 10%{opacity:1;transform:translateX(-4px);text-shadow:3px 0 #ef4444,-3px 0 #22d3ee} 20%{opacity:0.2} 30%{opacity:1;transform:translateX(3px);text-shadow:-2px 0 #ef4444,2px 0 #22d3ee} 45%{transform:translateX(0);text-shadow:0 0 12px rgba(239,68,68,0.8)} 100%{opacity:1;transform:translateX(0);text-shadow:0 0 12px rgba(239,68,68,0.8)} }
+                            @keyframes awkNfBeam { 0%{transform:translateX(-50%) scaleX(0);opacity:0} 15%{transform:translateX(-50%) scaleX(1);opacity:1} 100%{transform:translateX(-50%) scaleX(0.6);opacity:0.35} }
+                            @keyframes awkNfGlow { 0%,100%{text-shadow:0 0 18px rgba(96,168,240,0.95),0 0 46px rgba(96,168,240,0.55)} 50%{text-shadow:0 0 28px rgba(147,197,253,1),0 0 80px rgba(96,168,240,0.8)} }
+                            @keyframes awkNfSlide { from{opacity:0;transform:translateX(-14px)} to{opacity:1;transform:translateX(0)} }
+                            @keyframes awkNfBg { 0%{opacity:0} 100%{opacity:1} }
+                            @keyframes awkNfRing { 0%{transform:translate(-50%,-50%) scale(0.2);opacity:0.9} 100%{transform:translate(-50%,-50%) scale(2.6);opacity:0} }
+                        </style>
+                        <div style="position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;animation:awkNfBg 1.2s ease forwards;background:radial-gradient(ellipse at 50% 55%,rgba(29,95,168,0.38) 0%,rgba(8,20,40,0.5) 40%,rgba(4,6,12,0) 75%),repeating-linear-gradient(90deg,rgba(96,168,240,0.05) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(96,168,240,0.05) 0 1px,transparent 1px 48px);">
+                            ${reduceMotion ? '' : parts}
+                            <div style="position:absolute;left:50%;top:0;bottom:0;width:min(70vw,360px);background:linear-gradient(90deg,transparent,rgba(147,197,253,0.22),rgba(255,255,255,0.35),rgba(147,197,253,0.22),transparent);filter:blur(6px);transform:translateX(-50%) scaleX(0);opacity:0;animation:awkNfBeam 3s ease-out 4.2s forwards;"></div>
+                            <span style="position:absolute;left:50%;top:50%;width:300px;height:300px;border-radius:50%;border:2px solid rgba(147,197,253,0.7);opacity:0;animation:awkNfRing 1.4s ease-out 4.25s forwards;"></span>
+                            <span style="position:absolute;left:50%;top:50%;width:300px;height:300px;border-radius:50%;border:1px solid rgba(147,197,253,0.5);opacity:0;animation:awkNfRing 1.8s ease-out 4.55s forwards;"></span>
+                        </div>
+                        <div style="position:relative;display:inline-block;width:min(94%,440px);">
+                            <div style="position:absolute;left:-6%;right:-6%;top:50%;height:2px;background:linear-gradient(90deg,transparent,#fff,${B},#fff,transparent);box-shadow:0 0 18px ${B},0 0 40px ${B};transform:scaleX(0);animation:awkNfLine 0.4s cubic-bezier(0.2,0.9,0.2,1) 0.15s forwards,awkNfLineOut 0.3s ease 0.75s forwards;"></div>
+                            <div id="awkNotifWin" style="position:relative;overflow:hidden;padding:24px 22px 22px;border:1px solid rgba(147,197,253,0.7);border-radius:4px;background:linear-gradient(180deg,rgba(12,28,56,0.95),rgba(5,11,24,0.96));box-shadow:0 0 50px rgba(96,168,240,0.45),0 0 120px rgba(29,95,168,0.35),inset 0 0 40px rgba(96,168,240,0.15);text-align:center;transform:scaleY(0.012);opacity:0;animation:awkNfOpen 0.45s cubic-bezier(0.2,0.9,0.2,1) 0.55s forwards;">
+                                ${coin('top:-1px;left:-1px;border-top-width:3px;border-left-width:3px')}${coin('top:-1px;right:-1px;border-top-width:3px;border-right-width:3px')}${coin('bottom:-1px;left:-1px;border-bottom-width:3px;border-left-width:3px')}${coin('bottom:-1px;right:-1px;border-bottom-width:3px;border-right-width:3px')}
+                                <div style="position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(147,197,253,0.16),transparent);pointer-events:none;animation:awkNfScan 2.6s linear 1s infinite;top:-30%;"></div>
+                                <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px;opacity:0;animation:awakBeatIn 0.4s ease 1s forwards;">
+                                    <span style="width:30px;height:30px;border-radius:50%;border:2px solid #93c5fd;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.05em;font-family:Georgia,serif;animation:awkNfPulse 1.4s ease-in-out 1.2s infinite;">!</span>
+                                    <span style="padding:5px 16px;border:1px solid rgba(147,197,253,0.7);border-radius:3px;font-size:0.74em;letter-spacing:5px;font-weight:900;color:#e0f2fe;text-shadow:0 0 10px ${B};background:rgba(96,168,240,0.1);">NOTIFICATION</span>
+                                </div>
+                                <div id="awkNfL1" style="min-height:1.6em;color:#cbd5e1;font-size:0.98em;line-height:1.6;font-family:'Courier New',monospace;"></div>
+                                <div id="awkNfL2" style="min-height:1.6em;color:#cbd5e1;font-size:0.98em;line-height:1.6;font-family:'Courier New',monospace;"></div>
+                                <div style="height:1px;margin:16px 6%;background:linear-gradient(90deg,transparent,rgba(147,197,253,0.9),transparent);transform:scaleX(0);animation:awkNfLine 0.5s ease 3.4s forwards;"></div>
+                                <div style="opacity:0;animation:awkNfGlitch 0.7s steps(1,end) 3.6s forwards;font-size:0.7em;letter-spacing:2.5px;white-space:nowrap;color:#fca5a5;font-weight:900;">[ ALERTE ] ANCRE IDENTIFIÉE</div>
+                                ${_nomA ? `<div style="margin-top:10px;font-size:clamp(1.7em,9vw,2.5em);font-weight:900;letter-spacing:2px;color:#fff;white-space:nowrap;animation:awkNfGlow 2.4s ease-in-out 5s infinite;text-shadow:0 0 18px rgba(96,168,240,0.95),0 0 46px rgba(96,168,240,0.55);">${nomHtml}</div>` : ''}
+                                <div style="margin-top:16px;text-align:left;">
+                                    ${stat('STATUT', 'ÉVEILLÉ' + (_fem ? 'E' : ''), 5.3)}
+                                    ${stat('RANG', 'E', 5.55)}
+                                    ${stat('CLASSE', 'ANCRE', 5.8)}
+                                </div>
+                                <div style="margin-top:18px;opacity:0;animation:awakBeatIn 0.8s ease 6.6s forwards;font-size:0.9em;color:#e2e8f0;">Tu as été choisi${_e} par le <b style="color:#93c5fd;text-shadow:0 0 10px ${B};">Système</b>.</div>
+                            </div>
                         </div>`;
-                    audio.blip();
-                    setTimeout(() => { try { audio.blip(); } catch (e) { _awkE(e); } }, 700);
-                    setTimeout(() => { try { audio.blip(); } catch (e) { _awkE(e); } }, 1600);
+                    const vivant = () => !!document.getElementById('awkNotifWin');
+                    const sweep = () => {   // montée « ouverture de fenêtre »
+                        try {
+                            if (!AC || _musOn) return;
+                            const o = AC.createOscillator(); o.type = 'triangle';
+                            o.frequency.setValueAtTime(220, AC.currentTime);
+                            o.frequency.exponentialRampToValueAtTime(1320, AC.currentTime + 0.45);
+                            const g = AC.createGain();
+                            g.gain.setValueAtTime(0.0001, AC.currentTime);
+                            g.gain.exponentialRampToValueAtTime(0.12, AC.currentTime + 0.05);
+                            g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.55);
+                            o.connect(g); g.connect(AC.destination);
+                            o.start(); o.stop(AC.currentTime + 0.6);
+                        } catch (e) { _awkE(e); }
+                    };
+                    const taper = (id, txt, t0) => {   // frappe lettre par lettre avec curseur
+                        setTimeout(() => {
+                            const el = document.getElementById(id); if (!el) return;
+                            let i = 0;
+                            const iv = setInterval(() => {
+                                if (!document.getElementById(id)) { clearInterval(iv); return; }
+                                i++;
+                                el.innerHTML = esc(txt.slice(0, i)) + (i < txt.length ? `<span style="color:${B};animation:awakCursorBlink 0.5s step-end infinite;">_</span>` : '');
+                                if (i % 4 === 1) { try { audio.blip(); } catch (e) { _awkE(e); } }
+                                if (i >= txt.length) clearInterval(iv);
+                            }, reduceMotion ? 10 : 34);
+                        }, t0);
+                    };
+                    setTimeout(sweep, 150);
+                    if (typeof hapticTap === 'function') setTimeout(() => { if (vivant()) hapticTap([25]); }, 600);
+                    taper('awkNfL1', 'Un signal persiste dans le silence.', 1300);
+                    taper('awkNfL2', 'Une présence refuse de s\'effacer.', 2400);
+                    setTimeout(() => { if (!vivant()) return; try { audio.blip(); setTimeout(() => audio.blip(), 120); setTimeout(() => audio.blip(), 240); } catch (e) { _awkE(e); } if (typeof hapticTap === 'function') hapticTap([30, 40, 30]); }, 3600);
                     setTimeout(() => {
+                        if (!vivant()) return;
                         try { audio.impact(); } catch (e) { _awkE(e); }
-                        if (typeof hapticTap === 'function') hapticTap([60, 30, 120]);
-                        flash.style.animation = 'none'; void flash.offsetWidth; flash.style.animation = 'awakEpicFlash 0.7s ease forwards';
-                        shock.style.animation = 'none'; void shock.offsetWidth; shock.style.animation = 'awakShockwave 1.1s cubic-bezier(0.2,0.8,0.3,1) forwards';
-                        if (!reduceMotion) { overlay.style.animation = 'none'; void overlay.offsetWidth; overlay.style.animation = 'awakShake 0.45s ease 1'; }
-                    }, 3150);
+                        if (typeof hapticTap === 'function') hapticTap([80, 30, 160]);
+                        flash.style.animation = 'none'; void flash.offsetWidth; flash.style.animation = 'awakEpicFlash 0.8s ease forwards';
+                        shock.style.animation = 'none'; void shock.offsetWidth; shock.style.animation = 'awakShockwave 1.2s cubic-bezier(0.2,0.8,0.3,1) forwards';
+                        if (!reduceMotion) { overlay.style.animation = 'none'; void overlay.offsetWidth; overlay.style.animation = 'awakShake 0.5s ease 1'; }
+                    }, 4250);
+                    [5300, 5550, 5800].forEach(t => setTimeout(() => { if (vivant()) try { audio.blip(); } catch (e) { _awkE(e); } }, t));
                 }});
 
                 // ── 3) Titre AWAKENED : lettres + onde de choc + flash + secousse ──
@@ -39334,7 +39408,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=1954';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=1955';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -45702,7 +45776,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1954';
+                    let ver = 'v0.95.1955';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -45880,7 +45954,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1954" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1955" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -45971,7 +46045,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1954);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1955);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46038,7 +46112,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1954);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1955);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48512,7 +48586,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1954");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1955");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
