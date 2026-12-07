@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v1948';
+const CACHE_NAME = 'awakened-v1949';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -108,11 +108,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=1948',
-  './icons/icon-192.png?v=1948',
-  './icons/icon-512.png?v=1948',
-  './icons/icon-192-maskable.png?v=1948',
-  './icons/icon-512-maskable.png?v=1948',
+  './manifest.json?v=1949',
+  './icons/icon-192.png?v=1949',
+  './icons/icon-512.png?v=1949',
+  './icons/icon-192-maskable.png?v=1949',
+  './icons/icon-512-maskable.png?v=1949',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -297,14 +297,14 @@ const UI_IMAGES = [
   './images/tree_bg.webp',
 ];
 // Clé de cache d'une image : sans « ?v=NNNN ». Avant, chaque build changeait l'URL
-// (salle_bg_v5.webp?v=1621 → ?v=1948) et ajoutait une copie de plus dans le cache
+// (salle_bg_v5.webp?v=1621 → ?v=1949) et ajoutait une copie de plus dans le cache
 // durable, sans jamais la retirer.
 function cleImage(url) { return url.split('?')[0]; }
 // v1654 : images REMPLACÉES sous le même nom → retirées une fois du cache durable,
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 1948, fichiers: [
+const IMAGES_REMPLACEES = { rev: 1949, fichiers: [
   './images/story/rencontre_kira.webp', './images/story/rencontre_elise.webp', './images/story/rencontre_yuna.webp', './images/story/rencontre_chen.webp', './images/story/intro_duo_separes.webp', './images/story/intro_duo_entrainement.webp', './images/story/repos.webp', './images/story/victoire_duo.webp', './images/story/marchand.webp',
   './images/story/n3_regles_duo.webp', './images/story/n4_sentir_failles.webp', './images/story/n5_boulangerie.webp', './images/story/n7_pari.webp', './images/story/n11_deux_silences.webp', './images/story/repos_avant_faille.webp', './images/story/n21_question.webp', './images/story/n23_grimaces.webp', './images/story/face_effacement.webp', './images/story/dos_a_dos.webp', './images/story/n41_promesse.webp', './images/story/moment_suspendu.webp', './images/story/n57_caillou_rendu.webp', './images/story/n70_avant_fin.webp', './images/story/fin_ancre.webp', './images/story/rencontre_marcus.webp',
   // v1946 : scènes du scénario refaites (nouvelle Nyra), renard, onglet Jeu…
