@@ -1591,7 +1591,7 @@ const STORY_EVENTS = [
         content: {
             speaker: 'systeme',
             title: 'La Dernière Porte',
-            image: 'images/story/face_effacement.webp',
+            image: 'images/story/face_porte.webp',
             pages: [
                 "Devant vous, le centre de l'effacement. Une étendue blanche, infinie, silencieuse. Et au milieu, une silhouette assise.",
                 "Le Système, d'une voix presque éteinte : « C'est lui. Nabdano. »",
