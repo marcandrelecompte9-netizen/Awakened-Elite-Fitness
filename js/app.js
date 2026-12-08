@@ -23392,7 +23392,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1963" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1964" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25186,60 +25186,72 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // 🏋️ Fond : salle vide au petit matin. Le voile est plus opaque en
             // HAUT (lieu + titre) et en BAS (bouton), plus ouvert au milieu où
             // la silhouette se détache sur les équipements.
-            return '<div class="awak-corps-host" style="position:relative;border-radius:18px;overflow:hidden;'
-                // ⚠️ url() SANS guillemets : ce style vit dans un ATTRIBUT HTML
-                // délimité par des guillemets doubles. Un url("...") refermait
-                // l'attribut au milieu et le background-image était perdu —
-                // c'est pour ça que le fond ne s'affichait pas en v905/v906.
-                // ⚠️ Voile ALLÉGÉ et image peu assombrie : en v905 l'image (19,8)
-                // passait sous un voile à 55-92 % sur un fond à 10 — elle
-                // ressortait PLUS SOMBRE que le fond, donc invisible. Même
-                // erreur qu'en v859/v861 : il faut que l'image reste plus
-                // CLAIRE que le fond sur lequel on la pose.
-                +   'background-color:#07080b;'
-                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1963);'
-                // ⚠️ Format 4:3 (1000×750) — COMPROMIS volontaire.
-                // La carte change de forme selon l'écran : portrait sur mobile
-                // (~360×620), paysage sur desktop (~763×430). Une image taillée
-                // pour l'un est illisible sur l'autre : la v3, en portrait
-                // 0,58, perdait 883 px de haut sur desktop — on ne voyait plus
-                // qu'une bande. En 4:3, la perte reste modérée des deux côtés.
-                // ⚠️ VOILE QUASI UNIFORME (0,42–0,62). Avant : 0,82 en haut et
-                // 0,76 en bas contre 0,20 au milieu — seule une BANDE centrale
-                // de la salle restait visible, ce qui donnait l'impression que
-                // le personnage flottait sur un fond partiellement éteint.
-                // Un voile régulier fait lire la salle comme un décor continu.
-                // ⚠️ `cover` et NON `contain` : en contain, l'image 4:3 laissait
-                // 312 px de bande VIDE sous elle sur mobile — elle flottait au
-                // lieu de remplir la carte (erreur de v929).
-                // `cover` remplit toujours ; l'ancrage à 35 % cadre les
-                // équipements plutôt que le sol, qui est la zone la plus noire.
-                +   'background-size:cover,cover;background-position:center,center 35%;background-repeat:no-repeat,no-repeat;'
-                +   'border:1px solid rgba(255,255,255,0.08);'
-                // marge basse élargie : le bouton « Fais ma séance » conclut la
-                // carte, il lui faut de l'air avant la carte suivante.
+            // v1964 : carte « Ton corps » refaite, sobre (demande : « de quoi qui a l'air
+            // professionnel »). Plus de photo du salon ni de liste de 13 lignes posée
+            // sur le personnage : fond uni, personnage plus grand à gauche, et à droite
+            // seulement les muscles qui NE sont PAS prêts, avec leur % de récupération
+            // et le temps restant. Les muscles prêts se résument en une ligne.
+            var _attente = [];
+            [['Épaules','Épaules'],['Pectoraux','Pectoraux'],['Biceps','Biceps'],['Avant-bras','Avant-bras'],
+             ['Abdos','Abdominaux'],['Obliques','Obliques'],['Quadriceps','Quadriceps'],['Mollets','Mollets'],
+             ['Trapèzes','Trapèzes'],['Dos','Dos'],['Triceps','Triceps'],['Fessiers','Fessiers'],['Ischios','Ischio-jambiers']]
+            .forEach(function (m) {
+                try {
+                    var mal = _douleurs.indexOf(m[1]) >= 0;
+                    var s = (typeof getMuscleRecoveryStatus === 'function') ? getMuscleRecoveryStatus(m[1]) : null;
+                    if (!mal && (!s || s.status === 'ready')) return;
+                    _attente.push({ n: m[0], mal: mal, c: mal ? COUL_DOULEUR : _corpsCouleur(s),
+                        p: mal ? 0 : Math.max(0, Math.min(100, Math.round((s && s.percentage) || 0))),
+                        h: (s && s.hoursToRecovery) ? Math.ceil(s.hoursToRecovery) : 0 });
+                } catch (e) { _awkE(e); }
+            });
+            _attente.sort(function (a, b) { return a.p - b.p; });
+            var _total = prets + _attente.length;
+            var _seg = function (lab, actif, sens) {
+                return '<button onclick="' + (actif ? '' : 'awakCorpsFlip(' + sens + ')') + '" aria-pressed="' + (actif ? 'true' : 'false') + '" '
+                  + 'style="padding:5px 11px;border:none;border-radius:7px;cursor:pointer;font-family:inherit;font-size:0.62em;font-weight:800;'
+                  + (actif ? 'background:rgba(96,168,240,0.22);color:#e2e8f0;' : 'background:transparent;color:#8391a7;') + '">' + lab + '</button>';
+            };
+            var _droite = _attente.length
+                ? ('<div style="font-size:0.52em;letter-spacing:1px;white-space:nowrap;color:#8391a7;font-weight:800;margin:2px 0 8px;">EN RÉCUPÉRATION</div>'
+                   + _attente.map(function (m) {
+                       return '<div style="margin:0 0 10px;">'
+                         + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:0.68em;font-weight:700;color:#e2e8f0;">'
+                         +   '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + m.n + '</span>'
+                         +   '<span style="font-size:0.9em;color:' + m.c + ';font-variant-numeric:tabular-nums;">' + (m.mal ? 'Douleur' : m.p + ' %') + '</span></div>'
+                         + '<div style="height:4px;border-radius:99px;background:rgba(148,163,184,0.16);margin-top:4px;overflow:hidden;">'
+                         +   '<div style="height:100%;width:' + (m.mal ? 100 : m.p) + '%;border-radius:99px;background:' + m.c + ';' + (m.mal ? 'opacity:0.5;' : '') + '"></div></div>'
+                         + (m.h && !m.mal ? '<div style="font-size:0.56em;color:#8391a7;margin-top:3px;">Prêt dans ' + m.h + ' h</div>' : '')
+                         + '</div>';
+                     }).join('')
+                   + (prets ? '<div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.07);">'
+                       + '<div style="font-size:0.52em;letter-spacing:1px;color:#8391a7;font-weight:800;margin-bottom:5px;">PRÊTS</div>'
+                       + '<div style="font-size:0.62em;color:#cbd5e1;line-height:1.45;">' + pretsNoms.join(', ') + '</div></div>' : ''))
+                : ('<div style="display:flex;flex-direction:column;justify-content:center;height:100%;min-height:140px;">'
+                   + '<div style="font-size:1.9em;font-weight:900;color:#e2e8f0;line-height:1;font-variant-numeric:tabular-nums;">100 %</div>'
+                   + '<div style="font-size:0.7em;font-weight:700;color:#cbd5e1;margin-top:6px;">Tout est récupéré</div>'
+                   + '<div style="font-size:0.6em;color:#8391a7;margin-top:4px;line-height:1.4;">Chaque muscle est prêt à être travaillé.</div></div>');
+
+            return '<div class="awak-corps-host" data-fond="uni" style="position:relative;border-radius:18px;overflow:hidden;'
+                +   'background:linear-gradient(180deg,#0e1118 0%,#0a0c11 100%);'
+                +   'border:1px solid rgba(255,255,255,0.08);box-shadow:0 1px 0 rgba(255,255,255,0.04) inset;'
                 +   'margin-bottom:22px;padding:14px 14px 16px;">'
                 +   _lieuHtml
-                +   '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">'
-                +     '<div style="font-size:0.56em;letter-spacing:2.5px;color:#67e8f9;font-weight:900;">◈ TON CORPS</div>'
-                +     '<div style="font-size:0.6em;color:#94a3b8;">'
-                // v1319 : résumé chiffré au lieu de la liste des 13 muscles (la silhouette dit le reste)
-                +       (prets ? '<strong style="color:#22d3ee;">' + prets + '</strong> prêt' + (prets > 1 ? 's' : '') : 'Tout récupère')
-                +       (prets && recup ? ' · <strong style="color:#f59e0b;">' + recup + '</strong> récupère' + (recup > 1 ? 'nt' : '') : '')
-                +       (prets && aReposer ? ' · <strong style="color:#ef4444;">' + aReposer + '</strong> à reposer' : '')
+                // En-tête : titre + résumé chiffré, bascule Face / Dos à droite
+                +   '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px;">'
+                +     '<div style="min-width:0;">'
+                +       '<div style="font-size:0.92em;font-weight:800;color:#f1f5f9;">Récupération</div>'
+                +       '<div style="font-size:0.64em;color:#8391a7;margin-top:2px;">'
+                +         '<strong style="color:#e2e8f0;font-variant-numeric:tabular-nums;">' + prets + '</strong> sur ' + _total + ' muscles prêts</div>'
+                +     '</div>'
+                +     '<div role="group" aria-label="Vue" style="flex-shrink:0;display:flex;padding:3px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">'
+                +       _seg('Face', estFace, -1) + _seg('Dos', !estFace, 1)
                 +     '</div>'
                 +   '</div>'
-                // 📐 Silhouette à GAUCHE, liste des muscles prêts à DROITE
-                // (maquette). Sur écran étroit, la liste repasse dessous —
-                // flex-wrap s'en charge sans média-query.
-                +   '<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;">'
-                // ⚠️ base flex à 130px (et non 180) : avec 180 + 130 + 12 de gap,
-                // le total dépassait la largeur utile sur mobile (~330px) et
-                // flex-wrap renvoyait la liste SOUS le personnage.
-                // Silhouette légèrement réduite (max 180px) pour que les deux
-                // colonnes tiennent côte à côte.
-                +   '<div style="flex:1 1 130px;min-width:120px;">'
-                +   '<svg data-awak-flip="corps" viewBox="0 0 200 298" style="width:100%;max-width:180px;height:auto;display:block;margin:0 auto;touch-action:pan-y;">'
+                +   '<div style="display:flex;gap:14px;align-items:stretch;">'
+                +   '<div style="flex:0 0 52%;min-width:0;padding:8px 0 4px;border-radius:14px;'
+                +     'background:radial-gradient(ellipse 70% 55% at 50% 48%,rgba(96,168,240,0.10),transparent 72%);">'
+                +   '<svg data-awak-flip="corps" viewBox="0 0 200 298" style="width:100%;height:auto;display:block;margin:0 auto;touch-action:pan-y;">'
                 +     '<defs><filter id="corpsGlow" x="-40%" y="-40%" width="180%" height="180%">'
                 +       '<feGaussianBlur stdDeviation="2.4" result="b"/>'
                 +       '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>'
@@ -25250,31 +25262,18 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1963" x="0" y="0" width="200" height="298" '
-                +       'preserveAspectRatio="none" opacity="0.8"/>'
+                +     '<image href="' + img + '?v=1964" x="0" y="0" width="200" height="298" '
+                +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
                 +   '</div>'
-                // 📋 Colonne de droite : les muscles disponibles, un par ligne
-                // avec sa pastille de couleur — plus lisible qu'une énumération.
-                // v1328 : colonne de droite rétablie : les muscles PRÊTS, puis ceux qui
-                // récupèrent (orange) et ceux à reposer (rouge), un par ligne.
-                +   ((pretsNoms.length || recupNoms.length || reposNoms.length)
-                      ? ('<div style="flex:0 1 120px;min-width:106px;padding:9px 9px;border-radius:12px;'
-                         + 'background:rgba(9,11,16,0.78);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);">'   // v1847 : lisible sur l'image
-                         + [['PRÊTS', '#22d3ee', pretsNoms], ['RÉCUPÈRENT', '#f59e0b', recupNoms], ['À REPOSER', '#ef4444', reposNoms]]
-                             .filter(function (g) { return g[2].length; })
-                             .map(function (g, k) {
-                                 return '<div style="font-size:0.5em;letter-spacing:1.2px;color:' + g[1] + ';font-weight:900;margin:' + (k ? '9px' : '0') + ' 0 5px;">' + g[0] + '</div>'
-                                   + g[2].map(function (n) {
-                                       return '<div style="display:flex;align-items:center;gap:6px;font-size:0.66em;color:#e2e8f0;padding:2px 0;">'
-                                         + '<span style="width:6px;height:6px;border-radius:99px;background:' + g[1] + ';flex-shrink:0;"></span>' + n + '</div>';
-                                     }).join('');
-                             }).join('')
-                         + '</div>')
-                      : '')
+                +   '<div style="flex:1 1 auto;min-width:0;padding-top:2px;">' + _droite + '</div>'
                 +   '</div>'
-                +   '<div data-corps-legende style="font-size:0.6em;margin:8px auto 0;text-align:center;width:max-content;max-width:100%;padding:4px 10px;border-radius:99px;background:rgba(9,11,16,0.7);">' + legende + '</div>'
+                // Légende + consigne sur une ligne discrète (l'étiquette d'un muscle touché s'insère avant)
+                +   '<div data-corps-legende style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.07);font-size:0.58em;">'
+                +     '<span>' + legende + '</span>'
+                +     '<span style="color:#8391a7;">Touche un muscle pour l\'entraîner</span>'
+                +   '</div>'
                 +   (_douleurs.length ? (function () {
                         var zs = [];
                         try { zs = AwakPain.activeZones().map(function (id) { var z = AwakPain.zoneById(id); return z ? z.label : ''; }).filter(Boolean); } catch (e) { _awkE(e); }
@@ -25284,42 +25283,20 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                           + '<span style="flex:1;min-width:0;">Douleur : ' + zs.join(', ') + ' — évité dans tes séances</span>'
                           + '<span style="color:#c084fc;font-weight:900;">Modifier</span></button>';
                     })() : '')
-                +   '<div style="display:flex;gap:8px;margin-top:10px;align-items:center;">'
-                +     '<button onclick="awakCorpsFlip()" style="flex-shrink:0;padding:9px 12px;border-radius:11px;'
-                +       'background:rgba(9,11,16,0.75);border:1px solid rgba(255,255,255,0.14);'
-                +       'color:#e2e8f0;font-size:0.66em;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">'
-                // v1219 : « DOS » seul ne disait pas que le bouton retourne le personnage
-                +       '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3"/></svg>'
-                +       (estFace ? 'Voir le dos' : 'Voir de face') + '</button>'
-                +     '<div style="flex:1;font-size:0.6em;color:#cbd5e1;line-height:1.3;text-shadow:0 1px 3px #000,0 0 6px #000;">'
-                +       'Touche un muscle prêt (cyan) pour l\'entraîner · glisse pour le tourner</div>'
-                +   '</div>'
-                // ⚡ ACTION PRINCIPALE dans la carte : le geste le plus courant
-                // conclut le bloc, juste sous l'état du corps qui l'informe.
-                // Seul élément à fond plein de l'onglet — c'est ce qui le fait
-                // ressortir (règle posée en v892).
-                // ⚡ LE bouton de l'application. Traité comme tel :
-                //   · dégradé sur 3 teintes, pas 2 → il a du volume
-                //   · lueur externe colorée + ombre portée → il flotte
-                //   · liseré clair en haut → arête lumineuse, comme un objet
-                //   · reflet diagonal en surimpression → surface, pas aplat
-                //   · balayage lent qui traverse → il est VIVANT
-                //   · retour tactile à l'appui (scale)
+                // ⚡ Action principale : dégradé bleu des boutons principaux (avant : cyan plat)
                 +   '<button onclick="if(window.awakLancerSeanceSysteme)awakLancerSeanceSysteme();else startRandomWorkout()" '
                 +     'onmousedown="this.style.transform=\'scale(0.975)\'" '
                 +     'onmouseup="this.style.transform=\'scale(1)\'" '
                 +     'onmouseleave="this.style.transform=\'scale(1)\'" '
                 +     'ontouchstart="this.style.transform=\'scale(0.975)\'" '
                 +     'ontouchend="this.style.transform=\'scale(1)\'" '
-                // v1288 : bouton plat, comme tous les boutons principaux (plus de reflet ni de balayage)
-                +     'style="position:relative;overflow:hidden;width:100%;margin-top:13px;padding:15px 16px;'
+                +     'style="position:relative;overflow:hidden;width:100%;margin-top:14px;padding:15px 16px;'
                 +     'border-radius:14px;border:none;cursor:pointer;transition:transform .12s ease;'
-                +     'background:#22d3ee;">'
-                +     '<span style="position:relative;display:block;font-size:1em;font-weight:800;'
-                +       'color:#04121f;letter-spacing:0;">'
+                +     'background:linear-gradient(135deg,#1d5fa8,#60a8f0);box-shadow:0 4px 14px rgba(29,95,168,0.35);">'
+                +     '<span style="position:relative;display:block;font-size:1em;font-weight:800;color:#fff;letter-spacing:0;">'
                 +       'Fais ma séance</span>'
                 +     '<span style="position:relative;display:block;font-size:0.68em;font-weight:600;'
-                +       'color:rgba(4,18,31,0.7);margin-top:2px;">'
+                +       'color:rgba(255,255,255,0.82);margin-top:2px;">'
                 +       'Le Système choisit pour toi</span>'
                 +   '</button>'
                 // v1544 : lancement direct (comme l'Accueil) ; le choix des muscles et de la durée reste ici
@@ -26051,6 +26028,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         (function () {
             function caler(host) {
                 try {
+                    if (host.dataset.fond === 'uni') return;   // v1964 : carte sobre, plus de photo à caler
                     const svg = host.querySelector('svg[data-awak-flip="corps"]');
                     if (!svg || !host.offsetParent) return;
                     const r = host.getBoundingClientRect(), sv = svg.getBoundingClientRect();
@@ -26065,7 +26043,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1963)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1964)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31595,7 +31573,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // GitHub Pages, qui peut resservir l'ancien fichier sous le même
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1963");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1964");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -39458,7 +39436,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=1963';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=1964';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -45826,7 +45804,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1963';
+                    let ver = 'v0.95.1964';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46004,7 +45982,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1963" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1964" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46095,7 +46073,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1963);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1964);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46162,7 +46140,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1963);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1964);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48516,7 +48494,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1963");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1964");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
