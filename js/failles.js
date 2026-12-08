@@ -758,7 +758,10 @@
                     // qui couvre tout le viewport : on ne voyait donc rien se
                     // passer alors que la Faille était bel et bien terminée.
                     try {
-                        if (typeof stopTimer === 'function') stopTimer();
+                        // v1967 : stopTimer n'existe pas → la séance continuait en arrière-plan
+                        // (chronos, repos, exercices suivants) et restait « en cours ». On la ferme
+                        // comme une sortie de Faille (la session de Faille reste pour la récompense).
+                        if (typeof _forceExitRiftSession === 'function') _forceExitRiftSession();
                         document.getElementById('exerciseView')?.classList.add('hidden');
                         document.body.classList.remove('in-session', 'workout-fullscreen');
                         document.getElementById('awakAssautHpBar')?.remove();
@@ -779,7 +782,8 @@
                 if (typeof awakRiftsLoad === 'function' && typeof awakRiftsSave === 'function') {
                     const _all = awakRiftsLoad();
                     const _i = _all.findIndex(function (r) { return r && r.id === sess.rift.id; });
-                    if (_i >= 0) { _all[_i] = sess.rift; awakRiftsSave(_all); }
+                    // v1967 : Faille déjà fermée par awakCompleteRift → ne pas l'écraser (elle redevenait ouverte)
+                    if (_i >= 0 && !_all[_i].completed) { _all[_i] = sess.rift; awakRiftsSave(_all); }
                 }
             } catch (e) { _awkE(e); }
         }
@@ -3677,7 +3681,10 @@
             const session = awakActiveRiftSession;
             try { window.awakVoileCombatRetirer && awakVoileCombatRetirer(1200); } catch (e) { _awkE(e); }   // v1719 : l'écran de victoire prend le relais
             if (!session) return;
-            const { rift, theme } = session;
+            const { rift } = session;
+            // v1967 : une session d'Assaut n'a pas de thème → thème de la Faille, sinon par défaut
+            // (avant : plantage à la victoire d'un Assaut → ni écran de victoire, ni XP, session restée ouverte)
+            const theme = Object.assign({ color: '#a855f7', emoji: '◇', name: rift.name }, (typeof RIFT_THEMES !== 'undefined' && RIFT_THEMES.find(t => t.id === rift.themeId)) || {}, session.theme || {});
             const playerPower = awakGetPowerScore();
 
             // Marquer comme complétée
