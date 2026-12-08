@@ -2496,7 +2496,9 @@
             const session = awakActiveRiftSession;
             if (!session) { try { window.awakVoileCombatRetirer && awakVoileCombatRetirer(); } catch (e) { _awkE(e); } return; }
             try { window.awakVoileCombatRetirer && awakVoileCombatRetirer(80); } catch (e) { _awkE(e); }   // v1719
-            const { rift, theme } = session;
+            const { rift } = session;
+            // v1960 : une session d'Assaut n'a pas de thème → couleur par défaut (avant : plantage)
+            const theme = session.theme || (typeof RIFT_THEMES !== 'undefined' && RIFT_THEMES.find(t => t.id === rift.themeId)) || { color: '#a855f7', emoji: '◇', name: rift.name, exerciseFilter: () => true };
             const currentWave = rift.waves[rift.currentWaveIdx];
             if (!currentWave) {
                 // Toutes les vagues vaincues → victoire
