@@ -218,6 +218,7 @@
   function partenaire() {
     try { return (localStorage.getItem('fitproAvatarGender') || 'homme') === 'femme' ? 'Esen' : 'Nyra'; } catch (e) { return 'Nyra'; }
   }
+  function _e() { try { return (localStorage.getItem('fitproAvatarGender') || 'homme') === 'femme' ? 'e' : ''; } catch (e) { return ''; } }   // v1961
   function listeNoms(noms) {
     // Le joueur incarne Esen (avatar homme) ou Nyra (avatar femme) : c'est l'AUTRE qui arrive.
     var l = [partenaire()].concat(noms);
@@ -276,7 +277,7 @@
     E.push(story('🛡️ Acte IV — La Volonté', [
       "Nabdano vacille. Ses mains tremblent. « Comment... ? Personne n'a tenu aussi longtemps. Pas même moi. »",
       "Sa voix se fait tendre. « Tu trembles. Pose un genou à terre. Personne ne te le reprochera. Moi, je ne te le reprocherai jamais. »",
-      "Le Système rassemble ce qui lui reste : « Tiens. Sa dernière arme, c'est ton propre doute. Et souviens-toi : tu n'es pas venu seul. »"
+      "Le Système rassemble ce qui lui reste : « Tiens. Sa dernière arme, c'est ton propre doute. Et souviens-toi : tu n'es pas venu" + _e() + " seul" + _e() + ". »"
     ], '#c084fc', { num: 'ACTE IV', titre: 'La Volonté', ligne: '« Pose un genou à terre. Personne ne te le reprochera. »' }));
     E.push(ex('Gainage planche', 'Abdominaux', { timer: 120, instructions: ['Corps parfaitement aligné', 'Ne cède pas', 'Respire malgré tout'] , _act:'volonte'}));
     E.push(ex('Chaise contre le mur', 'Quadriceps', { timer: 90, instructions: ['Cuisses parallèles au sol', 'Dos plaqué', 'Tiens coûte que coûte'] , _act:'volonte'}));
@@ -286,9 +287,9 @@
 
     // ── CLIMAX ──
     E.push(story('💥 Climax — Tout donner', [
-      "Le blanc se fissure. Derrière toi, des pas : " + listeNoms(P.noms) + ". « Tu n'es pas plus fort que moi, » murmure Nabdano. « Tu as juste... refusé d'être seul. »",
+      "Le blanc se fissure. Derrière toi, des pas : " + listeNoms(P.noms) + ". « Tu n'es pas plus fort" + _e() + " que moi, » murmure Nabdano. « Tu as juste... refusé d'être seul" + _e() + ". »",
       "Le Système, presque un cri : « MAINTENANT. Donne tout ce qu'il te reste — pour toi, et pour lui aussi. »"
-    ], '#fbbf24', { num: 'CLIMAX', titre: 'Tout donner', ligne: '« Tu as juste... refusé d\'être seul. »', climax: true }));
+    ], '#fbbf24', { num: 'CLIMAX', titre: 'Tout donner', ligne: '« Tu as juste... refusé d\'être seul' + _e() + '. »', climax: true }));
     E.push(ex('Burpees finaux', 'Cardio', { timer: 90, instructions: ['Vide le réservoir', 'Chaque rep le fait reculer'] , _act:'climax'}));
     E.push(ex('Pompes maximum', 'Pectoraux', { sets: 3, reps: 30, instructions: ['Autant que possible', 'Forme avant tout'] , _act:'climax'}));
     E.push(ex('Squats maximum', 'Quadriceps', { sets: 3, reps: 40, instructions: ['Profonds', 'Sans t\'arrêter'] , _act:'climax'}));
@@ -519,53 +520,54 @@
 
   // v1507 : NABDANO NARGUE le joueur pendant le combat (bulle dans le bandeau,
   // copiée dans le journal). Il ne crie pas : il est las, calme, il invite à s'asseoir.
-  // v1516 : piques DURES — méprisantes, froides, personnelles. Jetons : {part} (partenaire),
+  // v1961 : retour au personnage — las, calme, il ne méprise pas : il invite à s'asseoir
+  // (les piques méprisantes de v1516 contredisaient tout l'arc). Jetons : {part} (partenaire),
   // {seances} (tes séances), {e} (accord au féminin si le joueur incarne Nyra).
   var NARGUES = {
     general: [
-      "Tu n'es rien. Une Ancre de plus que j'effacerai, comme toutes les autres.",
-      "{seances} séances. Et c'est tout ce que tu as à m'offrir ?",
-      "Regarde-toi. Pathétique. Tu trembles avant même d'avoir commencé.",
-      "Plus forts que toi se sont assis à ma place. Ils ne se sont jamais relevés.",
-      "Je vais effacer ton nom. Personne ne saura que tu as existé.",
-      "Tu te crois spécial{e} ? Le Système t'a choisi{e} parce que tu étais facile à remplacer.",
-      "Chaque goutte de sueur, je la boirai. Chaque effort, je l'effacerai."
+      "Tu n'as rien à me prouver. Assieds-toi.",
+      "{seances} séances. Je les ai toutes senties. Tu n'es pas fatigué{e} ?",
+      "Je ne te veux aucun mal. Je veux seulement que tu te reposes.",
+      "Moi aussi, j'étais le plus fort. Regarde où ça m'a mené.",
+      "Personne ne t'oubliera si tu t'arrêtes. Moi, je me souviendrai.",
+      "Ton Système a besoin de toi pour vivre. Moi, je n'ai besoin de rien. Lequel de nous deux est honnête ?",
+      "Chaque goutte de sueur, je l'ai versée avant toi. Elle n'a rien changé."
     ],
     faible: [
-      "Déjà ? Pitoyable. J'espérais mieux, même de toi.",
-      "Tu ralentis. Je le sens. Ton corps te trahit déjà.",
-      "Moins que prévu. Tu as toujours été moins que prévu.",
-      "C'est ça, ta force ? J'ai effacé des villes entières plus coriaces que toi.",
-      "Encore une série ratée. Tu collectionnes les échecs."
+      "Tu ralentis. Ce n'est pas une faute. C'est ton corps qui a raison.",
+      "Tu vois ? Ça pèse. Ça finit toujours par peser.",
+      "Moins que tout à l'heure. C'est comme ça que ça commence. Doucement.",
+      "Ne t'en veux pas. J'ai ralenti, moi aussi. Un jour, puis un autre.",
+      "Une série de moins. Personne ne la comptera. Pourquoi toi ?"
     ],
     fort: [
-      "Tu gaspilles tes forces. Je n'en ai besoin d'aucune pour t'achever.",
-      "Plus fort, oui. Et tu tomberas de plus haut.",
-      "Fanfaronne tant que tu peux. Dans une minute, tu rampes."
+      "Tu frappes fort. Je frappais fort, moi aussi. Pendant vingt ans.",
+      "Plus fort, oui. Et demain ? Et dans dix ans ?",
+      "Tu brûles tout maintenant. Il en restera quoi, après ?"
     ],
     blesse: [
-      "À genoux. C'est la seule posture qui te va.",
-      "Tu saignes de fatigue. Encore un peu et il ne restera rien de toi.",
-      "Tombe. Je veux te voir tomber.",
-      "Tu es fini{e}. Tu ne le sais simplement pas encore.",
-      "{part} va te regarder t'effacer. Et ne pourra rien faire."
+      "Pose un genou. Juste un. Personne ne te le reprochera.",
+      "Tu as mal. Je connais ce mal. Il ne part pas en tenant.",
+      "Assieds-toi. Rien que pour voir ce que ça fait.",
+      "Tu es épuisé{e}. Tu as le droit de l'être. Arrête-toi.",
+      "{part} t'attendra. Tout le monde finit par attendre."
     ],
     esquive: [
-      "Cours, petite chose. Le blanc finit toujours par rattraper.",
-      "Esquive tant que tu peux. Tu ne pourras pas esquiver la fatigue."
+      "Tu peux t'écarter de moi. Pas de la fatigue.",
+      "Tu bouges encore. C'est beau. Ça ne durera pas."
     ],
     chrono: [
-      "Chaque seconde t'use. Moi, j'ai l'éternité.",
-      "Compte. Compte encore. Tu n'arriveras jamais au bout.",
-      "Le temps est à moi. Tu n'en es que l'otage."
+      "Chaque seconde pèse. Moi, j'en ai compté quarante et un ans.",
+      "Compte. Je comptais aussi. Puis j'ai arrêté de compter.",
+      "Le temps ne se bat pas. Il attend. Comme moi."
     ],
     releve: [
-      "Le Système te ramasse comme un jouet cassé. Combien de fois encore ?",
-      "Relevé{e}. Pour retomber. Je ne me lasse pas de ce spectacle."
+      "Ton Système te relève. Le mien aussi me relevait. Jusqu'au jour où il n'a plus pu.",
+      "Relevé{e}. Encore. Tu ne te demandes jamais jusqu'à quand ?"
     ],
-    phase1: ["Tu m'as forcé à me lever. Tu vas le regretter jusqu'à ton dernier souffle."],
-    phase2: ["Assez joué. Je vais t'effacer morceau par morceau."],
-    phase3: ["Regarde ma vraie forme, insecte. Puis disparais."]
+    phase1: ["Tu m'as fait lever. Personne n'y était arrivé depuis quarante et un ans. Je vais te montrer ce que ça pèse."],
+    phase2: ["Je ne veux pas te détruire. Je veux que tu comprennes. Alors je te prête tout ce que j'ai porté."],
+    phase3: ["Voilà ce que j'étais, avant de m'asseoir. Regarde bien. Et dis-moi si ça valait la peine."]
   };
   function nargue(workout, ctx, force) {
     if (!workout || !workout._isFinalBoss || workout._joueurMort || workout._bossHp <= 0) return null;
@@ -877,7 +879,7 @@
         </div>
         <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px;margin-bottom:20px;">
           <div style="font-size:0.7em;color:#fbbf24;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Titre obtenu</div>
-          <div style="font-family:'Rajdhani',sans-serif;font-size:1.4em;font-weight:700;color:#fff;">⚜️ Vainqueur du Déclin</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:1.4em;font-weight:700;color:#fff;">⚜️ L’Effaceur est parti</div>
 
           <!-- 🕳️ EXPLICATION DES ABYSSES — le joueur vient de terminer l'histoire.
                Sans ce message, il ne sait pas qu'il reste du contenu et croit
@@ -932,7 +934,7 @@
       { img: 'fin_assis', titre: 'Il se rassoit', couleur: '#cbd5e1', lignes: [
         "Il se rassoit au milieu du blanc, là où il t'attendait. « Tu as gagné. » Ce n'est pas de la résignation. C'est un constat.",
         "Autour de lui, des visages apparaissent et s'effacent. Des rues. Une boulangerie. Une chanson que personne ne connaît plus.",
-        "« Regarde tout ce que j'ai perdu en tenant. Combien de temps avant que toi aussi tu sois fatigué ? Assieds-toi. »"] },
+        "« Regarde tout ce que j'ai perdu en tenant. Combien de temps avant que toi aussi tu sois fatigué" + _e() + " ? Assieds-toi. »"] },
       { img: 'fin_main', titre: 'La main', couleur: '#a5b4fc', lignes: [
         "Pour la première fois, le Système n'affiche aucune commande. Aucune attaque. Rien.",
         "Tu tends la main. Il la regarde sans comprendre. « Qu'est-ce que tu fais. »",

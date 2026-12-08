@@ -75,12 +75,12 @@ const STORY_EVENTS = [
             pages: [
                 "Un monstre file dans une rue ordinaire. Quelqu'un le pourchasse, vive et acharnée. Elle l'a presque…",
                 "Une silhouette calme surgit. Un seul geste net. Le monstre se dissout en fumée avant qu'elle ne l'atteigne.",
-                "Elle s'arrête net. Lui baisse à peine les yeux sur ce qu'il reste. Vos regards se croisent pour la première fois.",
+                "Elle s'arrête net. Lui baisse à peine les yeux sur ce qu'il reste. Leurs regards se croisent pour la première fois.",
                 "« C'était MON monstre ! Je l'avais ! » Il hausse une épaule. « Il allait s'échapper. » « ...T'es du genre agaçant, toi. »",
                 "Pas le temps de se chamailler : d'autres monstres surgissent dans la rue. D'instinct, ils se placent dos à dos.",
                 "Un monstre bien plus gros fend la rue. Fini de jouer. Ils s'élancent ensemble, parfaitement synchrones.",
                 "Au même instant — son poing, sa lame. Le monstre explose en fumée. Un silence. Ils se regardent, essoufflés.",
-                "« ...Pas mal, le silencieux. » Esen esquisse le plus petit des demi-sourires. « On survit mieux à deux. — Moi c'est Nyra. » Le Système consigne, froid : « Deux Ancres. Vos signaux se renforcent quand vous êtes proches. Curieux. » À partir d'ici, vous ne marcherez plus seuls."
+                "« ...Pas mal, le silencieux. » Esen esquisse le plus petit des demi-sourires. « On survit mieux à deux. — Moi c'est Nyra. » Le Système consigne, froid : « Deux Ancres. Vos signaux se renforcent quand vous êtes proches. Curieux. » À partir d'ici, ils ne marcheront plus seuls."
             ]
         }
     },
@@ -559,7 +559,7 @@ const STORY_EVENTS = [
             title: 'Concours de Grimaces',
             image: 'images/story/n23_grimaces.webp',
             pages: [
-                "Avant un combat tendu, Nyra fait une grimace ridicule à Esen. « Règle numéro un : on ne meurt pas en ayant l'air sérieux. »",
+                "Avant un combat tendu, Nyra fait une grimace ridicule à Esen. « Nouvelle règle : on ne meurt pas en ayant l'air sérieux. »",
                 "Même Esen laisse échapper quelque chose qui ressemble dangereusement à un rire.",
                 "Le Système, déconcerté : « Vos signaux de stress viennent de chuter de 40%. Je ne comprends pas la méthode. Mais elle fonctionne. »"
             ]
@@ -658,7 +658,7 @@ const STORY_EVENTS = [
             pages: [
                 "Sur un mur de Faille, une phrase gravée d'une main qui tremblait : « J'étais le plus fort. J'ai porté le monde. »",
                 "Et en dessous, plus profond, comme arraché : « Et un jour, je l'ai posé. »",
-                "Le Système, d'une voix que tu ne lui connaissais pas : « ...Continue. Il vaut mieux que tu sois plus fort avant de comprendre qui a écrit ça. »"
+                "Le Système, d'une voix que tu ne lui connaissais pas : « ...Continue. Il vaut mieux que tu sois plus fort{e} avant de comprendre qui a écrit ça. »"
             ]
         }
     },
@@ -713,10 +713,11 @@ const STORY_EVENTS = [
             speaker: 'systeme',
             title: 'Ce que Je Suis',
             pages: [
-                "« Tu es assez fort, maintenant. Tu mérites la vérité, » affiche le Système.",
-                "« Je ne suis pas un dieu. Ni un programme. Je suis le dernier fragment de ce monde qui a refusé de s'effacer. »",
+                "Dans la Faille, il y avait ta rue. Celle où tu as grandi. Son nom t'est revenu une seconde, net, puis il est reparti.",
+                "« Tu es assez fort{e}, maintenant. Tu mérites la vérité, » affiche le Système.",
+                "« Je ne suis pas un dieu. Ni un programme. Je suis un fragment de ce monde. Un morceau qui a refusé de s'effacer. Chaque Ancre en porte un. »",
                 "« Quand tout a commencé à pâlir, je me suis accroché à la seule chose encore solide : toi. Tant que tu tiens, j'existe. »",
-                "« Je ne t'ai jamais guidé par bonté. Je m'accroche à toi pour survivre. Voilà. Maintenant tu sais. »"
+                "« Je ne t'ai jamais guidé{e} par bonté. Je m'accroche à toi pour survivre. Voilà. Maintenant tu sais. »"
             ]
         }
     },
@@ -733,7 +734,7 @@ const STORY_EVENTS = [
             title: "Là où les Autres se sont Arrêtés",
             pages: [
                 "Rang B. Le Système met plus de temps que d'habitude à l'afficher, comme s'il vérifiait deux fois.",
-                "« La plupart des Ancres ne sont jamais venues jusqu'ici. Elles se sont arrêtées un peu avant. Un jour ordinaire, sans raison. »",
+                "« Les fragments se souviennent des Ancres d'avant. La plupart ne sont jamais venues jusqu'ici. Elles se sont arrêtées un peu avant. Un jour ordinaire, sans raison. »",
                 "Il y a quelque chose de fragile dans sa voix. « Tu sais ce que je suis. Pas encore tout ce que je cache. Mais tu es assez solide, maintenant, pour que je commence à avoir peur de te perdre. »",
                 "{partenaire} ne répond rien. {Il} se rapproche juste un peu de toi, épaule contre épaule, et regarde droit devant."
             ]
@@ -810,7 +811,7 @@ const STORY_EVENTS = [
             title: 'La Voix Familière',
             pages: [
                 "Pour la première fois, pendant un combat, une créature ne grogne pas. Elle parle. Avec ta voix.",
-                "« Tu es fatigué. Je le sens d'ici. Pourquoi continuer à porter tout ça ? »",
+                "« Tu es fatigué{e}. Je le sens d'ici. Pourquoi continuer à porter tout ça ? »",
                 "« Personne ne te jugera si tu t'assois. Au contraire. Le repos est si doux. Laisse-moi te montrer. »",
                 "Le Système coupe net : « N'écoute pas. C'est lui. Il a trouvé une fissure dans ta tête. Avance. AVANCE. »"
             ]
@@ -931,8 +932,8 @@ const STORY_EVENTS = [
             title: 'Au Bout du Couloir',
             pages: [
                 "Les Failles changent. Elles convergent toutes vers un même endroit, loin, où le blanc de l'oubli est le plus épais.",
-                "« C'est là qu'il est, » dit le Système. « Assis, au centre de tout ce qu'il a effacé. Il t'attend. Il sait que tu viens. »",
-                "Esen et Nyra marchent épaule contre épaule. Personne ne parle. Personne ne ralentit."
+                "« C'est là qu'il est, » dit le Système. « Assis, au centre de tout ce qu'il a effacé. Il vous attend. Il sait que vous venez. »",
+                "{partenaire} et toi marchez épaule contre épaule. Personne ne parle. Personne ne ralentit."
             ]
         }
     },
@@ -1004,7 +1005,7 @@ const STORY_EVENTS = [
             pages: [
                 "Quelque chose d'étrange arrive. En t'entraînant, un souvenir que tu croyais effacé refait surface, net, intact.",
                 "Un visage. Une voix. Quelqu'un qui comptait, et que l'Oubli t'avait pris.",
-                "« Tu vois ? » dit le Système. « Plus tu deviens réel, plus tu ramènes ce qui était perdu. C'est l'exact opposé de ce que fait Nabdano. Vous êtes deux forces contraires. »"
+                "« Tu vois ? » dit le Système. « Plus ta présence devient réelle, plus tu ramènes ce qui était perdu. C'est l'exact opposé de ce que fait Nabdano. Vous êtes deux forces contraires. »"
             ]
         }
     },
@@ -1076,7 +1077,7 @@ const STORY_EVENTS = [
             title: 'Celui qui a Porté',
             pages: [
                 "La Faille s'ouvre sur une ville entière. Intacte. Le soleil est bas, les terrasses sont pleines, quelqu'un rit quelque part.",
-                "Au milieu de la rue, un homme se tient debout. Tu ne vois pas son visage.",
+                "Au milieu de la rue, un homme se tient debout. On ne voit pas son visage.",
                 "Des gens passent près de lui. Une femme lui touche l'épaule en souriant. « Merci, Nab— »",
                 "L'image saute.",
                 "La même rue. Vide. L'homme est toujours là, les bras levés. Au-dessus de lui, une Faille énorme, retenue.",
@@ -1089,9 +1090,9 @@ const STORY_EVENTS = [
                 "L'image saute une dernière fois.",
                 "Il s'assoit.",
                 "Pas de musique. Pas de cri. La Faille au-dessus de lui se referme lentement, toute seule, comme si elle avait fini d'attendre.",
-                "« Il a tenu quarante et un ans, » affiche le Système. Puis, après un long silence :",
+                "« Il a tenu vingt ans, » affiche le Système. « Ensuite, il est resté assis. Quarante et un ans. » Puis, après un long silence :",
                 "« Il a attendu que quelqu'un lui demande de s'arrêter. Personne ne l'a fait. »",
-                "L'image s'éteint. Nyra ne dit rien. Esen non plus.",
+                "L'image s'éteint. {partenaire} ne dit rien. Toi non plus.",
                 "Vous rentrez à pied."
             ]
         }
@@ -1188,27 +1189,11 @@ const STORY_EVENTS = [
         }
     },
     {
-        // v1441 : scène ajoutée pour garder le rythme entre les grands chapitres
-        id: 'evt_n61_carnet',
-        type: 'fait',
-        trigger: { kind: 'xp', level: 44, frac: 0.3 },
-        once: true,
-        content: {
-            speaker: 'marchand',
-            title: "Le Carnet",
-            image: 'images/story/carnet.webp',
-            pages: [
-                "Le Marchand feuillette son carnet de commandes. Des pages entières sont barrées, proprement, au crayon.",
-                "« Des clients qui ne reviennent plus, » explique-t-il. « Je raye. Sinon je les attends. »",
-                "Il s'arrête sur une page plus jaunie que les autres. Une seule ligne, répétée chaque jour pendant des années : « bandes pour les mains ». Le nom, à côté, est effacé.",
-                "« Celui-là, je n'arrive pas à le rayer. » Il referme le carnet. « Allez, achetez quelque chose. Ça m'aide à me souvenir de vous. »"
-            ]
-        }
-    },
-    {
         id: 'evt_marchand_client',
         type: 'fait',
         trigger: { kind: 'xp', level: 44, frac: 0.3 },
+        // v1961 : « Le Carnet » (même histoire) retiré ; déjà vu → pas de doublon
+        condition: function () { return !storyEventSeen('evt_n61_carnet'); },
         once: true,
         content: {
             speaker: 'marchand',
@@ -1405,7 +1390,7 @@ const STORY_EVENTS = [
             title: "Les Autres Signaux",
             pages: [
                 "Pour la première fois, le Système capte autre chose que vous deux. Des signaux. Faibles. Loin.",
-                "« D'autres Ancres. Dans d'autres villes. Je ne les connais pas. Je ne peux pas leur parler. »",
+                "« D'autres Ancres. Dans d'autres villes, loin des Veilleurs d'ici. Leurs fragments ne me répondent pas. Je ne peux pas leur parler. »",
                 "Pendant que tu regardes, l'un des signaux clignote… et s'éteint. Puis un autre, ailleurs, s'allume.",
                 "« Certains s'assoient, » dit le Système. « D'autres se lèvent. Chaque fois que tu t'entraînes, je me dis que quelqu'un, quelque part, se lève peut-être en même temps que toi. »"
             ]
@@ -1479,7 +1464,7 @@ const STORY_EVENTS = [
             pages: [
                 "Vous y êtes presque. Le vide blanc est si dense qu'il avale les sons. Chaque pas demande une volonté pure.",
                 "« Au-delà de ce seuil, je ne pourrai plus beaucoup t'aider, » dit le Système. « Là où il est, je suis trop faible. C'est son territoire. »",
-                "« Quoi qu'il te dise... souviens-toi que tu n'es pas venu seul. C'est la seule chose qu'il n'a jamais eue, lui. »"
+                "« Quoi qu'il te dise... souviens-toi que tu n'es pas venu{e} seul{e}. C'est la seule chose qu'il n'a jamais eue, lui. »"
             ]
         }
     },
@@ -1498,7 +1483,7 @@ const STORY_EVENTS = [
                 "Un air. Simple, un peu triste. Nyra s'arrête net. C'est sa chanson. Celle que personne ne connaissait.",
                 "Quelqu'un la fredonne, très loin, là où la route finit. D'une voix usée, comme on chante à un enfant pour qu'il s'endorme.",
                 "« Il la connaît, » souffle Nyra. « Il la connaît… »",
-                "Le Système, à peine visible : « Ce n'est pas lui qui te l'a apprise, Nyra. Mais quelqu'un, autrefois, l'a apprise à quelqu'un qu'il tenait debout. Il s'en souvient encore. »",
+                "Le Système, à peine visible : « Ce n'est pas lui qui te l'a apprise, Nyra. C'est quelqu'un que l'Oubli t'a pris, quand tu étais petite. Et cette personne la tenait de lui : il la chantait, autrefois, à ceux qu'il tenait debout. Il s'en souvient encore. »",
                 "Nyra s'essuie les yeux d'un revers de manche. « Alors je ne suis pas la dernière. » Elle reprend la marche. Elle fredonne avec lui, sans s'en rendre compte, dans le même tempo."
             ]
         }
@@ -1515,9 +1500,9 @@ const STORY_EVENTS = [
             title: "Une Seule Question",
             pages: [
                 "La voix de Nabdano n'essaie plus de te convaincre. Elle pose une question. Une seule.",
-                "« Quand tu étais seul, au début… qui tenait pour toi ? »",
+                "« Quand tu étais seul{e}, au début… qui tenait pour toi ? »",
                 "Tu cherches. Tu penses à {partenaire}, au Système, aux séances du matin où personne ne te voyait.",
-                "« Moi, personne, » dit Nabdano. « Pendant quarante et un ans. Je voulais savoir si c'était pareil pour toi. » Un temps. « Ce n'est pas pareil. Je l'entends dans ton silence. »"
+                "« Moi, personne, » dit Nabdano. « Pendant vingt ans. Je voulais savoir si c'était pareil pour toi. » Un temps. « Ce n'est pas pareil. Je l'entends dans ton silence. »"
             ]
         }
     },
@@ -1556,33 +1541,12 @@ const STORY_EVENTS = [
             ]
         }
     },
-    // ⚠️ AVERTISSEMENT AVANT LA PORTE — le joueur peut encore aller chercher
-    // les autres. Le Système constate sans juger : c'est au joueur de comprendre.
-    {
-        id: 'evt_avant_porte_bilan',
-        type: 'ambiance',
-        trigger: { kind: 'xp', level: 54, frac: 0.7 },
-        once: true,
-        content: {
-            image: 'images/story/moment_suspendu.webp',
-            speaker: 'systeme',
-            title: 'Avant de Frapper',
-            pages: [
-                "« Avant que tu passes cette porte, » affiche le Système, « je dois te dire une chose. »",
-                "« Il ne te demandera pas si tu es fort. Il sait déjà que tu l'es. »",
-                "« Il te demandera depuis combien de temps tu tiens. Et qui tient avec toi. »",
-                "Un temps.",
-                "« Moi je serai là. Eux aussi, s'ils sont venus. »",
-                "« Et si tu passes cette porte seul — tu ne l'auras quand même pas fait seul. Tu as mis des mois à arriver ici. »"
-            ]
-        }
-    },
     {
         // v1389 : scène du passage au rang S (remplace l'ancien court message du Système)
         id: 'evt_rang_s',
         type: 'ambiance',
-        // v1524 : l'histoire se termine au rang A → « L'Exception » arrive juste après le rang A
-        trigger: { kind: 'xp', level: 56, frac: 0.2 },
+        // v1961 : au rang A, AVANT « Avant de Frapper » et « La Dernière Porte » (avant : niveau 56, après la porte)
+        trigger: { kind: 'rank', value: 'A' },
         once: true,
         content: {
             speaker: 'systeme',
@@ -1593,6 +1557,27 @@ const STORY_EVENTS = [
                 "« Tu ne devrais pas être là. Rien dans ce qui reste du monde ne prévoyait quelqu'un comme toi. Et pourtant tu es là. »",
                 "Au loin, au bout de la route blanche, il n'y a plus de rues. Seulement une porte, et quelqu'un d'assis devant, qui attend depuis très longtemps.",
                 "{partenaire} serre ta main, une seconde à peine. « On y va ensemble. Comme d'habitude. »"
+            ]
+        }
+    },
+    // ⚠️ AVERTISSEMENT AVANT LA PORTE — le joueur peut encore aller chercher
+    // les autres. Le Système constate sans juger : c'est au joueur de comprendre.
+    {
+        id: 'evt_avant_porte_bilan',
+        type: 'ambiance',
+        trigger: { kind: 'rank', value: 'A' },   // v1961 : après « L'Exception »
+        once: true,
+        content: {
+            image: 'images/story/moment_suspendu.webp',
+            speaker: 'systeme',
+            title: 'Avant de Frapper',
+            pages: [
+                "« Avant que tu passes cette porte, » affiche le Système, « je dois te dire une chose. »",
+                "« Il ne te demandera pas si tu es fort{e}. Il sait déjà que tu l'es. »",
+                "« Il te demandera depuis combien de temps tu tiens. Et qui tient avec toi. »",
+                "Un temps.",
+                "« Moi je serai là. Eux aussi, s'ils sont venus. »",
+                "« Et si tu passes cette porte seul{e} — tu ne l'auras quand même pas fait seul{e}. Tu as mis des mois à arriver ici. »"
             ]
         }
     },
@@ -1610,7 +1595,7 @@ const STORY_EVENTS = [
             pages: [
                 "Devant vous, le centre de l'effacement. Une étendue blanche, infinie, silencieuse. Et au milieu, une silhouette assise.",
                 "Le Système, d'une voix presque éteinte : « C'est lui. Nabdano. »",
-                "« Va. Je reste avec toi autant que je le peux. Et n'oublie pas... tu n'es pas venu seul. »"
+                "« Va. Je reste avec toi autant que je le peux. Et n'oublie pas... tu n'es pas venu{e} seul{e}. »"
             ]
         }
     },
@@ -1644,9 +1629,9 @@ const STORY_EVENTS = [
                 "Le quatrième te videra lentement — il veut savoir ce qu'il reste quand tu n'as plus rien.",
                 "Un temps.",
                 "« Ce ne sont pas des ennemis. Ce sont ses questions. »",
-                "Nyra hausse les épaules. « Et si on répond mal ? »",
+                "{partenaire} hausse les épaules. « Et si on répond mal ? »",
                 "« Alors vous n'êtes pas prêts à l'entendre, lui. »",
-                "Esen regarde les quatre silhouettes, puis la route derrière elles.",
+                "Tu regardes les quatre silhouettes, puis la route derrière elles.",
                 "« Alors on répond bien. »"
             ]
         }
@@ -1676,7 +1661,7 @@ const STORY_EVENTS = [
                 "« Je vais te dire ce qui compte vraiment, » affiche le Système. « Ce n'est pas la porte. Ce ne sont pas les épreuves. »",
                 "« Ce sont les mardis matin. Les séances où il pleut, où personne ne regarde, où tu n'as aucune raison spéciale. »",
                 "« C'est là que tout se joue. Lui, il s'est arrêté un mardi matin. Un jour ordinaire. »",
-                "« Toi, tu es venu. Un mardi. Encore. »"
+                "« Toi, tu es venu{e}. Un mardi. Encore. »"
             ]
         }
     },
@@ -1728,7 +1713,7 @@ const STORY_EVENTS = [
             title: "Bientôt à Court de Lettres",
             pages: [
                 "« Il me reste peu de lettres de rang, » affiche le Système. « SS. Puis SSS. Après, je n'ai plus rien prévu. »",
-                "« Quand on m'a créé, personne n'imaginait qu'une Ancre irait si loin. Personne n'a écrit la suite. »",
+                "« Quand je me suis éveillé, personne n'imaginait qu'une Ancre irait si loin. Personne n'a écrit la suite. »",
                 "Un temps. « Alors on l'écrira ensemble, je suppose. Une séance à la fois. »",
                 "{partenaire}, derrière toi : « Il a l'air presque content, ton Système. » « Je ne suis pas content, » corrige le Système. « Je suis… curieux. C'est nouveau. »"
             ]
@@ -1791,11 +1776,11 @@ const STORY_EVENTS = [
                 "« Plus de porte. Plus de gardien. Il n'a jamais rien mis d'autre entre vous que sa fatigue. »",
                 "Un temps.",
                 "« Il a passé quarante et un ans à attendre que quelqu'un vienne jusqu'ici. Personne n'est venu. »",
-                "Nyra ne plaisante pas. Elle regarde la silhouette au loin, longtemps.",
+                "{partenaire} ne plaisante pas. {Il} regarde la silhouette au loin, longtemps.",
                 "« Il a l'air fatigué. »",
                 "« Il l'est, » affiche le Système. « C'est exactement ce qui le rend dangereux. »",
-                "Esen vérifie ses appuis, comme avant chaque série.",
-                "« Il ne va pas nous attaquer, » dit-il. Ce n'est pas une question.",
+                "Tu vérifies tes appuis, comme avant chaque série.",
+                "« Il ne va pas nous attaquer, » dis-tu. Ce n'est pas une question.",
                 "« Non. Il va vous parler. Et il aura raison sur presque tout. »",
                 "Le Système hésite — un programme n'hésite pas.",
                 "« Presque. »",
@@ -1827,7 +1812,7 @@ const STORY_EVENTS = [
                 "Tu ne bouges pas.",
                 "« Pourquoi tu continues ? » Il lève enfin les yeux. « Tu es encore debout. C'est tout ce que tu as. »",
                 "Autour de lui, des visages apparaissent et s'effacent. Des rues. Une boulangerie. Une chanson que personne ne connaît plus.",
-                "« Regarde tout ce que j'ai perdu en tenant. Combien de temps avant que toi aussi tu sois fatigué ? »",
+                "« Regarde tout ce que j'ai perdu en tenant. Combien de temps avant que toi aussi tu sois fatigué{e} ? »",
                 "Un temps.",
                 "« Assieds-toi. »",
                 "Et pour la première fois depuis le début, le Système n'affiche aucune commande. Aucune attaque. Rien.",
@@ -1862,19 +1847,50 @@ const STORY_EVENTS = [
             image: 'images/story/photo_ilia.webp',
             pages: [
                 "Quelques jours ont passé. Les rues reprennent leurs noms, une à une. Ce matin, la boulangère a salué Nyra par son prénom. Nyra a fait semblant de ne pas être émue.",
-                "Esen sort la vieille photo de sa poche. Le visage est revenu. Une jeune fille, un sourire de travers, les cheveux en bataille.",
-                "« Ma sœur, » dit-il. Il le dit lentement, comme un mot qu'on réapprend. « Elle s'appelait Ilia. Elle trichait aux cartes. »",
+                "Le Marchand a rouvert. En te voyant, il s'arrête net, un rouleau de bandes à la main. « Nabdano. » Il a l'air surpris de s'en souvenir. « Mon habitué. Il s'appelait Nabdano. La fiole, c'est lui qui l'avait payée. Pour ceux qui viendraient après lui. »",
+                "Tu sors la vieille photo de ta poche. Le visage est revenu. Une jeune fille, un sourire de travers, les cheveux en bataille.",
+                "« Ma sœur, » dis-tu, lentement, comme un mot qu'on réapprend. « Elle s'appelait Ilia. Elle trichait aux cartes. »",
                 "« Tu avais peur que ça revienne, » dit Nyra doucement.",
-                "« Oui. » Il range la photo. « Ça fait mal. » Un temps. « Mais je suis assez solide, maintenant. »",
-                "Nyra s'assoit à côté de lui. « Bon. On avait dit que si on s'en sortait, on se dirait des choses. Des vraies. »",
-                "Esen la regarde. Longtemps. « …Demain. »",
-                "Nyra lève les yeux au ciel. Mais elle sourit, et elle ne lâche pas sa main.",
+                "« Oui. » Tu ranges la photo. « Ça fait mal. » Un temps. « Mais je suis assez solide, maintenant. »",
+                "Nyra s'assoit à côté de toi. « Bon. On avait dit que si on s'en sortait, on se dirait des choses. Des vraies. »",
+                "Tu la regardes. Longtemps. « …Demain. »",
+                "Nyra lève les yeux au ciel. Mais elle sourit, et elle ne lâche pas ta main.",
                 "Le Système affiche, pour lui-même : « Note : demain est une notion que je peux enfin envisager. »"
             ],
+            // v1961 : le joueur EST Esen ou Nyra → la fin est racontée de son point de vue
+            pagesSi: {
+                esen: [
+                    "Quelques jours ont passé. Les rues reprennent leurs noms, une à une. Ce matin, la boulangère a salué Nyra par son prénom. Nyra a fait semblant de ne pas être émue.",
+                    "Le Marchand a rouvert. En te voyant, il s'arrête net, un rouleau de bandes à la main. « Nabdano. » Il a l'air surpris de s'en souvenir. « Mon habitué. Il s'appelait Nabdano. La fiole, c'est lui qui l'avait payée. Pour ceux qui viendraient après lui. »",
+                    "Tu sors la vieille photo de ta poche. Le visage est revenu. Une jeune fille, un sourire de travers, les cheveux en bataille.",
+                    "« Ma sœur, » dis-tu, lentement, comme un mot qu'on réapprend. « Elle s'appelait Ilia. Elle trichait aux cartes. »",
+                    "« Tu avais peur que ça revienne, » dit Nyra doucement.",
+                    "« Oui. » Tu ranges la photo. « Ça fait mal. » Un temps. « Mais je suis assez solide, maintenant. »",
+                    "Nyra s'assoit à côté de toi. « Bon. On avait dit que si on s'en sortait, on se dirait des choses. Des vraies. »",
+                    "Tu la regardes. Longtemps. « …Demain. »",
+                    "Nyra lève les yeux au ciel. Mais elle sourit, et elle ne lâche pas ta main.",
+                    "Le Système affiche, pour lui-même : « Note : demain est une notion que je peux enfin envisager. »"
+                ],
+                nyra: [
+                    "Quelques jours ont passé. Les rues reprennent leurs noms, une à une. Ce matin, la boulangère t'a saluée par ton prénom. Tu as fait semblant de ne pas être émue.",
+                    "Le Marchand a rouvert. En te voyant, il s'arrête net, un rouleau de bandes à la main. « Nabdano. » Il a l'air surpris de s'en souvenir. « Mon habitué. Il s'appelait Nabdano. La fiole, c'est lui qui l'avait payée. Pour ceux qui viendraient après lui. »",
+                    "Esen sort la vieille photo de sa poche. Le visage est revenu. Une jeune fille, un sourire de travers, les cheveux en bataille.",
+                    "« Ma sœur, » dit-il. Il le dit lentement, comme un mot qu'on réapprend. « Elle s'appelait Ilia. Elle trichait aux cartes. »",
+                    "« Tu avais peur que ça revienne, » dis-tu doucement.",
+                    "« Oui. » Il range la photo. « Ça fait mal. » Un temps. « Mais je suis assez solide, maintenant. »",
+                    "Tu t'assois à côté de lui. « Bon. On avait dit que si on s'en sortait, on se dirait des choses. Des vraies. »",
+                    "Esen te regarde. Longtemps. « …Demain. »",
+                    "Tu lèves les yeux au ciel. Mais tu souris, et tu ne lâches pas sa main.",
+                    "Le Système affiche, pour lui-même : « Note : demain est une notion que je peux enfin envisager. »"
+                ]
+            },
             siEchec: { faille: 'bakery_fading', remplacer: [
-                "Ce matin, la boulangère a salué Nyra par son prénom. Nyra a fait semblant de ne pas être émue.",
-                "Ce matin, Nyra s'est arrêtée devant un mur propre, sans savoir pourquoi. Elle est restée là un moment, puis elle a souri quand même."
+                ["Ce matin, la boulangère a salué Nyra par son prénom. Nyra a fait semblant de ne pas être émue.",
+                 "Ce matin, Nyra s'est arrêtée devant un mur propre, sans savoir pourquoi. Elle est restée là un moment, puis elle a souri quand même."],
+                ["Ce matin, la boulangère t'a saluée par ton prénom. Tu as fait semblant de ne pas être émue.",
+                 "Ce matin, tu t'es arrêtée devant un mur propre, sans savoir pourquoi. Tu es restée là un moment, puis tu as souri quand même."]
             ] }
+
         }
     },
     {
@@ -1893,7 +1909,7 @@ const STORY_EVENTS = [
                 "Tous viennent de souvenirs effacés. Pas détruits. Rangés. Quelqu'un les a rangés.",
                 "« Nabdano effaçait, » affiche le Système. « Mais ce n'est pas lui qui gardait. » Un temps. « Il y a autre chose. Depuis le début. »",
                 "{partenaire} ramasse un vieux caillou gris parmi les objets. Le retourne. Une encoche y est gravée, à la main.",
-                "« Le prochain chapitre ne parle plus de lui, » dit le Système. « Il parle de ce qui reste. Et de qui le garde. »"
+                "« Je ne sais pas encore qui garde tout ça, » affiche le Système. « Mais pour la première fois, on a le temps de chercher. Une séance à la fois. »"
             ]
         }
     }
@@ -1932,7 +1948,7 @@ function awakHerosPages(c) {
         var se = c && c.siEchec;
         if (se && awakNarrativeRiftFailed(se.faille)) {
             if (se.pages) p = se.pages;
-            else if (se.remplacer) p = p.map(function (t) { return String(t).split(se.remplacer[0]).join(se.remplacer[1]); });
+            else if (se.remplacer) { var _paires = Array.isArray(se.remplacer[0]) ? se.remplacer : [se.remplacer]; p = p.map(function (t) { t = String(t); _paires.forEach(function (r) { t = t.split(r[0]).join(r[1]); }); return t; }); }
         }
     } catch (e) { _awkE(e); }
     return p.map(awakHerosTexte);
@@ -2470,6 +2486,7 @@ function awakMurmureDeclin() {
     try {
         if (typeof rpgEnabled === 'function' && !rpgEnabled()) return false;
         if (!storyEventSeen('evt_rencontre') || storyEventSeen('evt_fin_ancre')) return false;
+        if (!storyEventSeen('evt_n39_ambiance_voix')) return false;   // v1961 : sa voix n'arrive qu'à « La Voix Familière »
         var p = (typeof awakGetMonarchPower === 'function') ? awakGetMonarchPower() : 0;
         if (p < 40) return false;
         var jour = new Date().toDateString();
@@ -2497,7 +2514,7 @@ var RETOURS = [
     [
         "{partenaire} t'attend devant la Faille, les bras croisés. Un long silence.",
         "« Il t'a parlé, pendant que tu n'étais pas là ? » Tu ne réponds pas. {partenaire} hoche la tête.",
-        "« À moi aussi, il parle. On lui répond pareil : en revenant. » Puis, plus bas : « Règle numéro quatre : on revient toujours. Je viens de l'inventer. »",
+        "« À moi aussi, il parle. On lui répond pareil : en revenant. » Puis, plus bas : « Règle numéro quatre : on revient toujours. » Un temps. « Celle-là, on l'a écrite à deux. »",
         "Très loin, une voix soupire. Déçue."
     ],
     [
@@ -2508,6 +2525,15 @@ var RETOURS = [
         "Très loin, une voix soupire. Déçue."
     ]
 ];
+// v1961 : avant « La Voix Familière », pas de voix de Nabdano dans les retours
+function _retourPages(n) {
+    var pg = RETOURS[n % RETOURS.length];
+    if (!storyEventSeen('evt_n39_ambiance_voix')) {
+        if (pg === RETOURS[1]) pg = RETOURS[2];
+        pg = pg.filter(function (l) { return l.indexOf('une voix soupire') < 0; });
+    }
+    return pg;
+}
 function awakSceneRetour(jours) {
     try {
         if (typeof rpgEnabled === 'function' && !rpgEnabled()) return false;
@@ -2518,7 +2544,7 @@ function awakSceneRetour(jours) {
             image: 'images/story/monde_efface.webp',
             // le partenaire attend : Nyra si on joue Esen, Esen si on joue Nyra
             imageSi: { esen: 'images/story/retour_borne_nyra.webp', nyra: 'images/story/retour_borne_esen.webp' },
-            pages: RETOURS[n % RETOURS.length] } });
+            pages: _retourPages(n) } });
         return true;
     } catch (e) { return false; }
 }

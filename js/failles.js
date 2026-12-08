@@ -5479,41 +5479,41 @@
             marcus: {
                 color: '#ef4444', emoji: '💪', image: 'images/story/rencontre_marcus.webp',
                 pages: [
-                    "Le dernier monstre se dissout. Une silhouette massive était restée en retrait. « Costaud », souffle Nyra en s'étirant. « Presque autant que moi. » Esen, lui, ne dit rien — il jauge l'inconnu du regard.",
+                    "Le dernier monstre se dissout. Une silhouette massive était restée en retrait. {partenaire} l'observe en s'étirant. Toi, tu jauges l'inconnu du regard.",
                     "L'homme s'avance et fait craquer ses poings. « Pas mal. La plupart abandonnent avant la troisième vague. J'ai arrêté de compter ceux qui ont lâché. »",
-                    "« Marcus. Si tu continues à frapper aussi fort, je te suis. » Nyra lève un pouce. Esen hoche lentement la tête : il l'accepte."
+                    "« Marcus. Veilleur, comme vous. Si tu continues à frapper aussi fort, je te suis. » {partenaire} lève un pouce. Tu hoches lentement la tête : il est des vôtres."
                 ]
             },
             kira: {
                 color: '#a855f7', emoji: '🗡️', image: 'images/story/rencontre_kira.webp',
                 pages: [
-                    "Tu n'as jamais vraiment vu ton adversaire. « Tu as senti ça aussi ? » murmure Esen à Nyra, rare dans ses mots. Nyra scrute les ombres. « Quelqu'un nous observe depuis le début. »",
+                    "Tu n'as jamais vraiment vu ton adversaire. « Tu as senti ça aussi ? » murmure {partenaire}. Tu scrutes les ombres. Quelqu'un vous observe depuis le début.",
                     "Une silhouette se révèle, assise sur une arête de la Faille. « Tu m'as forcée à me montrer. C'est rare. »",
-                    "« Kira. Je marche avec ceux qui ne ratent pas. » Nyra sourit, intriguée. « Oh, je l'aime bien, elle. » Esen reste silencieux, mais ne la quitte pas des yeux."
+                    "« Kira. Je marche avec ceux qui ne ratent pas. » {partenaire} sourit, intrigué{pe}. Toi, tu ne la quittes pas des yeux."
                 ]
             },
             elise: {
                 color: '#34d399', emoji: '💚', image: 'images/story/rencontre_elise.webp',
                 pages: [
-                    "Au milieu des ruines du refuge, une femme range des bandages. « Personne n'est blessé », constate Esen, presque surpris. Nyra pose une main sur l'épaule d'Esen. « Tu vois ? On forme une bonne équipe. »",
-                    "La femme relève les yeux. « Tu es entier. Tu sais combien arrivent ici en morceaux ? Trop. »",
-                    "« Élise. Quelqu'un doit veiller à ce que vous rentriez entiers. » Nyra rit doucement. « Enfin quelqu'un de raisonnable dans ce groupe. » Esen esquisse l'ombre d'un sourire."
+                    "Au milieu des ruines du refuge, une femme range des bandages. « Personne n'est blessé », constate {partenaire}, presque surpris{pe}. Tu poses une main sur son épaule. « Tu vois ? On forme une bonne équipe. »",
+                    "La femme relève les yeux. « Vous êtes entiers, tous les deux. Vous savez combien arrivent ici en morceaux ? Trop. »",
+                    "« Élise. Veilleuse de ce refuge. Quelqu'un doit veiller à ce que vous rentriez entiers. » {partenaire} rit doucement. « Enfin quelqu'un de raisonnable dans ce groupe. »"
                 ]
             },
             yuna: {
                 color: '#c084fc', emoji: '🌀', image: 'images/story/rencontre_yuna.webp',
                 pages: [
-                    "Les échos se taisent. Nyra frissonne, pour une fois sans blague. « Cet endroit me donne la chair de poule. » Esen reste immobile : « ...Quelque chose nous attendait. »",
+                    "Les échos se taisent. {partenaire} frissonne. « Cet endroit me donne la chair de poule. » Toi, tu restes immobile. Quelque chose vous attendait.",
                     "Une jeune femme te fixe, comme si elle te reconnaissait d'un futur que tu n'as pas vécu. « Je vous avais déjà vus. Le Noyau me l'a montré. Toi... et toi. »",
-                    "« Yuna. Je reste près de vous. Ce qui vient, je préfère le voir arriver à plusieurs. » Esen et Nyra échangent un regard — elle en sait plus qu'elle ne dit."
+                    "« Yuna. Je reste près de vous. Ce qui vient, je préfère le voir arriver à plusieurs. » {partenaire} et toi échangez un regard : elle en sait plus qu'elle ne dit."
                 ]
             },
             chen: {
                 color: '#06b6d4', emoji: '🧘', image: 'images/story/rencontre_chen.webp',
                 pages: [
-                    "Au sommet, le silence est total. « Même moi je me tais ici », chuchote Nyra, impressionnée. Esen s'incline légèrement devant le vieil homme assis en méditation.",
+                    "Au sommet, le silence est total. « Même moi je me tais ici », chuchote {partenaire}, impressionné{pe}. Tu t'inclines légèrement devant le vieil homme assis en méditation.",
                     "Le maître ouvre les yeux. « Beaucoup montent vite, et redescendent plus vite encore. Vous, vous êtes revenus. Encore. Et encore. »",
-                    "« Maître Chen. La constance est la seule force que le Monde ne peut pas effacer. Vous l'avez, tous les deux. Je vous accompagne. » Nyra, exceptionnellement, ne trouve rien à répondre."
+                    "« Maître Chen. Les Veilleurs montaient déjà me voir avant votre naissance. La constance est la seule force que le Monde ne peut pas effacer. Vous l'avez, tous les deux. Je vous accompagne. » {partenaire}, exceptionnellement, ne trouve rien à répondre."
                 ]
             }
         };
@@ -5540,7 +5540,7 @@
                             </div>
                             <div style="font-size:0.6em;letter-spacing:3px;color:${meet.color};font-weight:900;text-transform:uppercase;">Rencontre</div>
                         </div>
-                        <p style="color:rgba(255,255,255,0.85);font-size:0.92em;line-height:1.6;margin:0 0 22px;text-align:center;min-height:80px;">${meet.pages[page]}</p>
+                        <p style="color:rgba(255,255,255,0.85);font-size:0.92em;line-height:1.6;margin:0 0 22px;text-align:center;min-height:80px;">${(typeof awakHerosTexte === 'function') ? awakHerosTexte(meet.pages[page]) : meet.pages[page]}</p>
                         <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;">
                             ${meet.pages.map((_,i)=>`<div style="width:7px;height:7px;border-radius:50%;background:${i===page?meet.color:'rgba(255,255,255,0.2)'};"></div>`).join('')}
                         </div>
@@ -5672,34 +5672,34 @@
             {
                 id: 'subboss_traque', order: 0, mech: 'traque', effort: 'cardio',
                 name: 'Le Cavalier des Cendres', emoji: '🐺', color: '#f59e0b',
-                description: 'Une bête monstrueuse le porte. Il te poursuit sans relâche — si tu ralentis, il te piétine.',
+                description: 'Une bête monstrueuse le porte. Sa question : tiens-tu la distance ? Il te suit sans relâche. Si tu ralentis, il te rattrape.',
                 briefing: 'COURS. Enchaîne le cardio pour garder ton avance. Chaque temps mort le rapproche de toi.',
                 rank: 'A', hpMult: 8.5, primaryStat: 'VIT', themeEmoji: '🔥',
-                meetText: 'La poussière retombe. La monture s\u2019effondre, vaincue par ta vitesse. « Tu cours vite, petit. Mais la prochaine épreuve ne se fuit pas. »'
+                meetText: 'La poussière retombe. La monture s\u2019arrête, essoufflée, et s\u2019incline devant ta vitesse. « Tu tiens la distance. La prochaine question ne se fuit pas. »'
             },
             {
                 id: 'subboss_colosse', order: 1, mech: 'colosse', effort: 'force',
                 name: 'Le Colosse de Fer', emoji: '🗿', color: '#64748b',
-                description: 'Une armure vivante, impénétrable. Aucune force normale ne l\u2019entame.',
+                description: 'Une armure vivante, impénétrable. Sa question : peux-tu briser ce qui te bloque ? Aucune force normale ne l\u2019entame.',
                 briefing: 'Frappe LOURD. Accumule la force brute pour fissurer sa carapace, puis achève-le pendant la brèche.',
                 rank: 'A', hpMult: 9.5, primaryStat: 'STR', themeEmoji: '⚒️',
-                meetText: 'La carapace se fendille puis explose. Le géant s\u2019agenouille. « Ta force est réelle. Mais la vitesse pure te brisera. »'
+                meetText: 'La carapace se fendille puis s\u2019ouvre. Le géant s\u2019agenouille, sans colère. « Ta force est réelle. La prochaine question te demandera d\u2019être vif. »'
             },
             {
                 id: 'subboss_insaisissable', order: 2, mech: 'insaisissable_sb', effort: 'explosif',
                 name: 'L\u2019Ombre Dansante', emoji: '🌀', color: '#a855f7',
-                description: 'Jamais là où tu frappes. Seuls les coups les plus explosifs l\u2019atteignent.',
+                description: 'Sa question : peux-tu encore surprendre ? Jamais là où tu frappes. Seuls les coups les plus explosifs l\u2019atteignent.',
                 briefing: 'Sois EXPLOSIF. Burpees, sauts, sprints — les mouvements balistiques sont les seuls qui touchent.',
                 rank: 'A', hpMult: 11.0, primaryStat: 'AGI', themeEmoji: '⚡',
-                meetText: 'Pour une fois, l\u2019ombre ne s\u2019est pas dérobée. « Impressionnant. Tu frappes comme l\u2019éclair. Plus qu\u2019une épreuve avant Lui. »'
+                meetText: 'Pour une fois, l\u2019ombre ne s\u2019est pas dérobée. « Impressionnant. Tu frappes comme l\u2019éclair. Plus qu\u2019une question avant Lui. »'
             },
             {
                 id: 'subboss_siphon', order: 3, mech: 'siphon', effort: 'endurance',
                 name: 'Le Siphon Affamé', emoji: '⏳', color: '#dc2626',
-                description: 'Il se nourrit de ta vitalité à chaque instant. Le temps joue contre toi.',
+                description: 'Sa question : que reste-t-il quand tu n\u2019as plus rien ? Il puise dans ta vitalité à chaque instant. Le temps joue contre toi.',
                 briefing: 'NE T\u2019ARRÊTE PAS. Il te draine sans cesse — tue-le vite, avant qu\u2019il ne te vide entièrement.',
                 rank: 'A', hpMult: 9.0, primaryStat: 'END', themeEmoji: '🩸',
-                meetText: 'Le Siphon se ratatine, privé de ta vitalité qu\u2019il ne peut plus saisir. « Les Quatre Épreuves sont passées. L’Effaceur t\u2019attend désormais. »'
+                meetText: 'Le Siphon se retire, apaisé : il a trouvé ce qui restait en toi. « Les Quatre Épreuves ont eu leurs réponses. L’Effaceur t\u2019attend désormais. »'
             }
         ];
 

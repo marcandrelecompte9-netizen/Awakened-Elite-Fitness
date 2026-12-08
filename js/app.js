@@ -23392,7 +23392,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1960" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1961" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25197,7 +25197,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // erreur qu'en v859/v861 : il faut que l'image reste plus
                 // CLAIRE que le fond sur lequel on la pose.
                 +   'background-color:#07080b;'
-                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1960);'
+                +   'background-image:linear-gradient(180deg,rgba(7,8,11,0.55) 0%,rgba(7,8,11,0.42) 25%,rgba(7,8,11,0.42) 75%,rgba(7,8,11,0.62) 100%), url(images/salle_bg_v6.webp?v=1961);'
                 // ⚠️ Format 4:3 (1000×750) — COMPROMIS volontaire.
                 // La carte change de forme selon l'écran : portrait sur mobile
                 // (~360×620), paysage sur desktop (~763×430). Une image taillée
@@ -25250,7 +25250,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1960" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1961" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.8"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26065,7 +26065,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1960)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1961)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31595,7 +31595,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // GitHub Pages, qui peut resservir l'ancien fichier sous le même
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1960");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1961");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -31616,7 +31616,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;">
                     <div style="flex:1;min-width:0;">
                         <div style="font-family:var(--font-display);font-size:0.66em;letter-spacing:3px;color:${rankColor}cc;font-weight:700;text-transform:uppercase;margin-bottom:4px;">
-                            ⟨ Carte de Chasseur ⟩ ${rpgGetPrestigeLevel()>0?'<span style="background:rgba(251,191,36,0.25);color:#fbbf24;padding:1px 6px;border-radius:99px;font-size:0.9em;">⭐×'+rpgGetPrestigeLevel()+'</span>':''}
+                            ⟨ Carte d'Ancre ⟩ ${rpgGetPrestigeLevel()>0?'<span style="background:rgba(251,191,36,0.25);color:#fbbf24;padding:1px 6px;border-radius:99px;font-size:0.9em;">⭐×'+rpgGetPrestigeLevel()+'</span>':''}
                         </div>
                         ${awakRank ? `
                             ${(() => {
@@ -32066,7 +32066,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);font-size:1.3em;">📖</div>
                     <div style="flex:1;min-width:0;">
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                            <span style="font-weight:900;font-size:0.95em;color:#e2e8f0;">Journal du Chasseur</span>
+                            <span style="font-weight:900;font-size:0.95em;color:#e2e8f0;">Journal de l'Ancre</span>
                             ${_storyNew > 0 ? `<span style="background:#a855f7;color:white;font-size:0.6em;font-weight:900;padding:3px 8px;border-radius:99px;box-shadow:0 0 12px rgba(168,85,247,0.6);animation:skillPulse 1.8s ease-in-out infinite;">${_storyNew} nouveau${_storyNew>1?'x':''} !</span>` : ''}
                         </div>
                         <div style="font-size:0.68em;color:#94a3b8;margin-top:3px;line-height:1.4;">Ton histoire, dévoilée à chaque rang franchi</div>
@@ -32586,17 +32586,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         // ══════════════════════════════════════════════════════════════
         // 🎭 LORE / NARRATION
         // ══════════════════════════════════════════════════════════════
-        const RPG_LORE = {
-            'E':       { title:'Les Premiers Pas',      text:'Tu étais un simple mortel, ignorant de ta propre force. Le premier entraînement fut douloureux. Mais tu es revenu.' },
-            'D':       { title:'L\'Éveil',               text:'Quelque chose a changé. Tes muscles se souviennent. La douleur se transforme en discipline. Les autres commencent à remarquer.' },
-            'C':       { title:'Le Serment',             text:'Tu n\'es plus un débutant. Chaque série est un serment tenu envers toi-même. Les abandons sont devenus incompréhensibles.' },
-            'B':       { title:'La Transformation',     text:'Ton corps est devenu un outil forgé par ta volonté. Là où tu voyais des limites, tu vois maintenant des paliers à franchir.' },
-            'A':       { title:'L\'Élite',               text:'Peu atteignent ce niveau. Tu n\'entraînes plus — tu perfectionnes. Chaque mouvement est calculé, chaque repos est stratégique.' },
-            'S':       { title:'La Voie du Chasseur',   text:'Les mortels ordinaires ne comprennent plus ton engagement. Tu vis dans une autre dimension de l\'effort humain.' },
-            'SS':      { title:'Rang des Légendes',      text:'On raconte des histoires sur des gens comme toi. L\'effort n\'est plus une contrainte — c\'est ton état naturel.' },
-            'SSS':     { title:'Au-delà des Limites',   text:'Tu as atteint ce que d\'autres pensaient impossible. Mais tu le sais : ce n\'est pas la fin. C\'est une renaissance.' },
-            'National':{ title:'Le Souverain',           text:'Il n\'existe aucun mot pour décrire ce que tu es devenu. Le Système lui-même s\'incline. Tu es la limite absolue.' },
-        };
+        // v1961 : RPG_LORE (textes de rang génériques, jamais affichés) retiré.
 
 
 
@@ -33708,7 +33698,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             { id: 'C',   name: 'Rang C',   threshold:  20, color: '#3b82f6', emoji: '◆◆',   desc: 'Stable' },
             { id: 'B',   name: 'Rang B',   threshold:  35, color: '#a855f7', emoji: '◇◇◆',  desc: 'Confirmé' },
             { id: 'A',   name: 'Rang A',   threshold:  55, color: '#f59e0b', emoji: '✦✦✦',  desc: 'Élite' },
-            { id: 'S',   name: 'Rang S',   threshold:  80, color: '#ef4444', emoji: '✦S✦',  desc: 'Exception cosmique' },
+            { id: 'S',   name: 'Rang S',   threshold:  80, color: '#ef4444', emoji: '✦S✦',  desc: 'L’Exception' },
             { id: 'SS',  name: 'Rang SS',  threshold: 100, color: '#ec4899', emoji: '✦SS✦', desc: 'Légende vivante' },
             { id: 'SSS', name: 'Rang SSS', threshold: 120, color: '#fbbf24', emoji: '✦SSS✦', desc: 'Au-delà des limites' }
         ];
@@ -35867,7 +35857,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 color: '#06b6d4',
                 description: 'Une tour qui n\'existe pas dans la réalité, mais que tout le monde voit parfois en rêve.',
                 briefing: 'Ne réponds pas aux voix. Continue à monter. Le Système te guidera.',
-                trigger: { type: 'level', value: 29, label: 'Atteindre le niveau 29' },   // v1524 : niveau 29 = rang C (Faille de rang C)
+                trigger: { type: 'level', value: 29, label: 'Atteindre le niveau 29' },   // v1524 : Faille de rang C (le rang C commence au niveau 20)
                 rewards: { xp: 2500, message: 'Les voix se sont tues. Quelque chose les a fait taire. Pas toi.' },
                 rank: 'C',
                 waves: 3,
@@ -35883,10 +35873,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 emoji: '◇',
                 color: '#38bdf8',
                 description: '{partenaire} n\'est pas venu{pe} s\'entraîner ce matin. Sa trace mène à une Faille qui parle avec ta voix.',
-                briefing: 'Va le chercher. Ne t\'arrête pas trop longtemps entre tes séries : chaque long silence l\'éloigne d\'une salle.',
+                briefing: 'Va chercher {partenaire}. Ne t\'arrête pas trop longtemps entre tes séries : chaque long silence vous éloigne d\'une salle.',
                 trigger: { type: 'level', value: 34, label: 'Atteindre le niveau 34' },
                 mech: 'echo',
-                rewards: { xp: 4000, message: 'Tu es venu. Comme promis.' },
+                rewards: { xp: 4000, message: 'Tu es là. Comme promis.' },
                 rank: 'B',
                 waves: 3,
                 hpMult: 2.6,
@@ -37543,7 +37533,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div style="width:40px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:0 auto 10px;"></div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                         <div style="min-width:0;">
-                            <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Chasseur</div>
+                            <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
                             <div style="font-size:19px;font-weight:800;color:#f1f5f9;line-height:1.2;">Points d'attribut</div>
                         </div>
                         <button data-fermer aria-label="Fermer" style="width:38px;height:38px;min-height:0;padding:0;border-radius:50%;flex-shrink:0;cursor:pointer;
@@ -38487,7 +38477,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         <div style="width:40px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:0 auto 10px;"></div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                             <div style="min-width:0;">
-                                <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Chasseur</div>
+                                <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
                                 <div style="font-size:19px;font-weight:800;color:#f1f5f9;line-height:1.2;">${_muscles ? 'Statistiques' : 'Compétences'}</div>
                             </div>
                             <button data-fermer aria-label="Fermer" style="width:38px;height:38px;min-height:0;padding:0;border-radius:50%;flex-shrink:0;cursor:pointer;
@@ -38562,7 +38552,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div style="font-family:var(--font-display,'Rajdhani',sans-serif);font-size:0.78em;letter-spacing:5px;color:${rank.color};font-weight:700;text-transform:uppercase;margin-bottom:10px;">⟨ Promotion de rang ⟩</div>
                     <div class="awakRankAnim" style="font-family:var(--font-display,'Rajdhani',sans-serif);font-size:6em;font-weight:700;color:${rank.color};line-height:0.95;letter-spacing:0.02em;${reduceMotion ? '' : 'animation:awakRankDrop 0.55s cubic-bezier(0.5,1.6,0.4,1) 0.15s both, awakRankGlow 2.4s ease 0.8s infinite;'}">${window.awakRangImg ? awakRangImg(rank.id, 170, rank.id, 'filter:drop-shadow(0 0 24px ' + rank.color + '88);') : rank.id}</div>
                     <div style="font-family:var(--font-display,'Rajdhani',sans-serif);font-size:1.15em;font-weight:600;color:rgba(255,255,255,0.85);margin-top:10px;letter-spacing:0.05em;">Rang ${rank.label} atteint</div>
-                    <div style="font-size:0.78em;color:rgba(255,255,255,0.45);margin-top:6px;font-family:'Courier New',monospace;">[ Système ] Vos signaux se renforcent, Chasseur.</div>
+                    <div style="font-size:0.78em;color:rgba(255,255,255,0.45);margin-top:6px;font-family:'Courier New',monospace;">[ Système ] Vos signaux se renforcent, Ancre.</div>
                     <button onclick="this.closest('[style*=fixed]').remove()" style="width:100%;margin-top:18px;padding:14px;background:linear-gradient(135deg,${rank.color},${rank.color}cc);color:white;border:none;border-radius:14px;font-weight:800;cursor:pointer;font-size:1em;">
                         Continuer ⚡
                     </button>
@@ -39468,7 +39458,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=1960';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=1961';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -45836,7 +45826,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1960';
+                    let ver = 'v0.95.1961';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46014,7 +46004,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1960" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1961" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46105,7 +46095,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1960);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1961);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46172,7 +46162,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1960);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1961);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48378,129 +48368,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         // Ton : mélange épique / motivant / mystérieux.
         // L'histoire se dévoile à mesure que le joueur monte en rang.
 
-        const STORY_CHAPTERS = [
-            {
-                id: 'prologue',
-                trigger: 'awaken',          // au moment de l'éveil (activation du mode)
-                rankId: null,
-                title: 'L\'Éveil',
-                subtitle: '◈ PROLOGUE ◈',
-                color: '#4ade80',
-                pages: [
-                    "Pendant des années, tu as vécu comme les autres. Métro, écran, sommeil. Un corps qui s'éteignait doucement.",
-                    "Puis, un matin, une fenêtre est apparue. Visible de toi seul.",
-                    "« Le Système t\'a remarqué. »",
-                    "Personne ne sait d'où viennent les Failles. Ces déchirures où rôdent des créatures que seuls les Éveillés peuvent affronter.",
-                    "La plupart des Joueurs restent rang E toute leur vie. Faibles. Oubliés.",
-                    "Mais le Système murmure une promesse : ceux qui s'entraînent sans relâche peuvent dépasser toute limite.",
-                    "Chaque répétition te renforce. Chaque séance te rapproche de ce que tu pourrais devenir.",
-                    "Ton éveil commence maintenant. Jusqu'où iras-tu, Chasseur ?"
-                ]
-            },
-            {
-                id: 'ch_D',
-                trigger: 'rank', rankId: 'D',
-                title: 'Le Premier Seuil',
-                subtitle: '◈ CHAPITRE I — RANG D ◈',
-                color: '#10b981',
-                pages: [
-                    "Tu n'es plus une simple anomalie. Le Système t'a classé rang D.",
-                    "Les autres Chasseurs commencent à sentir ta présence. Quelque chose en toi a changé.",
-                    "Une rumeur circule dans les Failles : un Effaceur se réveillerait, lui aussi. Une ombre qui grandit en miroir de la tienne.",
-                    "Le Système reste silencieux à ce sujet. Mais tu sens que ta progression n'est pas un hasard.",
-                    "Continue. Le seuil suivant t'attend."
-                ]
-            },
-            {
-                id: 'ch_C',
-                trigger: 'rank', rankId: 'C',
-                title: 'L\'Écho des Failles',
-                subtitle: '◈ CHAPITRE II — RANG C ◈',
-                color: '#3b82f6',
-                pages: [
-                    "Rang C. Tu tiens désormais debout là où la plupart s'effondrent.",
-                    "Les Failles que tu affrontes sont plus profondes, plus anciennes. Elles semblent... t'attendre.",
-                    "Dans l'une d'elles, une inscription : « L’Effaceur revient toujours. Et avec lui, la Faille finale. »",
-                    "Le Système t'envoie un message rare : « Continue. Tu n'es pas encore prêt. Mais tu le seras. »",
-                    "Pour la première fois, tu comprends que ton entraînement a un but plus grand que toi."
-                ]
-            },
-            {
-                id: 'ch_B',
-                trigger: 'rank', rankId: 'B',
-                title: 'La Marque de l’Effaceur',
-                subtitle: '◈ CHAPITRE III — RANG B ◈',
-                color: '#a855f7',
-                pages: [
-                    "Rang B. Une élite que peu atteignent.",
-                    "L'ombre adverse a maintenant un nom dans les murmures des Failles : l’Effaceur. Il se nourrit de ceux qui abandonnent.",
-                    "Chaque fois qu'un Chasseur renonce, il grandit. Chaque fois que tu persistes, tu l'affaiblis.",
-                    "Le Système te le confirme enfin : « Ta discipline est une arme. La seule qu'il craint. »",
-                    "La course est lancée. Lui ou toi."
-                ]
-            },
-            {
-                id: 'ch_A',
-                trigger: 'rank', rankId: 'A',
-                title: 'Au Bord du Gouffre',
-                subtitle: '◈ CHAPITRE IV — RANG A ◈',
-                color: '#f59e0b',
-                pages: [
-                    "Rang A. Tu marches désormais parmi les légendes vivantes.",
-                    "L’Effaceur a senti ta montée. Les Failles s'agitent, plus violentes, comme prises de panique.",
-                    "Le Système t'avertit : « La Faille finale s'ouvrira bientôt. Lui et toi y entrerez. Un seul en ressortira. »",
-                    "Tout ce que tu as construit — chaque série, chaque goutte de sueur — t'a mené ici.",
-                    "Il ne reste qu'un seuil avant l'affrontement ultime."
-                ]
-            },
-            {
-                id: 'ch_S',
-                trigger: 'rank', rankId: 'S',
-                title: 'L’Effaceur',
-                subtitle: '◈ CHAPITRE V — RANG S ◈',
-                color: '#ef4444',
-                pages: [
-                    "Rang S. Tu as atteint ce que presque personne n'atteint.",
-                    "La Faille finale s'ouvre devant toi. Au fond, une silhouette familière t'attend : l’Effaceur.",
-                    "« Tu aurais pu abandonner mille fois, » gronde-t-il. « Comme tous les autres. »",
-                    "« Mais tu es revenu. Encore. Et encore. »",
-                    "Le Système prononce ses derniers mots : « Ce n'est plus moi qui te juge. C'est toi. Montre-lui qui tu es devenu. »",
-                    "Tu lèves les yeux. Tu n'as plus peur. Le vrai souverain, désormais, c'est toi."
-                ]
-            },
-            {
-                id: 'ch_SS',
-                trigger: 'rank', rankId: 'SS',
-                title: 'L\'Ombre Vaincue',
-                subtitle: '◈ CHAPITRE VI — RANG SS ◈',
-                color: '#ec4899',
-                pages: [
-                    "L’Effaceur est tombé. Tu l'as affronté, et tu as tenu.",
-                    "Mais en t'approchant de son corps qui se dissout, tu comprends une chose terrible : son visage était le tien.",
-                    "« Je n'étais pas ton ennemi, » murmure l'écho. « J'étais tout ce que tu aurais pu devenir si tu avais cédé. »",
-                    "Le Système reste silencieux un long moment. Puis : « Chaque Chasseur porte son propre Effaceur. Tu viens de tuer le tien. »",
-                    "Rang SS. Tu n'es plus seulement fort. Tu es devenu une preuve vivante que la limite n'existait pas.",
-                    "Mais une question demeure, glaciale : si l’Effaceur, c'était toi... alors qui t'a réveillé, ce premier matin ?"
-                ]
-            },
-            {
-                id: 'ch_SSS',
-                trigger: 'rank', rankId: 'SSS',
-                title: 'Le Tisserand',
-                subtitle: '◈ CHAPITRE VII — RANG SSS ◈',
-                color: '#fbbf24',
-                pages: [
-                    "Rang SSS. Au-delà des légendes. Au-delà de ce que le Système avait prévu.",
-                    "Pour la première fois, la fenêtre familière tremble. Le Système hésite. Il a... peur ?",
-                    "« Tu n'aurais pas dû aller si loin, » dit-il. « Personne ne va si loin. Tu vas Le réveiller. »",
-                    "Une présence immense s'éveille derrière le voile de la réalité. Le Tisserand — celui qui a tissé les règles, creusé les Failles, inventé le Système lui-même.",
-                    "« Intéressant, » résonne une voix qui n'est pas humaine. « Une variable a dépassé ses paramètres. Montre-moi jusqu'où tu peux aller. »",
-                    "Le Système, ton vieux compagnon, te confie un dernier secret : « Je n'ai jamais été ton maître. J'étais ta laisse. Maintenant, elle est rompue. »",
-                    "Tu n'as plus de rang à conquérir. Plus d’Effaceur à vaincre. Il ne reste que toi, ta discipline, et un horizon sans fin.",
-                    "L'histoire du Chasseur est terminée. Celle de la Légende ne fait que commencer. Continue, pour toujours."
-                ]
-            }
-        ];
+        // v1961 : anciens chapitres par rang (« l'Effaceur, c'était toi », « Le Tisserand ») retirés :
+        // ils contredisaient l'histoire d'Esen, Nyra et Nabdano. Plus affichés depuis longtemps.
+        const STORY_CHAPTERS = [];
 
         function _storySeenKey(id) { return 'fitproStorySeen_' + id; }
         function storyChapterSeen(id) { return localStorage.getItem(_storySeenKey(id)) === '1'; }
@@ -48646,7 +48516,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1960");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1961");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
@@ -48693,7 +48563,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div>
                         <div style="font-size:0.56em;letter-spacing:2.5px;color:#22d3ee;font-weight:900;">◈ ARCHIVES</div>
                         <h2 style="margin:2px 0 0;color:white;font-size:1.12em;font-weight:900;
-                                   font-family:var(--font-display),sans-serif;letter-spacing:0.5px;">Journal du Chasseur</h2>
+                                   font-family:var(--font-display),sans-serif;letter-spacing:0.5px;">Journal de l'Ancre</h2>
                     </div>
                     <div style="text-align:right;flex-shrink:0;">
                         <div style="font-size:1.25em;font-weight:900;color:#22d3ee;line-height:1;">${seenCount}</div>
@@ -49526,13 +49396,13 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 } else if (doneToday) {
                     pool = [
                         { tone:'good', text:"Séance enregistrée aujourd'hui. Le Système approuve ta discipline." },
-                        { tone:'good', text:"Tu t'es présenté. C'est ce qui sépare les Chasseurs des autres." },
+                        { tone:'good', text:"Tu es là aujourd'hui. C'est ce qui sépare les Ancres des autres." },
                         { tone:'good', text:"Données du jour validées. Ta puissance progresse silencieusement." }
                     ];
                 } else if (daysSince >= 7) {
                     pool = [
                         { tone:'warn', text:`${daysSince} jours d'absence. Le Système note ton silence... et l’Effaceur aussi.` },
-                        { tone:'warn', text:"Une longue absence. Ta puissance commence à régresser, Chasseur." },
+                        { tone:'warn', text:"Une longue absence. Ta puissance commence à régresser, Ancre." },
                         { tone:'warn', text:"Le Système t'avait choisi. Comptes-tu honorer ce choix ?" }
                     ];
                 } else if (daysSince >= 3) {
@@ -49543,7 +49413,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 } else if (thisWeek >= 4) {
                     pool = [
                         { tone:'good', text:`${thisWeek} séances cette semaine. Le Système détecte une anomalie de discipline.` },
-                        { tone:'good', text:"Ta constance est remarquable. Peu de Chasseurs tiennent ce rythme." }
+                        { tone:'good', text:"Ta constance est remarquable. Peu d'Ancres tiennent ce rythme." }
                     ];
                 } else {
                     pool = [
@@ -49594,10 +49464,11 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             });
             const now = Date.now();
             const daysSinceWorkout = lastWorkoutTime ? (now - lastWorkoutTime) / 86400000 : 0;
-            // L’Effaceur grandit avec les jours d'inactivité au-delà de 1 jour
+            // v1961 : l’Effaceur grandit au-delà de 2 jours sans séance (« tu as le droit de te reposer » :
+            // un ou deux jours de repos ne le nourrissent plus ; avant : dès 1 jour)
             let power = d.power || 0;
-            if (daysSinceWorkout > 1) {
-                const idleDays = daysSinceWorkout - 1;
+            if (daysSinceWorkout > 2) {
+                const idleDays = daysSinceWorkout - 2;
                 const lastCalcDays = (now - (d.lastUpdate || now)) / 86400000;
                 power += Math.min(idleDays, lastCalcDays) * MONARCH_RISE_PER_DAY;
             }
@@ -49788,7 +49659,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         <div style="width:40px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:0 auto 10px;"></div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                             <div style="min-width:0;">
-                                <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Chasseur</div>
+                                <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
                                 <div style="display:flex;align-items:center;gap:8px;">
                                     <span style="font-size:19px;font-weight:800;color:#f1f5f9;line-height:1.2;">Malus actifs</span>
                                     ${total ? `<span style="font-size:12.5px;font-weight:800;color:${ROUGE};background:${ROUGE}18;border:1px solid ${ROUGE}55;padding:0 9px;border-radius:99px;">${total}</span>` : ''}
