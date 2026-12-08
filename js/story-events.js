@@ -1593,8 +1593,8 @@ const STORY_EVENTS = [
             title: 'La Dernière Porte',
             image: 'images/story/face_porte.webp',
             pages: [
-                "Devant vous, le centre de l'effacement. Une étendue blanche, infinie, silencieuse. Et au milieu, une silhouette assise.",
-                "Le Système, d'une voix presque éteinte : « C'est lui. Nabdano. »",
+                "Devant vous, le centre de l'effacement. Une étendue blanche, infinie, silencieuse. Et au milieu, une porte immense, fermée, d'où filtre un mince trait de lumière.",
+                "À côté de vous, la fenêtre du Système vacille, presque transparente. D'une voix presque éteinte : « C'est ici. Derrière cette porte. »",
                 "« Va. Je reste avec toi autant que je le peux. Et n'oublie pas... tu n'es pas venu{e} seul{e}. »"
             ]
         }
