@@ -527,20 +527,40 @@
         } catch (e) { beforeSVG = null; }
       }
 
+      // v1980 : piste B « Fiche » (choix de Marc-André) : fond uni, accent bleu,
+      // pas de vert ni d'émoji ; les couleurs des qualités ne restent que dans
+      // l'illustration. Sous chaque qualité : séances avant le prochain palier.
+      var crans5 = function (st, h) { var c = ''; for (var k = 1; k <= 5; k++) c += '<span style="flex:1;height:' + h + 'px;border-radius:2px;background:' + (k <= st ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : 'rgba(255,255,255,0.08)') + ';"></span>'; return c; };
+      var suite = function (q, st) {
+        if (st >= 5) return 'palier max';
+        var reste = Math.max(1, Math.ceil(THRESHOLDS[st + 1] - counts[q.id]));
+        return STAGE_NAMES[st + 1] + ' dans ' + reste + ' séance' + (reste > 1 ? 's' : '');
+      };
       var legend = Q.map(function (p, i) {
-        var st = t.stages[i], pct = Math.round(st / 5 * 100);
-        // v1861 : jauge en 5 crans (un par palier) sous chaque qualité
-        var crans = '';
-        for (var k = 1; k <= 5; k++) crans += '<span style="flex:1;height:4px;border-radius:2px;background:' + (k <= st ? p.col : 'rgba(255,255,255,0.08)') + ';' + (k <= st ? 'box-shadow:0 0 6px ' + p.col + '66;' : '') + '"></span>';
-        return '<div style="background:linear-gradient(160deg,' + p.col + '14,rgba(255,255,255,0.02));border:1px solid ' + p.col + '33;border-radius:11px;padding:8px 10px 9px;">'
-          + '<div style="display:flex;align-items:center;gap:7px;">'
-          + '<span style="font-size:0.95em;">' + p.ic + '</span>'
-          + '<span style="font-size:0.72em;font-weight:800;flex:1;color:#e2e8f0;">' + p.nm + '</span>'
-          + '<span style="font-size:0.56em;font-weight:900;text-transform:uppercase;letter-spacing:0.5px;color:' + p.col + ';">' + STAGE_NAMES[st] + '</span>'
-          + '</div>'
-          + '<div style="display:flex;gap:3px;margin-top:7px;">' + crans + '</div>'
-          + '</div>';
+        var st = t.stages[i];
+          return '<div style="display:flex;align-items:center;gap:12px;padding:11px 14px;' + (i ? 'border-top:1px solid rgba(255,255,255,0.06);' : '') + '">'
+            + '<div style="flex:1;min-width:0;">'
+            +   '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">'
+            +     '<span style="font-size:14px;font-weight:800;color:#f1f5f9;">' + p.nm + '</span>'
+            +     '<span style="font-size:12.5px;font-weight:800;color:#93c5fd;">' + STAGE_NAMES[st] + '</span></div>'
+            +   '<div style="display:flex;gap:3px;margin-top:7px;">' + crans5(st, 5) + '</div>'
+            +   '<div style="font-size:11px;color:#7c8797;margin-top:5px;">' + suite(p, st) + '</div>'
+            + '</div></div>';
       }).join('');
+      var rangSuiv = ri < 5 ? RANKS[ri + 1] : null;
+      var palDansRang = t.gl - ri * 5;
+      var pctRang = rangSuiv ? Math.round(palDansRang / 5 * 100) : 100;
+      var rangTxt = rangSuiv ? 'Rang ' + rangSuiv + ' dans ' + (5 - palDansRang) + ' palier' + (5 - palDansRang > 1 ? 's' : '') : 'Rang maximal';
+      var badge = function (taille) { return '<div style="width:' + taille + 'px;height:' + taille + 'px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-size:' + Math.round(taille * 0.45) + 'px;font-weight:900;color:#fff;background:linear-gradient(135deg,#1d5fa8,#60a8f0);">' + RANKS[ri] + '</div>'; };
+      var barreRang = '<div style="height:6px;border-radius:99px;background:rgba(255,255,255,0.07);overflow:hidden;"><div style="height:100%;width:' + pctRang + '%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);"></div></div>';
+      var entete = '<div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">'
+          + '<div style="flex:1;min-width:0;">'
+          +   '<div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#93c5fd;font-weight:800;">Arbre de l\'Éveil</div>'
+          +   '<div style="font-size:24px;line-height:1.15;font-weight:800;color:#fff;margin-top:2px;">' + A.name + '</div>'
+          +   '<div style="font-size:13px;color:#8d9cb1;margin-top:2px;">' + A.sub.charAt(0).toUpperCase() + A.sub.slice(1) + '</div>'
+          + '</div>' + badge(48) + '</div>'
+          + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><div style="flex:1;">' + barreRang + '</div><span style="font-size:11.5px;color:#8d9cb1;font-weight:700;white-space:nowrap;">' + rangTxt + '</span></div>';
+      var legendeBloc = '<div style="background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:16px;margin:10px 0;">' + legend + '</div>';
 
       // 🎨 Styles de la scène : croissance animée + 2 colonnes sur tablette.
       // (Les animations et media queries n'existent pas en style inline.)
@@ -568,35 +588,26 @@
 
       var sheet = document.createElement('div');
       sheet.id = 'awkSheet';
-      sheet.style.cssText = 'background:#0f1218;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:2px solid rgba(96,168,240,0.35);';
+      sheet.style.cssText = 'background:#0b0d11;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(255,255,255,0.08);';
       sheet.innerHTML =
         '<div style="width:36px;height:4px;background:rgba(255,255,255,0.2);border-radius:99px;margin:0 auto 14px;"></div>'
-        + '<div style="text-align:center;font-size:0.6em;letter-spacing:3px;text-transform:uppercase;color:#94a3b8;font-weight:800;">Awakened · Arbre de l\'Éveil</div>'
-        + '<div style="text-align:center;margin:6px 0 4px;">'
-        + '<div style="font-size:1.6em;line-height:1.1;font-weight:900;background:linear-gradient(180deg,#eafff0,#8fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent;">' + A.name + '</div>'
-        + '<div style="font-size:0.62em;color:#94a3b8;margin-top:3px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;">' + A.sub + '</div>'
-        + '</div>'
-        + '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 2px;">'
-        + '<div style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:1em;font-weight:900;border:1px solid ' + RANK_COL[ri] + '66;background:rgba(255,255,255,0.03);color:' + RANK_COL[ri] + ';box-shadow:0 0 14px ' + RANK_COL[ri] + '33;">' + RANKS[ri] + '</div>'
-        + '<div style="width:150px;height:7px;border-radius:6px;background:rgba(255,255,255,0.07);overflow:hidden;"><div style="height:100%;width:' + Math.round(t.gl / 30 * 100) + '%;background:linear-gradient(90deg,#60a8f0,#60a8f0,#fbbf24);"></div></div>'
-        + '<small style="font-size:0.58em;color:#94a3b8;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Rang ' + RANKS[ri] + '</small>'
-        + '</div>'
+        + entete
         + '<div class="awk-two">'
-        + '<div id="awkScene" style="position:relative;margin:4px 0;border-radius:18px;overflow:hidden;background:radial-gradient(80% 55% at 50% 34%,rgba(34,197,94,0.05),transparent 70%);">'
+        + '<div id="awkScene" style="position:relative;margin:4px 0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);">'
         + (beforeSVG
             ? '<div id="awkTreeBefore" style="transition:opacity 1.1s ease;">' + beforeSVG + '</div>'
               + '<div id="awkTreeAfter" style="position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;">' + t.svg + '</div>'
-              + '<div id="awkCelebBanner" style="position:absolute;top:10px;left:50%;transform:translateX(-50%) scale(0.85);opacity:0;transition:all .5s cubic-bezier(.2,.9,.3,1.3);background:rgba(13,13,13,0.85);border:1px solid rgba(34,197,94,0.5);border-radius:99px;padding:8px 16px;font-size:0.72em;font-weight:900;color:#4ade80;white-space:nowrap;box-shadow:0 0 24px rgba(34,197,94,0.35);">'
-              + celebrate.map(function (l) { return l.ic + ' ' + l.nm + ' → ' + l.stage; }).join('  ·  ') + '</div>'
+              + '<div id="awkCelebBanner" style="position:absolute;top:10px;left:50%;transform:translateX(-50%) scale(0.85);opacity:0;transition:all .5s cubic-bezier(.2,.9,.3,1.3);background:#12161c;border:1px solid rgba(96,168,240,0.5);border-radius:99px;padding:8px 16px;font-size:12.5px;font-weight:800;color:#93c5fd;white-space:nowrap;box-shadow:none;z-index:4;">'
+              + celebrate.map(function (l) { return l.nm + ' → ' + l.stage; }).join('  ·  ') + '</div>'
             : t.svg)
         + '</div>'
         + '<div>'
-        +   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 10px;">' + legend + '</div>'
-        +   '<div style="font-size:0.62em;color:#8391a7;text-align:center;line-height:1.5;margin-bottom:12px;">Ton arbre grandit avec tes séances réelles — chaque entraînement nourrit les qualités qu\'il travaille. Aucune branche ne rétrécit jamais.</div>'
+        +   legendeBloc
+        +   '<div style="font-size:12px;color:#7c8797;text-align:center;line-height:1.5;margin-bottom:12px;">Ton arbre grandit avec tes séances réelles — chaque entraînement nourrit les qualités qu\'il travaille. Aucune branche ne rétrécit jamais.</div>'
         + '</div>'
         + '</div>'
         + '<button id="awkShareBtn" style="width:100%;padding:13px;margin-bottom:8px;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);border:none;border-radius:14px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;">Partager mon arbre</button>'
-        + '<button id="awkCloseBtn" style="width:100%;padding:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:rgba(255,255,255,0.6);font-weight:700;cursor:pointer;">Fermer</button>';
+        + '<button id="awkCloseBtn" style="width:100%;padding:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:#cbd5e1;font-weight:700;font-size:15px;cursor:pointer;">Fermer</button>';
       overlay.appendChild(sheet);
       document.body.appendChild(overlay);
       var btn = document.getElementById('awkCloseBtn');
