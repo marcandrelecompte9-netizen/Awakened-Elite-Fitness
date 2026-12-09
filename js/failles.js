@@ -2145,80 +2145,61 @@
             // contenu plus haut que la fenêtre resterait inaccessible en center.
             modal.style.cssText = 'background:rgba(0,0,0,0.92);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:16px 12px 32px;overflow-y:auto;-webkit-overflow-scrolling:touch;';
 
+            // v1972 : carte d'entrée refaite (une seule carte pleine largeur, plus de double cadre,
+            // pas d'anneau pointillé, difficulté sans vert et dite « pour toi », chiffres en tuiles,
+            // bouton bleu de l'app). Styles dans awakBriefCss (.awk-bf-*).
+            const _bfBoss = (rift.waves || []).find(x => x.isBoss) || (rift.waves || [])[0];
+            const _bfW = rift.waves || [], _bfNb = _bfW.length, _bfAvecBoss = _bfW.some(w => w.isBoss);
+            let _bfMin = _bfNb * 5 + (_bfAvecBoss ? 3 : 0), _bfAss = null;
+            try { if (rift.isAssaut && typeof awakAssautApercu === 'function') _bfAss = awakAssautApercu(rift); } catch (e) { _awkE(e); }
+            const _bfXp = Math.round(({ E: 200, D: 400, C: 700, B: 1100, A: 1700, S: 2500, SS: 3600, SSS: 5000 }[rift.rank] || 200) * (window.AWAK_RIFT_XP_FACTOR || 0.35) / 10) * 10;
+            const _bfDiffTxt = diff.stars <= 2 ? 'Facile pour toi' : (diff.stars === 3 ? 'À ta mesure' : (diff.stars === 4 ? 'Difficile pour toi' : 'Périlleux pour toi'));
+            const _bfDiffCol = diff.stars <= 2 ? '#93c5fd' : diff.color;
+            modal.style.setProperty('--bf-col', theme.color);
             modal.innerHTML = `
-            <div class="modal-content awk-brief-carte${_perilleux ? ' awk-brief-peril' : ''}" style="max-width:520px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid ${_rangCol}88;box-shadow:0 0 34px ${_rangCol}33,0 0 0 1px ${theme.color}22 inset;padding:0;overflow:visible;border-radius:20px;max-height:none;margin:auto;">
-                <!-- Header thématique -->
-                <!-- 🌀 En-tête : la brèche elle-même en fond (image déjà utilisée
-                     sur l'écran de victoire), voilée pour garder le texte net.
-                     L'emoji flotte au-dessus, le rang et le type sont côte à côte. -->
-                <div style="background-color:#07070b;background-image:linear-gradient(180deg,rgba(7,7,11,0.30) 0%,rgba(7,7,11,0.80) 65%,rgba(7,7,11,0.96) 100%), url(${awakDecorFaille(rift)});background-size:cover,cover;background-position:center,center 38%;background-repeat:no-repeat,no-repeat;padding:26px 22px 22px;border-bottom:1px solid ${theme.color}30;text-align:center;position:relative;border-radius:20px 20px 0 0;overflow:hidden;">
-                    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,${theme.color},transparent);"></div>
-                    <!-- ⚠️ EMOJI RETIRÉ (v1024) : un emoji système de 3,4 em au
-                         centre du briefing cassait le ton — et son rendu change
-                         d'un téléphone à l'autre. L'image de brèche en fond porte
-                         désormais l'ambiance ; un losange fin marque le thème. -->
-                    <!-- v1289 : le losange tournait mal (l'animation écrasait la rotation) et
-                         ressemblait à une image manquante : on montre le boss de la Faille. -->
-                    <!-- v1458 : boss en grand, nom, ambiance, puis UNE ligne de puces -->
-                    <!-- v1812 : l'adversaire en grand, avec une lueur du thème qui respire -->
-                    <div style="position:relative;margin:-4px auto 10px;width:196px;height:196px;display:flex;align-items:center;justify-content:center;">
-                        <div class="awk-brief-aura" style="position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,${theme.color}55 0%,${theme.color}1a 45%,transparent 70%);"></div>
-                        <div style="position:relative;animation:awakBriefFloat 4s ease-in-out infinite;filter:drop-shadow(0 0 22px ${theme.color}77);">
-                        ${(() => { const _b = (rift.waves || []).find(x => x.isBoss) || (rift.waves || [])[0]; return (_b && window.AwakRiftVis && AwakRiftVis.monstre) ? AwakRiftVis.monstre(_b.name, theme.color, 184, true) : ''; })()}
-                        </div>
+            <div class="modal-content awk-brief-carte awk-bf${_perilleux ? ' awk-brief-peril' : ''}">
+                <div class="awk-bf-hero" style="background-image:linear-gradient(180deg,rgba(8,9,13,0.15) 0%,rgba(8,9,13,0.55) 48%,rgba(8,9,13,0.97) 100%),url(${awakDecorFaille(rift)});">
+                    <div class="awk-bf-boss">
+                        <div class="awk-brief-aura" style="background:radial-gradient(circle,${theme.color}40 0%,${theme.color}12 45%,transparent 70%);"></div>
+                        <div class="awk-bf-flotte">${(_bfBoss && window.AwakRiftVis && AwakRiftVis.monstre) ? AwakRiftVis.monstre(_bfBoss.name, theme.color, 280, true) : ''}</div>
                     </div>
-                    <h2 style="margin:0;color:#fff !important;font-size:1.42em;font-weight:900;letter-spacing:0.5px;line-height:1.2;font-family:var(--font-display),sans-serif;text-wrap:balance;">${awakNomFailleAffiche(rift.name)}</h2>
-                    <div style="margin-top:8px;color:#cbd5e1;font-size:0.82em;line-height:1.55;font-style:italic;max-width:340px;margin-left:auto;margin-right:auto;">${theme.description}</div>
-                    <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;">
-                        ${(() => {
-                            const puce = (txt, col, ic) => `<span style="display:inline-flex;align-items:center;gap:5px;background:${col}1f;color:${col};border:1px solid ${col}55;padding:4px 10px;border-radius:99px;font-size:0.7em;font-weight:900;letter-spacing:1px;white-space:nowrap;">${ic && window.AwakIcon ? AwakIcon.get(ic, 12, col) : ''}${txt}</span>`;
-                            let h = puce('RANG ' + rift.rank, theme.color);
-                            if (rift.isAssaut) h += puce('ASSAUT', '#f59e0b', 'eclair');
-                            if (!time.permanent) h += puce(time.expired ? 'Expirée' : time.label, time.expired ? '#ef4444' : '#cbd5e1', 'chrono');
-                            h += puce(diff.label, diff.color);
-                            return h;
-                        })()}
+                    <div class="awk-bf-tags">
+                        <span class="awk-bf-tag">Rang ${rift.rank}</span>
+                        ${rift.isAssaut ? '<span class="awk-bf-tag" style="color:#fbbf24;border-color:rgba(251,191,36,0.4);">Assaut</span>' : ''}
+                        ${!time.permanent ? `<span class="awk-bf-tag"${time.expired ? ' style="color:#f87171;"' : ''}>${time.expired ? 'Expirée' : time.label}</span>` : ''}
+                        <span class="awk-bf-tag" style="color:${_bfDiffCol};border-color:${_bfDiffCol}55;"><i style="background:${_bfDiffCol};"></i>${_bfDiffTxt}</span>
                     </div>
-                    <!-- v1812 : l'essentiel sans ouvrir « Détails » -->
-                    <div style="display:flex;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap;font-size:0.74em;color:#cbd5e1;font-weight:700;">
-                        ${(() => {
-                            const ic = (n, c) => window.AwakIcon ? AwakIcon.get(n, 14, c || '#94a3b8') : '';
-                            const item = (i, t) => '<span style="display:inline-flex;align-items:center;gap:5px;">' + i + t + '</span>';
-                            const W = rift.waves || [], nb = W.length, boss = W.some(w => w.isBoss);
-                            let min = nb * 5 + (boss ? 3 : 0);
-                            try { if (rift.isAssaut && typeof awakAssautApercu === 'function') { const A = awakAssautApercu(rift); if (A && A.label) min = null; } } catch (e) { _awkE(e); }
-                            const xpR = { E: 200, D: 400, C: 700, B: 1100, A: 1700, S: 2500, SS: 3600, SSS: 5000 }[rift.rank] || 200;
-                            const xp = Math.round(xpR * (window.AWAK_RIFT_XP_FACTOR || 0.35) / 10) * 10;
-                            let h = item(ic('epee', theme.color), rift.isAssaut ? 'Assaut chronométré' : (nb + ' vague' + (nb > 1 ? 's' : '') + (boss ? ' · boss' : '')));
-                            h += item(ic('chrono'), rift.isAssaut ? (awakAssautApercu(rift).label || '') : ('≈ ' + min + ' min'));
-                            h += item(ic('etoile', '#fbbf24'), '<span style="color:#fde68a;">~' + xp + ' XP</span> + butin');
-                            return h;
-                        })()}
-                    </div>
+                    <h2 class="awk-bf-nom">${awakNomFailleAffiche(rift.name)}</h2>
+                    <p class="awk-bf-desc">${theme.description}</p>
                 </div>
 
-                <!-- v1458 : Système et anomalie dans un seul bloc court -->
-                <div style="padding:16px 22px;background:rgba(0,0,0,0.3);border-bottom:1px solid rgba(255,255,255,0.06);">
-                    <div style="font-size:0.6em;color:${theme.color};font-weight:900;letter-spacing:2px;margin-bottom:6px;">SYSTÈME</div>
-                    <div style="color:#cbd5e1;font-size:0.88em;line-height:1.5;font-style:italic;">${theme.briefing}</div>
+                <div class="awk-bf-stats">
+                    <div><span>${rift.isAssaut ? 'Format' : 'Vagues'}</span><b>${rift.isAssaut ? 'Assaut' : (_bfNb + (_bfAvecBoss ? ' · boss' : ''))}</b></div>
+                    <div><span>Durée</span><b>${_bfAss && _bfAss.label ? _bfAss.label : '≈ ' + _bfMin + ' min'}</b></div>
+                    <div><span>Gain</span><b style="color:#fde68a;">~${_bfXp} XP</b></div>
+                </div>
+
+                <div class="awk-bf-sys">
+                    <div class="awk-bf-sys-t">Système</div>
+                    <div class="awk-bf-sys-x">${theme.briefing}</div>
                     ${(() => {
                         const m = (typeof awakGetRiftModifier === 'function') ? awakGetRiftModifier(rift.modifierId) : null;
                         if (!m || m.id === 'none') return '';
-                        return `<div style="display:flex;gap:8px;align-items:flex-start;margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);">
+                        return `<div style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);">
                             <span style="display:inline-flex;flex-shrink:0;margin-top:1px;">${window.AwakIcon ? AwakIcon.get('alerte', 15, m.color) : ''}</span>
-                            <div style="font-size:0.8em;line-height:1.45;color:#cbd5e1;"><b style="color:${m.color};letter-spacing:1px;">${m.name}</b> · ${m.desc}</div>
+                            <div style="font-size:0.8em;line-height:1.45;color:#cbd5e1;"><b style="color:${m.color};">${m.name}</b> · ${m.desc}</div>
                         </div>`;
                     })()}
                 </div>
 
-                <div style="padding:18px 22px;">
+                <div class="awk-bf-bas">
                     <!-- 🧪 Consommables actifs (Phase 5) -->
                     ${(() => {
                         const activeConsum = JSON.parse(localStorage.getItem('awakActiveConsumables') || '[]');
                         if (activeConsum.length === 0) return '';
                         return `
-                        <div style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.25);border-radius:10px;padding:11px;margin-bottom:14px;">
-                            <div style="font-size:0.6em;color:#4ade80;font-weight:800;letter-spacing:1.5px;margin-bottom:6px;">PRÉPARATION ACTIVE</div>
+                        <div style="background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.25);border-radius:12px;padding:11px;margin-bottom:14px;">
+                            <div style="font-size:0.6em;color:#93c5fd;font-weight:800;letter-spacing:1.5px;margin-bottom:6px;">PRÉPARATION ACTIVE</div>
                             <div style="display:flex;gap:6px;flex-wrap:wrap;">
                                 ${activeConsum.map(id => {
                                     const item = CONSUMABLES.find(c => c.id === id);
@@ -2230,13 +2211,10 @@
                     })()}
 
                     <!-- Actions -->
-                    <div style="display:flex;flex-direction:column;align-items:stretch;gap:4px;">
-                        <button onclick="awakEntrerFaille('${rift.id}')" style="width:100%;font-size:1em !important;padding:16px !important;letter-spacing:3px !important;background:linear-gradient(135deg,${theme.color},${theme.color}dd);border:none;color:white;border-radius:10px;padding:14px;font-weight:900;font-size:0.9em;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 16px ${theme.color}40;">ENTRER</button>
-                        <button onclick="document.getElementById('awakRiftBriefingModal').remove()" style="background:none !important;border:none !important;box-shadow:none !important;color:#94a3b8;padding:10px !important;font-weight:700;font-size:0.82em;cursor:pointer;min-height:auto !important;">Plus tard</button>
-                    </div>
-
+                    <button class="awk-bf-go" onclick="awakEntrerFaille('${rift.id}')">Entrer dans la Faille</button>
+                    <button class="awk-bf-tard" onclick="document.getElementById('awakRiftBriefingModal').remove()">Plus tard</button>
                     <!-- v1458 : le reste, repliable -->
-                    <details class="awk-brief-det" style="margin-top:12px;">
+                    <details class="awk-brief-det" style="margin-top:2px;">
                         <summary style="list-style:none;cursor:pointer;text-align:center;color:#94a3b8;font-size:0.8em;font-weight:700;padding:8px;">Détails</summary>
                         <div style="padding-top:8px;">
                     ${rift.isAssaut ? (() => { const A = awakAssautApercu(rift); return `<div style="display:flex;align-items:center;gap:12px;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:11px 13px;margin-bottom:10px;">
@@ -2317,7 +2295,32 @@
                 + '.awk-tear{position:fixed;inset:0;z-index:100001;background:#000;display:flex;align-items:center;justify-content:center;animation:awkTearFin .25s ease-out .72s forwards;cursor:pointer}'
                 + '.awk-tear i{display:block;width:3px;height:72vh;border-radius:3px;transform-origin:center;animation:awkTearTrait .32s cubic-bezier(.5,0,.2,1) both,awkTearOuvre .32s cubic-bezier(.6,0,.9,.4) .38s forwards}'
                 + '.awk-tear b{position:absolute;inset:0;background:#fff;opacity:0;animation:awkTearFlash .34s ease-out .58s both}'
-                + '@media (prefers-reduced-motion:reduce){.awk-tear{display:none}.awk-brief-ouvre .awk-brief-carte,.awk-brief-aura{animation:none !important}}';
+                // v1972 : carte d'entrée (.awk-bf-*), piste B « affiche » choisie par Marc-André : boss en grand, nom à gauche, fond uni, bouton bleu
+                + '#awakRiftBriefingModal .awk-bf{max-width:440px !important;width:100%;padding:0 !important;background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:22px !important;overflow:hidden !important;box-shadow:0 24px 60px rgba(0,0,0,0.6) !important;max-height:none !important;margin:auto !important}'
+                + '.awk-bf-hero{position:relative;background-color:#08090d;background-size:cover,cover;background-position:center,center 30%;background-repeat:no-repeat;padding:0 20px 18px;text-align:left;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}'
+                + '.awk-bf-boss{position:absolute;left:0;right:0;top:6px;height:290px;display:flex;align-items:center;justify-content:center;pointer-events:none}'
+                + '.awk-bf-boss .awk-brief-aura{position:absolute;top:0;bottom:0;left:50%;width:290px;margin-left:-145px;border-radius:50%}'
+                + '.awk-bf-flotte .awk-mon-img{width:280px !important;height:280px !important}'
+                + '.awk-bf-flotte{position:relative;animation:awakBriefFloat 4s ease-in-out infinite}'
+                + '#awakRiftBriefingModal .awk-bf-hero .awk-mon-anneau{display:none}'
+                + '.awk-bf-tags{position:relative;display:flex;gap:6px;justify-content:flex-start;flex-wrap:wrap;margin:250px 0 10px}'
+                + '.awk-bf-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;color:#e2e8f0;background:rgba(10,12,18,0.6);border:1px solid rgba(255,255,255,0.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}'
+                + '.awk-bf-tag i{display:inline-block;width:6px;height:6px;border-radius:50%}'
+                + '#awakRiftBriefingModal .awk-bf-nom{margin:0 !important;color:#fff !important;position:relative;font-size:30px !important;font-weight:800 !important;line-height:1.12 !important;letter-spacing:0 !important;font-family:var(--font-display),sans-serif;text-wrap:balance}'
+                + '@media (max-width:360px){.awk-bf-hero{min-height:340px}.awk-bf-boss{height:250px}.awk-bf-flotte .awk-mon-img{width:240px !important;height:240px !important}.awk-bf-tags{margin-top:215px}#awakRiftBriefingModal .awk-bf-nom{font-size:26px !important}}'
+                + '.awk-bf-desc{position:relative;margin:8px 0 0;max-width:360px;color:#aab4c3;font-size:13.5px;line-height:1.5}'
+                + '.awk-bf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.07);border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)}'
+                + '.awk-bf-stats>div{background:#111318;padding:12px 6px;text-align:center;min-width:0}'
+                + '.awk-bf-stats span{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#7c8799;font-weight:700;margin-bottom:3px}'
+                + '.awk-bf-stats b{display:block;font-size:15px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+                + '.awk-bf-sys{margin:16px 18px 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07)}'
+                + '.awk-bf-sys-t{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--bf-col);margin-bottom:4px}'
+                + '.awk-bf-sys-x{color:#dbe2ec;font-size:14px;line-height:1.5}'
+                + '.awk-bf-bas{padding:16px 18px 8px}'
+                + '#awakRiftBriefingModal .awk-bf-go{display:block;width:100%;min-height:52px !important;padding:14px !important;border:none !important;border-radius:14px !important;background:linear-gradient(135deg,#1d5fa8,#60a8f0) !important;color:#fff !important;font-weight:800 !important;font-size:16px !important;letter-spacing:0.2px !important;text-transform:none !important;box-shadow:none !important;cursor:pointer;font-family:inherit}'
+                + '#awakRiftBriefingModal .awk-bf-tard{display:block;width:100%;background:none !important;border:none !important;box-shadow:none !important;color:#94a3b8 !important;font-weight:700 !important;font-size:14px !important;padding:12px !important;min-height:auto !important;cursor:pointer;font-family:inherit}'
+                + '#awakRiftBriefingModal .awk-bf .awk-brief-det>summary{font-size:13px !important}'
+                + '@media (prefers-reduced-motion:reduce){.awk-tear{display:none}.awk-brief-ouvre .awk-brief-carte,.awk-brief-aura,.awk-bf-flotte{animation:none !important}}';
             document.head.appendChild(st);
         }
         function awakBriefDechirure(modal, col) {
