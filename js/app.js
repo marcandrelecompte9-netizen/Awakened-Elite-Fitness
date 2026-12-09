@@ -23392,7 +23392,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1975" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1976" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25260,7 +25260,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1975" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1976" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26041,7 +26041,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1975)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1976)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31572,7 +31572,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
             // v1971 : voile allégé et image en cover (on voit le dos entier, plus seulement l'épaule)
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=1975");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=1976");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -33393,6 +33393,119 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
          * Affiche une notification spécifique pour un level up PERSONNAGE
          * (différente de rpgShowLevelUp qui est pour les muscles)
          */
+        // v1976 : fenêtres de montée de niveau (personnage et muscle) refaites dans le style
+        // des cartes v1972 : fond uni, bleu de l'app, pas d'emoji ni de vert.
+        // o = { type:'perso'|'muscle', niveau, points, muscle, onDistribuer }
+        function awakLvlCss() {
+            if (document.getElementById('awkLvlCss')) return;
+            const st = document.createElement('style');
+            st.id = 'awkLvlCss';
+            st.textContent = ''
+                + '@keyframes awkLvlIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}'
+                + '@keyframes awkLvlArc{from{stroke-dashoffset:var(--awk-lvl-l)}to{stroke-dashoffset:0}}'
+                + '@keyframes awkLvlFond{from{opacity:0}to{opacity:1}}'
+                + '.awk-lvl-fond{position:fixed;inset:0;z-index:30001;display:flex;align-items:flex-start;justify-content:center;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:rgba(5,6,9,0.82);animation:awkLvlFond .2s ease-out}'
+                + '.awk-lvl{position:relative;width:100%;max-width:360px;margin:auto;background:#111318;border:1px solid rgba(255,255,255,0.08);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,0.6);text-align:center;color:#fff;animation:awkLvlIn .35s cubic-bezier(.2,.9,.3,1.1) both;font-family:inherit}'
+                + '.awk-lvl-corps{padding:22px 22px 18px}'
+                + '.awk-lvl-sur{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#7c8799}'
+                + '.awk-lvl-anneau{position:relative;width:128px;height:128px;margin:14px auto 12px}'
+                + '.awk-lvl-anneau svg{position:absolute;inset:0}'
+                + '.awk-lvl-anneau .arc{stroke-dasharray:var(--awk-lvl-l);animation:awkLvlArc 1s .15s cubic-bezier(.3,.7,.2,1) both}'
+                + '.awk-lvl-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}'
+                + '.awk-lvl-num small{font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:1px;text-transform:uppercase}'
+                + '.awk-lvl-num b{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}'
+                + '.awk-lvl h3{margin:0 !important;font-size:21px !important;font-weight:800 !important;color:#fff !important;letter-spacing:0 !important;text-transform:none !important;line-height:1.2 !important}'
+                + '.awk-lvl p{margin:6px auto 0;max-width:280px;font-size:13.5px;line-height:1.5;color:#aab4c3}'
+                + '.awk-lvl-tuile{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.28);text-align:left}'
+                + '.awk-lvl-tuile b{font-size:24px;font-weight:800;color:#93c5fd;font-variant-numeric:tabular-nums}'
+                + '.awk-lvl-tuile span{font-size:13px;color:#cbd5e1;font-weight:600;line-height:1.35}'
+                + '.awk-lvl .awk-lvl-go{display:block;width:100%;margin-top:16px;min-height:50px;padding:13px !important;border:none !important;border-radius:14px !important;background:linear-gradient(135deg,#1d5fa8,#60a8f0) !important;color:#fff !important;font-weight:800 !important;font-size:15.5px !important;letter-spacing:0 !important;text-transform:none !important;box-shadow:none !important;cursor:pointer;font-family:inherit}'
+                + '.awk-lvl .awk-lvl-non{display:block;width:100%;margin-top:4px;min-height:auto;padding:11px !important;border:none !important;background:none !important;box-shadow:none !important;color:#94a3b8 !important;font-weight:700 !important;font-size:14px !important;cursor:pointer;font-family:inherit}'
+                // piste B : illustré (personnage en pied / silhouette avec le muscle allumé)
+                + '.awk-lvl-img{position:relative;height:220px;border-radius:21px 21px 0 0;background-color:#0b0d12;background-size:cover;background-position:center 4%;background-repeat:no-repeat}'
+                + '.awk-lvl-img::after{content:"";position:absolute;inset:0;border-radius:21px 21px 0 0;background:linear-gradient(180deg,rgba(17,19,24,0) 40%,rgba(17,19,24,0.85) 82%,#111318 100%)}'
+                + '.awk-lvl-badge{position:absolute;left:50%;bottom:-30px;z-index:2;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:#111318;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 3px #111318,0 0 0 5px #3b82d6}'
+                + '.awk-lvl-badge small{font-size:9.5px;font-weight:800;color:#94a3b8;letter-spacing:1px;text-transform:uppercase}'
+                + '.awk-lvl-badge b{font-size:28px;font-weight:800;line-height:1}'
+                + '.awk-lvl-b .awk-lvl-corps{padding-top:40px}'
+                + '.awk-lvl-corpsvg{height:220px;border-radius:21px 21px 0 0;background:radial-gradient(60% 60% at 50% 45%,rgba(96,168,240,0.16),transparent 70%),#0b0d12;display:flex;align-items:center;justify-content:center;position:relative}'
+                + '.awk-lvl-corpsvg svg{height:200px;width:auto}'
+                + '@media (prefers-reduced-motion:reduce){.awk-lvl,.awk-lvl-fond,.awk-lvl-anneau .arc{animation:none !important}}';
+            document.head.appendChild(st);
+        }
+        function _awkLvlSilhouette(muscle) {
+            const m = String(muscle || '').toLowerCase();
+            const Z = {
+                'trapèzes': '<path d="M87,49 L100,43 L113,49 L110,58 L100,53 L90,58 Z"/>',
+                'épaules': '<ellipse cx="70" cy="70" rx="9.5" ry="9.5"/><ellipse cx="130" cy="70" rx="9.5" ry="9.5"/>',
+                'pectoraux': '<path d="M82,64 C89,61 97,63 99,70 L99,90 C89,92 82,86 81,76 Z"/><path d="M118,64 C111,61 103,63 101,70 L101,90 C111,92 118,86 119,76 Z"/>',
+                'biceps': '<path d="M49,97 L62,97 L45,116 L33,116 Z"/><path d="M151,97 L138,97 L155,116 L167,116 Z"/>',
+                'avant-bras': '<path d="M27,124 L36,124 L25,140 L18,140 Z"/><path d="M173,124 L164,124 L175,140 L182,140 Z"/>',
+                'abdominaux': '<rect x="91" y="94" width="18" height="34" rx="5"/>',
+                'obliques': '<path d="M84,98 L90,98 L90,126 L83,122 Z"/><path d="M116,98 L110,98 L110,126 L117,122 Z"/>',
+                'quadriceps': '<ellipse cx="80" cy="177" rx="10" ry="21"/><ellipse cx="120" cy="177" rx="10" ry="21"/>',
+                'adducteurs': '<path d="M92,160 L99,160 L99,190 L94,186 Z"/><path d="M108,160 L101,160 L101,190 L106,186 Z"/>',
+                'mollets': '<ellipse cx="67" cy="231" rx="7" ry="16"/><ellipse cx="133" cy="231" rx="7" ry="16"/>'
+            };
+            const DOS = {
+                'dos': '<path d="M83,75 L98,81 L98,120 L87,110 Z"/><path d="M117,75 L102,81 L102,120 L113,110 Z"/>',
+                'triceps': '<path d="M51,93 L64,93 L46,113 L34,113 Z"/><path d="M149,93 L136,93 L154,113 L166,113 Z"/>',
+                'fessiers': '<path d="M82,131 C82,123 99,123 99,131 L99,149 C99,157 82,157 82,149 Z"/><path d="M118,131 C118,123 101,123 101,131 L101,149 C101,157 118,157 118,149 Z"/>',
+                'ischio-jambiers': '<ellipse cx="81" cy="180" rx="10" ry="20"/><ellipse cx="119" cy="180" rx="10" ry="20"/>',
+                'lombaires': '<rect x="92" y="112" width="16" height="18" rx="4"/>'
+            };
+            let cle = Object.keys(Z).find(k => m.indexOf(k.slice(0, 5)) >= 0), dos = false;
+            if (!cle) { cle = Object.keys(DOS).find(k => m.indexOf(k.slice(0, 5)) >= 0); dos = !!cle; }
+            const zone = cle ? (dos ? DOS : Z)[cle] : '';
+            return '<svg viewBox="0 0 200 298" aria-hidden="true"><image href="images/body/' + (dos ? 'body_dos' : 'body_face') + '.webp" x="0" y="0" width="200" height="298" preserveAspectRatio="none" opacity="0.55"/>'
+                + '<g style="fill:#60a8f0cc;stroke:#93c5fd;stroke-width:1;filter:drop-shadow(0 0 6px rgba(96,168,240,0.8));">' + zone + '</g></svg>';
+        }
+        function awakLvlCarte(o) {
+            awakLvlCss();
+            const style = window.AWAK_LVL_STYLE || 'b';   // piste B « illustré » choisie par Marc-André (v1976)
+            const perso = o.type === 'perso';
+            const id = perso ? 'awakCharLevelUpOverlay' : 'awakLevelUpOverlay';
+            document.getElementById(id)?.remove();
+            const R = 56, L = Math.round(2 * Math.PI * R);
+            const anneau = '<div class="awk-lvl-anneau" style="--awk-lvl-l:' + L + ';"><svg viewBox="0 0 128 128"><defs><linearGradient id="awkLvlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d5fa8"/><stop offset="1" stop-color="#60a8f0"/></linearGradient></defs>'
+                + '<circle cx="64" cy="64" r="' + R + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>'
+                + '<circle class="arc" cx="64" cy="64" r="' + R + '" fill="none" stroke="url(#awkLvlG)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 64 64)"/></svg>'
+                + '<div class="awk-lvl-num"><small>Niveau</small><b>' + o.niveau + '</b></div></div>';
+            const nomM = String(o.muscle || '');
+            const titre = perso ? 'Niveau ' + o.niveau + ' atteint' : nomM;
+            const sur = perso ? 'Ton personnage monte' : 'Muscle renforcé';
+            const texte = perso ? 'Ton entraînement paie. Tu gagnes des points à placer dans tes attributs.' : (nomM + ' passe au niveau ' + o.niveau + '. Continue à les travailler pour monter encore.');
+            const tuile = perso && o.points ? '<div class="awk-lvl-tuile"><b>+' + o.points + '</b><span>point' + (o.points > 1 ? 's' : '') + ' d\'attribut<br>à distribuer</span></div>' : '';
+            const actions = '<div class="awk-lvl-actions">' + (perso && o.points
+                ? '<button type="button" class="awk-lvl-go" data-lvl="go">Distribuer mes points</button><button type="button" class="awk-lvl-non" data-lvl="non">Plus tard</button>'
+                : '<button type="button" class="awk-lvl-go" data-lvl="non">Continuer</button>') + '</div>';
+            let haut = '', corps;
+            if (style === 'b') {
+                const fem = (localStorage.getItem('fitproAvatarGender') || 'homme') === 'femme';
+                haut = perso
+                    ? '<div class="awk-lvl-img" style="background-image:url(images/avatars/avatar_' + (fem ? 'femme' : 'homme') + '.webp);"><div class="awk-lvl-badge"><small>Niv.</small><b>' + o.niveau + '</b></div></div>'
+                    : '<div class="awk-lvl-corpsvg">' + _awkLvlSilhouette(nomM) + '<div class="awk-lvl-badge"><small>Niv.</small><b>' + o.niveau + '</b></div></div>';
+                corps = '<div class="awk-lvl-sur">' + sur + '</div><h3 style="margin-top:6px !important;">' + titre + '</h3><p>' + texte + '</p>' + tuile + actions;
+            } else {
+                corps = '<div class="awk-lvl-sur">' + sur + '</div>' + anneau + '<h3>' + titre + '</h3><p>' + texte + '</p>' + tuile + actions;
+            }
+            const ov = document.createElement('div');
+            ov.id = id;
+            ov.className = 'awk-lvl-fond';
+            ov.innerHTML = '<div class="awk-lvl' + (style === 'b' ? ' awk-lvl-b' : '') + '" role="dialog" aria-label="' + titre.replace(/"/g, '') + '">' + haut + '<div class="awk-lvl-corps">' + corps + '</div></div>';
+            const fermer = () => { if (ov.parentNode) ov.remove(); };
+            ov.addEventListener('click', e => {
+                if (e.target === ov) { fermer(); return; }
+                const b = e.target.closest && e.target.closest('[data-lvl]');
+                if (!b) return;
+                fermer();
+                if (b.getAttribute('data-lvl') === 'go' && typeof o.onDistribuer === 'function') setTimeout(o.onDistribuer, 200);
+            });
+            document.body.appendChild(ov);
+            return ov;
+        }
+        window.awakLvlCarte = awakLvlCarte;
+
         function rpgShowCharacterLevelUp(newLevel, pointsGained) {
             // v1413 : sur l'écran de fin, intégré au butin (avec « Distribuer »)
             try { if (window.AwakFin && window.AwakFin.niveau(newLevel, pointsGained)) return; } catch (e) { _awkE(e); }
@@ -33403,33 +33516,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             try { playBeep(); } catch(e) { _awkE(e); }
             try { vibrate([80, 50, 120, 50, 80, 50, 200]); } catch(e) { _awkE(e); }
 
-            const overlay = document.createElement('div');
-            overlay.id = 'awakCharLevelUpOverlay';
-            overlay.style.cssText = 'position:fixed;inset:0;z-index:30001;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);animation:fadeIn 0.25s;';
-            overlay.innerHTML = `
-                <div style="background:linear-gradient(160deg,#0F1014,#0a0e18 60%,#1a1330);border:1.5px solid rgba(245,158,11,0.4);border-radius:20px;padding:32px 28px;max-width:340px;width:90%;text-align:center;box-shadow:0 24px 60px rgba(245,158,11,0.2),0 0 80px rgba(245,158,11,0.1);animation:slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#f59e0b,transparent);"></div>
-                    <div style="font-size:0.65em;color:rgba(245,158,11,0.7);font-weight:900;letter-spacing:3px;margin-bottom:10px;">◇ NIVEAU PERSONNAGE ◇</div>
-                    <div style="font-size:3.5em;margin-bottom:8px;animation:pulse-warning 1s infinite;">⭐</div>
-                    <div style="font-size:0.85em;font-weight:800;letter-spacing:1.5px;color:#fbbf24;text-transform:uppercase;margin-bottom:4px;">Tu montes en puissance</div>
-                    <div style="font-size:3.2em;font-weight:900;color:#fbbf24;letter-spacing:-2px;line-height:1;text-shadow:0 0 20px rgba(245,158,11,0.5);">Niv. ${newLevel}</div>
-                    <div style="margin-top:20px;background:linear-gradient(135deg,rgba(245,158,11,0.18),rgba(245,158,11,0.08));border:1px solid rgba(245,158,11,0.4);border-radius:14px;padding:14px 16px;">
-                        <div style="font-size:1.8em;font-weight:900;color:#fbbf24;line-height:1;">+${pointsGained}</div>
-                        <div style="font-size:0.72em;color:#94a3b8;font-weight:700;letter-spacing:1px;margin-top:3px;">POINT${pointsGained>1?'S':''} D'ATTRIBUT</div>
-                    </div>
-                    <div style="margin-top:14px;font-size:0.78em;color:rgba(255,255,255,0.5);font-style:italic;">À distribuer dans tes stats</div>
-                    <button onclick="this.closest('[style*=fixed]').remove()" style="margin-top:18px;width:100%;padding:13px;background:linear-gradient(135deg,#f59e0b,#d97706);border:none;border-radius:14px;color:white;font-weight:900;cursor:pointer;font-size:0.95em;letter-spacing:1px;box-shadow:0 4px 16px rgba(245,158,11,0.4);">DISTRIBUER ➜</button>
-                </div>`;
-            document.body.appendChild(overlay);
-            // Clic sur le bouton → ferme l'overlay et ouvre le modal d'allocation
-            overlay.querySelector('button').addEventListener('click', () => {
-                overlay.remove();
-                if (typeof awakOpenStatPointsModal === 'function') {
-                    setTimeout(() => awakOpenStatPointsModal(), 200);
-                }
-            });
-            // Clic backdrop = fermer
-            overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+            awakLvlCarte({ type: 'perso', niveau: newLevel, points: pointsGained,
+                onDistribuer: () => { if (typeof awakOpenStatPointsModal === 'function') awakOpenStatPointsModal(); } });
         }
         window.rpgShowCharacterLevelUp = rpgShowCharacterLevelUp;
 
@@ -38567,21 +38655,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                           + parseInt(localStorage.getItem('fitproRPGLifetimeXP')||'0');
             statPointsCheckLevelUp(rpgLevelFromXP(_lifeXP));
 
-            const overlay = document.createElement('div');
-            overlay.id = 'awakLevelUpOverlay';
-            overlay.style.cssText = 'position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);animation:fadeIn 0.2s;';
-            overlay.innerHTML = `
-                <div style="background:linear-gradient(160deg,#0F1014,#166534);border-radius:20px;padding:36px 32px;max-width:320px;width:90%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.5);animation:slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);">
-                    <div style="font-size:3.5em;margin-bottom:12px;animation:pulse-warning 0.8s infinite;">⬆️</div>
-                    <div style="font-size:0.82em;font-weight:700;letter-spacing:1.5px;color:#4ade80;text-transform:uppercase;margin-bottom:6px;">Muscle Level Up</div>
-                    <div style="font-size:1.6em;font-weight:900;color:white;margin-bottom:4px;">${muscle}</div>
-                    <div style="font-size:2.8em;font-weight:900;color:#fbbf24;letter-spacing:-2px;">Niv. ${level}</div>
-                    <div style="margin-top:16px;font-size:0.85em;color:rgba(255,255,255,0.6);">Continue comme ça ! 💪</div>
-                    <button onclick="this.closest('[style*=fixed]').remove()" style="margin-top:20px;width:100%;padding:12px;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);border-radius:14px;color:white;font-weight:700;cursor:pointer;font-size:0.95em;">Super !</button>
-                </div>`;
-            document.body.appendChild(overlay);
-            launchConfetti();
-            setTimeout(() => { if (overlay.parentNode) overlay.remove(); }, 6000);
+            const _lvOv = awakLvlCarte({ type: 'muscle', niveau: level, muscle: muscle });
+            setTimeout(() => { if (_lvOv && _lvOv.parentNode) _lvOv.remove(); }, 7000);
         }
         function rpgShowXPPop(xp, muscle, customText) {
             // Petit toast discret +XP (ou message custom comme '🛡️ Plafond atteint')
@@ -39435,7 +39510,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=1975';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=1976';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -45803,7 +45878,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1975';
+                    let ver = 'v0.95.1976';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -45981,7 +46056,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1975" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1976" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46072,7 +46147,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1975);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1976);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46139,7 +46214,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1975);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1976);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48496,7 +48571,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1975");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1976");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
