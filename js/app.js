@@ -23394,7 +23394,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1978" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1979" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25262,7 +25262,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1978" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1979" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26044,7 +26044,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1978)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1979)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31575,7 +31575,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
             // v1971 : voile allégé et image en cover (on voit le dos entier, plus seulement l'épaule)
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=1978");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=1979");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -37529,53 +37529,62 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 SEN: t => ['+' + pc(dim(t)) + ' % d\'XP en Faille · +' + pc(dim(t) * 0.5) + ' % de butin rare', '+' + pc(dim(t + 1) - dim(t)) + ' %']
             };
             const ico = (n, c) => { try { return (window.AwakIcon && AwakIcon.get(n, 18, c)) || ''; } catch (e) { return ''; } };
-            const btn = (stat, d, actif, c) => `<button data-sp="${stat}" data-d="${d}" aria-label="${d > 0 ? 'Ajouter' : 'Retirer'} un point en ${NOM[stat]}" ${actif ? '' : 'disabled'}
-                style="width:40px;height:40px;min-height:0;padding:0;border-radius:12px;flex-shrink:0;cursor:${actif ? 'pointer' : 'default'};font-family:inherit;
-                display:flex;align-items:center;justify-content:center;touch-action:manipulation;
-                ${d > 0 ? `background:${actif ? c + '22' : 'rgba(255,255,255,0.03)'};border:1px solid ${actif ? c + '88' : 'rgba(255,255,255,0.06)'};color:${actif ? c : '#7c8aa0'};`
-                        : `background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:${actif ? '#cbd5e1' : '#334155'};`}">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">${d > 0 ? '<path d="M12 5v14M5 12h14"/>' : '<path d="M5 12h14"/>'}</svg></button>`;
 
+            // v1979 : piste B « Barres » (choix de Marc-André) : fond uni, valeurs
+            // blanches, barre bleue relative au plus haut attribut, accent bleu ;
+            // la couleur de l'attribut ne reste que sur son icône.
             const bandeau = sp.available > 0
-                ? `<div style="display:flex;align-items:center;gap:14px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.35);border-radius:16px;padding:12px 14px;">
-                       <div style="font-size:28px;font-weight:900;color:#fbbf24;line-height:1;font-variant-numeric:tabular-nums;">${dispo}</div>
-                       <div style="min-width:0;"><div style="font-size:14px;font-weight:800;color:#fde68a;">point${dispo > 1 ? 's' : ''} à distribuer${enAttente ? ' · ' + enAttente + ' en attente' : ''}</div>
-                       <div style="font-size:12.5px;color:#a3b1c2;margin-top:2px;">Prépare ta répartition, puis touche <b style="color:#e2e8f0;">Confirmer</b>. Les points confirmés sont définitifs.</div></div>
+                ? `<div style="display:flex;align-items:center;gap:14px;background:#12161c;border:1px solid rgba(96,168,240,0.35);border-radius:16px;padding:12px 14px;">
+                       <div style="min-width:44px;height:44px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;">${dispo}</div>
+                       <div style="min-width:0;"><div style="font-size:14px;font-weight:800;color:#f1f5f9;">point${dispo > 1 ? 's' : ''} à distribuer${enAttente ? ' · ' + enAttente + ' en attente' : ''}</div>
+                       <div style="font-size:12px;color:#8d9cb1;margin-top:2px;line-height:1.4;">Prépare ta répartition, puis touche <b style="color:#cbd5e1;">Confirmer</b>. Les points confirmés sont définitifs.</div></div>
                    </div>`
-                : `<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:12px 14px;font-size:14px;color:#a3b1c2;line-height:1.45;">
+                : `<div style="background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:12px 14px;font-size:13.5px;color:#a3b1c2;line-height:1.45;">
                        Aucun point à distribuer pour l'instant. Tu en gagnes <b style="color:#e2e8f0;">4 à chaque niveau</b>.</div>`;
+            const btnN = (stat, d, actif, taille) => `<button data-sp="${stat}" data-d="${d}" aria-label="${d > 0 ? 'Ajouter' : 'Retirer'} un point en ${NOM[stat]}" ${actif ? '' : 'disabled'}
+                style="width:${taille}px;height:${taille}px;min-height:0;padding:0;border-radius:11px;flex-shrink:0;cursor:${actif ? 'pointer' : 'default'};font-family:inherit;box-shadow:none;
+                display:flex;align-items:center;justify-content:center;touch-action:manipulation;
+                ${d > 0 && actif ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#fff;'
+                    : 'background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);color:' + (actif ? '#cbd5e1' : '#3b4656') + ';'}">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">${d > 0 ? '<path d="M12 5v14M5 12h14"/>' : '<path d="M5 12h14"/>'}</svg></button>`;
+            const stepper = (stat, b, taille) => `${btnN(stat, -1, b > 0, taille)}
+                <div style="min-width:26px;text-align:center;font-size:15px;font-weight:900;color:${b ? '#93c5fd' : '#5b6676'};font-variant-numeric:tabular-nums;">${b ? '+' + b : '0'}</div>
+                ${btnN(stat, 1, dispo > 0, taille)}`;
+            const icone = (stat, c, t) => `<div style="width:${t}px;height:${t}px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);">${ico(ICO[stat], c)}</div>`;
+            const _vals = STAT_POINT_STATS.map(k => (totaux[k] || 0) + (brouillon[k] || 0));
+            const _max = Math.max(1, ..._vals);
 
-            const lignes = STAT_POINT_STATS.map(stat => {
+            const lignes = STAT_POINT_STATS.map((stat, i) => {
                 const a = sp.allocated[stat] || 0, b = brouillon[stat] || 0, c = COUL[stat];
-                const t = (totaux[stat] || 0) + b;
+                const t = _vals[i];
                 const ef = EFFET[stat](t);
-                // v1425 : même disposition pour chaque attribut — nom à gauche, total à
-                // droite sur la même ligne ; effet dessous ; boutons sur la dernière ligne
-                // (avant : selon la largeur du nom, le total passait sous le nom).
-                return `<div style="padding:12px;background:#12161c;border:1px solid ${b ? c + '66' : 'rgba(255,255,255,0.07)'};border-radius:16px;">
+                const alloues = a ? `${a} alloué${a > 1 ? 's' : ''}` : 'aucun alloué';
+                const bord = b ? 'rgba(96,168,240,0.45)' : 'rgba(255,255,255,0.07)';
+                const pBase = Math.round((t - b) / _max * 100), pDraft = Math.round(b / _max * 100);
+                return `<div style="padding:12px;background:#12161c;border:1px solid ${bord};border-radius:16px;">
                     <div style="display:flex;align-items:center;gap:10px;">
-                        <div style="width:34px;height:34px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:${c}18;border:1px solid ${c}44;">${ico(ICO[stat], c)}</div>
+                        ${icone(stat, c, 32)}
                         <span style="flex:1;min-width:0;font-size:15px;font-weight:800;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${NOM[stat]}</span>
-                        <span style="flex-shrink:0;font-size:18px;font-weight:900;color:${c};font-variant-numeric:tabular-nums;">${t}</span>
+                        <span style="flex-shrink:0;font-size:18px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;">${t}</span>
                     </div>
-                    <div style="margin-top:6px;font-size:12px;color:#8d9cb1;font-weight:700;">${a ? `dont ${a} alloué${a > 1 ? 's' : ''}` : 'aucun alloué'}</div>
-                    <div style="font-size:13px;color:#cbd5e1;margin-top:2px;line-height:1.35;">${ef[0]}</div>
+                    <div style="display:flex;height:6px;border-radius:99px;background:rgba(255,255,255,0.06);overflow:hidden;margin:9px 0 8px;">
+                        <div style="width:${pBase}%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);"></div>
+                        ${b ? `<div style="width:${pDraft}%;background:#bfdcfb;"></div>` : ''}
+                    </div>
+                    <div style="font-size:12.5px;color:#cbd5e1;line-height:1.35;">${ef[0]}</div>
                     <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
-                        <div style="flex:1;min-width:0;font-size:11.5px;color:#8d9cb1;">Prochain point : ${ef[1]}</div>
-                        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                            ${btn(stat, -1, b > 0, c)}
-                            <div style="min-width:30px;text-align:center;font-size:16px;font-weight:900;color:${b ? c : '#7c8aa0'};font-variant-numeric:tabular-nums;">${b ? '+' + b : '0'}</div>
-                            ${btn(stat, 1, dispo > 0, c)}
-                        </div>
+                        <div style="flex:1;min-width:0;font-size:11.5px;color:#8d9cb1;line-height:1.35;">${alloues} · prochain point ${ef[1]}</div>
+                        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">${stepper(stat, b, 38)}</div>
                     </div>
                 </div>`;
             }).join('');
+            const _listeStyle = 'display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 16px 16px;';
 
             const resume = STAT_POINT_STATS.filter(k => brouillon[k] > 0).map(k => NOM[k] + ' +' + brouillon[k]).join(' · ');
             const pied = enAttente > 0
                 ? `<div style="display:flex;gap:8px;">
                        <button type="button" data-annuler style="flex:1;min-height:50px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;">Annuler</button>
-                       <button type="button" data-confirmer style="flex:2;min-height:50px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;box-shadow:0 6px 18px rgba(96,168,240,0.25);">Confirmer ${enAttente} point${enAttente > 1 ? 's' : ''}</button>
+                       <button type="button" data-confirmer style="flex:2;min-height:50px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;box-shadow:none;">Confirmer ${enAttente} point${enAttente > 1 ? 's' : ''}</button>
                    </div>
                    <div style="font-size:11px;color:#8d9cb1;text-align:center;margin-top:6px;">${resume}</div>`
                 : `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#8d9cb1;">
@@ -37585,7 +37594,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
             const corpsHTML = `
                 <div style="padding:14px 16px 4px;">${bandeau}</div>
-                <div id="awakStatPointsList" style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 16px 16px;">${lignes}</div>`;
+                <div id="awakStatPointsList" style="${_listeStyle}">${lignes}</div>`;
 
             const corpsExistant = deja && deja.querySelector('#awakSpCorps');
             if (corpsExistant) {
@@ -39523,7 +39532,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=1978';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=1979';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -45891,7 +45900,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1978';
+                    let ver = 'v0.95.1979';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46069,7 +46078,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1978" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1979" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46160,7 +46169,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1978);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1979);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46227,7 +46236,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1978);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1979);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48584,7 +48593,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1978");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1979");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
