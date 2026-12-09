@@ -160,8 +160,7 @@
     var seed = cx * 0.37 + cy * 0.61;
     // ombre portée + halo doux (gradient, visible partout)
     s += '<ellipse cx="' + (cx + r * 0.16).toFixed(1) + '" cy="' + (cy + r * 0.30).toFixed(1) + '" rx="' + (r * 0.96).toFixed(1) + '" ry="' + (r * 0.80).toFixed(1) + '" fill="#070a07" opacity="0.30"/>';
-    s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (r * 1.3).toFixed(1) + '" fill="url(#awkHalo)" opacity="0.5" style="color:' + col + '"/>';
-    s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (r * 1.16).toFixed(1) + '" fill="' + col + '" opacity="0.10" filter="url(#awkGlow)"/>';
+    // v1981 : plus de halo lumineux autour des feuillages
     // masses (rayons perturbés → silhouette irrégulière)
     s += '<g filter="url(#awkLeafTex)">'; _texDebut = 1;   // v1438 : feuillage moucheté
     var blobs = [[0, 0, 1.0], [-0.55, 0.12, 0.62], [0.55, 0.16, 0.6], [-0.32, -0.46, 0.6], [0.34, -0.42, 0.58], [0, 0.5, 0.55], [0, -0.56, 0.5], [0.6, -0.2, 0.42], [-0.6, -0.16, 0.42], [0.24, -0.6, 0.34], [-0.5, -0.42, 0.34]];
@@ -232,8 +231,9 @@
     return s;
   }
 
-  function trunkSVG(gl) {
-    var g = gl / 30, cx = 160, baseY = 330, topY = 182, wb = 11 + g * 8, wt = 4 + g * 2.8;
+  function trunkSVG(gl, topY) {
+    var g = gl / 30, cx = 160, baseY = 330, wb = 11 + g * 8, wt = 4 + g * 2.8;
+    topY = topY || 182;
     var p0 = [cx, baseY], cp = [cx - (2 + g * 3), (baseY + topY) / 2], p1 = [cx, topY];
     var s = '';
     // évasement racinaire : deux contreforts pleins à la base
@@ -251,7 +251,7 @@
       var x0 = cx + v[0] * wb * 1.4, y0 = baseY - 6, y1 = baseY - (baseY - topY) * v[1];
       s += '<path d="M' + x0.toFixed(1) + ' ' + y0 + ' Q' + (x0 + wob(i * 2.1) * 6).toFixed(1) + ' ' + ((y0 + y1) / 2).toFixed(1) + ' ' + (cx + v[0] * wt * 1.2 - 1).toFixed(1) + ' ' + y1.toFixed(1) + '" stroke="#1a130c" stroke-opacity="0.45" stroke-width="0.9" fill="none" stroke-linecap="round"/>';
     });
-    s += '<ellipse cx="' + (cx - wb * 0.25).toFixed(1) + '" cy="' + (baseY - 58) + '" rx="' + (2 + g * 1.5).toFixed(1) + '" ry="' + (3 + g * 2).toFixed(1) + '" fill="#1a130c" opacity="0.55"/>';
+    s += '<ellipse cx="' + (cx - wb * 0.25).toFixed(1) + '" cy="' + Math.round(baseY - (baseY - topY) * 0.39) + '" rx="' + (2 + g * 1.5).toFixed(1) + '" ry="' + (3 + g * 2).toFixed(1) + '" fill="#1a130c" opacity="0.55"/>';
     return s;
   }
 
@@ -375,21 +375,29 @@
     else {
       // halo de couronne : détache l'arbre du ciel clair, grandit avec lui
       var gk = Math.min(1, gl / 30);
-      body += '<ellipse cx="160" cy="' + (215 - gk * 30).toFixed(0) + '" rx="' + (70 + gk * 70).toFixed(0) + '" ry="' + (55 + gk * 55).toFixed(0) + '" fill="url(#awkCrown)"/>';
+      body += '<ellipse cx="160" cy="' + (330 - (74 + gk * 74) + 33 - gk * 30).toFixed(0) + '" rx="' + (70 + gk * 70).toFixed(0) + '" ry="' + (55 + gk * 55).toFixed(0) + '" fill="url(#awkCrown)"/>';
       body += '<ellipse cx="160" cy="333" rx="' + (34 + gk * 40).toFixed(0) + '" ry="7" fill="#3f4a1e" opacity="0.35"/>';
       body += '<g transform="translate(160 336) scale(1.22) translate(-160 -336)">';
-      body += trunkSVG(gl);
-      body += foliage(160, 180, 5 + gk * 9, '#7a9a3e', false);
+      // v1981 : piste B « Cerisier » (choix de Marc-André) : tout le feuillage en
+      // fleurs roses et blanches (les qualités se lisent dans la Fiche dessous).
+      // Le tronc grandit avec l'arbre (avant : pleine hauteur dès le premier
+      // palier, un poteau nu) ; les branches s'attachent le long du tronc.
+      var H = 74 + gk * 74, topY = 330 - H;
+      var ROSES = ['#f2a7bd', '#f4b9ca', '#f6cad7', '#f2a7bd', '#f4b9ca', '#f6cad7'];
+      body += trunkSVG(gl, topY);
+      body += foliage(160, topY - 2, 5 + gk * 9, '#f4b8c8', false);
       // 🌱 Chaque branche pousse à son tour : enveloppe animée, contenu intact.
       [0, 5, 1, 4, 2, 3].forEach(function (i, ordre) {
-        var b = branchSVG(Q[i], stages[i]);
+        var q = Q[i], frac = (330 - q.anchor[1]) / 148;
+        var qq = Object.assign({}, q, { anchor: [q.anchor[0], 330 - H * frac], len: q.len * (0.62 + 0.38 * gk), col: ROSES[i] });
+        var b = branchSVG(qq, stages[i]);
         if (!b) return;
         body += '<g class="awk-grow" style="transform-origin:160px 300px;animation-delay:'
               + (0.18 + ordre * 0.13).toFixed(2) + 's;">' + b + '</g>';
       });
       body += '</g>';
       body += grassSVG();
-      body += luciolesSVG(maxStage >= 4 ? 7 : maxStage >= 2 ? 4 : 2);
+      // v1981 : plus de lucioles (points orange flottant dans le ciel, sans lien avec l'arbre)
       // pétales flottants si au moins une branche en fleur
       if (maxStage >= 5) {
         [[196, 130], [110, 152], [232, 178]].forEach(function (pt, i) {
