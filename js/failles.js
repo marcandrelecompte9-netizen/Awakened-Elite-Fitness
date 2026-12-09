@@ -2533,8 +2533,8 @@
                 + '.awk-cb-haut{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}'
                 + '.awk-cb-vague{font-size:12px;font-weight:700;color:#e2e8f0;background:rgba(10,12,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:99px;padding:5px 11px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
                 + '#awakRiftCombatModal .awk-cb-fuir{min-height:0 !important;padding:6px 13px !important;border-radius:99px !important;background:rgba(10,12,18,0.6) !important;border:1px solid rgba(248,113,113,0.45) !important;color:#fca5a5 !important;font-size:12px !important;font-weight:700 !important;box-shadow:none !important;cursor:pointer;font-family:inherit;letter-spacing:0 !important;text-transform:none !important}'
-                + '.awk-cb-boss{position:relative;height:200px;display:flex;align-items:center;justify-content:center;margin-top:-6px}'
-                + '.awk-cb-aura{position:absolute;top:0;bottom:0;left:50%;width:220px;margin-left:-110px;border-radius:50%}'
+                + '.awk-cb-boss{position:relative;height:150px;display:flex;align-items:center;justify-content:center;margin-top:-6px}'
+                + '.awk-cb-aura{position:absolute;top:0;bottom:0;left:50%;width:170px;margin-left:-85px;border-radius:50%}'
                 + '#awakRiftCombatModal .awk-cb-hero .awk-mon-anneau{display:none}'
                 + '.awk-cb-pas{display:flex;justify-content:center;gap:5px;margin:2px 0 10px}'
                 + '.awk-cb-pas i{display:block;width:18px;height:4px;border-radius:99px;background:rgba(255,255,255,0.22)}'
@@ -2552,15 +2552,16 @@
                 + '.awk-cb-bl b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}'
                 + '.awk-cb-rail{height:8px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden}.awk-cb-rail-g{height:12px}'
                 + '.awk-cb-rail>div{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.16,1,.3,1)}'
-                + '.awk-cb-bonus{padding:14px 18px;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)}'
+                + '.awk-cb-bonus{padding:14px 18px 18px;border-top:1px solid rgba(255,255,255,0.07)}'
                 + '.awk-cb-t{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#7c8799;margin-bottom:8px}'
                 + '.awk-cb-bn-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}'
                 + '.awk-cb-bn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}'
                 + '.awk-cb-bn svg{position:absolute;top:9px;right:9px;opacity:.7}'
                 + '.awk-cb-bn b{color:#fff;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}.awk-cb-bn small{color:#94a3b8;font-size:11px;font-weight:600;line-height:1.25}'
-                + '.awk-cb-exos{padding:16px 18px 18px}'
+                + '.awk-cb-exos{padding:16px 18px 10px}'
                 + '.awk-cb-aide{margin:-2px 0 12px;color:#94a3b8;font-size:12.5px;line-height:1.5}.awk-cb-aide b{color:#fbbf24;font-weight:700}'
-                + '#awakRiftCombatModal .awk-cb-ex{display:flex !important;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px !important;padding:12px 12px 12px 14px !important;min-height:64px !important;border-radius:14px !important;background:#171a20 !important;border:1px solid rgba(255,255,255,0.07) !important;box-shadow:none !important;color:#fff !important;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}'
+                + '#awakRiftCombatModal .awk-cb-ex{display:flex !important;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px !important;padding:12px 12px 12px 14px !important;min-height:64px !important;border-radius:14px !important;background:#171a20 !important;border:1px solid rgba(255,255,255,0.07) !important;box-shadow:none !important;color:#fff !important;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}'
+                + '#awakRiftCombatModal .awk-cb-ex *{pointer-events:none}'
                 + '#awakRiftCombatModal .awk-cb-ex.faible{border-color:rgba(251,191,36,0.45) !important;background:rgba(251,191,36,0.05) !important}'
                 + '#awakRiftCombatModal .awk-cb-ex:active{background:#1d2129 !important}'
                 + '.awk-cb-ex-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}'
@@ -2608,7 +2609,7 @@
             modal.id = 'awakRiftCombatModal';
             modal.className = 'modal active';
             // 📱 Fix mobile : scroll fiable
-            modal.style.cssText = 'background:rgba(0,0,0,0.95);backdrop-filter:blur(8px);align-items:flex-start;padding:12px 12px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;';
+            modal.style.cssText = 'background:rgba(0,0,0,0.95);backdrop-filter:blur(8px);align-items:flex-start;padding:12px 12px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;';
 
             // Exercices proposés (filtrés par thème)
             const exercises = awakGetExercisesForRift(rift, 4);
@@ -2660,7 +2661,7 @@
                     </div>
                     <div class="awk-cb-boss">
                         <div class="awk-cb-aura" style="background:radial-gradient(circle,${theme.color}3a 0%,${theme.color}10 45%,transparent 70%);"></div>
-                        <div style="position:relative;">${window.AwakRiftVis ? AwakRiftVis.monstre(currentWave.name, theme.color, currentWave.isBoss ? 190 : 170, currentWave.isBoss) : ''}</div>
+                        <div style="position:relative;">${window.AwakRiftVis ? AwakRiftVis.monstre(currentWave.name, theme.color, currentWave.isBoss ? 150 : 130, currentWave.isBoss) : ''}</div>
                     </div>
                     <div class="awk-cb-pas">${rift.waves.map((w, wi) => `<i class="${wi < rift.currentWaveIdx ? 'fait' : wi === rift.currentWaveIdx ? 'ici' : ''}"></i>`).join('')}</div>
                     <h2 class="awk-cb-nom">${currentWave.name}</h2>
@@ -2677,11 +2678,6 @@
                     </div>
                 </div>
 
-                ${_cbBonus.length ? `<div class="awk-cb-bonus">
-                    <div class="awk-cb-t">Tes bonus</div>
-                    <div class="awk-cb-bn-liste">${_cbBonus.map(i => `<span class="awk-cb-bn" title="${i.tip}">${_cbIc(i.ico, 14, '#93c5fd')}<b>${i.v}</b><small>${i.t}</small></span>`).join('')}</div>
-                </div>` : ''}
-
                 <div class="awk-cb-exos">
                     <div class="awk-cb-t">Choisis ton attaque</div>
                     <p class="awk-cb-aide">Dépasse l'objectif de reps pour frapper plus fort (jusqu'à ×1,75). Bats ton record sur l'exercice : <b>critique garanti</b>.${currentWave.isBoss ? ` À mi-vie, le boss se découvre : une série à objectif +3 reps frappe <b>×2,5</b>.` : ''}</p>
@@ -2697,6 +2693,10 @@
                         </button>
                     `).join(''); })()}
                 </div>
+                ${_cbBonus.length ? `<div class="awk-cb-bonus">
+                    <div class="awk-cb-t">Tes bonus</div>
+                    <div class="awk-cb-bn-liste">${_cbBonus.map(i => `<span class="awk-cb-bn" title="${i.tip}">${_cbIc(i.ico, 14, '#93c5fd')}<b>${i.v}</b><small>${i.t}</small></span>`).join('')}</div>
+                </div>` : ''}
             </div>`;
 
             document.body.appendChild(modal);
