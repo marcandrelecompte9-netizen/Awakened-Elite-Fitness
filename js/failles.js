@@ -2522,6 +2522,54 @@
         }
         window.awakFauxSystemeChoix = awakFauxSystemeChoix;
 
+        // v1973 : styles de l'écran de combat (.awk-cb-*), même langage que la carte d'entrée v1972
+        function awakCombatCss() {
+            if (document.getElementById('awkCombatCss')) return;
+            const st = document.createElement('style');
+            st.id = 'awkCombatCss';
+            st.textContent = ''
+                + '#awakRiftCombatModal .awk-cb{max-width:460px !important;width:100%;padding:0 !important;background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:22px !important;overflow:hidden !important;box-shadow:0 24px 60px rgba(0,0,0,0.6) !important;max-height:none !important;margin:auto !important;display:block}'
+                + '.awk-cb-hero{position:relative;background-color:#08090d;background-size:cover;background-position:center 35%;background-repeat:no-repeat;padding:14px 18px 18px}'
+                + '.awk-cb-haut{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}'
+                + '.awk-cb-vague{font-size:12px;font-weight:700;color:#e2e8f0;background:rgba(10,12,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:99px;padding:5px 11px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+                + '#awakRiftCombatModal .awk-cb-fuir{min-height:0 !important;padding:6px 13px !important;border-radius:99px !important;background:rgba(10,12,18,0.6) !important;border:1px solid rgba(248,113,113,0.45) !important;color:#fca5a5 !important;font-size:12px !important;font-weight:700 !important;box-shadow:none !important;cursor:pointer;font-family:inherit;letter-spacing:0 !important;text-transform:none !important}'
+                + '.awk-cb-boss{position:relative;height:200px;display:flex;align-items:center;justify-content:center;margin-top:-6px}'
+                + '.awk-cb-aura{position:absolute;top:0;bottom:0;left:50%;width:220px;margin-left:-110px;border-radius:50%}'
+                + '#awakRiftCombatModal .awk-cb-hero .awk-mon-anneau{display:none}'
+                + '.awk-cb-pas{display:flex;justify-content:center;gap:5px;margin:2px 0 10px}'
+                + '.awk-cb-pas i{display:block;width:18px;height:4px;border-radius:99px;background:rgba(255,255,255,0.22)}'
+                + '.awk-cb-pas i.fait{background:#60a8f0}.awk-cb-pas i.ici{background:#fff;width:28px}'
+                + '#awakRiftCombatModal .awk-cb-nom{margin:0 !important;text-align:center;color:#fff !important;font-size:24px !important;font-weight:800 !important;line-height:1.15 !important;letter-spacing:0 !important;font-family:var(--font-display),sans-serif;text-wrap:balance}'
+                + '.awk-cb-faible{text-align:center;margin-top:8px}'
+                + '.awk-cb-faible p{margin:6px auto 0;max-width:340px;color:#aab4c3;font-size:12.5px;line-height:1.45}.awk-cb-faible p b{color:#fbbf24;font-weight:700}'
+                + '.awk-cb-tag-or,.awk-cb-tag-bl{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}'
+                + '.awk-cb-tag-or{color:#fbbf24;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.4)}'
+                + '.awk-cb-tag-bl{color:#93c5fd;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.4)}'
+                + '.awk-cb-mech{margin:10px auto 0;max-width:360px;text-align:center;color:#cbd5e1;font-size:12.5px;line-height:1.45}.awk-cb-mech>b{color:#fff}.awk-cb-mech .awk-cb-tag-or{display:table;margin-left:auto;margin-right:auto}'
+                + '.awk-cb-barre{margin-top:14px}.awk-cb-barre+.awk-cb-barre{margin-top:10px}'
+                + '.awk-cb-bl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;font-size:12px}'
+                + '.awk-cb-bl span{display:inline-flex;align-items:center;gap:5px;color:#aab4c3;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:10.5px}'
+                + '.awk-cb-bl b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}'
+                + '.awk-cb-rail{height:8px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden}.awk-cb-rail-g{height:12px}'
+                + '.awk-cb-rail>div{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.16,1,.3,1)}'
+                + '.awk-cb-bonus{padding:14px 18px;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)}'
+                + '.awk-cb-t{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#7c8799;margin-bottom:8px}'
+                + '.awk-cb-bn-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}'
+                + '.awk-cb-bn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}'
+                + '.awk-cb-bn svg{position:absolute;top:9px;right:9px;opacity:.7}'
+                + '.awk-cb-bn b{color:#fff;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}.awk-cb-bn small{color:#94a3b8;font-size:11px;font-weight:600;line-height:1.25}'
+                + '.awk-cb-exos{padding:16px 18px 18px}'
+                + '.awk-cb-aide{margin:-2px 0 12px;color:#94a3b8;font-size:12.5px;line-height:1.5}.awk-cb-aide b{color:#fbbf24;font-weight:700}'
+                + '#awakRiftCombatModal .awk-cb-ex{display:flex !important;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px !important;padding:12px 12px 12px 14px !important;min-height:64px !important;border-radius:14px !important;background:#171a20 !important;border:1px solid rgba(255,255,255,0.07) !important;box-shadow:none !important;color:#fff !important;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}'
+                + '#awakRiftCombatModal .awk-cb-ex.faible{border-color:rgba(251,191,36,0.45) !important;background:rgba(251,191,36,0.05) !important}'
+                + '#awakRiftCombatModal .awk-cb-ex:active{background:#1d2129 !important}'
+                + '.awk-cb-ex-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}'
+                + '.awk-cb-ex-txt>b{font-size:15px;font-weight:800;color:#fff;letter-spacing:0;text-transform:none}.awk-cb-ex-txt>small{font-size:12.5px;color:#94a3b8;font-weight:600}'
+                + '.awk-cb-ex-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}'
+                + '.awk-cb-ex-go{flex-shrink:0;display:inline-flex}';
+            document.head.appendChild(st);
+        }
+
         function awakShowRiftCombatScreen() {
             const session = awakActiveRiftSession;
             if (!session) { try { window.awakVoileCombatRetirer && awakVoileCombatRetirer(); } catch (e) { _awkE(e); } return; }
@@ -2574,105 +2622,80 @@
             const hpText = _hideHp ? '??? HP' : `${currentWave.hpCurrent} / ${currentWave.hpMax} HP`;
             const hpBarColor = _hideHp ? '#64748b' : hpColor;
 
+            // v1973 : écran de combat refait comme la carte d'entrée (v1972) : une seule carte,
+            // les deux barres de vie en bas de l'image, bonus sobres, liste d'exercices claire.
+            // Styles : awakCombatCss (.awk-cb-*). Garder les id playerHpBar / playerHpText.
+            awakCombatCss();
+            modal.style.setProperty('--bf-col', theme.color);
+            const _cbBarre = (c) => c === '#60a8f0' ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : `linear-gradient(90deg,${c}cc,${c})`;
+            const _cbMaxHP = (typeof awakGetPlayerMaxHP === 'function') ? awakGetPlayerMaxHP() : 100;
+            const _cbCurHP = (typeof awakGetPlayerHP === 'function') ? awakGetPlayerHP() : _cbMaxHP;
+            const _cbPPct = Math.max(0, Math.round((_cbCurHP / _cbMaxHP) * 100));
+            const _cbPCol = _cbPPct > 60 ? '#60a8f0' : _cbPPct > 30 ? '#fbbf24' : '#ef4444';   // v1968 : bleu
+            const _cbBonus = (() => {
+                if (typeof awakComputeStatBonuses !== 'function') return [];
+                const b = awakComputeStatBonuses(null, currentWave.isBoss), L = [];
+                if (b.raw.STR > 0) L.push({ ico: 'epee', v: `+${Math.round((b.damageMult - 1) * 100)}%`, t: 'dégâts', tip: `STR ${b.raw.STR}` });
+                if (b.raw.AGI > 0) L.push({ ico: 'eclair', v: `${Math.round(b.critChance * 100)}%`, t: 'critique', tip: `AGI ${b.raw.AGI}` });
+                if (b.raw.VIT > 0) {
+                    L.push({ ico: 'chrono', v: `${Math.round(b.doubleChance * 100)}%`, t: 'coup double', tip: `VIT ${b.raw.VIT}` });
+                    L.push({ ico: 'bouclier', v: `${Math.round(Math.min(0.40, b.raw.VIT / (b.raw.VIT + 300)) * 100)}%`, t: 'dégâts bloqués', tip: `VIT ${b.raw.VIT}` });
+                }
+                if (b.raw.END > 0 && b.hpRegen > 0) L.push({ ico: 'sante', v: `+${b.hpRegen}`, t: 'PV par série', tip: `END ${b.raw.END}` });
+                if (b.raw.PER > 0) {
+                    if (currentWave.isBoss) L.push({ ico: 'cible', v: `+${Math.round(b.bossBonus * 100)}%`, t: 'contre boss', tip: `PER ${b.raw.PER}` });
+                    L.push({ ico: 'course', v: `${Math.round(b.dodgeChance * 100)}%`, t: 'esquive', tip: `PER ${b.raw.PER}` });
+                }
+                if (b.raw.SEN > 0) L.push({ ico: 'etoile', v: `+${Math.round((b.xpMult - 1) * 100)}%`, t: 'XP', tip: `SEN ${b.raw.SEN}` });
+                return L;
+            })();
+            const _cbIc = (n, t, c) => window.AwakIcon ? AwakIcon.get(n, t, c) : '';
+
             modal.innerHTML = `
-            <div class="modal-content" style="max-width:540px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid ${theme.color}50;padding:0;overflow:visible;border-radius:20px;max-height:none;margin:auto;display:flex;flex-direction:column;">
-                <!-- Header : vague actuelle -->
-                <div style="background-color:#0a0b12;background-image:linear-gradient(180deg,rgba(10,11,18,0.35) 0%,rgba(10,11,18,0.75) 60%,rgba(10,11,18,0.97) 100%),radial-gradient(60% 50% at 50% 45%,${theme.color}40,transparent 70%),url(${awakDecorFaille(rift)});background-size:cover,cover,cover;background-position:center,center,center 38%;padding:16px 20px 18px;border-bottom:1px solid ${theme.color}35;border-radius:20px 20px 0 0;overflow:hidden;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                        <span style="font-size:0.6em;color:${theme.color};font-weight:900;letter-spacing:2px;">⚔ VAGUE ${rift.currentWaveIdx + 1} / ${rift.waves.length}${currentWave.isBoss ? ' · BOSS' : ''}</span>
-                        <button onclick="awakAbandonRift()" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:10px;padding:5px 10px;font-size:0.7em;font-weight:800;cursor:pointer;">✕ Fuir</button>
+            <div class="modal-content awk-cb">
+                <div class="awk-cb-hero" style="background-image:linear-gradient(180deg,rgba(8,9,13,0.45) 0%,rgba(8,9,13,0.35) 30%,rgba(8,9,13,0.85) 62%,rgba(8,9,13,0.98) 100%),url(${awakDecorFaille(rift)});">
+                    <div class="awk-cb-haut">
+                        <span class="awk-cb-vague">Vague ${rift.currentWaveIdx + 1} sur ${rift.waves.length}${currentWave.isBoss ? ' · Boss' : ''}</span>
+                        <button class="awk-cb-fuir" onclick="awakAbandonRift()">Fuir</button>
                     </div>
-                    <!-- Silhouette SVG du monstre (rift-visuals.js) + progression des vagues -->
-                    <div style="display:flex;justify-content:center;margin:4px 0 6px;">${window.AwakRiftVis ? AwakRiftVis.monstre(currentWave.name, theme.color, currentWave.isBoss ? 132 : 112, currentWave.isBoss) : ''}</div>
-                    <div style="display:flex;justify-content:center;gap:7px;margin-bottom:10px;">${rift.waves.map((w, wi) => { const fait = wi < rift.currentWaveIdx, ici = wi === rift.currentWaveIdx, bz = 7 + (w.isBoss ? 3 : 0); return `<span style="display:inline-block;width:${bz}px;height:${bz}px;transform:rotate(45deg);border:1px solid ${fait || ici ? theme.color : 'rgba(148,163,184,0.4)'};background:${fait ? theme.color : ici ? theme.color + '55' : 'transparent'};${ici ? 'box-shadow:0 0 8px ' + theme.color + ';' : ''}"></span>`; }).join('')}</div>
-                    <div style="display:flex;align-items:center;gap:14px;">
-                        <div style="flex:1;text-align:center;">
-                            <div style="font-weight:900;color:white;font-size:1.15em;margin-bottom:7px;text-shadow:0 2px 10px #000;">${currentWave.name}</div>
-                            ${(() => { const f = window.AwakRiftVis ? AwakRiftVis.faiblesse(currentWave.name) : null; const inf = f ? AwakRiftVis.effortInfo(f) : null; return inf ? `<div style="margin:-2px 0 9px;">${AwakRiftVis.puceFaiblesse(f, theme.color)}<div style="font-size:0.66em;color:#cbd5e1;margin-top:5px;line-height:1.35;">${inf.raison} <b style="color:#fbbf24;">Dégâts ×1,5.</b></div></div>` : ''; })()}
-                            <div style="background:rgba(255,255,255,0.05);height:14px;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,0.05);position:relative;">
-                                <div style="width:${hpBarWidth}%;height:100%;background:${hpBarColor === '#60a8f0' ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : `linear-gradient(90deg,${hpBarColor},${hpBarColor}cc)`};transition:width 0.5s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 8px ${hpBarColor}80;${_hideHp ? 'opacity:0.5;' : ''}"></div>
-                                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.65em;font-weight:900;color:white;text-shadow:0 0 4px black;letter-spacing:1px;">${hpText}</div>
-                            </div>
-                            ${currentWave.isBoss && currentWave.bossMech ? `<div style="margin-top:6px;font-size:0.68em;color:${theme.color};font-weight:700;">⚠ Mécanique : ${currentWave.bossMech.name} — ${currentWave.bossMech.desc}</div>${(() => { const _e = awakBossMechEtat(currentWave); return _e ? `<div style="margin-top:4px;display:inline-block;font-size:0.66em;font-weight:900;color:#fde68a;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.4);border-radius:7px;padding:2px 8px;">${_e}</div>` : ''; })()}` : ''}
-                        </div>
+                    <div class="awk-cb-boss">
+                        <div class="awk-cb-aura" style="background:radial-gradient(circle,${theme.color}3a 0%,${theme.color}10 45%,transparent 70%);"></div>
+                        <div style="position:relative;">${window.AwakRiftVis ? AwakRiftVis.monstre(currentWave.name, theme.color, currentWave.isBoss ? 190 : 170, currentWave.isBoss) : ''}</div>
+                    </div>
+                    <div class="awk-cb-pas">${rift.waves.map((w, wi) => `<i class="${wi < rift.currentWaveIdx ? 'fait' : wi === rift.currentWaveIdx ? 'ici' : ''}"></i>`).join('')}</div>
+                    <h2 class="awk-cb-nom">${currentWave.name}</h2>
+                    ${(() => { const f = window.AwakRiftVis ? AwakRiftVis.faiblesse(currentWave.name) : null; const inf = f ? AwakRiftVis.effortInfo(f) : null; return inf ? `<div class="awk-cb-faible"><span class="awk-cb-tag-or">${_cbIc(inf.icone || 'cible', 12, '#fbbf24')}Point faible : ${inf.nom}</span><p>${inf.raison} <b>Dégâts ×1,5.</b></p></div>` : ''; })()}
+                    ${currentWave.isBoss && currentWave.bossMech ? `<div class="awk-cb-mech"><b>${currentWave.bossMech.name}</b> · ${currentWave.bossMech.desc}${(() => { const _e = awakBossMechEtat(currentWave); return _e ? `<span class="awk-cb-tag-or" style="margin-top:6px;">${_e}</span>` : ''; })()}</div>` : ''}
+
+                    <div class="awk-cb-barre">
+                        <div class="awk-cb-bl"><span>Ennemi</span><b>${hpText}</b></div>
+                        <div class="awk-cb-rail awk-cb-rail-g"><div style="width:${hpBarWidth}%;background:${_hideHp ? '#64748b' : _cbBarre(hpBarColor)};${_hideHp ? 'opacity:0.5;' : ''}"></div></div>
+                    </div>
+                    <div class="awk-cb-barre">
+                        <div class="awk-cb-bl"><span>${_cbIc('sante', 13, '#93c5fd')}Ta vitalité</span><b id="playerHpText">${_cbCurHP} / ${_cbMaxHP} HP</b></div>
+                        <div class="awk-cb-rail"><div id="playerHpBar" style="width:${_cbPPct}%;background:${_cbBarre(_cbPCol)};transition:width 0.6s cubic-bezier(0.16,1,0.3,1);"></div></div>
                     </div>
                 </div>
 
-                <!-- 💚 BARRE HP JOUEUR -->
-                ${(() => {
-                    const maxHP = (typeof awakGetPlayerMaxHP === 'function') ? awakGetPlayerMaxHP() : 100;
-                    const curHP = (typeof awakGetPlayerHP === 'function') ? awakGetPlayerHP() : maxHP;
-                    const pPct = Math.max(0, Math.round((curHP / maxHP) * 100));
-                    const pColor = pPct > 60 ? '#60a8f0' : pPct > 30 ? '#fbbf24' : '#ef4444';   // v1968 : bleu
-                    return `
-                    <div style="padding:10px 20px;background:rgba(96,168,240,0.05);border-bottom:1px solid rgba(96,168,240,0.18);">
-                        <div style="display:flex;align-items:center;gap:10px;">
-                            <span style="line-height:1;display:inline-flex;">${window.AwakIcon ? AwakIcon.get('sante', 20, '#60a8f0') : ''}</span>
-                            <div style="flex:1;">
-                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
-                                    <span style="font-size:0.55em;color:#60a8f0;font-weight:900;letter-spacing:2px;text-transform:uppercase;">◈ VITALITÉ</span>
-                                    <span id="playerHpText" style="font-size:0.65em;color:white;font-weight:900;font-variant-numeric:tabular-nums;">${curHP} / ${maxHP} HP</span>
-                                </div>
-                                <div style="background:rgba(0,0,0,0.5);height:8px;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,0.05);">
-                                    <div id="playerHpBar" style="width:${pPct}%;height:100%;background:${pColor === '#60a8f0' ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : `linear-gradient(90deg,${pColor},${pColor}cc)`};transition:width 0.6s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 8px ${pColor}80;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
-                })()}
+                ${_cbBonus.length ? `<div class="awk-cb-bonus">
+                    <div class="awk-cb-t">Tes bonus</div>
+                    <div class="awk-cb-bn-liste">${_cbBonus.map(i => `<span class="awk-cb-bn" title="${i.tip}">${_cbIc(i.ico, 14, '#93c5fd')}<b>${i.v}</b><small>${i.t}</small></span>`).join('')}</div>
+                </div>` : ''}
 
-                <!-- 🎯 BONUS ACTIFS (stats) -->
-                ${(() => {
-                    if (typeof awakComputeStatBonuses !== 'function') return '';
-                    const b = awakComputeStatBonuses(null, currentWave.isBoss);
-                    const items = [];
-                    if (b.raw.STR > 0) items.push({ ico: 'epee', color: '#ef4444', label: `+${Math.round((b.damageMult - 1) * 100)}% DGTS`, tip: `STR ${b.raw.STR}` });
-                    if (b.raw.AGI > 0) items.push({ ico: 'eclair', color: '#fbbf24', label: `${Math.round(b.critChance * 100)}% CRIT`, tip: `AGI ${b.raw.AGI}` });
-                    if (b.raw.VIT > 0) items.push({ ico: 'chrono', color: '#3b82f6', label: `${Math.round(b.doubleChance * 100)}% × 2 · ${Math.round(Math.min(0.40, b.raw.VIT / (b.raw.VIT + 300)) * 100)}% bloqués`, tip: `VIT ${b.raw.VIT}` });
-                    if (b.raw.END > 0) items.push({ ico: 'sante', color: '#60a8f0', label: `+${b.hpRegen} HP/série`, tip: `END ${b.raw.END}` });
-                    if (b.raw.PER > 0) {
-                        if (currentWave.isBoss) {
-                            items.push({ ico: 'cible', color: '#a855f7', label: `+${Math.round(b.bossBonus * 100)}% BOSS`, tip: `PER ${b.raw.PER}` });
-                        }
-                        items.push({ ico: 'bouclier', color: '#a855f7', label: `${Math.round(b.dodgeChance * 100)}% ESQ.`, tip: `PER ${b.raw.PER}` });
-                    }
-                    if (b.raw.SEN > 0) items.push({ ico: 'etoile', color: '#ec4899', label: `+${Math.round((b.xpMult - 1) * 100)}% XP`, tip: `SEN ${b.raw.SEN}` });
-
-                    if (items.length === 0) return '';
-
-                    return `
-                    <div style="padding:10px 20px;background:rgba(0,0,0,0.4);border-bottom:1px solid rgba(255,255,255,0.05);">
-                        <div style="font-size:0.55em;color:#94a3b8;font-weight:900;letter-spacing:2px;margin-bottom:6px;text-transform:uppercase;">◈ BONUS ACTIFS</div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;">
-                            ${items.map(i => `
-                                <span title="${i.tip}" style="display:inline-flex;align-items:center;gap:4px;background:${i.color}15;border:1px solid ${i.color}50;color:${i.color};padding:3px 8px;border-radius:99px;font-size:0.6em;font-weight:900;letter-spacing:0.5px;text-shadow:0 0 4px ${i.color}50;">
-                                    <span style="line-height:1;display:inline-flex;">${window.AwakIcon ? AwakIcon.get(i.ico, 12, i.color) : ''}</span>
-                                    <span>${i.label}</span>
-                                </span>
-                            `).join('')}
-                        </div>
-                    </div>`;
-                })()}
-
-                <!-- Choix d'exercices -->
-                <div style="padding:18px 20px;overflow-y:auto;flex:1;">
-                    <div style="font-size:0.62em;color:#94a3b8;font-weight:800;letter-spacing:2px;margin-bottom:6px;">◈ EXERCICE POUR ATTAQUER</div>
-                    <div style="font-size:0.66em;color:#cbd5e1;line-height:1.45;margin-bottom:10px;">Dépasse l'objectif de reps pour frapper plus fort (jusqu'à ×1,75). Bats ton record sur l'exercice : <b style="color:#fbbf24;">critique garanti</b>.${currentWave.isBoss ? ` À mi-vie, le boss se découvre : une série à objectif +3 reps frappe <b style="color:#fbbf24;">×2,5</b>.` : ''}</div>
-                    <div style="display:flex;flex-direction:column;gap:8px;">
-                        ${(() => { const _best = Math.max(...exercises.map(e => e.estDmg || 0)), _pire = Math.min(...exercises.map(e => e.estDmg || 0)); return exercises.map((ex, i) => `
-                            <button onclick="awakPickRiftExercise(${i})" data-exidx="${i}" class="awak-rift-ex-btn" style="text-align:left;background:${ex._faible ? 'rgba(251,191,36,0.07)' : 'rgba(255,255,255,0.03)'};border:1px solid ${ex._faible ? 'rgba(251,191,36,0.55)' : 'rgba(255,255,255,0.08)'};${ex._faible ? 'box-shadow:0 0 14px rgba(251,191,36,0.15);' : ''}color:white;border-radius:10px;padding:12px 14px;cursor:pointer;transition:all 0.2s;">
-                                <div style="display:flex;align-items:center;gap:10px;">
-                                    ${awakExoIconBox(ex.muscle, theme.color)}
-                                    <div style="flex:1;min-width:0;">
-                                        <div style="font-weight:800;font-size:0.92em;margin-bottom:2px;">${ex.name}</div>
-                                        <div style="font-size:0.7em;color:#94a3b8;font-weight:600;">${ex.muscle || 'Multi'} · ${ex.estDmg} dgts/série</div>
-                                        ${ex._faible || (_pire < _best && ex.estDmg === _best) ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;">${ex._faible ? `<span style="font-size:0.6em;font-weight:900;color:#fbbf24;border:1px solid rgba(251,191,36,0.55);border-radius:5px;padding:1px 6px;">POINT FAIBLE ×1,5</span>` : ''}${_pire < _best && ex.estDmg === _best ? `<span style="font-size:0.6em;font-weight:900;color:${theme.color};border:1px solid ${theme.color}66;border-radius:5px;padding:1px 6px;">MEILLEUR COUP</span>` : ''}</div>` : ''}
-                                    </div>
-                                    <div style="flex-shrink:0;display:inline-flex;">${window.AwakIcon ? AwakIcon.get('epee', 18, theme.color) : ''}</div>
-                                </div>
-                            </button>
-                        `).join(''); })()}
-                    </div>
+                <div class="awk-cb-exos">
+                    <div class="awk-cb-t">Choisis ton attaque</div>
+                    <p class="awk-cb-aide">Dépasse l'objectif de reps pour frapper plus fort (jusqu'à ×1,75). Bats ton record sur l'exercice : <b>critique garanti</b>.${currentWave.isBoss ? ` À mi-vie, le boss se découvre : une série à objectif +3 reps frappe <b>×2,5</b>.` : ''}</p>
+                    ${(() => { const _best = Math.max(...exercises.map(e => e.estDmg || 0)), _pire = Math.min(...exercises.map(e => e.estDmg || 0)); return exercises.map((ex, i) => `
+                        <button onclick="awakPickRiftExercise(${i})" data-exidx="${i}" class="awak-rift-ex-btn awk-cb-ex${ex._faible ? ' faible' : ''}">
+                            ${awakExoIconBox(ex.muscle, ex._faible ? '#fbbf24' : '#93c5fd')}
+                            <span class="awk-cb-ex-txt">
+                                <b>${ex.name}</b>
+                                <small>${ex.muscle || 'Multi'} · ${ex.estDmg} dégâts par série</small>
+                                ${ex._faible || (_pire < _best && ex.estDmg === _best) ? `<span class="awk-cb-ex-tags">${ex._faible ? '<span class="awk-cb-tag-or">Point faible ×1,5</span>' : ''}${_pire < _best && ex.estDmg === _best ? '<span class="awk-cb-tag-bl">Meilleur coup</span>' : ''}</span>` : ''}
+                            </span>
+                            <span class="awk-cb-ex-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+                        </button>
+                    `).join(''); })()}
                 </div>
             </div>`;
 
