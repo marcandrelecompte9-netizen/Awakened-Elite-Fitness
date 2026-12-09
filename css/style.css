@@ -6505,16 +6505,16 @@ html, body {
 /* Flash rouge quand le joueur prend des dégâts */
 @keyframes playerHpDamage {
     0%   { background: linear-gradient(90deg, #ef4444, #dc2626); box-shadow: 0 0 24px #ef4444; }
-    100% { background: var(--hp-color, linear-gradient(90deg, #4ade80, #22c55e)); box-shadow: 0 0 8px var(--hp-shadow, rgba(74,222,128,0.5)); }
+    100% { background: var(--hp-color, linear-gradient(90deg, #1d5fa8, #60a8f0)); box-shadow: 0 0 8px var(--hp-shadow, rgba(96,168,240,0.5)); }
 }
 .player-hp-damaged {
     animation: playerHpDamage 0.6s ease;
 }
 
-/* Flash vert quand le joueur se soigne */
+/* Flash bleu clair quand le joueur se soigne (v1968 : plus de vert) */
 @keyframes playerHpHeal {
-    0%   { background: linear-gradient(90deg, #86efac, #4ade80); box-shadow: 0 0 24px #4ade80; }
-    100% { background: var(--hp-color, linear-gradient(90deg, #4ade80, #22c55e)); box-shadow: 0 0 8px var(--hp-shadow, rgba(74,222,128,0.5)); }
+    0%   { background: linear-gradient(90deg, #60a8f0, #bfdbfe); box-shadow: 0 0 24px #60a8f0; }
+    100% { background: var(--hp-color, linear-gradient(90deg, #1d5fa8, #60a8f0)); box-shadow: 0 0 8px var(--hp-shadow, rgba(96,168,240,0.5)); }
 }
 .player-hp-healed {
     animation: playerHpHeal 0.8s ease;

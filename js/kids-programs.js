@@ -393,7 +393,31 @@
     try { if (window.showToast) window.showToast('« ' + p.name + ' » : ' + p.sessions.length + ' routines ajoutées', 'success', 2600); } catch (e) { _awkE(e); }
   }
 
+  // v1968 : prochaine mission du plan enfant (écran de fin de séance). Après la
+  // mission « dernier » : la suivante non faite du même programme, sinon la
+  // première non faite des programmes suivants. Avant : l'écran de fin
+  // reprenait le plan de la semaine (adulte), « Cardio + Abdos ».
+  function prochaineMission(dernier) {
+    var faits = missionsFaites(), n = KIDS_PROGRAMS.length;
+    var p0 = 0, i0 = 0;
+    if (dernier && dernier.id) {
+      for (var k = 0; k < n; k++) if (KIDS_PROGRAMS[k].id === dernier.id) { p0 = k; i0 = (+dernier.idx || 0) + 1; break; }
+    }
+    for (var t = 0; t <= n; t++) {
+      var p = KIDS_PROGRAMS[(p0 + t) % n], f = faits[p.id] || { jours: {} };
+      for (var i = (t === 0 ? i0 : 0); i < p.sessions.length; i++) {
+        if (!f.jours[i]) return { programme: p.name, mission: p.sessions[i].name, id: p.id, idx: i };
+      }
+    }
+    if (dernier && dernier.id) {   // tout est fait : la mission suivante, à refaire
+      var pp = byId(dernier.id), j = (+dernier.idx || 0) + 1;
+      if (pp && j < pp.sessions.length) return { programme: pp.name, mission: pp.sessions[j].name, id: pp.id, idx: j };
+    }
+    return null;
+  }
+
   window.AwakKidsPrograms = {
+    prochaineMission: prochaineMission,
     modeles: modeles, importer: importer,
     all: all,
     byId: byId,

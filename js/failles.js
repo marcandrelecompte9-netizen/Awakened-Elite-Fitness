@@ -642,11 +642,33 @@
         }
         window.awakAssautProlonger = awakAssautProlonger;
 
+        // v1968 : un Assaut = une séance dans l'historique (gagné ou arrêté en cours).
+        // Avant : la victoire fermait la séance sans rien enregistrer. On garde les
+        // exercices réellement commencés et la vraie durée. Une seule fois par Assaut.
+        function _awakAssautEnregistrer() {
+            try {
+                const w = (typeof currentWorkout !== 'undefined') ? currentWorkout : null;
+                if (!w || !w._isAssaut || w._assautEnregistre || typeof saveWorkoutToHistory !== 'function') return;
+                const debut = (typeof workoutStartTime !== 'undefined' && workoutStartTime) || Date.now();
+                const secondes = Math.round((Date.now() - debut) / 1000);
+                const idx = (typeof currentExerciseIndex !== 'undefined') ? currentExerciseIndex : 0;
+                const faits = (w.exercises || []).slice(0, idx + 1).filter(e => e && !e.isRest && !e.isInfo);
+                if (!faits.length || secondes < 60) return;
+                w._assautEnregistre = true;
+                const nom = 'Assaut — ' + String(w.name || '').replace(/^[^A-Za-zÀ-ÿ0-9]+/, '').trim();
+                saveWorkoutToHistory({ ...w, name: nom, exercises: faits }, { secondes: secondes });
+                try { if (typeof awakCompterSeance === 'function') awakCompterSeance(secondes / 60); } catch (e) { _awkE(e); }
+                try { if (window.AwakMission) AwakMission.verser(); } catch (e) { _awkE(e); }
+            } catch (e) { _awkE(e); }
+        }
+        window._awakAssautEnregistrer = _awakAssautEnregistrer;
+
         // 🚪 S'arrêter : la Faille RESTE ouverte, les dégâts sont conservés.
         // Principe de l'app : on ne perd jamais l'effort réellement fourni.
         function awakAssautAbandonner() {
             document.getElementById('awakAssautEchecModal')?.remove();
             awakAssautStop();
+            _awakAssautEnregistrer();   // v1968
             try {
                 if (typeof showToast === 'function') {
                     showToast('◈ La brèche reste ouverte. Tes coups ont porté.', 'info', 3000);
@@ -761,6 +783,7 @@
                         // v1967 : stopTimer n'existe pas → la séance continuait en arrière-plan
                         // (chronos, repos, exercices suivants) et restait « en cours ». On la ferme
                         // comme une sortie de Faille (la session de Faille reste pour la récompense).
+                        _awakAssautEnregistrer();   // v1968 : avant de vider currentWorkout
                         if (typeof _forceExitRiftSession === 'function') _forceExitRiftSession();
                         document.getElementById('exerciseView')?.classList.add('hidden');
                         document.body.classList.remove('in-session', 'workout-fullscreen');
@@ -1651,7 +1674,7 @@
                     const maxHP = (typeof awakGetPlayerMaxHP === 'function') ? awakGetPlayerMaxHP() : 100;
                     const curHP = (typeof awakGetPlayerHP === 'function') ? awakGetPlayerHP() : maxHP;
                     const pPct = maxHP > 0 ? Math.max(0, Math.min(100, Math.round((curHP / maxHP) * 100))) : 0;
-                    const pColor = pPct <= 25 ? '#f87171' : (pPct <= 50 ? '#fbbf24' : '#4ade80');
+                    const pColor = pPct <= 25 ? '#f87171' : (pPct <= 50 ? '#fbbf24' : '#60a8f0');   // v1968 : bleu
                     let bossCur = null, bossMax = null;
                     if (sess.rift && sess.rift.waves) {
                         const w = sess.rift.waves[sess.rift.currentWaveIdx || 0];
@@ -1688,7 +1711,7 @@
                             + '</div></div>';
                     };
                     hpHeader = '<div style="display:flex;gap:10px;margin-bottom:9px;">'
-                        + bar('🛡️ TOI', Math.max(0, Math.round(curHP)) + ' / ' + Math.round(maxHP), pPct, pColor, 'linear-gradient(90deg,' + pColor + ',' + pColor + ')')
+                        + bar('🛡️ TOI', Math.max(0, Math.round(curHP)) + ' / ' + Math.round(maxHP), pPct, pColor, pColor === '#60a8f0' ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : 'linear-gradient(90deg,' + pColor + ',' + pColor + ')')
                         + (bossCur !== null ? bar('👹 BOSS', bossCur.toLocaleString('fr-FR') + ' / ' + bossMax.toLocaleString('fr-FR'), bPct, '#f87171', 'linear-gradient(90deg,#f87171,#dc2626)') : '')
                         + '</div>';
                 }
@@ -2540,7 +2563,7 @@
             const exercises = awakGetExercisesForRift(rift, 4);
 
             const hpPercent = Math.max(0, Math.round((currentWave.hpCurrent / currentWave.hpMax) * 100));
-            const hpColor = hpPercent > 60 ? '#22c55e' : hpPercent > 30 ? '#f59e0b' : '#ef4444';
+            const hpColor = hpPercent > 60 ? '#60a8f0' : hpPercent > 30 ? '#f59e0b' : '#ef4444';   // v1968 : bleu, pas de vert
             // 🌫️ Modificateur Brouillard : masquer les HP
             const _riftMod = (typeof awakGetRiftModifier === 'function') ? awakGetRiftModifier(rift.modifierId) : null;
             const _hideHp = _riftMod && _riftMod.hideHp;
@@ -2564,7 +2587,7 @@
                             <div style="font-weight:900;color:white;font-size:1.15em;margin-bottom:7px;text-shadow:0 2px 10px #000;">${currentWave.name}</div>
                             ${(() => { const f = window.AwakRiftVis ? AwakRiftVis.faiblesse(currentWave.name) : null; const inf = f ? AwakRiftVis.effortInfo(f) : null; return inf ? `<div style="margin:-2px 0 9px;">${AwakRiftVis.puceFaiblesse(f, theme.color)}<div style="font-size:0.66em;color:#cbd5e1;margin-top:5px;line-height:1.35;">${inf.raison} <b style="color:#fbbf24;">Dégâts ×1,5.</b></div></div>` : ''; })()}
                             <div style="background:rgba(255,255,255,0.05);height:14px;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,0.05);position:relative;">
-                                <div style="width:${hpBarWidth}%;height:100%;background:linear-gradient(90deg,${hpBarColor},${hpBarColor}cc);transition:width 0.5s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 8px ${hpBarColor}80;${_hideHp ? 'opacity:0.5;' : ''}"></div>
+                                <div style="width:${hpBarWidth}%;height:100%;background:${hpBarColor === '#60a8f0' ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : `linear-gradient(90deg,${hpBarColor},${hpBarColor}cc)`};transition:width 0.5s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 8px ${hpBarColor}80;${_hideHp ? 'opacity:0.5;' : ''}"></div>
                                 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.65em;font-weight:900;color:white;text-shadow:0 0 4px black;letter-spacing:1px;">${hpText}</div>
                             </div>
                             ${currentWave.isBoss && currentWave.bossMech ? `<div style="margin-top:6px;font-size:0.68em;color:${theme.color};font-weight:700;">⚠ Mécanique : ${currentWave.bossMech.name} — ${currentWave.bossMech.desc}</div>${(() => { const _e = awakBossMechEtat(currentWave); return _e ? `<div style="margin-top:4px;display:inline-block;font-size:0.66em;font-weight:900;color:#fde68a;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.4);border-radius:7px;padding:2px 8px;">${_e}</div>` : ''; })()}` : ''}
@@ -2577,18 +2600,18 @@
                     const maxHP = (typeof awakGetPlayerMaxHP === 'function') ? awakGetPlayerMaxHP() : 100;
                     const curHP = (typeof awakGetPlayerHP === 'function') ? awakGetPlayerHP() : maxHP;
                     const pPct = Math.max(0, Math.round((curHP / maxHP) * 100));
-                    const pColor = pPct > 60 ? '#4ade80' : pPct > 30 ? '#fbbf24' : '#ef4444';
+                    const pColor = pPct > 60 ? '#60a8f0' : pPct > 30 ? '#fbbf24' : '#ef4444';   // v1968 : bleu
                     return `
-                    <div style="padding:10px 20px;background:rgba(34,197,94,0.04);border-bottom:1px solid rgba(74,222,128,0.15);">
+                    <div style="padding:10px 20px;background:rgba(96,168,240,0.05);border-bottom:1px solid rgba(96,168,240,0.18);">
                         <div style="display:flex;align-items:center;gap:10px;">
-                            <span style="line-height:1;display:inline-flex;">${window.AwakIcon ? AwakIcon.get('sante', 20, '#4ade80') : ''}</span>
+                            <span style="line-height:1;display:inline-flex;">${window.AwakIcon ? AwakIcon.get('sante', 20, '#60a8f0') : ''}</span>
                             <div style="flex:1;">
                                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
-                                    <span style="font-size:0.55em;color:#4ade80;font-weight:900;letter-spacing:2px;text-transform:uppercase;text-shadow:0 0 6px rgba(74,222,128,0.4);">◈ VITALITÉ</span>
+                                    <span style="font-size:0.55em;color:#60a8f0;font-weight:900;letter-spacing:2px;text-transform:uppercase;">◈ VITALITÉ</span>
                                     <span id="playerHpText" style="font-size:0.65em;color:white;font-weight:900;font-variant-numeric:tabular-nums;">${curHP} / ${maxHP} HP</span>
                                 </div>
                                 <div style="background:rgba(0,0,0,0.5);height:8px;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,0.05);">
-                                    <div id="playerHpBar" style="width:${pPct}%;height:100%;background:linear-gradient(90deg,${pColor},${pColor}cc);transition:width 0.6s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 8px ${pColor}80;"></div>
+                                    <div id="playerHpBar" style="width:${pPct}%;height:100%;background:${pColor === '#60a8f0' ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : `linear-gradient(90deg,${pColor},${pColor}cc)`};transition:width 0.6s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 8px ${pColor}80;"></div>
                                 </div>
                             </div>
                         </div>
@@ -2603,7 +2626,7 @@
                     if (b.raw.STR > 0) items.push({ ico: 'epee', color: '#ef4444', label: `+${Math.round((b.damageMult - 1) * 100)}% DGTS`, tip: `STR ${b.raw.STR}` });
                     if (b.raw.AGI > 0) items.push({ ico: 'eclair', color: '#fbbf24', label: `${Math.round(b.critChance * 100)}% CRIT`, tip: `AGI ${b.raw.AGI}` });
                     if (b.raw.VIT > 0) items.push({ ico: 'chrono', color: '#3b82f6', label: `${Math.round(b.doubleChance * 100)}% × 2 · ${Math.round(Math.min(0.40, b.raw.VIT / (b.raw.VIT + 300)) * 100)}% bloqués`, tip: `VIT ${b.raw.VIT}` });
-                    if (b.raw.END > 0) items.push({ ico: 'sante', color: '#4ade80', label: `+${b.hpRegen} HP/série`, tip: `END ${b.raw.END}` });
+                    if (b.raw.END > 0) items.push({ ico: 'sante', color: '#60a8f0', label: `+${b.hpRegen} HP/série`, tip: `END ${b.raw.END}` });
                     if (b.raw.PER > 0) {
                         if (currentWave.isBoss) {
                             items.push({ ico: 'cible', color: '#a855f7', label: `+${Math.round(b.bossBonus * 100)}% BOSS`, tip: `PER ${b.raw.PER}` });
@@ -4582,7 +4605,7 @@
             const huntExercises = awakGetHuntExercises(type, 4);
 
             const hpPercent = Math.max(0, Math.round((monster.hpCurrent / monster.hpMax) * 100));
-            const hpColor = hpPercent > 60 ? '#22c55e' : hpPercent > 30 ? '#f59e0b' : '#ef4444';
+            const hpColor = hpPercent > 60 ? '#60a8f0' : hpPercent > 30 ? '#f59e0b' : '#ef4444';   // v1968 : bleu, pas de vert
             const alphaClass = monster.isAlpha ? 'ALPHA · ' : '';
 
             document.getElementById('awakHuntCombatModal')?.remove();
@@ -4609,7 +4632,7 @@
                                 <span style="font-weight:900;color:white;font-size:1.1em;">${type.name}</span>
                             </div>
                             <div style="background:rgba(255,255,255,0.05);height:14px;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,0.05);position:relative;">
-                                <div style="width:${hpPercent}%;height:100%;background:linear-gradient(90deg,${hpColor},${hpColor}cc);transition:width 0.5s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 8px ${hpColor}80;"></div>
+                                <div style="width:${hpPercent}%;height:100%;background:${hpColor === '#60a8f0' ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : `linear-gradient(90deg,${hpColor},${hpColor}cc)`};transition:width 0.5s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 8px ${hpColor}80;"></div>
                                 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.65em;font-weight:900;color:white;text-shadow:0 0 4px black;letter-spacing:1px;">${monster.hpCurrent} / ${monster.hpMax} HP</div>
                             </div>
                             <div style="margin-top:5px;font-size:0.68em;color:#94a3b8;font-style:italic;">${type.description}</div>

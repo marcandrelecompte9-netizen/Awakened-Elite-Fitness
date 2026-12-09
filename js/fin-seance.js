@@ -197,6 +197,17 @@
       } else if (s && s.visee) {
         txt = 'Objectif de la semaine atteint (' + s.fait + ' / ' + s.visee + ').';
       }
+      // v1968 : enfant → la prochaine mission de SON plan (avant : plan adulte « Cardio + Abdos »)
+      var _enf = false; try { _enf = !!(window.AwakYouth && AwakYouth.isChild && AwakYouth.isChild()); } catch (e) { _awkE(e); }
+      if (_enf) {
+        pr = '';
+        try {
+          var _h = typeof window.getWorkoutHistory === 'function' ? (window.getWorkoutHistory() || []) : [];
+          var _kp = _h[0] && _h[0].workoutData && _h[0].workoutData._kidsProg;
+          var _pm = window.AwakKidsPrograms && AwakKidsPrograms.prochaineMission ? AwakKidsPrograms.prochaineMission(_kp) : null;
+          if (_pm) txt += (txt ? ' ' : '') + 'Prochaine mission : ' + _pm.mission + ' (' + _pm.programme + ').';
+        } catch (e) { _awkE(e); }
+      }
       if (pr) txt += (txt ? ' ' : '') + 'Prochaine séance ' + pr + '.';
     } catch (e) { _awkE(e); }
     if (!txt) return;

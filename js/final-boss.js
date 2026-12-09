@@ -939,9 +939,10 @@
         "Pour la première fois, le Système n'affiche aucune commande. Aucune attaque. Rien.",
         "Tu tends la main. Il la regarde sans comprendre. « Qu'est-ce que tu fais. »",
         "« Tu n'avais pas tort d'être fatigué. Tu avais tort de croire que tu devais porter le monde seul. »"] },
-      { img: 'fin_compagnons', titre: 'Ceux qui sont venus', couleur: '#c084fc', lignes: [
+      // v1968 : sans compagnon, image du duo (pas de foule) et texte au duo.
+      { img: P.noms.length ? 'fin_compagnons' : 'victoire_duo', titre: 'Ceux qui sont venus', couleur: '#c084fc', lignes: [
         avec,
-        "Nabdano les regarde. Longtemps. Ses mains tremblent. « …Voilà ce que je n'avais pas. »"] },
+        (P.noms.length ? "Nabdano les regarde." : "Nabdano vous regarde, tous les deux.") + " Longtemps. Ses mains tremblent. « …Voilà ce que je n'avais pas. »"] },
       { img: 'fin_depart', titre: 'Parti', couleur: '#e2e8f0', lignes: [
         "Il ne sourit pas. Il ne demande pas pardon. Quelque chose se défait, simplement. « Alors… vous pouvez continuer sans moi. »",
         "Il s'efface. Pas comme le monde s'efface : plus doucement. Comme quelqu'un qu'on laisse enfin dormir.",
