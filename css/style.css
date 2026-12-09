@@ -9223,3 +9223,43 @@ body .nav-tab.active::after { display: none !important; }
 #restOverlay .rest-btn-adj { background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; box-shadow: none !important; text-shadow: none !important; }
 #restSkipBtn { background: linear-gradient(135deg,#1d5fa8,#60a8f0) !important; color: #fff !important; box-shadow: none !important; text-shadow: none !important; letter-spacing: 0.5px !important; }
 #restSkipBtn::before { display: none !important; }
+
+/* ════════════════════════════════════════════════════════════════════
+   v1978 : écran de séance en cours, piste B « Tableau » (choix de
+   Marc-André). Cartes unies sans coins lumineux, séries en tableau
+   Charge / Reps, série en cours surlignée en bleu, barre du bas pleine.
+   ════════════════════════════════════════════════════════════════════ */
+#exerciseView .workout-main-card { background: #0b0d11 !important; border: none !important; }
+#exerciseView #exerciseName { text-shadow: none !important; }
+#exerciseView #exerciseNumber { text-shadow: none !important; color: #7c8797 !important; letter-spacing: 1.5px !important; font-size: 11px !important; }
+#exerciseVisualFrame { border: 1px solid rgba(255,255,255,.07) !important; background: #12161c !important; box-shadow: none !important; }
+#exerciseVisualFrame > div[style*="repeating-linear"], #exerciseVisualFrame > div[style*="height:1px"] { display: none !important; }
+#repsTrackingInputs > div { background: #12161c !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: none !important; padding: 16px 0 8px !important; }
+#repsTrackingInputs > div > div[style*="position:absolute"] { display: none !important; }
+#repsTrackingInputs > div > div:first-of-type { text-align: left !important; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px; }
+#setIndicator { text-shadow: none !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 17px !important; color: #fff !important; font-weight: 800 !important; }
+#resistanceTypeChip { margin-top: 0 !important; }
+#resistanceTypeChip span { background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.1) !important; color: #a3b1c2 !important; }
+#setsGridPanel > div:first-child:not(.awk-tete) { text-align: left !important; padding: 0 16px; color: #7c8797 !important; font-size: 12px !important; }
+#setsGridPanel > div[style*="rgba(56,189,248"] { margin: 0 16px 8px !important; }
+#setsGridPanel .awk-tete { display: flex; align-items: center; gap: 4px; padding: 6px 10px 6px 16px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; color: #5b6676; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.06); }
+#setsGridPanel .awk-tete span:first-child { width: 26px; flex-shrink: 0; }
+#setsGridPanel .awk-tete span:not(:first-child):not(:last-child) { flex: 1; text-align: center; }
+#setsGridPanel .awk-tete span:last-child { width: 38px; flex-shrink: 0; }
+#setsGridPanel .awk-grid-ligne, #setsGridPanel .awk-grid-fait { background: transparent !important; border: none !important; border-bottom: 1px solid rgba(255,255,255,.06) !important; border-radius: 0 !important; margin: 0 !important; padding: 9px 10px 9px 16px !important; gap: 4px !important; }
+#setsGridPanel .awk-grid-ligne > span:first-child, #setsGridPanel .awk-grid-fait > span:first-child { width: 26px !important; flex-shrink: 0; }
+#setsGridPanel .awk-grid-fait .awk-grid-coche { width: 38px !important; flex-shrink: 0; }
+#setsGridPanel .awk-grid-ligne.en-cours { background: rgba(96,168,240,.06) !important; box-shadow: inset 3px 0 0 #60a8f0 !important; }
+#setsGridPanel input.awak-grid-num { background: #0b0d11 !important; border-color: rgba(255,255,255,.08) !important; }
+#setsGridPanel input.awak-grid-num::placeholder { font-size: 13px; color: #5b6676; font-weight: 700; }
+#setsGridPanel .awk-grid-ligne:not(.en-cours) input.awak-grid-num { background: transparent !important; border-color: transparent !important; color: #a3b1c2 !important; }
+#setsGridPanel .awk-grid-ligne:not(.en-cours) button[aria-label="Moins"],
+#setsGridPanel .awk-grid-ligne:not(.en-cours) button[aria-label="Plus"] { visibility: hidden; }
+#setsGridPanel button[aria-label="Moins"], #setsGridPanel button[aria-label="Plus"] { background: transparent !important; border: none !important; color: #7c8797 !important; }
+#setsGridPanel .awk-grid-ok { box-shadow: none !important; }
+#setsGridPanel > div:last-child { padding: 10px 16px 6px; }
+#setsGridPanel > div:last-child button:not(#gridRestBtn) { background: transparent !important; border: none !important; color: #93c5fd !important; font-size: 13px !important; }
+#gridRestBtn:not([style*="#f59e0b"]) { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.12) !important; color: #e2e8f0 !important; font-size: 13px !important; }
+#awakBarreActions { background: #0b0d11 !important; border-top: 1px solid rgba(255,255,255,.07) !important; }
+#awakBarreActions #awakSuivantBtn { box-shadow: none !important; }
+#awakBarreActions > button { font-size: 13.5px !important; white-space: nowrap !important; }
