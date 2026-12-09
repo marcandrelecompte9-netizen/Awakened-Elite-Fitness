@@ -2296,15 +2296,15 @@
                 + '.awk-tear i{display:block;width:3px;height:72vh;border-radius:3px;transform-origin:center;animation:awkTearTrait .32s cubic-bezier(.5,0,.2,1) both,awkTearOuvre .32s cubic-bezier(.6,0,.9,.4) .38s forwards}'
                 + '.awk-tear b{position:absolute;inset:0;background:#fff;opacity:0;animation:awkTearFlash .34s ease-out .58s both}'
                 // v1972 : carte d'entrée (.awk-bf-*), piste B « affiche » choisie par Marc-André : boss en grand, nom à gauche, fond uni, bouton bleu
-                + '#awakRiftBriefingModal .awk-bf{max-width:440px !important;width:100%;padding:0 !important;background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:22px !important;overflow:hidden !important;box-shadow:0 24px 60px rgba(0,0,0,0.6) !important;max-height:none !important;margin:auto !important}'
-                + '.awk-bf-hero{position:relative;background-color:#08090d;background-size:cover,cover;background-position:center,center 30%;background-repeat:no-repeat;padding:0 20px 18px;text-align:left;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}'
+                + '#awakRiftBriefingModal .awk-bf{max-width:440px !important;width:100%;padding:0 !important;background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:22px !important;overflow:visible !important;box-shadow:0 24px 60px rgba(0,0,0,0.6) !important;max-height:none !important;margin:auto !important}'
+                + '.awk-bf-hero{position:relative;border-radius:21px 21px 0 0;overflow:hidden;background-color:#08090d;background-size:cover,cover;background-position:center,center 30%;background-repeat:no-repeat;padding:0 20px 18px;text-align:left;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}'
                 + '.awk-bf-boss{position:absolute;left:0;right:0;top:6px;height:290px;display:flex;align-items:center;justify-content:center;pointer-events:none}'
                 + '.awk-bf-boss .awk-brief-aura{position:absolute;top:0;bottom:0;left:50%;width:290px;margin-left:-145px;border-radius:50%}'
                 + '.awk-bf-flotte .awk-mon-img{width:280px !important;height:280px !important}'
                 + '.awk-bf-flotte{position:relative;animation:awakBriefFloat 4s ease-in-out infinite}'
                 + '#awakRiftBriefingModal .awk-bf-hero .awk-mon-anneau{display:none}'
                 + '.awk-bf-tags{position:relative;display:flex;gap:6px;justify-content:flex-start;flex-wrap:wrap;margin:250px 0 10px}'
-                + '.awk-bf-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;color:#e2e8f0;background:rgba(10,12,18,0.6);border:1px solid rgba(255,255,255,0.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}'
+                + '.awk-bf-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;color:#e2e8f0;background:rgba(10,12,18,0.6);border:1px solid rgba(255,255,255,0.16);white-space:nowrap}'
                 + '.awk-bf-tag i{display:inline-block;width:6px;height:6px;border-radius:50%}'
                 + '#awakRiftBriefingModal .awk-bf-nom{margin:0 !important;color:#fff !important;position:relative;font-size:30px !important;font-weight:800 !important;line-height:1.12 !important;letter-spacing:0 !important;font-family:var(--font-display),sans-serif;text-wrap:balance}'
                 + '@media (max-width:360px){.awk-bf-hero{min-height:340px}.awk-bf-boss{height:250px}.awk-bf-flotte .awk-mon-img{width:240px !important;height:240px !important}.awk-bf-tags{margin-top:215px}#awakRiftBriefingModal .awk-bf-nom{font-size:26px !important}}'
@@ -2528,10 +2528,10 @@
             const st = document.createElement('style');
             st.id = 'awkCombatCss';
             st.textContent = ''
-                + '#awakRiftCombatModal .awk-cb{max-width:460px !important;width:100%;padding:0 !important;background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:22px !important;overflow:hidden !important;box-shadow:0 24px 60px rgba(0,0,0,0.6) !important;max-height:none !important;margin:auto !important;display:block}'
-                + '.awk-cb-hero{position:relative;background-color:#08090d;background-size:cover;background-position:center 35%;background-repeat:no-repeat;padding:14px 18px 18px}'
+                + '#awakRiftCombatModal .awk-cb{max-width:460px !important;width:100%;padding:0 !important;background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:22px !important;overflow:visible !important;box-shadow:0 24px 60px rgba(0,0,0,0.6) !important;max-height:none !important;margin:auto !important;display:block}'
+                + '.awk-cb-hero{position:relative;border-radius:21px 21px 0 0;background-color:#08090d;background-size:cover;background-position:center 35%;background-repeat:no-repeat;padding:14px 18px 18px}'
                 + '.awk-cb-haut{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}'
-                + '.awk-cb-vague{font-size:12px;font-weight:700;color:#e2e8f0;background:rgba(10,12,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:99px;padding:5px 11px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+                + '.awk-cb-vague{font-size:12px;font-weight:700;color:#e2e8f0;background:rgba(10,12,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:99px;padding:5px 11px}'
                 + '#awakRiftCombatModal .awk-cb-fuir{min-height:0 !important;padding:6px 13px !important;border-radius:99px !important;background:rgba(10,12,18,0.6) !important;border:1px solid rgba(248,113,113,0.45) !important;color:#fca5a5 !important;font-size:12px !important;font-weight:700 !important;box-shadow:none !important;cursor:pointer;font-family:inherit;letter-spacing:0 !important;text-transform:none !important}'
                 + '.awk-cb-boss{position:relative;height:150px;display:flex;align-items:center;justify-content:center;margin-top:-6px}'
                 + '.awk-cb-aura{position:absolute;top:0;bottom:0;left:50%;width:170px;margin-left:-85px;border-radius:50%}'
@@ -2609,7 +2609,7 @@
             modal.id = 'awakRiftCombatModal';
             modal.className = 'modal active';
             // 📱 Fix mobile : scroll fiable
-            modal.style.cssText = 'background:rgba(0,0,0,0.95);backdrop-filter:blur(8px);align-items:flex-start;padding:12px 12px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;';
+            modal.style.cssText = 'background:rgba(0,0,0,0.95);align-items:flex-start;padding:12px 12px calc(40px + env(safe-area-inset-bottom,0px));touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;';
 
             // Exercices proposés (filtrés par thème)
             const exercises = awakGetExercisesForRift(rift, 4);
