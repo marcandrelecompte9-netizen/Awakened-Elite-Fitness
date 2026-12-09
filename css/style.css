@@ -9184,21 +9184,11 @@ body.dark-mode.in-session.awk-en-faille #exerciseView .workout-main-card {
    v1968 : rendu « app pro » sur tous les onglets (revue du 2026-12-08)
    Accent unique : dégradé bleu #1d5fa8 → #60a8f0 (l'ancien cyan #60a8f0
    a été remplacé partout, sauf l'état « Prêt » de la carte du corps).
-   Fond uni, pas de photo décorative dans les listes, pas de halo.
+   Pas de halo. v1970 : les images (bannière, rangées, tuiles, Progrès,
+   Routines) sont gardées à la demande de Marc-André.
    ════════════════════════════════════════════════════════════════════ */
-/* Accueil : la carte du jour (date, avatar) sert d'en-tête : bannière photo retirée */
-#appHeader { display: none !important; }
 /* Bouton principal de l'accueil en dégradé bleu */
 .ahp-cta:not(.ahp-cta-s) { background: linear-gradient(135deg,#1d5fa8,#60a8f0) !important; color: #fff !important; box-shadow: none !important; }
-/* Rangées à photo (Accueil, Progrès) → lignes de liste sobres */
-.ahp-band { min-height: 64px !important; border-color: rgba(255,255,255,0.06) !important; background: #12161c !important; }
-.ahp-band > span[aria-hidden="true"] { display: none !important; }
-.ahp-band span { text-shadow: none !important; max-width: none !important; }
-.ahp-band .ahp-ic { background: rgba(96,168,240,0.12) !important; }
-.awk-pro-liste > button { min-height: 64px !important; padding: 12px 14px !important; background: #12161c !important; border: 1px solid rgba(255,255,255,0.06) !important; }
-.awk-pro-liste > button > span[aria-hidden="true"] { display: none !important; }
-.awk-pro-liste > button > span { text-shadow: none !important; }
-.awk-pro-liste > button::after { content: "›"; position: relative; margin-left: auto; color: #5b6676; font-size: 1.3em; line-height: 1; }
 /* Barre du bas : onglet actif sans pavé lumineux (icône et libellé bleus, trait en haut) */
 body .nav-tab.active, body.dark-mode .nav-tab.active { background: transparent !important; box-shadow: none !important; border-color: transparent !important; color: #7db7f2 !important; }
 body .nav-tab.active svg, body .nav-tab.active svg.awk-sys-ico { filter: none !important; }
@@ -9214,12 +9204,6 @@ body .nav-tab.active::after { display: none !important; }
 /* Repos */
 #globalRestBanner { background: #12161c !important; box-shadow: 0 -10px 30px rgba(0,0,0,0.5) !important; }
 .awk-repos-passer { background: linear-gradient(135deg,#1d5fa8,#60a8f0) !important; color: #fff !important; box-shadow: none !important; }
-/* Routines : en-tête uni, état vide sans grande illustration */
-#awkRtEntete { background: #12161c !important; border: 1px solid rgba(255,255,255,0.06) !important; box-shadow: none !important; }
-#awkRtEntete { min-height: 0 !important; }
-#awkRtEntete img, #awkRtEntete > span[aria-hidden="true"] { display: none !important; }
-#awkRtEntete h2, #awkRtEntete div { text-shadow: none !important; }
-#noRoutinesMessage img { display: none !important; }
 /* Séance libre : bannière « semaine plus légère » en carte neutre (seule l'icône reste ambre) */
 #deloadBanner, #deloadBanner > div { background: #12161c !important; border-color: rgba(255,255,255,0.06) !important; box-shadow: none !important; }
 #deloadBanner > div > div { background: transparent !important; }

@@ -240,33 +240,33 @@
       var on = n > 0, auj = i === a;
       return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;">'
         + '<div style="width:100%;max-width:36px;aspect-ratio:1;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;'
-        + (on ? 'background:linear-gradient(135deg,#60a8f0,#60a8f0);box-shadow:0 0 10px rgba(96,168,240,0.5);animation:awkProgPop .4s ease-out ' + (0.07 * i).toFixed(2) + 's both;'
+        + (on ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);box-shadow:0 0 10px rgba(96,168,240,0.5);animation:awkProgPop .4s ease-out ' + (0.07 * i).toFixed(2) + 's both;'
               : 'border:1.5px ' + (i > a ? 'dashed' : 'solid') + ' ' + (auj ? 'rgba(96,168,240,0.8)' : 'rgba(255,255,255,0.14)') + ';') + '">'
         + (on ? ico('valide', 15, '#06121f') : '') + '</div>'
         + '<div style="font-size:11px;font-weight:900;color:' + (auj ? '#93c5fd' : (on ? '#cbd5e1' : '#5b6779')) + ';">' + L[i] + '</div></div>';
     }).join('');
     var puce = function (v, t) { return '<span style="display:inline-flex;align-items:baseline;gap:5px;padding:5px 10px;border-radius:99px;background:rgba(10,15,28,0.6);border:1px solid rgba(255,255,255,0.1);font-size:12px;color:#a9bdd6;font-weight:700;white-space:nowrap;"><b style="color:#fff;font-size:14px;font-weight:900;">' + v + '</b>' + t + '</span>'; };
-    // v1968 : rendu « app pro » : fond uni (plus de photo), « Ta semaine » à côté de l'anneau
-    return '<div id="awakProgHeros" style="border-radius:16px;margin-bottom:12px;overflow:hidden;background:#12161c;border:1px solid rgba(255,255,255,0.06);">'
-      + '<div style="position:relative;">'
-      +   '<div style="position:relative;display:flex;align-items:center;gap:16px;padding:18px 16px 12px;">'
+    return '<div id="awakProgHeros" style="border-radius:20px;margin-bottom:12px;overflow:hidden;background:#101826;border:1px solid rgba(96,168,240,0.3);">'
+      + '<div style="position:relative;min-height:172px;background:radial-gradient(110% 130% at 0% 0%,rgba(96,168,240,0.28),rgba(16,24,38,0) 62%),#101826 url(images/progres/bandeau.webp) 20% 35%/cover no-repeat;">'
+      +   '<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,26,0.45) 0%,rgba(10,15,26,0) 45%),linear-gradient(180deg,rgba(16,24,38,0) 55%,#101826 100%);"></div>'
+      +   '<div style="position:relative;display:flex;align-items:center;gap:14px;padding:18px 16px 10px;">'
       +     '<div style="position:relative;flex-shrink:0;width:' + T + 'px;height:' + T + 'px;">'
       +       '<svg width="' + T + '" height="' + T + '" viewBox="0 0 ' + T + ' ' + T + '" style="transform:rotate(-90deg);" aria-hidden="true">'
       +         '<defs><linearGradient id="awkProgDeg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d5fa8"/><stop offset="1" stop-color="#60a8f0"/></linearGradient></defs>'
       +         '<circle cx="' + T / 2 + '" cy="' + T / 2 + '" r="' + r + '" fill="rgba(10,15,28,0.55)" stroke="rgba(255,255,255,0.12)" stroke-width="' + E + '"/>'
-      +         '<circle cx="' + T / 2 + '" cy="' + T / 2 + '" r="' + r + '" fill="none" stroke="url(#awkProgDeg)" stroke-width="' + E + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - part)).toFixed(1) + '" style="--c:' + c.toFixed(1) + ';--o:' + (c * (1 - part)).toFixed(1) + ';animation:awkProgTrace 1.1s cubic-bezier(.3,.8,.3,1) both;' + (part ? '' : 'opacity:0;') + '"/>'
+      +         '<circle cx="' + T / 2 + '" cy="' + T / 2 + '" r="' + r + '" fill="none" stroke="url(#awkProgDeg)" stroke-width="' + E + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - part)).toFixed(1) + '" style="--c:' + c.toFixed(1) + ';--o:' + (c * (1 - part)).toFixed(1) + ';animation:awkProgTrace 1.1s cubic-bezier(.3,.8,.3,1) both;' + (part ? 'filter:drop-shadow(0 0 6px rgba(96,168,240,0.7));' : 'opacity:0;') + '"/>'
       +       '</svg>'
       +       '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;" role="img" aria-label="' + cetteSem + ' séances sur ' + but + ' cette semaine">'
       +         '<div style="font-size:2.3em;font-weight:900;color:#fff;line-height:1;font-variant-numeric:tabular-nums;">' + cetteSem + '<span style="font-size:0.45em;color:#9fb0c8;font-weight:800;"> / ' + but + '</span></div>'
       +         '<div style="font-size:10.5px;font-weight:900;letter-spacing:1.5px;color:#93c5fd;margin-top:5px;">SÉANCES</div>'
       +       '</div></div>'
-      +     '<div style="flex:1;min-width:0;">'
+      +     '</div></div>'
+      + '<div style="padding:6px 16px 14px;">'
+      +     '<div style="margin:2px 0 14px;">'
       +       '<div style="font-size:11px;font-weight:900;letter-spacing:2px;color:' + BLEU + ';">TA SEMAINE</div>'
       +       '<div style="font-size:15.5px;font-weight:800;color:#f1f5f9;line-height:1.35;margin-top:6px;">' + phrase + '</div>'
       +       (minutes ? '<div style="font-size:12.5px;color:#a9bdd6;font-weight:700;margin-top:6px;">' + minutes + ' min d\'effort</div>' : '')
       +     '</div>'
-      +     '</div></div>'
-      + '<div style="padding:2px 16px 14px;">'
       +   '<div style="display:flex;gap:6px;">' + pts + '</div>'
       +   '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;">' + puce(ceMois, 'ce mois-ci') + puce(sa, sa > 1 ? 'semaines d\'affilée' : 'semaine active') + puce(hist.length, 'au total') + '</div>'
       + '</div></div>';
