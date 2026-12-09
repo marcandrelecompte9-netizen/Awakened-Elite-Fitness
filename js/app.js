@@ -25869,10 +25869,11 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
         function _bodyMapColor(lv) {
             if (!lv) return '#475569';
+            // v1977 : plus de vert ; échelle bleue, violet pour les forts, or au sommet
             if (lv >= 10) return '#fbbf24';
-            if (lv >= 7)  return '#a855f7';
-            if (lv >= 5)  return '#3b82f6';
-            if (lv >= 3)  return '#22c55e';
+            if (lv >= 7)  return '#a78bfa';
+            if (lv >= 5)  return '#3b82d6';
+            if (lv >= 3)  return '#93c5fd';
             return '#94a3b8';
         }
 
@@ -32178,7 +32179,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // fort, à travailler) et légende des couleurs de niveau.
             const cardMuscles = document.createElement('div');
             cardMuscles.className = 'card';
-            cardMuscles.style.cssText = 'background:#12161c !important;border:1px solid rgba(255,255,255,0.07) !important;border-radius:16px;padding:16px 14px !important;';
+            cardMuscles.style.cssText = 'background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:18px;padding:16px !important;';
             const _MUS14 = ['Pectoraux','Dos','Épaules','Biceps','Triceps','Avant-bras','Abdominaux','Obliques','Trapèzes','Quadriceps','Ischio-jambiers','Fessiers','Mollets','Adducteurs'];
             const _musData = (rpgLoad().muscles) || {};
             const _niv = m => (_musData[m] && _musData[m].xp) ? rpgLevelFromXP(_musData[m].xp) : 0;
@@ -32187,11 +32188,12 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const _moy = _actifs.length ? (_actifs.reduce((a, x) => a + x.lv, 0) / _actifs.length) : 0;
             const _fort = _lvls.slice().sort((a, b) => b.lv - a.lv)[0];
             const _faible = _lvls.slice().sort((a, b) => a.lv - b.lv)[0];
-            const _tuileM = (lbl, val, sous, c) => `<div style="flex:1;min-width:0;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:9px 5px;text-align:center;">
-                <div style="font-size:11px;color:#8d9cb1;font-weight:700;">${lbl}</div>
-                <div style="font-size:${String(val).length > 11 ? 12 : String(val).length > 8 ? 13 : 14}px;font-weight:900;color:${c};line-height:1.2;margin:3px 0 1px;">${val}</div>
-                <div style="font-size:11px;color:#a3b1c2;line-height:1.3;overflow-wrap:anywhere;">${sous}</div></div>`;
-            const _leg = [['Niv. 1-2', '#94a3b8'], ['3-4', '#22c55e'], ['5-6', '#3b82f6'], ['7-9', '#a855f7'], ['10+', '#fbbf24']]
+            // v1977 : tuiles neutres (valeur en blanc, seul un point de couleur)
+            const _tuileM = (lbl, val, sous, c) => `<div style="flex:1;min-width:0;background:#171a20;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:10px 9px;text-align:left;">
+                <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#8d9cb1;font-weight:700;"><span style="width:6px;height:6px;border-radius:50%;flex-shrink:0;background:${c};"></span>${lbl}</div>
+                <div style="font-size:${String(val).length > 11 ? 13 : String(val).length > 8 ? 14 : 16}px;font-weight:800;color:#fff;line-height:1.2;margin:4px 0 1px;overflow-wrap:anywhere;">${val}</div>
+                <div style="font-size:11.5px;color:#94a3b8;line-height:1.3;">${sous}</div></div>`;
+            const _leg = [['Niv. 1-2', '#94a3b8'], ['3-4', '#93c5fd'], ['5-6', '#3b82d6'], ['7-9', '#a78bfa'], ['10+', '#fbbf24']]
                 .map(([t, c]) => `<span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:50%;background:${c};"></span>${t}</span>`).join('');
             cardMuscles.innerHTML = `
                 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;">
@@ -32199,7 +32201,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div style="font-size:12.5px;color:#a3b1c2;white-space:nowrap;"><b style="color:#93c5fd;">${_actifs.length}</b> / 14 travaillés</div>
                 </div>
                 <div style="display:flex;gap:6px;margin-bottom:12px;">
-                    ${_tuileM('Niveau moyen', _actifs.length ? String(Math.round(_moy * 10) / 10).replace('.', ',') : '—', _actifs.length ? 'sur ' + _actifs.length + ' muscles' : 'aucun encore', '#93c5fd')}
+                    ${_tuileM('Moyenne', _actifs.length ? String(Math.round(_moy * 10) / 10).replace('.', ',') : '—', _actifs.length ? 'sur ' + _actifs.length + ' muscles' : 'aucun encore', '#93c5fd')}
                     ${_tuileM('Le plus fort', _fort && _fort.lv ? _fort.m : '—', _fort && _fort.lv ? 'niveau ' + _fort.lv : '', '#fbbf24')}
                     ${_tuileM('À travailler', _faible ? _faible.m : '—', _faible ? (_faible.lv ? 'niveau ' + _faible.lv : 'jamais travaillé') : '', '#f87171')}
                 </div>
@@ -32429,18 +32431,40 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         { key: 'VIT', color: '#60a5fa', label: 'Vitalité' }, { key: 'END', color: '#f472b6', label: 'Endurance' },
                         { key: 'PER', color: '#60a8f0', label: 'Perception' }, { key: 'SEN', color: '#cbd5e1', label: 'Sens' }
                     ];
+                    // v1977 : attributs refaits (fond uni, valeurs en blanc, bouton bleu) — piste via AWAK_STATS_STYLE
+                    const _sty = window.AWAK_STATS_STYLE || 'a';
+                    const _icoA = { STR: 'epee', AGI: 'eclair', VIT: 'chrono', END: 'coeur', PER: 'cible', SEN: 'etoile' };
+                    const _icA = (k, c, t) => { try { return (window.AwakIcon && AwakIcon.get(_icoA[k], t || 15, c)) || ''; } catch (e) { return ''; } };
+                    const _maxA = Math.max(1, ..._rows.map(r => _st[r.key] || 0));
                     cardAttr = document.createElement('div');
-                    cardAttr.className = 'card';
-                    cardAttr.style.cssText = 'background:#12161c !important;border:1px solid rgba(255,255,255,0.07) !important;border-radius:16px;padding:16px 14px !important;';
-                    cardAttr.innerHTML = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">'
-                        + '<div style="font-size:12px;color:#94a3b8;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Attributs</div>'
-                        + '<button onclick="awakShowAttributesInfo()" style="min-height:0;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;">Aide</button>'
-                        + '<button onclick="awakOpenStatPointsModal()" style="min-height:0;margin-left:auto;background:' + (_pts > 0 ? 'linear-gradient(135deg,#f59e0b,#d97706);border:none;color:#fff;' : 'rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;') + 'border-radius:99px;padding:4px 12px;font-size:11px;font-weight:900;cursor:pointer;">' + (_pts > 0 ? 'Répartir ' + _pts + ' pts' : 'Répartir') + '</button></div>'
-                        + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;">'
-                        + _rows.map(s => '<div style="background:rgba(2,6,16,0.55);border:1px solid ' + s.color + '40;border-radius:10px;padding:9px 6px;text-align:center;">'
-                            + '<div style="font-size:11px;color:#94a3b8;font-weight:700;">' + s.label + '</div>'
-                            + '<div data-stat="' + s.key + '" style="font-family:var(--font-display);font-size:20px;font-weight:700;color:' + s.color + ';line-height:1.2;">' + (_st[s.key] || 0) + '</div></div>').join('')
-                        + '</div>';
+                    cardAttr.className = 'card awk-st-carte';
+                    cardAttr.style.cssText = 'background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:18px;padding:16px !important;';
+                    let _corpsA = '';
+                    if (_sty === 'b') {
+                        _corpsA = '<div style="display:flex;flex-direction:column;gap:11px;">' + _rows.map(r => {
+                            const v = _st[r.key] || 0, pc = Math.max(4, Math.round(v / _maxA * 100));
+                            return '<div style="display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:4px 10px;">'
+                                + '<span style="display:inline-flex;">' + _icA(r.key, '#93c5fd', 16) + '</span>'
+                                + '<span style="font-size:14px;color:#dbe2ec;font-weight:700;">' + r.label + '</span>'
+                                + '<b data-stat="' + r.key + '" style="font-size:16px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;">' + v + '</b>'
+                                + '<span></span><span style="grid-column:2 / 4;height:6px;border-radius:99px;background:rgba(255,255,255,0.07);overflow:hidden;"><span style="display:block;height:100%;width:' + pc + '%;border-radius:99px;background:linear-gradient(90deg,#1d5fa8,#60a8f0);"></span></span>'
+                                + '</div>';
+                        }).join('') + '</div>';
+                    } else {
+                        _corpsA = '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">' + _rows.map(r => {
+                            const v = _st[r.key] || 0;
+                            const haut = _sty === 'c' ? 'border-top:3px solid ' + r.color + ';' : '';
+                            return '<div style="position:relative;background:#171a20;border:1px solid rgba(255,255,255,0.07);' + haut + 'border-radius:12px;padding:11px 10px 10px;text-align:left;min-width:0;">'
+                                + (_sty === 'a' ? '<span style="position:absolute;top:10px;right:9px;display:inline-flex;opacity:.85;">' + _icA(r.key, '#93c5fd', 14) + '</span>' : '')
+                                + '<div style="font-size:11.5px;color:#8d9cb1;font-weight:700;">' + r.label + '</div>'
+                                + '<div data-stat="' + r.key + '" style="font-size:24px;font-weight:800;color:#fff;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;">' + v + '</div></div>';
+                        }).join('') + '</div>';
+                    }
+                    cardAttr.innerHTML = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">'
+                        + '<div style="font-size:16px;font-weight:800;color:#f1f5f9;">Attributs</div>'
+                        + '<button onclick="awakShowAttributesInfo()" style="min-height:0;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;">Aide</button>'
+                        + '<button onclick="awakOpenStatPointsModal()" style="min-height:0;margin-left:auto;' + (_pts > 0 ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#fff;' : 'background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;') + 'border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:none;">' + (_pts > 0 ? 'Répartir ' + _pts + ' point' + (_pts > 1 ? 's' : '') : 'Répartir') + '</button></div>'
+                        + _corpsA;
                 }
             } catch (e) { cardAttr = null; }
 
