@@ -11,7 +11,7 @@ var P = {
   act:'#22c55e', actd:'#15803d', hi:'#4ade80',
   warn:'#f59e0b', chest:'#ef4444', back:'#3b82f6',
   legs:'#a855f7', arms:'#f59e0b', core:'#22c55e',
-  shoulder:'#06b6d4', glute:'#ec4899', cardio:'#f97316',
+  shoulder:'#3b82d6', glute:'#ec4899', cardio:'#f97316',
   calf:'#8b5cf6', trap:'#14b8a6'
 };
 

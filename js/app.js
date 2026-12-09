@@ -288,7 +288,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         // ── MODAL SYSTEM : remplace alert() et confirm() natifs ──────────
         function showAlert(message, type = 'info', title = '') {
             const icons = { info: 'ℹ️', success: '✅', error: '❌', warning: '⚠️' };
-            const colors = { info: '#0891b2', success: '#0891b2', error: '#ef4444', warning: '#f59e0b' };   // v1612 : plus de vert
+            const colors = { info: '#1d5fa8', success: '#1d5fa8', error: '#ef4444', warning: '#f59e0b' };   // v1612 : plus de vert
             const overlay = document.createElement('div');
             overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);animation:fadeIn 0.2s';
             const box = document.createElement('div');
@@ -309,8 +309,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const confirmLabel = opts.confirmLabel || 'Confirmer';
             const cancelLabel = opts.cancelLabel || 'Annuler';
             const isDanger = !!opts.danger;
-            const accentColor = isDanger ? '#ef4444' : '#22d3ee';
-            const accentRgb = isDanger ? '239,68,68' : '34,211,238';
+            const accentColor = isDanger ? '#ef4444' : '#60a8f0';
+            const accentRgb = isDanger ? '239,68,68' : '96,168,240';
             const icon = opts.icon || (isDanger ? '⚠' : '◈');
             const subtitle = opts.subtitle || (isDanger ? '◈ ACTION IRRÉVERSIBLE ◈' : '◈ À CONFIRMER ◈');
 
@@ -664,7 +664,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         // v1360 : écran vide uniforme (icône, titre, texte, bouton facultatif)
         function awakVide(icone, titre, texte, bouton, action) {
             let ic = '';
-            try { ic = (window.AwakIcon && AwakIcon.get(icone || 'info', 26, '#67e8f9')) || ''; } catch (e) { _awkE(e); }
+            try { ic = (window.AwakIcon && AwakIcon.get(icone || 'info', 26, '#93c5fd')) || ''; } catch (e) { _awkE(e); }
             return '<div class="awk-vide">' + (ic ? '<div class="awk-vide-ico">' + ic + '</div>' : '')
                 + '<b>' + titre + '</b>' + (texte ? '<span>' + texte + '</span>' : '')
                 + (bouton ? '<button onclick="' + action + '">' + bouton + '</button>' : '') + '</div>';
@@ -739,7 +739,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 difficulty: 'Débutant',
                 benefits: ['Santé cardio', 'Endurance', 'Perte de poids'],
                 tips: 'Marche, course, vélo, corde à sauter… au choix !',
-                color: '#06b6d4'
+                color: '#3b82d6'
             },
             // 🧒 v1219 : défis adaptés aux jeunes (aussi proposés aux débutants).
             {
@@ -843,7 +843,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             { seuil: 5,  nom: 'Bronze',    couleur: '#d97706' },
             { seuil: 15, nom: 'Argent',    couleur: '#cbd5e1' },
             { seuil: 30, nom: 'Or',        couleur: '#fbbf24' },
-            { seuil: 50, nom: 'Platine',   couleur: '#a5f3fc' }
+            { seuil: 50, nom: 'Platine',   couleur: '#bfdbfe' }
         ];
         // ⭐ v1253 : étoiles BONUS (grille de Bingo complète, paliers de parties
         // de jeux). Une clé = une étoile, jamais deux fois : { 'bingo:2026-S40': date }.
@@ -1637,14 +1637,14 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             // quasi transparent laissait voir l'onglet Course derrière.
             const modal = document.createElement('div');
             modal.style.cssText = 'background:linear-gradient(165deg,#0F1014,#141826) !important;'
-                + 'border:1px solid rgba(34,211,238,0.30);border-radius:20px;max-width:460px;width:100%;'
+                + 'border:1px solid rgba(96,168,240,0.30);border-radius:20px;max-width:460px;width:100%;'
                 + 'max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,0.7);animation:slideUp 0.3s;';
             const _lbl = 'display:block;font-size:0.68em;font-weight:900;letter-spacing:2px;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;';
             modal.innerHTML = `
                 <div style="padding:22px 20px;">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px;">
                         <div>
-                            <div style="font-size:0.62em;font-weight:900;letter-spacing:3px;color:#22d3ee;margin-bottom:4px;">SANS GPS</div>
+                            <div style="font-size:0.62em;font-weight:900;letter-spacing:3px;color:#60a8f0;margin-bottom:4px;">SANS GPS</div>
                             <div style="font-family:var(--font-display),sans-serif;font-size:1.35em;font-weight:800;color:#f1f5f9;line-height:1.15;">Séance cardio au chrono</div>
                         </div>
                         <button onclick="closeCardioConfigModal()" aria-label="Fermer" style="flex-shrink:0;width:36px;height:36px;min-height:auto !important;padding:0 !important;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04) !important;cursor:pointer;color:#94a3b8;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" fill="none"/></svg></button>
@@ -1672,11 +1672,11 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         </div>
                     </div>
 
-                    <div style="background:rgba(34,211,238,0.07) !important;border:1px solid rgba(34,211,238,0.20);border-radius:12px;padding:12px 14px;margin-bottom:18px;color:#cbd5e1;font-size:0.84em;line-height:1.5;">
+                    <div style="background:rgba(96,168,240,0.07) !important;border:1px solid rgba(96,168,240,0.20);border-radius:12px;padding:12px 14px;margin-bottom:18px;color:#cbd5e1;font-size:0.84em;line-height:1.5;">
                         Tu notes toi-même la distance en cours de route ; le chrono, la vitesse et les calories se calculent tout seuls.
                     </div>
 
-                    <button onclick="startAdvancedCardioSession()" style="width:100%;min-height:auto !important;padding:15px !important;border:none;border-radius:14px;cursor:pointer;font-family:inherit;font-size:1em;font-weight:900;letter-spacing:1px;color:#04121f !important;background:linear-gradient(135deg,#22d3ee,#0891b2) !important;box-shadow:0 8px 24px rgba(34,211,238,0.25);">Démarrer la séance</button>
+                    <button onclick="startAdvancedCardioSession()" style="width:100%;min-height:auto !important;padding:15px !important;border:none;border-radius:14px;cursor:pointer;font-family:inherit;font-size:1em;font-weight:900;letter-spacing:1px;color:#ffffff !important;background:linear-gradient(135deg,#1d5fa8,#60a8f0) !important;box-shadow:0 8px 24px rgba(96,168,240,0.25);">Démarrer la séance</button>
                 </div>
             `;
             
@@ -1694,7 +1694,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         
         function selectCardioUnit(unit) {
             window.cardioUnit = unit;
-            const on  = ['rgba(34,211,238,0.16)', '#67e8f9', 'rgba(34,211,238,0.55)'];
+            const on  = ['rgba(96,168,240,0.16)', '#93c5fd', 'rgba(96,168,240,0.55)'];
             const off = ['rgba(255,255,255,0.04)', '#94a3b8', 'rgba(255,255,255,0.12)'];
             [['metricBtn', unit === 'metric'], ['imperialBtn', unit !== 'metric']].forEach(function (b) {
                 const el = document.getElementById(b[0]); if (!el) return;
@@ -1827,7 +1827,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 <div id="cardioStatsGrid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px;">
                     <!-- Stats will be inserted here -->
                 </div>
-                <div style="background: rgba(34,211,238,0.06) !important; border: 1px solid rgba(34,211,238,0.18); padding: 14px; border-radius: 12px; margin-top: 15px;">
+                <div style="background: rgba(96,168,240,0.06) !important; border: 1px solid rgba(96,168,240,0.18); padding: 14px; border-radius: 12px; margin-top: 15px;">
                     <div style="margin: 0 0 10px 0; color: #cbd5e1; font-size: 0.8em; font-weight: 800;">À noter en route (facultatif)</div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                         <div>
@@ -1902,34 +1902,34 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 : '--';
             
             grid.innerHTML = `
-                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(34,211,238,0.30); text-align: center;">
+                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(96,168,240,0.30); text-align: center;">
                     <div style="font-size: 0.85em; color: #94a3b8; margin-bottom: 5px;">Durée</div>
-                    <div style="font-size: 1.5em; font-weight: 700; color: #67e8f9 !important;">${durationText}</div>
+                    <div style="font-size: 1.5em; font-weight: 700; color: #93c5fd !important;">${durationText}</div>
                 </div>
                 
-                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(34,211,238,0.30); text-align: center;">
+                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(96,168,240,0.30); text-align: center;">
                     <div style="font-size: 0.85em; color: #94a3b8; margin-bottom: 5px;">Distance</div>
-                    <div style="font-size: 1.5em; font-weight: 700; color: #67e8f9 !important;">${currentCardioSession.distance.toFixed(2)} ${unitLabel}</div>
+                    <div style="font-size: 1.5em; font-weight: 700; color: #93c5fd !important;">${currentCardioSession.distance.toFixed(2)} ${unitLabel}</div>
                 </div>
                 
-                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(34,211,238,0.30); text-align: center;">
+                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(96,168,240,0.30); text-align: center;">
                     <div style="font-size: 0.85em; color: #94a3b8; margin-bottom: 5px;">Vitesse</div>
-                    <div style="font-size: 1.5em; font-weight: 700; color: #67e8f9 !important;">${currentCardioSession.speed.toFixed(1)} ${speedLabel}</div>
+                    <div style="font-size: 1.5em; font-weight: 700; color: #93c5fd !important;">${currentCardioSession.speed.toFixed(1)} ${speedLabel}</div>
                 </div>
                 
-                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(34,211,238,0.30); text-align: center;">
+                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(96,168,240,0.30); text-align: center;">
                     <div style="font-size: 0.85em; color: #94a3b8; margin-bottom: 5px;">Allure</div>
-                    <div style="font-size: 1.5em; font-weight: 700; color: #67e8f9 !important;">${paceText} ${paceLabel}</div>
+                    <div style="font-size: 1.5em; font-weight: 700; color: #93c5fd !important;">${paceText} ${paceLabel}</div>
                 </div>
                 
-                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(34,211,238,0.30); text-align: center;">
+                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(96,168,240,0.30); text-align: center;">
                     <div style="font-size: 0.85em; color: #94a3b8; margin-bottom: 5px;">Calories</div>
-                    <div style="font-size: 1.5em; font-weight: 700; color: #67e8f9 !important;">${Math.round(currentCardioSession.calories)}</div>
+                    <div style="font-size: 1.5em; font-weight: 700; color: #93c5fd !important;">${Math.round(currentCardioSession.calories)}</div>
                 </div>
                 
-                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(34,211,238,0.30); text-align: center;">
+                <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 14px; border: 1px solid rgba(96,168,240,0.30); text-align: center;">
                     <div style="font-size: 0.85em; color: #94a3b8; margin-bottom: 5px;">FC</div>
-                    <div style="font-size: 1.5em; font-weight: 700; color: #67e8f9 !important;">${currentCardioSession.heartRate || '--'} bpm</div>
+                    <div style="font-size: 1.5em; font-weight: 700; color: #93c5fd !important;">${currentCardioSession.heartRate || '--'} bpm</div>
                 </div>
             `;
         }
@@ -2333,7 +2333,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 const paceText = session.pace > 0 ? `${paceMin}:${String(paceSec).padStart(2, '0')}` : '--';
                 
                 return `
-                    <div style="background: rgba(255,255,255,0.04); padding: 20px; border-radius: 14px; border-left: 4px solid #06b6d4;">
+                    <div style="background: rgba(255,255,255,0.04); padding: 20px; border-radius: 14px; border-left: 4px solid #3b82d6;">
                         <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
                             <div>
                                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
@@ -2351,32 +2351,32 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
                             <div style="text-align: center; padding: 10px; background: rgba(96,168,240,0.10); border-radius: 10px;">
-                                <div style="font-size: 1.3em; font-weight: 700; color: #06b6d4;">${durationText}</div>
+                                <div style="font-size: 1.3em; font-weight: 700; color: #3b82d6;">${durationText}</div>
                                 <div style="font-size: 0.75em; color: #94a3b8; margin-top: 3px;">Durée</div>
                             </div>
                             <div style="text-align: center; padding: 10px; background: rgba(96,168,240,0.10); border-radius: 10px;">
-                                <div style="font-size: 1.3em; font-weight: 700; color: #06b6d4;">${session.distance.toFixed(2)}</div>
+                                <div style="font-size: 1.3em; font-weight: 700; color: #3b82d6;">${session.distance.toFixed(2)}</div>
                                 <div style="font-size: 0.75em; color: #94a3b8; margin-top: 3px;">${unitLabel}</div>
                             </div>
                             ${session.speed > 0 ? `
                                 <div style="text-align: center; padding: 10px; background: rgba(96,168,240,0.10); border-radius: 10px;">
-                                    <div style="font-size: 1.3em; font-weight: 700; color: #06b6d4;">${session.speed.toFixed(1)}</div>
+                                    <div style="font-size: 1.3em; font-weight: 700; color: #3b82d6;">${session.speed.toFixed(1)}</div>
                                     <div style="font-size: 0.75em; color: #94a3b8; margin-top: 3px;">${speedLabel}</div>
                                 </div>
                             ` : ''}
                             ${session.pace > 0 ? `
                                 <div style="text-align: center; padding: 10px; background: rgba(96,168,240,0.10); border-radius: 10px;">
-                                    <div style="font-size: 1.3em; font-weight: 700; color: #06b6d4;">${paceText}</div>
+                                    <div style="font-size: 1.3em; font-weight: 700; color: #3b82d6;">${paceText}</div>
                                     <div style="font-size: 0.75em; color: #94a3b8; margin-top: 3px;">Allure</div>
                                 </div>
                             ` : ''}
                             <div style="text-align: center; padding: 10px; background: rgba(96,168,240,0.10); border-radius: 10px;">
-                                <div style="font-size: 1.3em; font-weight: 700; color: #06b6d4;">${Math.round(session.calories)}</div>
+                                <div style="font-size: 1.3em; font-weight: 700; color: #3b82d6;">${Math.round(session.calories)}</div>
                                 <div style="font-size: 0.75em; color: #94a3b8; margin-top: 3px;">kcal</div>
                             </div>
                             ${session.heartRate ? `
                                 <div style="text-align: center; padding: 10px; background: rgba(96,168,240,0.10); border-radius: 10px;">
-                                    <div style="font-size: 1.3em; font-weight: 700; color: #06b6d4;">${session.heartRate}</div>
+                                    <div style="font-size: 1.3em; font-weight: 700; color: #3b82d6;">${session.heartRate}</div>
                                     <div style="font-size: 0.75em; color: #94a3b8; margin-top: 3px;">bpm</div>
                                 </div>
                             ` : ''}
@@ -2499,8 +2499,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         {
                             label: 'Distance (km)',
                             data: distances,
-                            borderColor: '#06b6d4',
-                            backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                            borderColor: '#3b82d6',
+                            backgroundColor: 'rgba(59,130,214, 0.1)',
                             tension: 0.4,
                             fill: true,
                             yAxisID: 'y'
@@ -3154,7 +3154,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 if (btn) {
                     if (t === type) {
                         btn.className = 'btn';
-                        btn.style.background = 'linear-gradient(135deg, #22d3ee 0%, #a855f7 100%)';
+                        btn.style.background = 'linear-gradient(135deg, #60a8f0 0%, #a855f7 100%)';
                     } else {
                         btn.className = 'btn btn-secondary';
                         btn.style.background = '';
@@ -3237,7 +3237,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             display: true,
                             text: 'Séances par semaine (8 dernières semaines)',
                             font: { size: 16, weight: 'bold' },
-                            color: '#67e8f9'
+                            color: '#93c5fd'
                         }
                     },
                     scales: {
@@ -3277,7 +3277,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             
             const colors = [
                 '#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#22c55e',
-                '#ec4899', '#14b8a6', '#f97316', '#06b6d4', '#a855f7'
+                '#ec4899', '#14b8a6', '#f97316', '#3b82d6', '#a855f7'
             ];
             
             const ctx = document.getElementById('progressChart');
@@ -3312,7 +3312,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             display: true,
                             text: 'Répartition des muscles travaillés',
                             font: { size: 16, weight: 'bold' },
-                            color: '#67e8f9'
+                            color: '#93c5fd'
                         }
                     }
                 }
@@ -3376,7 +3376,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             display: true,
                             text: 'Volume d\'entraînement total par semaine',
                             font: { size: 16, weight: 'bold' },
-                            color: '#67e8f9'
+                            color: '#93c5fd'
                         }
                     },
                     scales: {
@@ -3660,18 +3660,18 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 const bars = weeks.map(function (c, i) {
                     const isLast = (i === weeks.length - 1);
                     const h = Math.max(6, Math.round((c / wmax) * 100));
-                    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="font-size:0.62em;color:' + (isLast ? '#22d3ee' : '#8391a7') + ';font-weight:800;">' + c + '</div><div style="width:100%;max-width:24px;height:52px;display:flex;align-items:flex-end;"><div style="width:100%;height:' + h + '%;background:' + (isLast ? '#22d3ee' : 'rgba(34,211,238,0.4)') + ';border-radius:4px 4px 0 0;"></div></div></div>';
+                    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><div style="font-size:0.62em;color:' + (isLast ? '#60a8f0' : '#8391a7') + ';font-weight:800;">' + c + '</div><div style="width:100%;max-width:24px;height:52px;display:flex;align-items:flex-end;"><div style="width:100%;height:' + h + '%;background:' + (isLast ? '#60a8f0' : 'rgba(96,168,240,0.4)') + ';border-radius:4px 4px 0 0;"></div></div></div>';
                 }).join('');
                 let strLine = '';
                 const ov = (typeof awakOverallRank === 'function') ? awakOverallRank() : null;
                 if (ov) {
-                    const c = (typeof AWAK_RANK_COLORS !== 'undefined' && AWAK_RANK_COLORS[ov.rank]) || '#22d3ee';
+                    const c = (typeof AWAK_RANK_COLORS !== 'undefined' && AWAK_RANK_COLORS[ov.rank]) || '#60a8f0';
                     strLine = '<div onclick="openStrengthStandards()" style="background:' + c + '14;border:1px solid ' + c + '44;border-radius:12px;padding:11px 13px;margin-bottom:14px;cursor:pointer;font-size:0.82em;color:#e2e8f0;display:flex;align-items:center;gap:8px;">💪 Rang de force : <strong style="color:' + c + ';">' + ov.rank + ' · ' + ov.levelName + '</strong><span style="margin-left:auto;color:' + c + ';">›</span></div>';
                 }
                 const stat = function (label, val) { return '<div style="flex:1;text-align:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 4px;"><div style="font-size:1.1em;font-weight:900;color:white;">' + val + '</div><div style="font-size:0.54em;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;line-height:1.2;">' + label + '</div></div>'; };
                 const insList = ins.slice(0, 3).map(function (i) { return '<div style="display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,0.03);border-left:3px solid ' + i.color + ';border-radius:8px;padding:9px 11px;margin-bottom:7px;"><span style="font-size:1.05em;flex-shrink:0;line-height:1.2;">' + i.icon + '</span><div style="font-size:0.78em;color:#cbd5e1;line-height:1.45;">' + i.text + '</div></div>'; }).join('');
                 host.innerHTML = '<div class="card">'
-                    + '<h2 style="color:#22d3ee;margin-bottom:16px;">Analyse comportementale</h2>'
+                    + '<h2 style="color:#60a8f0;margin-bottom:16px;">Analyse comportementale</h2>'
                     + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="font-size:2.2em;">' + b.type.emoji + '</div><div><div style="font-weight:900;color:white;font-size:1.05em;">' + b.type.label + '</div><div style="font-size:0.75em;color:#94a3b8;">' + b.type.desc + '</div></div></div>'
                     + '<div style="background:rgba(255,255,255,0.03);border:1px solid ' + cons.color + '44;border-radius:14px;padding:13px 15px;margin-bottom:14px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:0.72em;color:#94a3b8;font-weight:700;text-transform:uppercase;">Assiduité</span><span style="font-weight:900;color:' + cons.color + ';">' + cons.score + '/100 · ' + cons.label + '</span></div><div style="height:9px;background:rgba(255,255,255,0.07);border-radius:6px;overflow:hidden;"><div style="height:100%;width:' + cons.score + '%;background:' + cons.color + ';border-radius:6px;"></div></div></div>'
                     + '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:13px 15px;margin-bottom:14px;"><div style="font-size:0.66em;color:#94a3b8;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:9px;">Séances · 6 dernières semaines</div><div style="display:flex;gap:6px;align-items:flex-end;">' + bars + '</div></div>'
@@ -3727,7 +3727,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const muscleList = document.getElementById('muscleDistributionBars');
             if (!muscleList) return;
             if (stats.muscleDistribution.length > 0) {
-                const colors = ['#16a34a', '#10b981', '#ef4444', '#f59e0b', '#22c55e', '#ec4899', '#14b8a6', '#f97316', '#06b6d4', '#a855f7'];
+                const colors = ['#16a34a', '#10b981', '#ef4444', '#f59e0b', '#22c55e', '#ec4899', '#14b8a6', '#f97316', '#3b82d6', '#a855f7'];
                 
                 muscleList.innerHTML = stats.muscleDistribution.map((item, idx) => `
                     <div>
@@ -3869,14 +3869,14 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const letters = ['A', 'B', 'C'];
             
             container.innerHTML = supersetExercisesList.map((item, idx) => `
-                <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border-left: 4px solid #22d3ee;">
+                <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border-left: 4px solid #60a8f0;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <span style="font-weight: bold; color: #67e8f9; font-size: 1.2em;">${letters[idx]})</span>
+                        <span style="font-weight: bold; color: #93c5fd; font-size: 1.2em;">${letters[idx]})</span>
                         ${supersetExercisesList.length > 2 ? `
                             <button onclick="removeSupersetExercise(${idx})" style="background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer;"><svg viewBox="0 0 24 24" width="16" height="16" style="display:inline-block;vertical-align:-0.15em;" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" fill="none"/></svg></button>
                         ` : ''}
                     </div>
-                    <select id="supersetSelect_${idx}" onchange="_awkBuilderChoix('superset', ${idx}, this.value)" style="width: 100%; padding: 10px; border: 1px solid rgba(34,211,238,0.3); border-radius: 10px; margin-bottom: 10px; background: #0D0D0D; color: #e2e8f0;">
+                    <select id="supersetSelect_${idx}" onchange="_awkBuilderChoix('superset', ${idx}, this.value)" style="width: 100%; padding: 10px; border: 1px solid rgba(96,168,240,0.3); border-radius: 10px; margin-bottom: 10px; background: #0D0D0D; color: #e2e8f0;">
                         <option value="">Choisir un exercice...</option>
                     </select>
                     <div style="display: flex; gap: 10px; align-items: center;">
@@ -4006,7 +4006,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 exercises: workoutExercises,
                 _nbTours: sets,   // v1598
                 badgeHTML: `Superset · ${name}`,
-                badgeStyle: 'linear-gradient(135deg, #22d3ee 0%, #0891b2 100%)'
+                badgeStyle: 'linear-gradient(135deg, #1d5fa8 0%, #60a8f0 100%)'
             };
             
             closeSupersetModal();
@@ -4149,21 +4149,21 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             if (!container) return;
             
             container.innerHTML = circuitExercisesList.map((item, idx) => `
-                <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border-left: 4px solid #22d3ee;">
+                <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border-left: 4px solid #60a8f0;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <span style="font-weight: bold; color: #67e8f9; font-size: 1.2em;">Exercice ${idx + 1}</span>
+                        <span style="font-weight: bold; color: #93c5fd; font-size: 1.2em;">Exercice ${idx + 1}</span>
                         ${circuitExercisesList.length > 4 ? `
                             <button onclick="removeCircuitExercise(${idx})" style="background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer;"><svg viewBox="0 0 24 24" width="16" height="16" style="display:inline-block;vertical-align:-0.15em;" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" fill="none"/></svg></button>
                         ` : ''}
                     </div>
-                    <select id="circuitSelect_${idx}" onchange="_awkBuilderChoix('circuit', ${idx}, this.value)" style="width: 100%; padding: 10px; border: 1px solid rgba(34,211,238,0.3); border-radius: 10px; margin-bottom: 10px; background: #0D0D0D; color: #e2e8f0;">
+                    <select id="circuitSelect_${idx}" onchange="_awkBuilderChoix('circuit', ${idx}, this.value)" style="width: 100%; padding: 10px; border: 1px solid rgba(96,168,240,0.3); border-radius: 10px; margin-bottom: 10px; background: #0D0D0D; color: #e2e8f0;">
                         <option value="">Choisir un exercice...</option>
                     </select>
                     <div style="display: flex; gap: 10px; align-items: center;">
                         <label id="circuitLab_${idx}" style="color: #94a3b8; font-weight: 600;">${item.tenue ? 'Secondes' : 'Répétitions'} :</label>
                         <input type="number" id="circuitVal_${idx}" value="${item.reps}" min="1" max="${item.tenue ? 300 : 50}" 
                                onchange="circuitExercisesList[${idx}].reps = parseInt(this.value)"
-                               style="width: 80px; padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 10px; background: #0D0D0D; color: #e2e8f0;">
+                               style="width: 80px; padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 10px; background: #0D0D0D; color: #e2e8f0;">
                     </div>
                 </div>
             `).join('');
@@ -4243,7 +4243,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 exercises: workoutExercises,
                 _nbTours: rounds,   // v1598
                 badgeHTML: `Circuit · ${name}`,
-                badgeStyle: 'linear-gradient(135deg, #22d3ee 0%, #0891b2 100%)'
+                badgeStyle: 'linear-gradient(135deg, #1d5fa8 0%, #60a8f0 100%)'
             };
             
             closeCircuitModal();
@@ -4379,21 +4379,21 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             if (!container) return;
             
             container.innerHTML = amrapExercisesList.map((item, idx) => `
-                <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border-left: 4px solid #22d3ee;">
+                <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border-left: 4px solid #60a8f0;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <span style="font-weight: bold; color: #67e8f9; font-size: 1.2em;">Exercice ${idx + 1}</span>
+                        <span style="font-weight: bold; color: #93c5fd; font-size: 1.2em;">Exercice ${idx + 1}</span>
                         ${amrapExercisesList.length > 3 ? `
                             <button onclick="removeAMRAPExercise(${idx})" style="background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer;"><svg viewBox="0 0 24 24" width="16" height="16" style="display:inline-block;vertical-align:-0.15em;" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" fill="none"/></svg></button>
                         ` : ''}
                     </div>
-                    <select id="amrapSelect_${idx}" onchange="_awkBuilderChoix('amrap', ${idx}, this.value)" style="width: 100%; padding: 10px; border: 1px solid rgba(34,211,238,0.3); border-radius: 10px; margin-bottom: 10px; background: #0D0D0D; color: #e2e8f0;">
+                    <select id="amrapSelect_${idx}" onchange="_awkBuilderChoix('amrap', ${idx}, this.value)" style="width: 100%; padding: 10px; border: 1px solid rgba(96,168,240,0.3); border-radius: 10px; margin-bottom: 10px; background: #0D0D0D; color: #e2e8f0;">
                         <option value="">Choisir un exercice...</option>
                     </select>
                     <div style="display: flex; gap: 10px; align-items: center;">
                         <label id="amrapLab_${idx}" style="color: #94a3b8; font-weight: 600;">${item.tenue ? 'Secondes' : 'Répétitions'} :</label>
                         <input type="number" id="amrapVal_${idx}" value="${item.reps}" min="1" max="${item.tenue ? 300 : 50}" 
                                onchange="amrapExercisesList[${idx}].reps = parseInt(this.value)"
-                               style="width: 80px; padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 10px; background: #0D0D0D; color: #e2e8f0;">
+                               style="width: 80px; padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 10px; background: #0D0D0D; color: #e2e8f0;">
                     </div>
                 </div>
             `).join('');
@@ -4458,7 +4458,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 _amrapSec: duration,
                 exercises: exercises,
                 badgeHTML: `AMRAP · ${name} (${duration/60} min)`,
-                badgeStyle: 'linear-gradient(135deg, #22d3ee 0%, #0891b2 100%)'
+                badgeStyle: 'linear-gradient(135deg, #1d5fa8 0%, #60a8f0 100%)'
             };
             
             closeAMRAPModal();
@@ -5179,7 +5179,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             { week:1, phase:'hypertrophy', name:'Hypertrophie',     emoji:'💪', reps:'8-12', intensity:75, color:'#10b981', goal:'Volume musculaire modéré' },
             { week:2, phase:'strength',    name:'Force',            emoji:'🏋️', reps:'3-6',  intensity:90, color:'#ef4444', goal:'Charges lourdes, force pure' },
             { week:3, phase:'hypertrophy+',name:'Hypertrophie+',    emoji:'🔥', reps:'10-15',intensity:70, color:'#f59e0b', goal:'Volume maximum, congestion' },
-            { week:4, phase:'deload',      name:'Décharge',         emoji:'🌿', reps:'12-15',intensity:55, color:'#06b6d4', goal:'Récupération active' },
+            { week:4, phase:'deload',      name:'Décharge',         emoji:'🌿', reps:'12-15',intensity:55, color:'#3b82d6', goal:'Récupération active' },
         ];
 
         function getPeriodizationEnabled() {
@@ -5325,7 +5325,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                     </div>
                     <div style="flex:1;overflow-y:auto;padding:12px 14px 14px;-webkit-overflow-scrolling:touch;">
                         ${warmup.map((e, i) => {
-                            const c = e.type === 'cardio' ? '#06b6d4' : e.type === 'mobility' ? '#a855f7' : '#22c55e';
+                            const c = e.type === 'cardio' ? '#3b82d6' : e.type === 'mobility' ? '#a855f7' : '#22c55e';
                             const ic = e.type === 'cardio' ? '🏃' : e.type === 'mobility' ? '🤸' : '⚡';
                             return `<div style="background:#0a0d14;border-left:3px solid ${c};border-radius:10px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:flex-start;gap:11px;">
                                 <div style="font-size:1.4em;flex-shrink:0;">${ic}</div>
@@ -5337,10 +5337,10 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                                 <div style="font-size:0.78em;color:${c};font-weight:800;flex-shrink:0;align-self:center;">${e.duration < 60 ? e.duration+'s' : Math.round(e.duration/60)+'min'}</div>
                             </div>`;
                         }).join('')}
-                        <div style="background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.2);border-radius:10px;padding:10px 12px;margin-top:6px;display:flex;gap:9px;align-items:flex-start;">
+                        <div style="background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.2);border-radius:10px;padding:10px 12px;margin-top:6px;display:flex;gap:9px;align-items:flex-start;">
                             <span style="font-size:1em;flex-shrink:0;">💡</span>
                             <div style="font-size:0.68em;color:#94a3b8;line-height:1.45;">
-                                <strong style="color:#22d3ee;">Échauffement dynamique avant, étirements statiques après.</strong> Les mouvements dynamiques préparent les muscles sans réduire la performance, contrairement aux étirements tenus, à garder pour la fin de séance.
+                                <strong style="color:#60a8f0;">Échauffement dynamique avant, étirements statiques après.</strong> Les mouvements dynamiques préparent les muscles sans réduire la performance, contrairement aux étirements tenus, à garder pour la fin de séance.
                             </div>
                         </div>
                         <button onclick="document.getElementById('warmupModal').remove()" style="width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);color:white;border:none;border-radius:14px;padding:13px;font-size:0.95em;font-weight:800;cursor:pointer;margin-top:8px;">
@@ -5604,12 +5604,12 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             <div style="font-size:16px;font-weight:800;line-height:1.25;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_nomS}</div>
                             <div style="font-size:12.5px;color:#a3b1c2;margin-top:2px;">${minutes} min faites · ${progress} %${_pause ? ' · ' + _pause : ''}</div>
                             <div style="height:4px;border-radius:99px;background:rgba(255,255,255,0.08);margin-top:8px;overflow:hidden;">
-                                <div style="height:100%;width:${Math.max(3, Math.min(100, progress))}%;background:linear-gradient(90deg,#22d3ee,#0891b2);border-radius:99px;"></div></div>
+                                <div style="height:100%;width:${Math.max(3, Math.min(100, progress))}%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);border-radius:99px;"></div></div>
                         </div>
                         <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;">
-                            <span style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;box-shadow:0 4px 14px rgba(34,211,238,0.25);">
+                            <span style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;box-shadow:0 4px 14px rgba(96,168,240,0.25);">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="margin-left:2px;"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-                            <span style="font-size:11px;font-weight:800;color:#67e8f9;">Reprendre</span>
+                            <span style="font-size:11px;font-weight:800;color:#93c5fd;">Reprendre</span>
                         </div>
                     </button>
                     <button onclick="abandonActiveWorkout()" style="width:100%;margin-top:6px;background:transparent;color:#8d9cb1;border:none;font-family:inherit;font-size:12.5px;cursor:pointer;padding:4px;min-height:0;">
@@ -5790,7 +5790,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 id: 'circuit_express_5',
                 name: 'Éclair Express',
                 emoji: '⏱️',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 focus: 'Corps entier',
                 type: 'Cardio',
                 difficulty: 1,
@@ -6206,7 +6206,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             <p style="margin:0;font-size:0.76em;color:#94a3b8;">Sélectionne tes exercices. ${current.length} choisi${current.length>1?'s':''}.</p>
                         </div>
                         <div style="margin-bottom:14px;">${poolHtml}</div>
-                        <button onclick="_saveCustomMorning()" style="width:100%;padding:14px;background:linear-gradient(135deg,#22d3ee,#0891b2) !important;border:none;border-radius:14px;color:#04121f !important;font-weight:900;cursor:pointer;margin-bottom:8px;box-shadow:0 4px 16px rgba(34,211,238,0.3);">💾 Sauvegarder ma routine</button>
+                        <button onclick="_saveCustomMorning()" style="width:100%;padding:14px;background:linear-gradient(135deg,#1d5fa8,#60a8f0) !important;border:none;border-radius:14px;color:#ffffff !important;font-weight:900;cursor:pointer;margin-bottom:8px;box-shadow:0 4px 16px rgba(96,168,240,0.3);">💾 Sauvegarder ma routine</button>
                         <button onclick="document.getElementById('customMorningEditor').remove();showMorningRoutineModal();" style="width:100%;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;color:#94a3b8;font-weight:700;cursor:pointer;">↩ Retour</button>
                     </div>`;
             }
@@ -6516,7 +6516,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 const isActive = btn.dataset.locationId === activeLocationId;
                 btn.classList.toggle('loc-active', isActive);
                 btn.style.background  = isActive
-                    ? 'linear-gradient(135deg,#22d3ee,#0891b2)'
+                    ? 'linear-gradient(135deg,#1d5fa8,#60a8f0)'
                     : (dark ? '#1e293b' : 'white');
                 btn.style.borderColor = isActive ? '#16a34a' : (dark ? '#334155' : '#e5e7eb');
                 btn.style.boxShadow   = isActive ? '0 4px 16px rgba(22,163,74,0.3)' : '0 2px 6px rgba(0,0,0,0.06)';
@@ -6736,9 +6736,9 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             // Décharge en cours → chip d'état
             if (awakDeloadActive()) {
                 const days = awakDeloadDaysLeft();
-                return '<div style="background:linear-gradient(135deg,rgba(6,182,212,0.12),rgba(6,182,212,0.04));border:1px solid rgba(6,182,212,0.35);border-radius:14px;padding:13px 16px;margin-bottom:15px;display:flex;align-items:center;gap:12px;">'
+                return '<div style="background:linear-gradient(135deg,rgba(59,130,214,0.12),rgba(59,130,214,0.04));border:1px solid rgba(59,130,214,0.35);border-radius:14px;padding:13px 16px;margin-bottom:15px;display:flex;align-items:center;gap:12px;">'
                     + '<span style="font-size:1.6em;">🌿</span>'
-                    + '<div style="flex:1;min-width:0;"><div style="font-weight:800;color:#67e8f9;font-size:0.9em;">Semaine de décharge en cours</div>'
+                    + '<div style="flex:1;min-width:0;"><div style="font-weight:800;color:#93c5fd;font-size:0.9em;">Semaine de décharge en cours</div>'
                     + '<div style="font-size:0.72em;color:#94a3b8;margin-top:2px;">Encore ' + days + ' jour' + (days > 1 ? 's' : '') + ' · volume réduit, repos rallongés · vise ~60 % de tes charges</div></div>'
                     + '<button onclick="awakStopDeload()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#cbd5e1;border-radius:9px;padding:7px 11px;font-size:0.72em;font-weight:700;cursor:pointer;flex-shrink:0;">Terminer</button>'
                     + '</div>';
@@ -6756,7 +6756,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 + '<div style="flex:1;min-width:0;"><div style="font-weight:800;color:#fbbf24;font-size:0.92em;">' + title + '</div>'
                 + '<div style="font-size:0.73em;color:#cbd5e1;margin-top:2px;line-height:1.4;">' + desc + '</div></div></div>'
                 + '<div style="display:flex;gap:8px;">'
-                + '<button onclick="awakStartDeload()" style="flex:1;background:linear-gradient(135deg,#06b6d4,#0891b2);border:none;color:#fff;border-radius:10px;padding:10px;font-size:0.8em;font-weight:800;cursor:pointer;">🌿 Activer la décharge (7 j)</button>'
+                + '<button onclick="awakStartDeload()" style="flex:1;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#fff;border-radius:10px;padding:10px;font-size:0.8em;font-weight:800;cursor:pointer;">🌿 Activer la décharge (7 j)</button>'
                 + '<button onclick="awakSnoozeFatigueAlert()" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#94a3b8;border-radius:10px;padding:10px 13px;font-size:0.78em;font-weight:700;cursor:pointer;">Pas maintenant</button>'
                 + '</div></div>';
         }
@@ -6938,7 +6938,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 if (!lines || !lines.length) return;
                 const text = lines[Math.floor(Math.random() * lines.length)];
                 const name = speaker === 'esen' ? 'Esen' : 'Nyra';
-                const color = speaker === 'esen' ? '#67e8f9' : '#f0abfc'; // Esen cyan calme · Nyra fuchsia
+                const color = speaker === 'esen' ? '#93c5fd' : '#f0abfc'; // Esen cyan calme · Nyra fuchsia
                 awakShowPersonaToast(text, name, color);
             } catch (e) { _awkE(e); }
         }
@@ -7168,7 +7168,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         };
         const AWAK_STR_LEVELS = ['Débutant', 'Novice', 'Intermédiaire', 'Avancé', 'Élite'];
         const AWAK_STR_RANKS = ['E', 'D', 'C', 'B', 'S'];
-        const AWAK_RANK_COLORS = { E: '#94a3b8', D: '#4ade80', C: '#22d3ee', B: '#a78bfa', S: '#fbbf24' };
+        const AWAK_RANK_COLORS = { E: '#94a3b8', D: '#4ade80', C: '#60a8f0', B: '#a78bfa', S: '#fbbf24' };
         function _awakFromKg(kg) { return useKg ? kg : kg / 0.453592; }
         // Meilleur 1RM estimé (Epley) sur l'historique d'un exercice (séries de travail), en unité d'affichage.
         function awakEstimate1RM(name) {
@@ -7276,7 +7276,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 out.push({ pri: 72, icon: '🎯', color: '#fbbf24', text: "Tu démarres des défis mais les finis rarement. Un seul défi Débutant à la fois est plus facile à boucler, et tout aussi gratifiant.", cta: { label: 'Voir les défis', fn: "switchTab('challenges')" } });
             }
             if (b.progStart >= 3) {
-                out.push({ pri: 66, icon: '🔁', color: '#22d3ee', text: 'Tu as changé de programme ' + b.progStart + " fois récemment. Rester 3-4 semaines sur un cycle laisse le temps aux résultats d'arriver." });
+                out.push({ pri: 66, icon: '🔁', color: '#60a8f0', text: 'Tu as changé de programme ' + b.progStart + " fois récemment. Rester 3-4 semaines sur un cycle laisse le temps aux résultats d'arriver." });
             }
             if (b.volTrend !== null && b.volTrend < -0.2 && b.s28 >= 4) {
                 out.push({ pri: 60, icon: '📉', color: '#f59e0b', text: "Ton volume a baissé ces deux dernières semaines. Si ce n'est pas voulu, vise une série de plus sur tes gros exercices — ou prends un vrai deload." });
@@ -7288,7 +7288,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 out.push({ pri: 40, icon: '🔥', color: '#22c55e', text: 'Belle régularité : ~' + Math.round(b.perWeek) + ' séances/semaine. C’est exactement ce qui paie sur la durée.' });
             }
             if (out.length === 0) {
-                out.push({ pri: 10, icon: '✨', color: '#22d3ee', text: "Continue à logger tes séances — plus tu t'entraînes, plus tes conseils deviennent précis." });
+                out.push({ pri: 10, icon: '✨', color: '#60a8f0', text: "Continue à logger tes séances — plus tu t'entraînes, plus tes conseils deviennent précis." });
             }
             out.sort(function (a, b) { return b.pri - a.pri; });
             return out;
@@ -7891,7 +7891,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             
             content.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                    <h2 style="margin: 0; color: #22d3ee;">Sélectionne tes machines</h2>
+                    <h2 style="margin: 0; color: #60a8f0;">Sélectionne tes machines</h2>
                     <button onclick="this.closest('.modal-overlay').remove()" style="background: none; border: none; font-size: 28px; cursor: pointer; color: #94a3b8;">×</button>
                 </div>
                 
@@ -7900,7 +7900,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 </p>
                 
                 <div style="background: #FFF3E0; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
-                    <strong style="color: #22d3ee;"><span id="machineSubmenuCount">${selectedMachines.length}</span> / ${machineTypes.length}</strong> types de machines sélectionnés
+                    <strong style="color: #60a8f0;"><span id="machineSubmenuCount">${selectedMachines.length}</span> / ${machineTypes.length}</strong> types de machines sélectionnés
                 </div>
                 
                 <div id="machineGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; margin-bottom: 20px;">
@@ -7915,8 +7915,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             <div class="machine-type-item ${isSelected ? 'selected' : ''}" 
                                  onclick="toggleMachine('${machine.id}')" 
                                  data-machine-id="${machine.id}"
-                                 style="position: relative; padding: 15px; background: ${isSelected ? '#FFF3E0' : 'rgba(255,255,255,0.03)'}; border: 2px solid ${isSelected ? '#22d3ee' : 'rgba(255,255,255,0.12)'}; border-radius: 14px; cursor: pointer; text-align: center; transition: all 0.3s;">
-                                <div style="position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%; background: ${isSelected ? '#22d3ee' : 'transparent'}; border: 2px solid ${isSelected ? '#22d3ee' : '#d1d5db'}; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: bold;">
+                                 style="position: relative; padding: 15px; background: ${isSelected ? '#FFF3E0' : 'rgba(255,255,255,0.03)'}; border: 2px solid ${isSelected ? '#60a8f0' : 'rgba(255,255,255,0.12)'}; border-radius: 14px; cursor: pointer; text-align: center; transition: all 0.3s;">
+                                <div style="position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%; background: ${isSelected ? '#60a8f0' : 'transparent'}; border: 2px solid ${isSelected ? '#60a8f0' : '#d1d5db'}; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: bold;">
                                     ${isSelected ? '✓' : ''}
                                 </div>
                                 <div style="width:56px;height:56px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;">
@@ -7932,7 +7932,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 </div>
                 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
-                    <button onclick="selectAllMachines()" class="btn" style="background: linear-gradient(135deg,#22d3ee,#0891b2);">
+                    <button onclick="selectAllMachines()" class="btn" style="background: linear-gradient(135deg,#1d5fa8,#60a8f0);">
                         ✓ Tout sélectionner
                     </button>
                     <button onclick="clearAllMachines()" class="btn btn-secondary">
@@ -7940,7 +7940,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                     </button>
                 </div>
                 
-                <button onclick="closeMachineSubmenu()" class="btn" style="width: 100%; background: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%);">
+                <button onclick="closeMachineSubmenu()" class="btn" style="width: 100%; background: linear-gradient(135deg, #1d5fa8 0%, #60a8f0 100%);">
                     ✅ Valider ma sélection
                 </button>
             `;
@@ -7964,7 +7964,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 const isSelected = selectedMachines.includes(machineId);
                 item.className = `machine-type-item ${isSelected ? 'selected' : ''}`;
                 item.style.background = isSelected ? '#FFF3E0' : 'rgba(255,255,255,0.03)';
-                item.style.borderColor = isSelected ? '#22d3ee' : 'rgba(255,255,255,0.12)';
+                item.style.borderColor = isSelected ? '#60a8f0' : 'rgba(255,255,255,0.12)';
                 item.querySelector('div').innerHTML = isSelected ? '✓' : '';
             }
             
@@ -8169,7 +8169,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 modal.style.cssText = 'position:fixed;inset:0;z-index:10600;background:rgba(0,0,0,0.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;';
                 modal.onclick = function(e){ if (e.target === modal) modal.remove(); };
                 modal.innerHTML = `
-                    <div style="max-width:440px;width:100%;background:linear-gradient(160deg,#0f1620,#0a0e14);border:1px solid rgba(34,211,238,0.3);border-radius:18px;padding:16px;margin:0 auto;">
+                    <div style="max-width:440px;width:100%;background:linear-gradient(160deg,#0f1620,#0a0e14);border:1px solid rgba(96,168,240,0.3);border-radius:18px;padding:16px;margin:0 auto;">
                         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
                             <div style="min-width:0;flex:1;">
                                 <div style="font-weight:800;color:#fff;font-size:1.05em;line-height:1.2;">${exerciseName}</div>
@@ -8190,7 +8190,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         // (au lieu d'un aplat criard avec texte cyan qui jure).
         function awakStyleSessionBadge(badge, html, color) {
             if (!badge) return;
-            color = color || '#22d3ee';
+            color = color || '#60a8f0';
             const hex = String(color).replace('#', '');
             const r = parseInt(hex.substr(0, 2), 16) || 34;
             const g = parseInt(hex.substr(2, 2), 16) || 211;
@@ -8231,7 +8231,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 + '<div style="font-size:0.78em;color:#94a3b8;line-height:1.5;margin-bottom:18px;">'
                 +   'Tu dois la terminer ou l\'abandonner avant de commencer ' + esc(nomNouvelle) + '.'
                 + '</div>'
-                + '<button onclick="awakDejaEnCoursReprendre()" style="width:100%;padding:14px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:900;font-size:0.92em;margin-bottom:9px;"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:-1px;margin-right:6px;"><path d="M7 4.5v15l13-7.5z"/></svg>Reprendre la séance en cours</button>'
+                + '<button onclick="awakDejaEnCoursReprendre()" style="width:100%;padding:14px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;font-weight:900;font-size:0.92em;margin-bottom:9px;"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:-1px;margin-right:6px;"><path d="M7 4.5v15l13-7.5z"/></svg>Reprendre la séance en cours</button>'
                 + '<button onclick="awakDejaEnCoursRemplacer()" style="width:100%;padding:12px;border:1px solid rgba(248,113,113,0.35);border-radius:12px;cursor:pointer;background:rgba(248,113,113,0.10);color:#f87171;font-weight:800;font-size:0.82em;margin-bottom:9px;">✕ Abandonner et démarrer la nouvelle</button>'
                 + '<button onclick="document.getElementById(\'awakDejaEnCoursModal\')?.remove()" style="width:100%;padding:11px;border:none;border-radius:11px;cursor:pointer;background:rgba(255,255,255,0.05);color:#94a3b8;font-weight:700;font-size:0.8em;">Annuler</button>'
                 + '</div>';
@@ -8563,9 +8563,9 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 equipmentList.innerHTML = equipment.map(eq => {
                     // v1223 : icône SVG (plus d'emoji), même repère visuel pour tout le matériel
                     const _nomIco = eq === 'Poids du corps' ? 'personne' : /corde|rope/i.test(eq) ? 'course' : /banc|box/i.test(eq) ? 'grille' : 'halter';
-                    const icon = window.AwakIcon ? AwakIcon.get(_nomIco, 20, '#67e8f9') : '';
-                    return `<div style="display:flex;align-items:center;gap:10px;padding:11px 13px;background:rgba(34,211,238,0.06);border-radius:12px;border:1px solid rgba(34,211,238,0.22);">
-                        <span style="display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;background:rgba(34,211,238,0.1);flex-shrink:0;">${icon}</span>
+                    const icon = window.AwakIcon ? AwakIcon.get(_nomIco, 20, '#93c5fd') : '';
+                    return `<div style="display:flex;align-items:center;gap:10px;padding:11px 13px;background:rgba(96,168,240,0.06);border-radius:12px;border:1px solid rgba(96,168,240,0.22);">
+                        <span style="display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;background:rgba(96,168,240,0.1);flex-shrink:0;">${icon}</span>
                         <span style="font-size:0.88em;font-weight:600;color:#e2e8f0;">${eq}</span>
                     </div>`;
                 }).join('');
@@ -8611,7 +8611,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         return (d && d.muscle) || ex.muscle;
                     }).filter(Boolean))];
                     if (_mus.length) {
-                        _lignes.push('<div style="margin-bottom:5px;"><span style="color:#22d3ee;font-weight:800;font-size:0.62em;letter-spacing:1px;">MUSCLES</span> '
+                        _lignes.push('<div style="margin-bottom:5px;"><span style="color:#60a8f0;font-weight:800;font-size:0.62em;letter-spacing:1px;">MUSCLES</span> '
                             + '<span style="color:#e2e8f0;font-size:0.76em;">' + _mus.slice(0, 5).join(' · ') + '</span></div>');
                     }
                     // Intensité décidée
@@ -8619,7 +8619,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         // l'intensité est stockée entre 0 et 1 → on l'affiche sur 10
                         const _iv = workout._intensity;
                         const _pct = Math.max(1, Math.min(10, Math.round(_iv <= 1 ? _iv * 10 : _iv)));
-                        _lignes.push('<div style="margin-bottom:5px;"><span style="color:#22d3ee;font-weight:800;font-size:0.62em;letter-spacing:1px;">INTENSITÉ</span> '
+                        _lignes.push('<div style="margin-bottom:5px;"><span style="color:#60a8f0;font-weight:800;font-size:0.62em;letter-spacing:1px;">INTENSITÉ</span> '
                             + '<span style="color:#e2e8f0;font-size:0.76em;">' + _pct + '/10</span></div>');
                     }
                     // Muscles encore en récupération → charge adaptée
@@ -8668,7 +8668,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                           + 'il ne restait pas assez d\'exercices. Réduis-en une dans Réglages › Mes limitations.'
                         : _le + ' exercice' + (_le > 1 ? 's' : '') + ' écarté' + (_le > 1 ? 's' : '')
                           + ' selon tes limitations physiques.';
-                    _h2.innerHTML = '<div style="background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.25);'
+                    _h2.innerHTML = '<div style="background:rgba(96,168,240,0.07);border:1px solid rgba(96,168,240,0.25);'
                         + 'border-radius:11px;padding:10px 12px;margin-bottom:12px;font-size:0.75em;'
                         + 'color:#cbd5e1;line-height:1.45;">♿ ' + _txt + '</div>' + (_h2.innerHTML || '');
                 }
@@ -8865,7 +8865,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                     } else {
                         badge.style.display = 'block';
                         badge.innerHTML = pendingWorkout.badgeHTML;
-                        badge.style.background = pendingWorkout.badgeStyle || 'linear-gradient(135deg,#22d3ee,#0891b2)';
+                        badge.style.background = pendingWorkout.badgeStyle || 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
                         badge.style.color = '#fff';
                         badge.style.textShadow = '0 1px 3px rgba(0,0,0,0.45)';
                         badge.style.border = 'none';
@@ -9515,7 +9515,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const on = awakVoixDecompteOn();
             b.setAttribute('aria-checked', on ? 'true' : 'false');
             const piste = b.querySelector('.awk-vd-piste'), bille = b.querySelector('.awk-vd-bille');
-            if (piste) piste.style.background = on ? '#22d3ee' : 'rgba(255,255,255,0.15)';
+            if (piste) piste.style.background = on ? '#60a8f0' : 'rgba(255,255,255,0.15)';
             if (bille) bille.style.left = on ? '21px' : '3px';
         }
         window.awakMajVoixDecompte = awakMajVoixDecompte;
@@ -9731,7 +9731,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const el = document.getElementById('awakPfMobCheck');
             if (!el) return;
             const on = !!(window.AwakAdaptive && AwakAdaptive.isReducedMobility());
-            el.style.background = on ? '#22d3ee' : 'rgba(255,255,255,0.15)';
+            el.style.background = on ? '#60a8f0' : 'rgba(255,255,255,0.15)';
             const b = el.querySelector('span'); if (b) b.style.left = on ? '21px' : '3px';
         }
         function awakPfBasculerMobilite() {
@@ -9767,7 +9767,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 hote.innerHTML = AWAK_PF_CHOIX[id].map(function (o) {
                     const on = o[0] === val;
                     let ico = '';
-                    if (id === 'profileGoal') { try { ico = (window.AwakIcon && AwakIcon.get(o[2], 18, on ? '#04121f' : '#67e8f9')) || ''; } catch (e) { _awkE(e); } }
+                    if (id === 'profileGoal') { try { ico = (window.AwakIcon && AwakIcon.get(o[2], 18, on ? '#ffffff' : '#93c5fd')) || ''; } catch (e) { _awkE(e); } }
                     return '<button type="button" class="awk-pf-pastille' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="awakPfChoisir(\'' + id + '\',\'' + o[0] + '\')">'
                         + (ico ? '<span class="awk-pf-pico">' + ico + '</span>' : '')
                         + '<span>' + o[1] + (id === 'profileLevel' ? '<small>' + o[2] + '</small>' : '') + '</span></button>';
@@ -9783,7 +9783,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             if (_cH) _cH.style.display = _enfant ? 'none' : '';
             if (_enfant && hs) hs.value = '';
             const li = document.getElementById('awakPfLimIco');
-            if (li && !li.innerHTML) { try { li.innerHTML = (window.AwakIcon && AwakIcon.get('personne', 20, '#67e8f9')) || ''; } catch (e) { _awkE(e); } }
+            if (li && !li.innerHTML) { try { li.innerHTML = (window.AwakIcon && AwakIcon.get('personne', 20, '#93c5fd')) || ''; } catch (e) { _awkE(e); } }
         }
         // Âge saisi DANS la fenêtre (date de naissance d'abord, sinon le champ âge) ;
         // sans rien de saisi : l'âge connu du profil actif.
@@ -11046,7 +11046,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             html += '<h3 style="margin: 0;">Plan de la semaine</h3>';
             html += '<div style="display: flex; gap: 10px; flex-wrap: wrap;">';
             html += '<button onclick="openAIPlanPicker()" class="btn" style="padding: 8px 15px; font-size: 0.9em; background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);">🤖 Plan IA</button>';
-            html += '<button onclick="showManualPlanEditor()" class="btn" style="padding: 8px 15px; font-size: 0.9em; background: linear-gradient(135deg,#22d3ee,#0891b2);">✏️ Créer manuel</button>';
+            html += '<button onclick="showManualPlanEditor()" class="btn" style="padding: 8px 15px; font-size: 0.9em; background: linear-gradient(135deg,#1d5fa8,#60a8f0);">✏️ Créer manuel</button>';
             html += '<button onclick="showRitualsManager()" class="btn" style="padding: 8px 15px; font-size: 0.9em; background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);">✨ Rituels</button>';
             html += '</div>';
             html += '</div>';
@@ -11229,7 +11229,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         </p>
                         <div id="manualPlanDays"></div>
                         <div style="display: flex; gap: 10px; margin-top: 25px;">
-                            <button class="btn" onclick="saveManualPlan()" style="flex: 1; background: linear-gradient(135deg,#22d3ee,#0891b2);">
+                            <button class="btn" onclick="saveManualPlan()" style="flex: 1; background: linear-gradient(135deg,#1d5fa8,#60a8f0);">
                                 ✅ Sauvegarder mon plan
                             </button>
                             <button class="btn btn-secondary" onclick="closeManualPlanEditor()" style="flex: 1;">
@@ -11824,7 +11824,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
 
             switch(decisions.workoutType) {
                 case 'recovery':
-                    typeLabel = 'Récupération Active'; typeAccent = '#06b6d4';
+                    typeLabel = 'Récupération Active'; typeAccent = '#3b82d6';
                     typeSvg = _svgIcon('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', typeAccent);
                     break;
                 case 'fullbody':
@@ -12418,7 +12418,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 if (badge) {
                     badge.style.display = 'block';
                     badge.innerHTML = '🧠 Séance Intelligente';
-                    badge.style.background = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+                    badge.style.background = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
                 }
                 
                 // BASCULER VERS EXERCICE VIEW
@@ -12467,7 +12467,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
 
             // Store badge info for later
             workout.badgeHTML = '🧠 Séance Intelligente';
-            workout.badgeStyle = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+            workout.badgeStyle = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
 
             // ◈ Afficher l'écran d'analyse cyberpunk, puis lancer
             const decisions = _buildDecisionsFromWorkout(workout, realExercises);
@@ -12943,9 +12943,9 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 const fait = !!faits[i];
                 // 🎨 Une seule couleur d'accent (vert) : fait = plein,
                 // prévu = bordure, repos = discret. Pas d'arc-en-ciel.
-                const bg = fait ? '#22d3ee' : (estAuj ? 'rgba(34,211,238,0.14)' : 'rgba(255,255,255,0.03)');
-                const bord = estAuj ? '#22d3ee' : (prevu ? 'rgba(148,163,184,0.35)' : 'rgba(255,255,255,0.07)');
-                const col = fait ? '#04162b' : (estAuj ? '#22d3ee' : (prevu ? '#cbd5e1' : '#475569'));
+                const bg = fait ? '#60a8f0' : (estAuj ? 'rgba(96,168,240,0.14)' : 'rgba(255,255,255,0.03)');
+                const bord = estAuj ? '#60a8f0' : (prevu ? 'rgba(148,163,184,0.35)' : 'rgba(255,255,255,0.07)');
+                const col = fait ? '#04162b' : (estAuj ? '#60a8f0' : (prevu ? '#cbd5e1' : '#475569'));
                 pastilles += '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">'
                     + '<div style="width:100%;aspect-ratio:1;max-width:34px;border-radius:10px;'
                     +   'background:' + bg + ';border:1.5px solid ' + bord + ';'
@@ -13002,7 +13002,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             <div style="font-size:0.75em;color:rgba(255,255,255,0.6);margin-top:4px;line-height:1.4;">La Séance Intelligente suivra automatiquement les muscles du jour.</div>
                         </div>
                     </div>
-                    <button onclick="openManualPlanEditor()" style="width:100%;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;border-radius:10px;padding:12px;font-weight:900;font-size:0.88em;cursor:pointer;letter-spacing:0.5px;box-shadow:0 4px 14px rgba(168,85,247,0.35);">Créer mon plan</button>
+                    <button onclick="openManualPlanEditor()" style="width:100%;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;border-radius:10px;padding:12px;font-weight:900;font-size:0.88em;cursor:pointer;letter-spacing:0.5px;box-shadow:0 4px 14px rgba(168,85,247,0.35);">Créer mon plan</button>
                 </div>`;
                 return;
             }
@@ -13011,12 +13011,12 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const todayHasMuscles = today && today.muscles && today.muscles.length > 0;
 
             container.innerHTML = `
-            <div style="border-radius:20px;background:linear-gradient(135deg,#0a1628 0%,#0d1f3c 100%);border:1.5px solid rgba(34,211,238,0.3);padding:14px 16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(34,211,238,0.08);">
+            <div style="border-radius:20px;background:linear-gradient(135deg,#0a1628 0%,#0d1f3c 100%);border:1.5px solid rgba(96,168,240,0.3);padding:14px 16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(96,168,240,0.08);">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;gap:10px;">
                     <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
-                        <div style="font-size:1.6em;line-height:1;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(34,211,238,0.5));">📅</div>
+                        <div style="font-size:1.6em;line-height:1;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(96,168,240,0.5));">📅</div>
                         <div style="min-width:0;flex:1;">
-                            <div style="font-size:0.58em;color:#22d3ee;font-weight:900;letter-spacing:2px;">PLAN HEBDO</div>
+                            <div style="font-size:0.58em;color:#60a8f0;font-weight:900;letter-spacing:2px;">PLAN HEBDO</div>
                             <div style="font-size:0.92em;font-weight:900;color:white;line-height:1.2;">Mon programme manuel</div>
                         </div>
                     </div>
@@ -13025,13 +13025,13 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
 
                 <!-- Aujourd'hui -->
                 ${todayHasMuscles ? `
-                <div style="background:rgba(34,211,238,0.12);border:1.5px solid rgba(34,211,238,0.45);border-radius:14px;padding:11px 13px;margin-bottom:10px;">
+                <div style="background:rgba(96,168,240,0.12);border:1.5px solid rgba(96,168,240,0.45);border-radius:14px;padding:11px 13px;margin-bottom:10px;">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-                        <span style="font-size:0.55em;color:#22d3ee;font-weight:900;letter-spacing:2px;">⚡ AUJOURD'HUI · ${MANUAL_PLAN_DAY_LABELS[todayKey].toUpperCase()}</span>
+                        <span style="font-size:0.55em;color:#60a8f0;font-weight:900;letter-spacing:2px;">⚡ AUJOURD'HUI · ${MANUAL_PLAN_DAY_LABELS[todayKey].toUpperCase()}</span>
                     </div>
                     <div style="font-size:0.92em;font-weight:800;color:white;margin-bottom:6px;">${today.label || today.muscles.join(' · ')}</div>
                     <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                        ${today.muscles.map(m => `<span style="background:rgba(34,211,238,0.18);color:#a5f3fc;border:1px solid rgba(34,211,238,0.3);padding:2px 8px;border-radius:99px;font-size:0.7em;font-weight:700;">${m}</span>`).join('')}
+                        ${today.muscles.map(m => `<span style="background:rgba(96,168,240,0.18);color:#bfdbfe;border:1px solid rgba(96,168,240,0.3);padding:2px 8px;border-radius:99px;font-size:0.7em;font-weight:700;">${m}</span>`).join('')}
                     </div>
                 </div>
                 ` : `
@@ -13047,8 +13047,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         const dayData = plan[d];
                         const has = dayData && dayData.muscles && dayData.muscles.length > 0;
                         const isToday = i === todayIdx;
-                        return `<div style="text-align:center;padding:5px 2px;border-radius:6px;background:${isToday ? 'rgba(34,211,238,0.18)' : (has ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.02)')};border:1px solid ${isToday ? 'rgba(34,211,238,0.5)' : 'rgba(255,255,255,0.06)'};">
-                            <div style="font-size:0.55em;color:${isToday ? '#22d3ee' : (has ? '#cbd5e1' : '#7c8aa0')};font-weight:800;">${MANUAL_PLAN_DAY_SHORT[d]}</div>
+                        return `<div style="text-align:center;padding:5px 2px;border-radius:6px;background:${isToday ? 'rgba(96,168,240,0.18)' : (has ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.02)')};border:1px solid ${isToday ? 'rgba(96,168,240,0.5)' : 'rgba(255,255,255,0.06)'};">
+                            <div style="font-size:0.55em;color:${isToday ? '#60a8f0' : (has ? '#cbd5e1' : '#7c8aa0')};font-weight:800;">${MANUAL_PLAN_DAY_SHORT[d]}</div>
                             <div style="font-size:0.7em;margin-top:2px;">${has ? '●' : '·'}</div>
                         </div>`;
                     }).join('')}
@@ -13077,7 +13077,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             <div style="font-size:0.6em;color:#c084fc;font-weight:900;letter-spacing:2px;margin-bottom:2px;">PLAN HEBDO</div>
                             <h2 style="margin:0;color:white;font-size:1em;font-weight:900;">Définir ma semaine</h2>
                         </div>
-                        <button onclick="document.getElementById('manualPlanEditorModal').remove();renderManualWeeklyPlanCard();try{if(document.getElementById('calendarTab').classList.contains('active')&&window.renderCalendarTab)renderCalendarTab();if(window.AwakHomePro)AwakHomePro.render();}catch(e){ _awkE(e); }" style="background:rgba(34,211,238,0.15);border:1px solid rgba(34,211,238,0.35);color:#22d3ee;border-radius:10px;padding:7px 14px;font-weight:900;font-size:0.78em;cursor:pointer;">✓ Terminer</button>
+                        <button onclick="document.getElementById('manualPlanEditorModal').remove();renderManualWeeklyPlanCard();try{if(document.getElementById('calendarTab').classList.contains('active')&&window.renderCalendarTab)renderCalendarTab();if(window.AwakHomePro)AwakHomePro.render();}catch(e){ _awkE(e); }" style="background:rgba(96,168,240,0.15);border:1px solid rgba(96,168,240,0.35);color:#60a8f0;border-radius:10px;padding:7px 14px;font-weight:900;font-size:0.78em;cursor:pointer;">✓ Terminer</button>
                     </div>
                 </div>
 
@@ -13120,14 +13120,14 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                                 <div style="display:flex;gap:4px;flex-wrap:wrap;">
                                     ${muscles.map(m => {
                                         const active = (dayData.muscles || []).includes(m);
-                                        return `<button onclick="toggleManualPlanMuscle('${d}','${m}')" style="background:${active ? 'rgba(34,211,238,0.18)' : 'rgba(255,255,255,0.03)'};border:1px solid ${active ? 'rgba(34,211,238,0.45)' : 'rgba(255,255,255,0.08)'};color:${active ? '#a5f3fc' : '#94a3b8'};border-radius:6px;padding:4px 8px;font-size:0.7em;font-weight:${active ? '800' : '600'};cursor:pointer;">${m}</button>`;
+                                        return `<button onclick="toggleManualPlanMuscle('${d}','${m}')" style="background:${active ? 'rgba(96,168,240,0.18)' : 'rgba(255,255,255,0.03)'};border:1px solid ${active ? 'rgba(96,168,240,0.45)' : 'rgba(255,255,255,0.08)'};color:${active ? '#bfdbfe' : '#94a3b8'};border-radius:6px;padding:4px 8px;font-size:0.7em;font-weight:${active ? '800' : '600'};cursor:pointer;">${m}</button>`;
                                     }).join('')}
                                 </div>
                                 ${dayData.muscles && dayData.muscles.length > 0 ? `
                                 <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                                     <span style="font-size:0.68em;color:#94a3b8;font-weight:800;letter-spacing:0.5px;">🕐 HEURE</span>
                                     <input type="time" value="${dayData.heure || ''}" onchange="setManualPlanTime('${d}', this.value)"
-                                           style="background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.3);color:#67e8f9;border-radius:7px;padding:5px 8px;font-size:0.78em;font-weight:800;font-family:inherit;cursor:pointer;">
+                                           style="background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.3);color:#93c5fd;border-radius:7px;padding:5px 8px;font-size:0.78em;font-weight:800;font-family:inherit;cursor:pointer;">
                                     ${dayData.heure ? `<button onclick="setManualPlanTime('${d}','')" style="background:none;border:none;color:#8391a7;font-size:0.68em;font-weight:700;cursor:pointer;">✕ retirer</button>` : `<span style="font-size:0.66em;color:#7c8aa0;font-style:italic;">optionnel</span>`}
                                 </div>
                                 <div style="margin-top:6px;font-size:0.7em;color:#8391a7;font-style:italic;">${dayData.muscles.length} muscle${dayData.muscles.length>1?'s':''} sélectionné${dayData.muscles.length>1?'s':''}</div>
@@ -13247,7 +13247,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         }
         function awakMajBoutonsSplit() {
             const v = awakSplitPref();
-            try { document.querySelectorAll('[data-split]').forEach(b => { const on = b.getAttribute('data-split') === v; b.style.background = on ? '#22d3ee' : 'rgba(255,255,255,0.04)'; b.style.color = on ? '#04121f' : '#cbd5e1'; b.style.borderColor = on ? '#22d3ee' : 'rgba(255,255,255,0.12)'; }); } catch (e) { _awkE(e); }
+            try { document.querySelectorAll('[data-split]').forEach(b => { const on = b.getAttribute('data-split') === v; b.style.background = on ? '#60a8f0' : 'rgba(255,255,255,0.04)'; b.style.color = on ? '#ffffff' : '#cbd5e1'; b.style.borderColor = on ? '#60a8f0' : 'rgba(255,255,255,0.12)'; }); } catch (e) { _awkE(e); }
         }
         function awakSetSplitPref(v) {
             try { localStorage.setItem(_cleProfil('awakSplitAuto'), v); } catch (e) { _awkE(e); }
@@ -13515,9 +13515,9 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:10150;display:flex;align-items:center;justify-content:center;padding:18px;';
             ov.onclick = e => { if (e.target === ov) ov.remove(); };
             const ligne = (nom, sel) => '<button data-pil="' + esc(nom) + '" style="display:block;width:100%;text-align:left;min-height:auto;padding:11px 13px;margin-bottom:7px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:0.9em;font-weight:700;'
-                + (sel ? 'background:rgba(34,211,238,0.16) !important;border:1.5px solid #22d3ee;color:#f8fafc;' : 'background:rgba(255,255,255,0.04) !important;border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;') + '">' + esc(nom) + '</button>';
-            ov.innerHTML = '<div style="background:#0b1220;border:1.5px solid rgba(34,211,238,0.45);border-radius:16px;padding:20px 18px;max-width:400px;width:100%;max-height:85vh;overflow-y:auto;">'
-                + '<div style="font-size:0.72em;color:#67e8f9;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Exercice pilier</div>'
+                + (sel ? 'background:rgba(96,168,240,0.16) !important;border:1.5px solid #60a8f0;color:#f8fafc;' : 'background:rgba(255,255,255,0.04) !important;border:1px solid rgba(148,163,184,0.3);color:#e2e8f0;') + '">' + esc(nom) + '</button>';
+            ov.innerHTML = '<div style="background:#0b1220;border:1.5px solid rgba(96,168,240,0.45);border-radius:16px;padding:20px 18px;max-width:400px;width:100%;max-height:85vh;overflow-y:auto;">'
+                + '<div style="font-size:0.72em;color:#93c5fd;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Exercice pilier</div>'
                 + '<h3 style="margin:0 0 12px;color:#f8fafc;font-size:1.15em;">' + esc(m) + '</h3>'
                 + (cands.length ? cands.map(e => ligne(e.name, e.name === actuel)).join('') : '<p style="color:#cbd5e1;">Aucun gros mouvement possible avec ton matériel.</p>')
                 + '<button data-pil="" style="display:block;width:100%;min-height:auto;padding:11px;margin-top:6px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:0.88em;font-weight:700;background:rgba(255,255,255,0.06) !important;border:none;color:#cbd5e1;">Laisser le Système choisir</button>'
@@ -13537,7 +13537,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
 
         function awakMajBoutonsVariete() {
             const v = awakVarietePref();
-            try { document.querySelectorAll('[data-variete]').forEach(b => { const on = b.getAttribute('data-variete') === v; b.style.background = on ? '#22d3ee' : 'rgba(255,255,255,0.04)'; b.style.color = on ? '#04121f' : '#cbd5e1'; b.style.borderColor = on ? '#22d3ee' : 'rgba(255,255,255,0.12)'; }); } catch (e) { _awkE(e); }
+            try { document.querySelectorAll('[data-variete]').forEach(b => { const on = b.getAttribute('data-variete') === v; b.style.background = on ? '#60a8f0' : 'rgba(255,255,255,0.04)'; b.style.color = on ? '#ffffff' : '#cbd5e1'; b.style.borderColor = on ? '#60a8f0' : 'rgba(255,255,255,0.12)'; }); } catch (e) { _awkE(e); }
             const info = document.getElementById('awakPiliersInfo');
             if (!info) return;
             if (!awakPiliersActifs()) { info.textContent = v === 'variete' ? 'Aucun exercice pilier : chaque séance varie.' : 'Pas d\'exercices piliers pour ton objectif : tes séances varient.'; return; }
@@ -13551,7 +13551,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             info.innerHTML = '<div style="margin-bottom:6px;">Piliers actuels — ils changent le ' + esc(fin.toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' })) + ' :</div>'
                 + muscles.map(m => '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid rgba(148,163,184,0.15);">'
                     + '<span style="color:#e2e8f0;"><span style="color:#94a3b8;">' + esc(m) + ' · </span>' + esc(pil[m]) + '</span>'
-                    + '<button onclick="awakChangerPilier(\'' + m.replace(/'/g, "\\'") + '\')" style="min-height:auto;flex-shrink:0;padding:6px 11px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:0.82em;font-weight:800;background:rgba(34,211,238,0.12) !important;border:1px solid rgba(34,211,238,0.5);color:#67e8f9;">Changer</button></div>').join('');
+                    + '<button onclick="awakChangerPilier(\'' + m.replace(/'/g, "\\'") + '\')" style="min-height:auto;flex-shrink:0;padding:6px 11px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:0.82em;font-weight:800;background:rgba(96,168,240,0.12) !important;border:1px solid rgba(96,168,240,0.5);color:#93c5fd;">Changer</button></div>').join('');
         }
         function awakSetVarietePref(v) {
             try { localStorage.setItem(_cleProfil('awakVariete'), v); } catch (e) { _awkE(e); }
@@ -14127,11 +14127,11 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         }
         function _awakSSAutoContenu() {
             const on = awakSSAutoActif();
-            return (window.AwakIcon ? AwakIcon.get('lien', 16, on ? '#67e8f9' : '#64748b') : '')
+            return (window.AwakIcon ? AwakIcon.get('lien', 16, on ? '#93c5fd' : '#64748b') : '')
                 + '<span style="flex:1;min-width:0;">Supersets automatiques<span style="display:block;font-size:0.82em;font-weight:600;color:#8391a7;margin-top:1px;">'
                 + (on ? 'Un accessoire pendant le repos des gros mouvements' : 'Un exercice à la fois') + '</span></span>'
                 + '<span style="flex-shrink:0;padding:4px 11px;border-radius:99px;font-weight:900;font-size:0.9em;'
-                + (on ? 'background:rgba(34,211,238,0.15);border:1px solid rgba(34,211,238,0.5);color:#67e8f9;">Auto' : 'background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);color:#94a3b8;">Non')
+                + (on ? 'background:rgba(96,168,240,0.15);border:1px solid rgba(96,168,240,0.5);color:#93c5fd;">Auto' : 'background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);color:#94a3b8;">Non')
                 + '</span>';
         }
         window.awakBasculerSSAuto = function () {
@@ -14565,9 +14565,9 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             ov.id = 'awakSecModal';
             ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
             ov.innerHTML =
-                '<div style="width:100%;max-width:340px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(34,211,238,0.35);border-radius:20px;padding:24px 22px;text-align:center;box-shadow:0 24px 48px rgba(0,0,0,0.5);">'
+                '<div style="width:100%;max-width:340px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(96,168,240,0.35);border-radius:20px;padding:24px 22px;text-align:center;box-shadow:0 24px 48px rgba(0,0,0,0.5);">'
               + '  <div style="font-size:2.4em;margin-bottom:8px;">🔐</div>'
-              + '  <div style="font-size:0.58em;color:rgba(34,211,238,0.7);font-weight:900;letter-spacing:2px;margin-bottom:6px;">◈ SÉCURITÉ</div>'
+              + '  <div style="font-size:0.58em;color:rgba(96,168,240,0.7);font-weight:900;letter-spacing:2px;margin-bottom:6px;">◈ SÉCURITÉ</div>'
               + '  <div style="font-size:1.1em;font-weight:900;color:#fff;margin-bottom:8px;">Choisis un mot de passe</div>'
               + '  <div style="font-size:0.76em;color:#94a3b8;line-height:1.5;margin-bottom:16px;">Il sera demandé pour réinitialiser l\'app ou supprimer un profil. Note-le : ces actions sont irréversibles.</div>'
               + '  <input id="awakSecP1" type="password" inputmode="text" autocomplete="new-password" placeholder="Mot de passe" style="width:100%;box-sizing:border-box;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:#0a0e18;color:#fff;font-size:1em;text-align:center;">'
@@ -15744,7 +15744,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                     const rowStyle = 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);';
                     const inp = 'width:100%;box-sizing:border-box;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:#fff;font-weight:800;text-align:center;padding:7px 2px;font-size:0.95em;font-variant-numeric:tabular-nums;outline:none;';
                     rows += '<div class="awk-grid-ligne' + (isCur ? ' en-cours' : '') + '" style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;margin-bottom:6px;' + rowStyle + '">'
-                        + '<span style="width:30px;font-size:0.72em;font-weight:900;color:' + (isCur ? '#67e8f9' : '#94a3b8') + ';">' + label + '</span>'
+                        + '<span style="width:30px;font-size:0.72em;font-weight:900;color:' + (isCur ? '#93c5fd' : '#94a3b8') + ';">' + label + '</span>'
                         // ➖➕ Ajuster sans ouvrir le clavier (poids ± 2,5 kg / 5 lb, reps ± 1)
                         + (_sansCharge ? '' : '<span style="flex:1;min-width:0;display:flex;align-items:center;gap:3px;">' + _gridPas(i, 'w', -1) + '<input class="awak-grid-num" type="number" inputmode="decimal" step="0.5" min="0" value="' + (v.w === '' ? '' : v.w) + '" placeholder="' + weightUnit() + '" oninput="_gridSetVal(' + i + ',\'w\',this.value)" style="' + inp + 'min-width:0;">' + _gridPas(i, 'w', 1) + '</span>')
                         + '<span style="flex:1;min-width:0;display:flex;align-items:center;gap:3px;">' + _gridPas(i, 'r', -1) + '<input class="awak-grid-num" type="number" inputmode="numeric" step="1" min="0" value="' + (v.r === '' ? '' : v.r) + '" placeholder="reps" oninput="_gridSetVal(' + i + ',\'r\',this.value)" style="' + inp + 'min-width:0;">' + _gridPas(i, 'r', 1) + '</span>'
@@ -15789,8 +15789,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
 
             // v1319 : la cible est déjà sous le titre et dans les cases : on ne la répète pas ici
             panel.innerHTML = '<div style="font-size:0.72em;color:#cbd5e1;font-weight:600;line-height:1.45;margin-bottom:9px;text-align:center;">'
-                + (_ssMode ? 'Fais ta série, puis touche <b style="color:#67e8f9;">✓</b>.'
-                           : '<b style="color:#67e8f9;">✓</b> après chaque série, le repos démarre seul <span style="color:#8d9cb1;">· ou <b>Suivant</b> pour tout valider</span>')
+                + (_ssMode ? 'Fais ta série, puis touche <b style="color:#93c5fd;">✓</b>.'
+                           : '<b style="color:#93c5fd;">✓</b> après chaque série, le repos démarre seul <span style="color:#8d9cb1;">· ou <b>Suivant</b> pour tout valider</span>')
                 + '</div>' + notePoids + rows;
             panel.style.display = 'block';
             if (classicGrid) classicGrid.style.display = 'none';
@@ -15927,7 +15927,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                     v.style.cssText = 'position:fixed;inset:0;z-index:1000;background:#05070b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;pointer-events:auto;';
                     document.body.appendChild(v);
                 }
-                v.innerHTML = '<div style="width:34px;height:34px;border-radius:50%;border:3px solid ' + (couleur || '#22d3ee') + '33;border-top-color:' + (couleur || '#22d3ee') + ';animation:awkVoileTourne 0.9s linear infinite;"></div>'
+                v.innerHTML = '<div style="width:34px;height:34px;border-radius:50%;border:3px solid ' + (couleur || '#60a8f0') + '33;border-top-color:' + (couleur || '#60a8f0') + ';animation:awkVoileTourne 0.9s linear infinite;"></div>'
                     + '<div style="font-size:0.95em;font-weight:900;letter-spacing:1.5px;color:#e2e8f0;text-transform:uppercase;">' + (texte || '') + '</div>'
                     + '<style>@keyframes awkVoileTourne{to{transform:rotate(360deg)}}</style>';
                 clearTimeout(window._awkVoileT);
@@ -16135,7 +16135,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const badge = document.getElementById('workoutTypeBadge');
             if (badge && badgeHTML) {
                 badge.innerHTML = badgeHTML;
-                badge.style.background = 'linear-gradient(135deg, ' + (couleur || '#22d3ee') + ' 0%, ' + (couleur || '#0891b2') + 'dd 100%)';
+                badge.style.background = 'linear-gradient(135deg, ' + (couleur || '#60a8f0') + ' 0%, ' + (couleur || '#1d5fa8') + 'dd 100%)';
                 badge.style.display = 'block';
             }
         }
@@ -17300,25 +17300,25 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             // ── JOUR DE REPOS ─────────────────────────────────────────
             if (isRestDay) {
                 overlay.innerHTML = `
-                <div style="background:linear-gradient(160deg,#0a0e18,#0F1014);border-radius:20px;padding:26px 22px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 24px 60px rgba(0,0,0,0.8),0 0 50px rgba(6,182,212,0.18);border:2px solid rgba(6,182,212,0.4);position:relative;">
-                    <div style="position:absolute;top:-1px;left:-1px;width:20px;height:20px;border-top:2px solid #22d3ee;border-left:2px solid #22d3ee;border-top-left-radius:18px;"></div>
-                    <div style="position:absolute;top:-1px;right:-1px;width:20px;height:20px;border-top:2px solid #22d3ee;border-right:2px solid #22d3ee;border-top-right-radius:18px;"></div>
+                <div style="background:linear-gradient(160deg,#0a0e18,#0F1014);border-radius:20px;padding:26px 22px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 24px 60px rgba(0,0,0,0.8),0 0 50px rgba(59,130,214,0.18);border:2px solid rgba(59,130,214,0.4);position:relative;">
+                    <div style="position:absolute;top:-1px;left:-1px;width:20px;height:20px;border-top:2px solid #60a8f0;border-left:2px solid #60a8f0;border-top-left-radius:18px;"></div>
+                    <div style="position:absolute;top:-1px;right:-1px;width:20px;height:20px;border-top:2px solid #60a8f0;border-right:2px solid #60a8f0;border-top-right-radius:18px;"></div>
                     <div style="text-align:center;margin-bottom:20px;">
-                        <div style="font-size:0.72em;color:#67e8f9;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px;">◈ RÉCUPÉRATION ◈</div>
-                        <div style="margin-bottom:8px;display:flex;justify-content:center;filter:drop-shadow(0 0 14px rgba(6,182,212,0.4));">
-                            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <div style="font-size:0.72em;color:#93c5fd;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px;">◈ RÉCUPÉRATION ◈</div>
+                        <div style="margin-bottom:8px;display:flex;justify-content:center;filter:drop-shadow(0 0 14px rgba(59,130,214,0.4));">
+                            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
                             </svg>
                         </div>
                         <h2 style="margin:0 0 6px;color:#f8fafc;font-size:1.4em;">Jour de repos prévu</h2>
-                        <div style="background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.3);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:0.9em;color:#cbd5e1;">
-                            Plan du jour : <strong style="color:#67e8f9;">${aiPlan || 'Repos'}</strong>
+                        <div style="background:rgba(59,130,214,0.12);border:1px solid rgba(59,130,214,0.3);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:0.9em;color:#cbd5e1;">
+                            Plan du jour : <strong style="color:#93c5fd;">${aiPlan || 'Repos'}</strong>
                         </div>
                         <p style="margin:0;color:#cbd5e1;font-size:0.92em;line-height:1.45;">La récupération est essentielle pour progresser. Tes muscles se reconstruisent pendant le repos.</p>
                     </div>
                     <button onclick="document.getElementById('muscleChoiceOverlay').remove()" style="
                         width:100%;padding:14px;border-radius:14px;border:none;
-                        background:linear-gradient(135deg,#06b6d4,#0891b2);color:#04121f !important;
+                        background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff !important;
                         cursor:pointer;font-weight:800;font-size:1em;margin-bottom:10px;">
                         Respecter le repos
                     </button>
@@ -17335,25 +17335,25 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
 
             // ── JOUR D'ENTRAÎNEMENT NORMAL ────────────────────────────
             const aiHint = aiPlan
-                ? `<div style="background:rgba(2,6,23,0.6);border:1px solid rgba(34,211,238,0.35);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:0.85em;color:#cbd5e1;line-height:1.35;">
-                       Plan du jour : <strong style="color:#67e8f9;">${aiPlan}</strong>
+                ? `<div style="background:rgba(2,6,23,0.6);border:1px solid rgba(96,168,240,0.35);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:0.85em;color:#cbd5e1;line-height:1.35;">
+                       Plan du jour : <strong style="color:#93c5fd;">${aiPlan}</strong>
                    </div>`
                 : `<div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:0.85em;color:#cbd5e1;line-height:1.35;">
                        Le Système se base sur tes muscles récents, ton niveau et ton objectif.
                    </div>`;
 
             overlay.innerHTML = `
-                <div style="background:linear-gradient(160deg,#0a0e18,#0F1014);border-radius:20px;padding:26px 22px;max-width:400px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,0.8),0 0 50px rgba(34,211,238,0.2);border:2px solid rgba(34,211,238,0.4);position:relative;overflow:hidden auto;-webkit-overflow-scrolling:touch;max-height:90vh;animation:slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);">
-                    <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 3px,rgba(34,211,238,0.03) 3px,rgba(34,211,238,0.03) 4px);pointer-events:none;border-radius:20px;"></div>
-                    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);"></div>
-                    <div style="position:absolute;top:-1px;left:-1px;width:20px;height:20px;border-top:2px solid #22d3ee;border-left:2px solid #22d3ee;border-top-left-radius:18px;"></div>
-                    <div style="position:absolute;top:-1px;right:-1px;width:20px;height:20px;border-top:2px solid #22d3ee;border-right:2px solid #22d3ee;border-top-right-radius:18px;"></div>
-                    <div style="position:absolute;bottom:-1px;left:-1px;width:20px;height:20px;border-bottom:2px solid #22d3ee;border-left:2px solid #22d3ee;border-bottom-left-radius:18px;"></div>
-                    <div style="position:absolute;bottom:-1px;right:-1px;width:20px;height:20px;border-bottom:2px solid #22d3ee;border-right:2px solid #22d3ee;border-bottom-right-radius:18px;"></div>
+                <div style="background:linear-gradient(160deg,#0a0e18,#0F1014);border-radius:20px;padding:26px 22px;max-width:400px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,0.8),0 0 50px rgba(96,168,240,0.2);border:2px solid rgba(96,168,240,0.4);position:relative;overflow:hidden auto;-webkit-overflow-scrolling:touch;max-height:90vh;animation:slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);">
+                    <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 3px,rgba(96,168,240,0.03) 3px,rgba(96,168,240,0.03) 4px);pointer-events:none;border-radius:20px;"></div>
+                    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#60a8f0,transparent);"></div>
+                    <div style="position:absolute;top:-1px;left:-1px;width:20px;height:20px;border-top:2px solid #60a8f0;border-left:2px solid #60a8f0;border-top-left-radius:18px;"></div>
+                    <div style="position:absolute;top:-1px;right:-1px;width:20px;height:20px;border-top:2px solid #60a8f0;border-right:2px solid #60a8f0;border-top-right-radius:18px;"></div>
+                    <div style="position:absolute;bottom:-1px;left:-1px;width:20px;height:20px;border-bottom:2px solid #60a8f0;border-left:2px solid #60a8f0;border-bottom-left-radius:18px;"></div>
+                    <div style="position:absolute;bottom:-1px;right:-1px;width:20px;height:20px;border-bottom:2px solid #60a8f0;border-right:2px solid #60a8f0;border-bottom-right-radius:18px;"></div>
                     <div style="text-align:center;margin-bottom:20px;position:relative;z-index:1;">
-                        <div style="font-size:0.72em;color:#67e8f9;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px;text-shadow:0 0 10px rgba(34,211,238,0.5);">◈ PROTOCOLE DE CIBLAGE ◈</div>
-                        <div style="margin-bottom:8px;display:flex;justify-content:center;filter:drop-shadow(0 0 14px rgba(34,211,238,0.4));">
-                            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <div style="font-size:0.72em;color:#93c5fd;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px;text-shadow:0 0 10px rgba(96,168,240,0.5);">◈ PROTOCOLE DE CIBLAGE ◈</div>
+                        <div style="margin-bottom:8px;display:flex;justify-content:center;filter:drop-shadow(0 0 14px rgba(96,168,240,0.4));">
+                            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>
                                 <line x1="12" y1="1.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22.5"/>
                                 <line x1="1.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22.5" y2="12"/>
@@ -17365,14 +17365,14 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
 
                     <!-- Option IA -->
                     <button onclick="onMuscleChoiceAI()" style="
-                        width:100%;padding:18px 16px;border-radius:14px;border:2px solid #22d3ee;
-                        background:linear-gradient(135deg,rgba(34,211,238,0.20),rgba(8,145,178,0.10)) !important;color:#f8fafc;
+                        width:100%;padding:18px 16px;border-radius:14px;border:2px solid #60a8f0;
+                        background:linear-gradient(135deg,rgba(96,168,240,0.20),rgba(29,95,168,0.10)) !important;color:#f8fafc;
                         cursor:pointer;text-align:left;margin-bottom:12px;position:relative;z-index:1;
-                        box-shadow:0 0 22px rgba(34,211,238,0.28),inset 0 0 18px rgba(34,211,238,0.08);transition:transform 0.15s;"
+                        box-shadow:0 0 22px rgba(96,168,240,0.28),inset 0 0 18px rgba(96,168,240,0.08);transition:transform 0.15s;"
                         onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
                         <div style="display:flex;align-items:center;gap:14px;">
                             <div style="flex-shrink:0;display:flex;">
-                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/>
                                     <line x1="9" y1="3" x2="9" y2="6"/><line x1="15" y1="3" x2="15" y2="6"/>
                                     <line x1="9" y1="18" x2="9" y2="21"/><line x1="15" y1="18" x2="15" y2="21"/>
@@ -17396,7 +17396,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
                         <div style="display:flex;align-items:center;gap:14px;">
                             <div style="flex-shrink:0;display:flex;">
-                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/>
                                     <path d="M11 12V4.5a1.5 1.5 0 0 1 3 0V12"/>
                                     <path d="M14 12.5V6.5a1.5 1.5 0 0 1 3 0V14"/>
@@ -17564,8 +17564,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             };
             return ''
             + '<div style="display:flex;gap:6px;justify-content:center;margin-bottom:12px;">'
-            +   '<button onclick="awakMmpFlip(\'face\')" id="mmpViewFace" style="flex:1;max-width:120px;padding:8px;border-radius:10px;cursor:pointer;font-weight:800;font-size:0.78em;border:1px solid ' + (_mmpView === 'face' ? '#22d3ee' : '#2E2F35') + ';background:' + (_mmpView === 'face' ? 'rgba(34,211,238,0.14)' : '#1a1b20') + ';color:' + (_mmpView === 'face' ? '#22d3ee' : '#94a3b8') + ';">Face</button>'
-            +   '<button onclick="awakMmpFlip(\'dos\')" id="mmpViewDos" style="flex:1;max-width:120px;padding:8px;border-radius:10px;cursor:pointer;font-weight:800;font-size:0.78em;border:1px solid ' + (_mmpView === 'dos' ? '#22d3ee' : '#2E2F35') + ';background:' + (_mmpView === 'dos' ? 'rgba(34,211,238,0.14)' : '#1a1b20') + ';color:' + (_mmpView === 'dos' ? '#22d3ee' : '#94a3b8') + ';">Dos</button>'
+            +   '<button onclick="awakMmpFlip(\'face\')" id="mmpViewFace" style="flex:1;max-width:120px;padding:8px;border-radius:10px;cursor:pointer;font-weight:800;font-size:0.78em;border:1px solid ' + (_mmpView === 'face' ? '#60a8f0' : '#2E2F35') + ';background:' + (_mmpView === 'face' ? 'rgba(96,168,240,0.14)' : '#1a1b20') + ';color:' + (_mmpView === 'face' ? '#60a8f0' : '#94a3b8') + ';">Face</button>'
+            +   '<button onclick="awakMmpFlip(\'dos\')" id="mmpViewDos" style="flex:1;max-width:120px;padding:8px;border-radius:10px;cursor:pointer;font-weight:800;font-size:0.78em;border:1px solid ' + (_mmpView === 'dos' ? '#60a8f0' : '#2E2F35') + ';background:' + (_mmpView === 'dos' ? 'rgba(96,168,240,0.14)' : '#1a1b20') + ';color:' + (_mmpView === 'dos' ? '#60a8f0' : '#94a3b8') + ';">Dos</button>'
             + '</div>'
             + '<div style="display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px;align-items:center;margin-bottom:14px;">'
             +   col(L)
@@ -17677,8 +17677,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             overlay.innerHTML = `
                 <div style="background:#0D0D0D;border:1px solid rgba(255,255,255,0.08);border-radius:20px 20px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:90vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,0.6);animation:slideUpSheet 0.35s cubic-bezier(0.16,1,0.3,1);">
                     <div style="width:40px;height:4px;background:#2E2F35;border-radius:99px;margin:0 auto 16px;"></div>
-                    <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;text-align:center;">◈ SÉLECTION DES CIBLES ◈</div>
-                    <h2 style="margin:0 0 6px;color:#22d3ee;font-size:1.15em;font-weight:900;text-align:center;">Choisir mes muscles</h2>
+                    <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;text-align:center;">◈ SÉLECTION DES CIBLES ◈</div>
+                    <h2 style="margin:0 0 6px;color:#60a8f0;font-size:1.15em;font-weight:900;text-align:center;">Choisir mes muscles</h2>
                     <p style="margin:0 0 16px;color:#94a3b8;font-size:0.85em;text-align:center;">Sélectionne les groupes musculaires à travailler aujourd'hui.</p>
 
                     <div id="mmpBodyHost">${_mmpBodyBlock()}</div>
@@ -17697,7 +17697,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                     </div>
 
                     <button onclick="confirmManualMuscles()" id="confirmMuscleBtn"
-                        style="width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-size:1em;font-weight:700;cursor:pointer;margin-bottom:10px;opacity:0.4;pointer-events:none;">
+                        style="width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;font-size:1em;font-weight:700;cursor:pointer;margin-bottom:10px;opacity:0.4;pointer-events:none;">
                         ✅ Confirmer et continuer
                     </button>
                     <button onclick="document.getElementById('manualMuscleOverlay').remove();showMuscleChoiceModal();"
@@ -17733,7 +17733,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             // 🧍 Zone du corps (SVG) — s'illumine en vert quand sélectionnée
             const zone = document.getElementById('mmpZone_' + safe);
             if (zone) {
-                var _acc = (_mmpMode === 'pain') ? '239,68,68' : '34,211,238';
+                var _acc = (_mmpMode === 'pain') ? '239,68,68' : '96,168,240';
                 zone.style.fill   = active ? 'rgba(' + _acc + ',0.5)' : 'rgba(148,163,184,0.16)';
                 zone.style.stroke = active ? 'rgb(' + _acc + ')' : 'rgba(148,163,184,0.38)';
                 zone.style.filter = active ? 'drop-shadow(0 0 5px rgba(' + _acc + ',0.85))' : '';
@@ -17741,7 +17741,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             // 🏷️ Étiquette du nom, autour du personnage
             const lbl = document.getElementById('mmpLbl_' + safe);
             if (lbl) {
-                var _acc2 = (_mmpMode === 'pain') ? '239,68,68' : '34,211,238';
+                var _acc2 = (_mmpMode === 'pain') ? '239,68,68' : '96,168,240';
                 lbl.style.background  = active ? 'rgba(' + _acc2 + ',0.16)' : '#1a1b20';
                 lbl.style.borderColor = active ? 'rgb(' + _acc2 + ')' : '#2E2F35';
                 lbl.style.color       = active ? 'rgb(' + _acc2 + ')' : '#94a3b8';
@@ -17750,7 +17750,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             // Ancienne grille (conservée si présente ailleurs)
             const btn = document.getElementById('mmpBtn_' + safe);
             if (!btn) return;
-            btn.style.background  = active ? 'linear-gradient(135deg,#22d3ee,#0891b2)' : '#222328';
+            btn.style.background  = active ? 'linear-gradient(135deg,#1d5fa8,#60a8f0)' : '#222328';
             btn.style.borderColor = active ? '#4ade80' : '#2E2F35';
             btn.style.transform   = active ? 'scale(1.04)' : '';
             btn.style.boxShadow   = active ? '0 0 14px rgba(74,222,128,0.4)' : '';
@@ -18391,7 +18391,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 delete workoutToReplay._completed;
                 workoutToReplay._forceNew = true;
                 workoutToReplay.badgeHTML  = 'Rejouer';
-                workoutToReplay.badgeStyle = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+                workoutToReplay.badgeStyle = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
                 switchTab('workouts');
                 showWorkoutPreparation(workoutToReplay);
             }, null, { title: 'Rejouer la séance ?', icon: '🔄', confirmLabel: 'Rejouer' });
@@ -18742,7 +18742,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         <img src="${photo.dataUrl}" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; cursor: pointer;" 
                              onclick="this.requestFullscreen ? this.requestFullscreen() : this.webkitRequestFullscreen()">
                         <div style="padding: 15px;">
-                            <div style="font-weight: 600; color: #22d3ee; margin-bottom: 5px;">📅 ${dateStr}</div>
+                            <div style="font-weight: 600; color: #60a8f0; margin-bottom: 5px;">📅 ${dateStr}</div>
                             <div style="font-size: 0.85em; color: #94a3b8; margin-bottom: 10px;">⏰ ${timeStr}</div>
                             ${photo.note ? `
                                 <div style="background: rgba(96,168,240,0.10); padding: 10px; border-radius: 10px; margin-bottom: 10px; font-size: 0.9em; color: #e2e8f0;">
@@ -19922,7 +19922,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             
             container.innerHTML = `
                 <div style="margin-top: 30px;">
-                    <h3 style="color: #22d3ee; margin-bottom: 20px;">Vos Records 1RM</h3>
+                    <h3 style="color: #60a8f0; margin-bottom: 20px;">Vos Records 1RM</h3>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;">
                         ${entries.map(([exercise, record0]) => {
                             const date = new Date(record0.date).toLocaleDateString('fr-FR');
@@ -20090,8 +20090,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             
             const selectedBtn = document.querySelector(`[data-rpe="${value}"]`);
             if (selectedBtn) {
-                selectedBtn.style.borderColor = '#22d3ee';
-                selectedBtn.style.background = 'linear-gradient(135deg, rgba(34,211,238,0.082) 0%, rgba(8,145,178,0.02) 100%)';
+                selectedBtn.style.borderColor = '#60a8f0';
+                selectedBtn.style.background = 'linear-gradient(135deg, rgba(96,168,240,0.082) 0%, rgba(29,95,168,0.02) 100%)';
             }
             
             // Show feedback
@@ -20283,7 +20283,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,0.06);">'
                     + '<div style="flex:1;min-width:0;"><div style="font-weight:800;color:#f1f5f9;font-size:0.88em;">' + esc2(r.name || 'Routine') + '</div>'
                     + '<div style="font-size:0.7em;color:#94a3b8;">' + ((r.exercises || []).length) + ' exercices' + (jours != null ? ' · encore ' + jours + ' j' : ' · retirée sans suppression') + '</div></div>'
-                    + '<button onclick="restoreRoutineFromTrash(\'' + esc2(r.id) + '\')" style="flex-shrink:0;padding:8px 12px;border-radius:9px;border:1px solid rgba(34,211,238,0.45);background:rgba(34,211,238,0.1);color:#67e8f9;font-weight:800;font-size:0.76em;cursor:pointer;">Restaurer</button></div>';
+                    + '<button onclick="restoreRoutineFromTrash(\'' + esc2(r.id) + '\')" style="flex-shrink:0;padding:8px 12px;border-radius:9px;border:1px solid rgba(96,168,240,0.45);background:rgba(96,168,240,0.1);color:#93c5fd;font-weight:800;font-size:0.76em;cursor:pointer;">Restaurer</button></div>';
             }).join('') : '<div style="font-size:0.82em;color:#94a3b8;padding:10px 0;">La corbeille est vide.</div>';
             ov.innerHTML = '<div style="width:100%;max-width:480px;background:#12161c;border:1px solid rgba(255,255,255,0.08);border-radius:18px 18px 0 0;padding:16px 16px 22px;box-sizing:border-box;max-height:80vh;overflow-y:auto;">'
                 + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><div style="font-weight:900;color:#fff;">Corbeille des routines</div>'
@@ -20550,7 +20550,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 id: 'minimalist',
                 name: 'Minimaliste 2×',
                 emoji: '🎯',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: '2 jours/sem. Pour ultra-occupés. Compound focus. Résultats avec peu de temps.',
                 level: 'Débutant',
                 days: 2,
@@ -20608,7 +20608,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             return 'dumbbell';
         }
         function _awakTplIco(t, px, c) { return window.AwakIcon ? AwakIcon.get(_AWAK_TPL_ICONES[t.id] || 'halter', px || 22, c || t.color) : ''; }
-        const _AWAK_NIV = { 'Débutant': '#22d3ee', 'Intermédiaire': '#a78bfa', 'Avancé': '#fbbf24' };
+        const _AWAK_NIV = { 'Débutant': '#60a8f0', 'Intermédiaire': '#a78bfa', 'Avancé': '#fbbf24' };
         // Description sans le « 6 jours/sem. » de tête (déjà affiché à côté)
         function _awakTplDesc(t) { return String(t.description || '').replace(/^\s*\d+\s*jours\/sem\.?\s*/i, ''); }
 
@@ -20721,20 +20721,20 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                                 </div>
                                 <div style="font-size:0.76em;color:#a3b1c2;line-height:1.55;background:rgba(0,0,0,0.25);padding:8px 10px;border-radius:8px;">
                                     ${ses.exs.slice(0, 4).map(e => `• ${e.name}`).join('<br>')}
-                                    ${ses.exs.length > 4 ? `<br><span style="color:#67e8f9;">+ ${ses.exs.length - 4} autres</span>` : ''}
+                                    ${ses.exs.length > 4 ? `<br><span style="color:#93c5fd;">+ ${ses.exs.length - 4} autres</span>` : ''}
                                 </div>
                             </div>
                         `).join('')}
 
                         ${t.weeklyPattern ? `
-                            <div style="margin-top:14px;background:rgba(34,211,238,0.05);border:1px solid rgba(34,211,238,0.2);border-radius:10px;padding:10px 12px;">
-                                <div style="font-size:0.7em;color:#67e8f9;font-weight:900;letter-spacing:0.6px;margin-bottom:7px;">TA SEMAINE AVEC CE PROGRAMME</div>
+                            <div style="margin-top:14px;background:rgba(96,168,240,0.05);border:1px solid rgba(96,168,240,0.2);border-radius:10px;padding:10px 12px;">
+                                <div style="font-size:0.7em;color:#93c5fd;font-weight:900;letter-spacing:0.6px;margin-bottom:7px;">TA SEMAINE AVEC CE PROGRAMME</div>
                                 <div style="display:flex;gap:4px;flex-wrap:wrap;">
                                     ${ROUTINE_DAYS.map(d => {
                                         const sessionIdx = t.weeklyPattern[d];
                                         const has = typeof sessionIdx === 'number';
-                                        return `<div style="flex:1;min-width:34px;text-align:center;padding:6px 4px;border-radius:6px;background:${has?'rgba(34,211,238,0.12)':'rgba(255,255,255,0.03)'};border:1px solid ${has?'rgba(34,211,238,0.4)':'rgba(255,255,255,0.05)'};">
-                                            <div style="font-size:0.6em;color:${has?'#67e8f9':'#8391a7'};font-weight:800;">${ROUTINE_DAY_LABELS[d]}</div>
+                                        return `<div style="flex:1;min-width:34px;text-align:center;padding:6px 4px;border-radius:6px;background:${has?'rgba(96,168,240,0.12)':'rgba(255,255,255,0.03)'};border:1px solid ${has?'rgba(96,168,240,0.4)':'rgba(255,255,255,0.05)'};">
+                                            <div style="font-size:0.6em;color:${has?'#93c5fd':'#8391a7'};font-weight:800;">${ROUTINE_DAY_LABELS[d]}</div>
                                             <div style="font-size:0.8em;color:${has?'#f1f5f9':'#7c8aa0'};font-weight:900;line-height:1;margin-top:3px;">${has?String.fromCharCode(65 + _idxU[sessionIdx]):'—'}</div>
                                         </div>`;
                                     }).join('')}
@@ -20745,7 +20745,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                     <!-- Action -->
                     <div style="padding:14px 18px;border-top:1px solid rgba(255,255,255,0.05);flex-shrink:0;">
                         ${(() => { try { const pl = getWeeklyPlan(); return Object.values(pl || {}).some(v => v) ? '<div style="font-size:0.72em;color:#fde68a;line-height:1.45;margin-bottom:9px;">Ton plan de la semaine actuel sera remplacé les jours de ce programme. Tes routines existantes sont gardées.</div>' : ''; } catch (e) { return ''; } })()}
-                        <button onclick="importTemplate('${t.id}')" style="width:100%;background:#22d3ee;border:none;color:#04121f;border-radius:14px;padding:14px;font-weight:900;font-size:0.92em;letter-spacing:0.6px;cursor:pointer;">Importer ce programme</button>
+                        <button onclick="importTemplate('${t.id}')" style="width:100%;background:#60a8f0;border:none;color:#ffffff;border-radius:14px;padding:14px;font-weight:900;font-size:0.92em;letter-spacing:0.6px;cursor:pointer;">Importer ce programme</button>
                     </div>
                 </div>
             `;
@@ -20786,12 +20786,12 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 const nc = _AWAK_NIV[t.level] || '#94a3b8';
                 const seances = [...new Set(t.sessions.map(x => x.name))].join(' · ');
                 return `<button onclick="previewTemplate('${t.id}')" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:auto;text-align:left;font-family:inherit;color:inherit;
-                        background:#12161c;border:1px solid ${t.id === conseil ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.08)'};border-radius:14px;padding:13px;margin-bottom:9px;cursor:pointer;">
+                        background:#12161c;border:1px solid ${t.id === conseil ? 'rgba(96,168,240,0.55)' : 'rgba(255,255,255,0.08)'};border-radius:14px;padding:13px;margin-bottom:9px;cursor:pointer;">
                     <span style="flex-shrink:0;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:${t.color}14;border:1px solid ${t.color}33;">${_awakTplIco(t, 22)}</span>
                     <span style="flex:1;min-width:0;">
                         <span style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
                             <span style="font-size:0.95em;font-weight:900;color:#f8fafc;">${t.name}</span>
-                            ${t.id === conseil ? '<span style="font-size:0.62em;font-weight:900;color:#04121f;background:#22d3ee;padding:2px 7px;border-radius:99px;">POUR TOI</span>' : ''}
+                            ${t.id === conseil ? '<span style="font-size:0.62em;font-weight:900;color:#ffffff;background:#60a8f0;padding:2px 7px;border-radius:99px;">POUR TOI</span>' : ''}
                         </span>
                         <span style="display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 6px;">
                             <span style="font-size:0.68em;font-weight:800;color:#e2e8f0;background:rgba(255,255,255,0.06);padding:2px 8px;border-radius:99px;">${t.days} jours / sem.</span>
@@ -20808,7 +20808,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         function _awakTplChips() {
             const f = _awakTplFiltre;
             const c = (on, txt, act) => `<button onclick="${act}" style="flex-shrink:0;min-height:auto;padding:7px 12px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:0.74em;font-weight:800;
-                background:${on ? '#22d3ee' : 'rgba(255,255,255,0.05)'};color:${on ? '#04121f' : '#cbd5e1'};border:1px solid ${on ? '#22d3ee' : 'rgba(255,255,255,0.1)'};">${txt}</button>`;
+                background:${on ? '#60a8f0' : 'rgba(255,255,255,0.05)'};color:${on ? '#ffffff' : '#cbd5e1'};border:1px solid ${on ? '#60a8f0' : 'rgba(255,255,255,0.1)'};">${txt}</button>`;
             return [['tous', 'Tous'], ['2-3', '2-3 jours'], ['4', '4 jours'], ['5-6', '5-6 jours']]
                 .map(x => c(f.jours === x[0], x[1], `_awakTplSet('jours','${x[0]}')`)).join('')
                 + c(f.mat, 'Sans matériel', `_awakTplSet('mat',${!f.mat})`);
@@ -20901,12 +20901,12 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             const lundi = new Date(); lundi.setHours(0,0,0,0); lundi.setDate(lundi.getDate() - todayIdx);
                             const date = new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + i).getDate();
                             const coul = routine ? (routine.color || '#60a8f0') : null;
-                            const borderColor = isToday ? '#22d3ee' : (routine ? coul + '88' : 'rgba(255,255,255,0.06)');
+                            const borderColor = isToday ? '#60a8f0' : (routine ? coul + '88' : 'rgba(255,255,255,0.06)');
                             const bgColor = routine ? coul + '14' : 'rgba(255,255,255,0.02)';
                             const nomCourt = routine ? String(routine.name || '').replace(/[<>&"]/g, '') : '';
                             return `<div onclick="${routine ? `startRoutineById('${routineId}')` : `openWeeklyPlanEditor('${d}')`}" style="cursor:pointer;background:${bgColor};border:1.5px solid ${borderColor};border-radius:10px;padding:6px 2px 5px;text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;">
-                                <div style="font-size:0.52em;color:${isToday?'#22d3ee':'#8391a7'};font-weight:800;letter-spacing:0.3px;">${ROUTINE_DAY_LABELS[d].toUpperCase()}</div>
-                                <div style="font-size:0.82em;font-weight:900;color:${isToday?'#22d3ee':(routine?'#f1f5f9':'#7c8aa0')};line-height:1;">${date}</div>
+                                <div style="font-size:0.52em;color:${isToday?'#60a8f0':'#8391a7'};font-weight:800;letter-spacing:0.3px;">${ROUTINE_DAY_LABELS[d].toUpperCase()}</div>
+                                <div style="font-size:0.82em;font-weight:900;color:${isToday?'#60a8f0':(routine?'#f1f5f9':'#7c8aa0')};line-height:1;">${date}</div>
                                 <div style="height:18px;display:flex;align-items:center;justify-content:center;">${routine ? awakRoutineIcon(routine, 16) : '<span style="width:12px;height:1.5px;background:#334155;border-radius:2px;display:block;"></span>'}</div>
                                 <div style="font-size:0.46em;font-weight:700;color:${routine?'#cbd5e1':'#7c8aa0'};width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px;box-sizing:border-box;">${routine ? nomCourt : 'Repos'}</div>
                             </div>`;
@@ -20934,13 +20934,13 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             modal.id = 'weeklyPlanEditorModal';
             modal.style.cssText = 'position:fixed;inset:0;z-index:10150;background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:14px;';
             modal.innerHTML = `
-                <div style="width:100%;max-width:440px;background:#0F1014;border:1px solid rgba(34,211,238,0.3);border-radius:20px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;">
-                    <div style="padding:16px 18px;border-bottom:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:space-between;">
+                <div style="width:100%;max-width:440px;background:#0F1014;border:1px solid rgba(96,168,240,0.3);border-radius:20px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;">
+                    <div style="padding:16px 18px;border-bottom:1px solid rgba(96,168,240,0.15);display:flex;align-items:center;justify-content:space-between;">
                         <div>
-                            <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;">PLAN HEBDO</div>
+                            <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;">PLAN HEBDO</div>
                             <div style="font-size:1em;font-weight:900;color:white;margin-top:2px;">Modifier la semaine</div>
                         </div>
-                        <button onclick="document.getElementById('weeklyPlanEditorModal').remove();renderWeeklyPlanCard();" aria-label="Terminé" style="background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;border-radius:99px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:0;">Terminé</button>
+                        <button onclick="document.getElementById('weeklyPlanEditorModal').remove();renderWeeklyPlanCard();" aria-label="Terminé" style="background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;border-radius:99px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:0;">Terminé</button>
                     </div>
                     <div style="flex:1;overflow-y:auto;padding:14px 16px;-webkit-overflow-scrolling:touch;">
                         ${ROUTINE_DAYS.map(d => {
@@ -20951,7 +20951,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             const dayIdx = ['lun','mar','mer','jeu','ven','sam','dim'].indexOf(d);
                             const isToday = dayIdx === todayIdx;
 
-                            return `<div style="margin-bottom:10px;background:${isToday ? 'rgba(34,211,238,0.06)' : 'rgba(255,255,255,0.02)'};border:1.5px solid ${isToday ? 'rgba(34,211,238,0.3)' : (currentRoutine ? (currentRoutine.color || '#22d3ee') + '40' : 'rgba(255,255,255,0.06)')};border-radius:10px;padding:11px 13px;">
+                            return `<div style="margin-bottom:10px;background:${isToday ? 'rgba(96,168,240,0.06)' : 'rgba(255,255,255,0.02)'};border:1.5px solid ${isToday ? 'rgba(96,168,240,0.3)' : (currentRoutine ? (currentRoutine.color || '#60a8f0') + '40' : 'rgba(255,255,255,0.06)')};border-radius:10px;padding:11px 13px;">
                                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;">
                                     <div style="display:flex;align-items:center;gap:7px;">
                                         <span style="font-size:0.82em;font-weight:800;color:white;">${dayLabel}</span>
@@ -20961,7 +20961,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                                 </div>
 
                                 ${currentRoutine ? `
-                                    <div style="background:linear-gradient(135deg,${currentRoutine.color || '#3b82f6'}20,${currentRoutine.color || '#3b82f6'}05);border:1px solid ${currentRoutine.color || '#22d3ee'}40;border-radius:10px;padding:8px 11px;margin-bottom:8px;display:flex;align-items:center;gap:9px;">
+                                    <div style="background:linear-gradient(135deg,${currentRoutine.color || '#3b82f6'}20,${currentRoutine.color || '#3b82f6'}05);border:1px solid ${currentRoutine.color || '#60a8f0'}40;border-radius:10px;padding:8px 11px;margin-bottom:8px;display:flex;align-items:center;gap:9px;">
                                         <span style="line-height:1;display:inline-flex;">${awakRoutineIcon(currentRoutine, 20)}</span>
                                         <div style="flex:1;min-width:0;">
                                             <div style="font-size:0.82em;font-weight:800;color:white;line-height:1.2;">${currentRoutine.name}</div>
@@ -21046,9 +21046,9 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 const sous = (r.exercises || []).length + ' exo' + ((r.exercises || []).length > 1 ? 's' : '') + (m.length ? ' · ' + m.slice(0, 3).join(', ') + (m.length > 3 ? '…' : '') : '');
                 const on = r.id === actuel;
                 return '<button type="button" class="awk-pl-ligne' + (on ? ' on' : '') + '" data-id="' + esc(r.id) + '" data-cherche="' + esc(norm(r.name + ' ' + m.join(' '))) + '">'
-                    + '<span class="awk-pl-ico" style="border-color:' + esc(r.color || '#22d3ee') + '55;background:' + esc(r.color || '#22d3ee') + '14;">' + awakRoutineIcon(r, 20) + '</span>'
+                    + '<span class="awk-pl-ico" style="border-color:' + esc(r.color || '#60a8f0') + '55;background:' + esc(r.color || '#60a8f0') + '14;">' + awakRoutineIcon(r, 20) + '</span>'
                     + '<span class="awk-pl-txt"><b>' + esc(r.name) + '</b><small>' + esc(sous) + '</small></span>'
-                    + (on ? '<span class="awk-pl-coche"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#04121f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : '')
+                    + (on ? '<span class="awk-pl-coche"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : '')
                     + '</button>';
             };
             fond.innerHTML = '<div class="awk-pl-feuille" role="dialog" aria-label="Routine du ' + dayLabel + '">'
@@ -21061,7 +21061,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 + '<button type="button" class="awk-pl-ligne awk-pl-repos' + (!actuel ? ' on' : '') + '" data-id="">'
                 + '<span class="awk-pl-ico" style="border-style:dashed;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></span>'
                 + '<span class="awk-pl-txt"><b>Repos</b><small>Aucune routine ce jour-là</small></span>'
-                + (!actuel ? '<span class="awk-pl-coche"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#04121f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : '')
+                + (!actuel ? '<span class="awk-pl-coche"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : '')
                 + '</button>'
                 + routines.map(ligne).join('')
                 + '<div class="awk-pl-vide" style="display:none;">Aucune routine ne correspond.</div>'
@@ -21155,7 +21155,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             // v1669 : filtres créés par l'utilisateur
             if (_awkRtFiltreActif && !awakRtFiltres().some(f => f.id === _awkRtFiltreActif)) _awkRtFiltreActif = '';
             if (_awkRtFiltreActif) _vue = _vue.filter(x => (x.r.filtres || []).includes(_awkRtFiltreActif));
-            const _cartes = (_vue.length ? '' : '<div style="text-align:center;color:#94a3b8;font-size:0.82em;padding:18px 8px;">Aucune routine ne correspond. <button onclick="awakRtReset()" style="min-height:auto;background:none;border:none;color:#67e8f9;font-weight:800;cursor:pointer;font-family:inherit;font-size:1em;text-decoration:underline;">Tout afficher</button></div>')
+            const _cartes = (_vue.length ? '' : '<div style="text-align:center;color:#94a3b8;font-size:0.82em;padding:18px 8px;">Aucune routine ne correspond. <button onclick="awakRtReset()" style="min-height:auto;background:none;border:none;color:#93c5fd;font-weight:800;cursor:pointer;font-family:inherit;font-size:1em;text-decoration:underline;">Tout afficher</button></div>')
                 + _vue.map(({ r, idx }) => {
                 const color = r.color || '#22c55e';
                 const exCount = (r.exercises || []).length;
@@ -21227,7 +21227,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         const _awkRtEsc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         function _awkRtPastille(on, label, onclick, extra) {
             return '<button onclick="' + onclick + '" style="min-height:auto;flex-shrink:0;padding:6px 12px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:0.74em;font-weight:800;white-space:nowrap;'
-                + (on ? 'background:#22d3ee !important;color:#04121f !important;border:1px solid #22d3ee;' : 'background:rgba(255,255,255,0.04) !important;color:#cbd5e1 !important;border:1px solid rgba(255,255,255,0.12);')
+                + (on ? 'background:#60a8f0 !important;color:#ffffff !important;border:1px solid #60a8f0;' : 'background:rgba(255,255,255,0.04) !important;color:#cbd5e1 !important;border:1px solid rgba(255,255,255,0.12);')
                 + (extra || '') + '">' + label + '</button>';
         }
         function awakRtFiltresBarre(routines) {
@@ -21235,7 +21235,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const nb = id => routines.filter(r => (r.filtres || []).includes(id)).length;
             const p = [_awkRtPastille(!_awkRtFiltreActif, 'Toutes <span style="opacity:0.7;">' + routines.length + '</span>', "awakRtChoisirFiltre('')")]
                 .concat(l.map(f => _awkRtPastille(_awkRtFiltreActif === f.id, _awkRtEsc(f.nom) + ' <span style="opacity:0.7;">' + nb(f.id) + '</span>', "awakRtChoisirFiltre('" + f.id + "')")))
-                .concat([_awkRtPastille(false, l.length ? 'Gérer' : '+ Créer un filtre', 'awakRtGererFiltres()', 'border-style:dashed !important;color:#67e8f9 !important;')]);
+                .concat([_awkRtPastille(false, l.length ? 'Gérer' : '+ Créer un filtre', 'awakRtGererFiltres()', 'border-style:dashed !important;color:#93c5fd !important;')]);
             return '<div style="display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 5px;margin:-4px -2px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;">' + p.join('') + '</div>';
         }
         window.awakRtChoisirFiltre = function (id) { _awkRtFiltreActif = id || ''; renderRoutinesList(); };
@@ -21246,7 +21246,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             m.style.cssText = 'position:fixed;inset:0;z-index:10200;background:rgba(0,0,0,0.82);display:flex;align-items:flex-end;justify-content:center;';
             const dessiner = () => {
                 const l = awakRtFiltres();
-                m.innerHTML = '<div style="width:100%;max-width:520px;background:#0F1014;border-radius:20px 20px 0 0;padding:18px 16px 22px;max-height:85vh;overflow-y:auto;border-top:1px solid rgba(34,211,238,0.3);">'
+                m.innerHTML = '<div style="width:100%;max-width:520px;background:#0F1014;border-radius:20px 20px 0 0;padding:18px 16px 22px;max-height:85vh;overflow-y:auto;border-top:1px solid rgba(96,168,240,0.3);">'
                     + '<div style="font-size:1.05em;font-weight:800;color:#fff;margin-bottom:4px;">Tes filtres</div>'
                     + '<div style="font-size:0.78em;color:#8b95a5;margin-bottom:14px;line-height:1.45;">Crée des filtres (« Haut du corps », « Maison », « Semaine A »…), puis coche-les dans l\'éditeur de chaque routine.</div>'
                     + (l.length ? l.map(f => '<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">'
@@ -21254,8 +21254,8 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                         + '<button onclick="awakRtSupprimerFiltre(\'' + f.id + '\')" aria-label="Supprimer le filtre" style="min-height:auto;padding:10px 12px;border-radius:10px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;font-weight:700;font-size:0.8em;cursor:pointer;">Supprimer</button></div>').join('')
                       : '<div style="font-size:0.82em;color:#64748b;margin-bottom:10px;">Aucun filtre pour l\'instant.</div>')
                     + '<div style="display:flex;gap:6px;margin-top:12px;">'
-                    +   '<input id="awakRtNouveauFiltre" maxlength="24" placeholder="Nouveau filtre (ex. Maison)" style="flex:1;min-width:0;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(34,211,238,0.35);color:#f1f5f9;font-family:inherit;font-size:0.9em;" onkeydown="if(event.key===\'Enter\')awakRtAjouterFiltre()">'
-                    +   '<button onclick="awakRtAjouterFiltre()" style="min-height:auto;padding:11px 14px;border-radius:10px;background:#22d3ee;border:none;color:#04121f;font-weight:800;font-size:0.85em;cursor:pointer;">Ajouter</button>'
+                    +   '<input id="awakRtNouveauFiltre" maxlength="24" placeholder="Nouveau filtre (ex. Maison)" style="flex:1;min-width:0;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(96,168,240,0.35);color:#f1f5f9;font-family:inherit;font-size:0.9em;" onkeydown="if(event.key===\'Enter\')awakRtAjouterFiltre()">'
+                    +   '<button onclick="awakRtAjouterFiltre()" style="min-height:auto;padding:11px 14px;border-radius:10px;background:#60a8f0;border:none;color:#ffffff;font-weight:800;font-size:0.85em;cursor:pointer;">Ajouter</button>'
                     + '</div>'
                     + '<button onclick="document.getElementById(\'awakRtFiltresModal\').remove()" style="width:100%;margin-top:16px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#e2e8f0;font-weight:700;cursor:pointer;">Terminé</button>'
                     + '</div>';
@@ -21306,7 +21306,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             return '<div style="font-size:0.62em;color:#8b95a5;font-weight:800;letter-spacing:1px;margin:10px 0 6px;">FILTRES</div>'
                 + '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
                 + l.map(f => _awkRtPastille(sel.includes(f.id), (sel.includes(f.id) ? '✓ ' : '') + _awkRtEsc(f.nom), "awakRtBasculerFiltreRoutine('" + f.id + "')")).join('')
-                + _awkRtPastille(false, '+ Nouveau filtre', 'awakRtNouveauFiltreEditeur()', 'border-style:dashed !important;color:#67e8f9 !important;')
+                + _awkRtPastille(false, '+ Nouveau filtre', 'awakRtNouveauFiltreEditeur()', 'border-style:dashed !important;color:#93c5fd !important;')
                 + '</div>';
         }
         function _awkRtMajEditeur() {
@@ -21322,7 +21322,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         };
         window.awakRtNouveauFiltreEditeur = function () {
             const h = document.getElementById('awakRtFiltresEdit'); if (!h) return;
-            h.insertAdjacentHTML('beforeend', '<div style="display:flex;gap:6px;margin-top:8px;"><input id="awakRtNouveauFiltreEd" maxlength="24" placeholder="Nom du filtre" style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(34,211,238,0.35);color:#f1f5f9;font-family:inherit;font-size:0.85em;" onkeydown="if(event.key===\'Enter\')awakRtValiderNouveauFiltreEd()"><button onclick="awakRtValiderNouveauFiltreEd()" style="min-height:auto;padding:9px 12px;border-radius:10px;background:#22d3ee;border:none;color:#04121f;font-weight:800;font-size:0.8em;cursor:pointer;">Ajouter</button></div>');
+            h.insertAdjacentHTML('beforeend', '<div style="display:flex;gap:6px;margin-top:8px;"><input id="awakRtNouveauFiltreEd" maxlength="24" placeholder="Nom du filtre" style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(96,168,240,0.35);color:#f1f5f9;font-family:inherit;font-size:0.85em;" onkeydown="if(event.key===\'Enter\')awakRtValiderNouveauFiltreEd()"><button onclick="awakRtValiderNouveauFiltreEd()" style="min-height:auto;padding:9px 12px;border-radius:10px;background:#60a8f0;border:none;color:#ffffff;font-weight:800;font-size:0.8em;cursor:pointer;">Ajouter</button></div>');
             setTimeout(() => document.getElementById('awakRtNouveauFiltreEd')?.focus(), 30);
         };
         window.awakRtValiderNouveauFiltreEd = function () {
@@ -21356,7 +21356,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const puce = g => {
                 const on = _awakRtF.grp === g;
                 return '<button onclick="awakRtSet(\'grp\',\'' + g + '\')" style="min-height:auto;flex-shrink:0;padding:6px 11px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:0.74em;font-weight:800;white-space:nowrap;'
-                    + (on ? 'background:#22d3ee !important;color:#04121f !important;border:1px solid #22d3ee;' : 'background:rgba(255,255,255,0.04) !important;color:#cbd5e1 !important;border:1px solid rgba(255,255,255,0.12);') + '">'
+                    + (on ? 'background:#60a8f0 !important;color:#ffffff !important;border:1px solid #60a8f0;' : 'background:rgba(255,255,255,0.04) !important;color:#cbd5e1 !important;border:1px solid rgba(255,255,255,0.12);') + '">'
                     + _AWAK_RT_NOMS[g] + ' <span style="opacity:0.7;">' + c[g] + '</span></button>';
             };
             const opt = (v, t) => '<option value="' + v + '"' + (_awakRtF.tri === v ? ' selected' : '') + '>' + t + '</option>';
@@ -21664,7 +21664,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const r = routines[_editingRoutineIdx];
             if (!r || !r.muscles || r.muscles.length === 0) return;
             showConfirm(
-                `Les exercices actuels de "<strong style="color:#22d3ee">${r.name}</strong>" seront remplacés par de nouveaux exercices générés aléatoirement.`,
+                `Les exercices actuels de "<strong style="color:#60a8f0">${r.name}</strong>" seront remplacés par de nouveaux exercices générés aléatoirement.`,
                 () => {
                     r.exercises = generateExercisesForMuscles(r.muscles, { count: 6, level: r.level || (typeof _awakNiveauProfil === 'function' ? _awakNiveauProfil() : null) || 'Intermédiaire' });
                     saveRoutines(routines);
@@ -21715,7 +21715,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             modal.id = 'exercisePickerModal';
             modal.style.cssText = 'position:fixed;inset:0;z-index:10200;background:rgba(0,0,0,0.95);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;padding:0;';
             modal.innerHTML = `
-                <div style="width:100%;max-width:480px;background:#0F1014;border-radius:20px 20px 0 0;max-height:88vh;display:flex;flex-direction:column;border-top:2px solid rgba(34,211,238,0.35);">
+                <div style="width:100%;max-width:480px;background:#0F1014;border-radius:20px 20px 0 0;max-height:88vh;display:flex;flex-direction:column;border-top:2px solid rgba(96,168,240,0.35);">
                     <div style="width:36px;height:3px;background:#334155;border-radius:99px;margin:10px auto 0;flex-shrink:0;"></div>
                     <div style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);flex-shrink:0;">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
@@ -21724,7 +21724,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         </div>
                         <input id="exPickerSearch" oninput="_filterExPicker()" placeholder="🔍 Chercher un exercice..." style="width:100%;background:#0a0e18;border:1px solid rgba(255,255,255,0.08);color:white;border-radius:10px;padding:9px 12px;font-size:0.82em;outline:none;">
                         <div id="exPickerMuscleFilter" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;">
-                            <button onclick="_setExPickerMuscle(null,this)" data-muscle="" style="background:#22d3ee;color:#04121f;border:none;border-radius:99px;padding:5px 10px;font-size:0.68em;font-weight:800;cursor:pointer;">Tous</button>
+                            <button onclick="_setExPickerMuscle(null,this)" data-muscle="" style="background:#60a8f0;color:#ffffff;border:none;border-radius:99px;padding:5px 10px;font-size:0.68em;font-weight:800;cursor:pointer;">Tous</button>
                             ${muscles.map(m => `<button onclick="_setExPickerMuscle('${m}',this)" data-muscle="${m}" style="background:rgba(255,255,255,0.05);color:#cbd5e1;border:1px solid rgba(255,255,255,0.08);border-radius:99px;padding:5px 10px;font-size:0.68em;font-weight:700;cursor:pointer;">${m}</button>`).join('')}
                         </div>
                     </div>
@@ -21745,7 +21745,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         <div style="font-weight:700;color:white;font-size:0.82em;">${ex.name}</div>
                         <div style="font-size:0.62em;color:#8391a7;margin-top:1px;">${ex.muscle || 'Corps'} · ${ex.difficulty || ''}</div>
                     </div>
-                    <div style="color:#67e8f9;font-size:1em;flex-shrink:0;">＋</div>
+                    <div style="color:#93c5fd;font-size:1em;flex-shrink:0;">＋</div>
                 </div>
             `).join('');
         }
@@ -21773,8 +21773,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 b.style.color = '#cbd5e1';
                 b.style.border = '1px solid rgba(255,255,255,0.08)';
             });
-            btn.style.background = '#22d3ee';   // v1324 : cyan (plus de vert)
-            btn.style.color = '#04121f';
+            btn.style.background = '#60a8f0';   // v1324 : cyan (plus de vert)
+            btn.style.color = '#ffffff';
             btn.style.border = 'none';
             _filterExPicker();
         }
@@ -21831,7 +21831,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             clock:    '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'
         };
         const _AWAK_ROUTINE_ICON_IDS = ['dumbbell','biceps','flame','bolt','legs','target','yoga','run','boxing','shield','heart','clock'];
-        const _AWAK_ROUTINE_COLORS = ['#22d3ee','#22c55e','#a855f7','#fbbf24','#f472b6','#fb923c'];
+        const _AWAK_ROUTINE_COLORS = ['#60a8f0','#22c55e','#a855f7','#fbbf24','#f472b6','#fb923c'];
         let _awakNewRoutineIcon = 'dumbbell';
         let _awakNewRoutineColor = '#22c55e';
 
@@ -21854,7 +21854,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
         function openCreateRoutineModal() {
             _awakNewRoutineIcon = 'dumbbell';
-            _awakNewRoutineColor = '#22d3ee';   // v1324 : cyan par défaut (plus de vert)
+            _awakNewRoutineColor = '#60a8f0';   // v1324 : cyan par défaut (plus de vert)
             document.getElementById('awakNewRoutineModal')?.remove();
 
             const modal = document.createElement('div');
@@ -21867,8 +21867,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const on = (id === _awakNewRoutineIcon);
                 return `<button onclick="_awakPickRoutineIcon('${id}')" data-ic="${id}" class="awakNRIcon"
                     style="padding:9px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
-                    background:${on ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.04)'};
-                    border:1px solid ${on ? 'rgba(34,211,238,0.5)' : 'rgba(255,255,255,0.08)'};">${awakRoutineIcon({ icon: id }, 22, on ? '#67e8f9' : '#94a3b8')}</button>`;
+                    background:${on ? 'rgba(96,168,240,0.2)' : 'rgba(255,255,255,0.04)'};
+                    border:1px solid ${on ? 'rgba(96,168,240,0.5)' : 'rgba(255,255,255,0.08)'};">${awakRoutineIcon({ icon: id }, 22, on ? '#93c5fd' : '#94a3b8')}</button>`;
             }).join('');
 
             const colors = _AWAK_ROUTINE_COLORS.map(c =>
@@ -21879,17 +21879,17 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
             modal.innerHTML = `
                 <div style="width:100%;max-width:520px;background:#0F1014;border-radius:20px 20px 0 0;max-height:90vh;
-                     display:flex;flex-direction:column;border-top:2px solid rgba(34,211,238,0.45);">
+                     display:flex;flex-direction:column;border-top:2px solid rgba(96,168,240,0.45);">
                     <!-- v1848 : bandeau illustré (image de l'onglet Routines) -->
                     <div aria-hidden="true" style="position:relative;height:120px;flex-shrink:0;border-radius:20px 20px 0 0;overflow:hidden;background:#0d1422;">
                         <img src="images/onglets/routines.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:75% 25%;display:block;" onerror="this.remove()">
                         <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,20,0) 40%,#0F1014 100%);"></span>
                         <span style="position:absolute;top:10px;left:50%;margin-left:-20px;width:40px;height:4px;background:rgba(255,255,255,0.45);border-radius:99px;"></span>
                     </div>
-                    <div style="padding:14px 20px 12px;flex-shrink:0;border-bottom:1px solid rgba(34,211,238,0.15);
+                    <div style="padding:14px 20px 12px;flex-shrink:0;border-bottom:1px solid rgba(96,168,240,0.15);
                          display:flex;align-items:center;justify-content:space-between;gap:10px;">
                         <div style="min-width:0;">
-                            <div style="font-size:0.58em;color:#67e8f9;font-weight:900;letter-spacing:2px;margin-bottom:2px;">◈ NOUVELLE</div>
+                            <div style="font-size:0.58em;color:#93c5fd;font-weight:900;letter-spacing:2px;margin-bottom:2px;">◈ NOUVELLE</div>
                             <h2 style="margin:0;color:#fff;font-size:1.05em;font-weight:900;">Créer une routine</h2>
                         </div>
                         <button onclick="document.getElementById('awakNewRoutineModal').remove()"
@@ -21902,7 +21902,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         <input type="text" id="awakNewRoutineName" placeholder="Ex. Push lundi, Jambes, Full body…"
                             maxlength="40" autocomplete="off"
                             onkeydown="if(event.key==='Enter'){event.preventDefault();_awakConfirmNewRoutine();}"
-                            style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(34,211,238,0.3);
+                            style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(96,168,240,0.3);
                             color:#e8f0f8;border-radius:12px;padding:13px 14px;font-size:0.95em;font-weight:700;
                             font-family:inherit;box-sizing:border-box;">
                         <div id="awakNewRoutineErr" style="display:none;color:#f87171;font-size:0.74em;font-weight:700;margin-top:6px;"></div>
@@ -21915,7 +21915,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
                         <button onclick="_awakConfirmNewRoutine()"
                             style="width:100%;margin-top:22px;padding:15px;border-radius:14px;border:none;
-                            background:#22d3ee;color:#04121f;font-weight:900;
+                            background:#60a8f0;color:#ffffff;font-weight:900;
                             font-size:0.95em;cursor:pointer;font-family:inherit;">Créer la routine →</button>
                     </div>
                 </div>`;
@@ -21929,9 +21929,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             _awakNewRoutineIcon = id;
             document.querySelectorAll('.awakNRIcon').forEach(b => {
                 const on = b.dataset.ic === id;
-                b.style.background = on ? 'rgba(34,211,238,0.2)' : 'rgba(255,255,255,0.04)';
-                b.style.border = '1px solid ' + (on ? 'rgba(34,211,238,0.5)' : 'rgba(255,255,255,0.08)');
-                b.innerHTML = awakRoutineIcon({ icon: b.dataset.ic }, 22, on ? '#67e8f9' : '#94a3b8');
+                b.style.background = on ? 'rgba(96,168,240,0.2)' : 'rgba(255,255,255,0.04)';
+                b.style.border = '1px solid ' + (on ? 'rgba(96,168,240,0.5)' : 'rgba(255,255,255,0.08)');
+                b.innerHTML = awakRoutineIcon({ icon: b.dataset.ic }, 22, on ? '#93c5fd' : '#94a3b8');
             });
         }
         window._awakPickRoutineIcon = _awakPickRoutineIcon;
@@ -22985,7 +22985,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 if (!btn) return;
                 
                 if (t === type) {
-                    btn.style.background = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+                    btn.style.background = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
                     btn.classList.remove('btn-secondary');
                 } else {
                     btn.style.background = '';
@@ -23392,7 +23392,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=1968" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=1969" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -24073,8 +24073,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 + '<div style="width:40px;height:4px;background:rgba(255,255,255,0.12);border-radius:99px;margin:0 auto 12px;"></div>'
                 + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">'
                 + items.map(x => '<button onclick="' + (x[5] || ('switchTab(\'' + x[0] + '\');window.scrollTo(0,0)')) + '" style="display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:auto;'
-                    + 'padding:13px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;background:' + (currentTab === x[0] ? 'rgba(34,211,238,0.10)' : 'rgba(255,255,255,0.03)') + ';'
-                    + 'border:1px solid ' + (currentTab === x[0] ? 'rgba(34,211,238,0.5)' : 'rgba(255,255,255,0.08)') + ';">'
+                    + 'padding:13px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;background:' + (currentTab === x[0] ? 'rgba(96,168,240,0.10)' : 'rgba(255,255,255,0.03)') + ';'
+                    + 'border:1px solid ' + (currentTab === x[0] ? 'rgba(96,168,240,0.5)' : 'rgba(255,255,255,0.08)') + ';">'
                     + (window.awkNavIco ? awkNavIco(x[0], 22, I(x[1], x[2]), x[2]) : I(x[1], x[2])) + '<span style="font-size:0.9em;font-weight:800;color:#f1f5f9;">' + x[3] + '</span>'
                     + '<span style="font-size:0.72em;color:#a3b1c2;line-height:1.35;">' + x[4] + '</span></button>').join('')
                 + '</div></div>';
@@ -25260,7 +25260,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=1968" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=1969" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -25304,8 +25304,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +   ((window.AwakYouth && AwakYouth.isChild && AwakYouth.isChild()) ? '' :
                     '<div style="display:flex;gap:8px;margin-top:9px;">'
                 +     '<button onclick="showManualMusclePickerModal()" style="flex:1.5;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 12px;border-radius:13px;cursor:pointer;font-family:inherit;'
-                +       'background:rgba(34,211,238,0.08);border:1.5px solid rgba(34,211,238,0.55);color:#a5f3fc;font-weight:800;font-size:0.84em;">'
-                +       (window.AwakIcon ? AwakIcon.get('muscle', 17, '#67e8f9') : '') + '<span>Choisir mes muscles</span></button>'
+                +       'background:rgba(96,168,240,0.08);border:1.5px solid rgba(96,168,240,0.55);color:#bfdbfe;font-weight:800;font-size:0.84em;">'
+                +       (window.AwakIcon ? AwakIcon.get('muscle', 17, '#93c5fd') : '') + '<span>Choisir mes muscles</span></button>'
                 +     '<button onclick="onMuscleChoiceAI()" style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 12px;border-radius:13px;cursor:pointer;font-family:inherit;'
                 +       'background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.14);color:#e2e8f0;font-weight:800;font-size:0.84em;">'
                 +       (window.AwakIcon ? AwakIcon.get('chrono', 16, '#cbd5e1') : '') + '<span>Durée</span></button>'
@@ -26041,7 +26041,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1968)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=1969)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -26587,7 +26587,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             +     'background:linear-gradient(0deg,rgba(8,9,12,0.85),rgba(8,9,12,0));'
             +     'font-size:0.6em;color:#94a3b8;pointer-events:none;">'
             +     (rifts.length
-                    ? ('<span style="color:#67e8f9;font-weight:800;">' + rifts.length + ' brèche'
+                    ? ('<span style="color:#93c5fd;font-weight:800;">' + rifts.length + ' brèche'
                        + (rifts.length > 1 ? 's ouvertes' : ' ouverte') + '</span>'
                        + '<span style="color:#7c8aa0;"> — touche pour entrer</span>')
                     : '<span style="color:#cbd5e1;">Aucune brèche. ' + (typeof awakProchaineFaille === 'function' ? awakProchaineFaille() : 'La ville respire.') + '</span>')
@@ -26956,9 +26956,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 chips += '<button onclick="awakSetFilter(\'' + id + '\',\'\')" '
                     + 'style="flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;'
                     + 'border-radius:99px;cursor:pointer;font-size:0.66em;font-weight:800;'
-                    + 'background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);color:#67e8f9;">'
+                    + 'background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.35);color:#93c5fd;">'
                     + ic + ' ' + opt.textContent.trim()
-                    + '<span style="color:rgba(103,232,249,0.65);font-size:1.05em;line-height:1;"><svg viewBox="0 0 24 24" width="16" height="16" style="display:inline-block;vertical-align:-0.15em;" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" fill="none"/></svg></span></button>';
+                    + '<span style="color:rgba(147,197,253,0.65);font-size:1.05em;line-height:1;"><svg viewBox="0 0 24 24" width="16" height="16" style="display:inline-block;vertical-align:-0.15em;" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" fill="none"/></svg></span></button>';
             });
             if (!chips) return '';
             return '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">'
@@ -27276,11 +27276,11 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             reload: '<path d="M12 4 V1.5 L7.5 5.2 L12 8.9 V6.4 a5.6 5.6 0 1 1-5.6 5.6 H4.1 A7.9 7.9 0 1 0 12 4 Z"/>'
         };
 
-        // 🔷 BLEU DU SYSTÈME — #22d3ee, déjà la teinte dominante de l'app
+        // 🔷 BLEU DU SYSTÈME — #60a8f0, déjà la teinte dominante de l'app
         // (155 usages). L'icône est rendue en DEUX couches : une copie floutée
         // en dessous qui crée le halo, et le tracé net par-dessus. D'où l'effet
         // de profondeur, comme si l'icône était éclairée de l'intérieur.
-        const AWAK_ICON_BLEU = '#22d3ee';
+        const AWAK_ICON_BLEU = '#60a8f0';
 
         // Rend une icône. `taille` en px.
         //   couleur : hex, ou 'auto' pour hériter du parent (currentColor).
@@ -27352,7 +27352,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               +   'display:inline-flex;align-items:center;gap:6px;font-size:0.76em;color:#8b95a5;font-weight:600;">'
               +   '<span style="display:inline-flex;width:16px;height:16px;border-radius:50%;border:1px solid #64748b;align-items:center;justify-content:center;font-size:0.8em;font-weight:700;color:#94a3b8;">i</span>'
               +   'À propos de cette séance'
-              +   (n ? '<span style="font-size:0.9em;font-weight:700;color:#062a33;background:#22d3ee;padding:0 6px;border-radius:99px;">' + n + '</span>' : '')
+              +   (n ? '<span style="font-size:0.9em;font-weight:700;color:#062a33;background:#60a8f0;padding:0 6px;border-radius:99px;">' + n + '</span>' : '')
               + '</button>';
         }
         window.awakRenderPrepInfoBtn = awakRenderPrepInfoBtn;
@@ -27549,7 +27549,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         (_refus ? '<div style="display:flex;gap:8px;align-items:flex-start;font-size:0.74em;color:#fcd34d;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:9px 11px;margin-bottom:10px;line-height:1.45;">'
                             + (window.AwakIcon ? AwakIcon.get('info', 15, '#fcd34d') : '') + '<span><b>Écarté de tes séances</b> : ' + (_RAISONS[_refus] || _refus) + '.</span></div>' : '')
                       + (exercise.custom && exercise.customId ? '<div style="display:flex;gap:7px;margin-bottom:8px;">'
-                            + _b("document.getElementById('exerciseModal').classList.remove('active');AwakCustomEx.ouvrir('" + String(exercise.customId).replace(/'/g, "\\'") + "')", 'Modifier mon exercice', '#22d3ee')
+                            + _b("document.getElementById('exerciseModal').classList.remove('active');AwakCustomEx.ouvrir('" + String(exercise.customId).replace(/'/g, "\\'") + "')", 'Modifier mon exercice', '#60a8f0')
                             + _b("AwakCustomEx.demanderSuppression('" + String(exercise.customId).replace(/'/g, "\\'") + "')", 'Supprimer', '#f87171')
                             + '</div>' : '')
                       + (_lourd ? '<div style="font-size:0.74em;color:#fcd34d;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:9px 11px;margin-bottom:10px;line-height:1.45;">'
@@ -27590,7 +27590,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     'cardio': '❤️ Cardio'
                 };
                 badge.innerHTML = programNames[type] || '🏋️ Programme';
-                badge.style.background = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+                badge.style.background = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
                 badge.style.display = 'block';
             }
             
@@ -27674,7 +27674,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 if (exercise.isInfo) {
                     const h = document.createElement('div');
                     h.id = `progress-head-${index}`;   // pas « progress-item » : updateExerciseProgressList y cherche une case à cocher
-                    h.style.cssText = 'margin:10px 2px 5px;font-size:0.62em;font-weight:900;letter-spacing:1.4px;color:#67e8f9;text-transform:uppercase;';
+                    h.style.cssText = 'margin:10px 2px 5px;font-size:0.62em;font-weight:900;letter-spacing:1.4px;color:#93c5fd;text-transform:uppercase;';
                     h.textContent = String(exercise.name || '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim();
                     container.appendChild(h);
                     return;
@@ -27709,7 +27709,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     bg = 'linear-gradient(90deg,rgba(96,168,240,0.16),rgba(96,168,240,0.04))';
                     border = 'rgba(96,168,240,0.75)';
                     iconColor = 'white';
-                    iconBg = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+                    iconBg = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
                     textColor = 'white';
                     glow = 'box-shadow:0 0 16px rgba(96,168,240,0.28);';
                 } else {
@@ -27752,8 +27752,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         ${checkIcon}
                     </div>
                     <div class="progress-item-content" style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;">
-                        <div class="progress-item-name" style="flex:1;min-width:0;font-size:0.85em;font-weight:${isCurrent ? '900' : '700'};color:${textColor};line-height:1.3;letter-spacing:${isCurrent ? '0.3px' : '0'};${isCurrent ? 'text-transform:uppercase;text-shadow:0 0 6px rgba(34,211,238,0.3);' : ''}">${typeBadge}${exerciseNameHTML}</div>
-                        <div class="progress-item-duration" style="flex-shrink:0;white-space:nowrap;font-size:0.68em;color:${isCompleted ? '#64748b' : isCurrent ? '#67e8f9' : '#8391a7'};font-weight:800;padding:2px 8px;border-radius:99px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.03);font-variant-numeric:tabular-nums;">${durationText}</div>
+                        <div class="progress-item-name" style="flex:1;min-width:0;font-size:0.85em;font-weight:${isCurrent ? '900' : '700'};color:${textColor};line-height:1.3;letter-spacing:${isCurrent ? '0.3px' : '0'};${isCurrent ? 'text-transform:uppercase;text-shadow:0 0 6px rgba(96,168,240,0.3);' : ''}">${typeBadge}${exerciseNameHTML}</div>
+                        <div class="progress-item-duration" style="flex-shrink:0;white-space:nowrap;font-size:0.68em;color:${isCompleted ? '#64748b' : isCurrent ? '#93c5fd' : '#8391a7'};font-weight:800;padding:2px 8px;border-radius:99px;border:1px solid rgba(148,163,184,0.22);background:rgba(255,255,255,0.03);font-variant-numeric:tabular-nums;">${durationText}</div>
                     </div>
                 `;
 
@@ -28243,8 +28243,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             nameEl.innerHTML = exerciseNameHTML;
             // 🎨 Repos = ambiance cyan apaisante sur le nom · effort = blanc/vert
             if (exercise.isRest) {
-                nameEl.style.color = '#67e8f9';
-                nameEl.style.textShadow = '0 0 24px rgba(103,232,249,0.3)';
+                nameEl.style.color = '#93c5fd';
+                nameEl.style.textShadow = '0 0 24px rgba(147,197,253,0.3)';
             } else {
                 nameEl.style.color = '';
                 nameEl.style.textShadow = '';
@@ -28253,7 +28253,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // ✅ NEW: Display progression note if exists
             if (exercise.progressionNote && !exercise.isRest && !exercise.isInfo) {
                 const progressionBadge = document.createElement('div');
-                progressionBadge.style.cssText = 'display: inline-block; background: linear-gradient(135deg,#22d3ee,#0891b2); color:#04121f; padding: 6px 14px; border-radius: 20px; font-size: 0.85em; margin-left: 10px; font-weight: bold; box-shadow: 0 2px 8px rgba(22,163,74,0.3);';
+                progressionBadge.style.cssText = 'display: inline-block; background: linear-gradient(135deg,#1d5fa8,#60a8f0); color:#ffffff; padding: 6px 14px; border-radius: 20px; font-size: 0.85em; margin-left: 10px; font-weight: bold; box-shadow: 0 2px 8px rgba(22,163,74,0.3);';
                 progressionBadge.textContent = exercise.progressionNote;
                 document.getElementById('exerciseName').appendChild(progressionBadge);
             }
@@ -28459,9 +28459,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         const icon = equipIcons[eq] || '🏋️';
                         return `<span style="
                             display:inline-flex;align-items:center;gap:4px;
-                            background:rgba(34,211,238,0.08);
-                            border:1px solid rgba(34,211,238,0.3);
-                            color:#67e8f9;
+                            background:rgba(96,168,240,0.08);
+                            border:1px solid rgba(96,168,240,0.3);
+                            color:#93c5fd;
                             padding:3px 8px;
                             border-radius:6px;
                             font-size:0.55em;
@@ -28913,7 +28913,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 { t: '3',    c: '#f87171', size: '7em', ms: 800, say: '3' },
                 { t: '2',    c: '#fbbf24', size: '7em', ms: 800, say: '2' },
                 { t: '1',    c: '#4ade80', size: '7em', ms: 800, say: '1' },
-                { t: 'GO !', c: '#22d3ee', size: '7em', ms: 650, say: 'Go' }
+                { t: 'GO !', c: '#60a8f0', size: '7em', ms: 650, say: 'Go' }
             ];
             let i = 0;
             const run = function () {
@@ -29053,18 +29053,18 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             st.textContent =
                 '#awakBreathPacer{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px auto 6px;user-select:none;}' +
                 '#awakBreathPacer .bp-zone{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center;}' +
-                '#awakBreathPacer .bp-guide{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(103,232,249,.22);}' +
+                '#awakBreathPacer .bp-guide{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(147,197,253,.22);}' +
                 '#awakBreathPacer .bp-ring{width:150px;height:150px;border-radius:50%;transform:scale(.55);' +
-                    'background:radial-gradient(circle at 50% 40%,rgba(103,232,249,.38),rgba(96,165,250,.12) 68%,rgba(96,165,250,.04));' +
-                    'border:2px solid rgba(103,232,249,.55);box-shadow:0 0 34px rgba(34,211,238,.28),inset 0 0 24px rgba(103,232,249,.18);' +
+                    'background:radial-gradient(circle at 50% 40%,rgba(147,197,253,.38),rgba(96,165,250,.12) 68%,rgba(96,165,250,.04));' +
+                    'border:2px solid rgba(147,197,253,.55);box-shadow:0 0 34px rgba(96,168,240,.28),inset 0 0 24px rgba(147,197,253,.18);' +
                     'transition:transform 4s cubic-bezier(.45,0,.55,1),box-shadow 4s ease;}' +
-                '#awakBreathPacer.bp-hold .bp-ring{box-shadow:0 0 44px rgba(34,211,238,.45),inset 0 0 30px rgba(103,232,249,.28);}' +
-                '#awakBreathPacer .bp-num{position:absolute;font-size:2.1em;font-weight:900;color:#e0f7fb;text-shadow:0 0 12px rgba(34,211,238,.55);font-variant-numeric:tabular-nums;}' +
-                '#awakBreathPacer .bp-label{font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#67e8f9;font-size:1em;min-height:1.3em;transition:opacity .35s;}' +
+                '#awakBreathPacer.bp-hold .bp-ring{box-shadow:0 0 44px rgba(96,168,240,.45),inset 0 0 30px rgba(147,197,253,.28);}' +
+                '#awakBreathPacer .bp-num{position:absolute;font-size:2.1em;font-weight:900;color:#e0f7fb;text-shadow:0 0 12px rgba(96,168,240,.55);font-variant-numeric:tabular-nums;}' +
+                '#awakBreathPacer .bp-label{font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#93c5fd;font-size:1em;min-height:1.3em;transition:opacity .35s;}' +
                 '#awakBreathPacer .bp-sous{font-size:.72em;color:#8aa4b8;margin-top:-6px;min-height:1.2em;}' +
                 '#awakBreathPacer .bp-cycles{display:flex;gap:5px;}' +
-                '#awakBreathPacer .bp-cycles i{width:6px;height:6px;border-radius:50%;background:rgba(103,232,249,.18);transition:background .4s;}' +
-                '#awakBreathPacer .bp-cycles i.on{background:#67e8f9;}' +
+                '#awakBreathPacer .bp-cycles i{width:6px;height:6px;border-radius:50%;background:rgba(147,197,253,.18);transition:background .4s;}' +
+                '#awakBreathPacer .bp-cycles i.on{background:#93c5fd;}' +
                 '#awakBreathPacer.bp-pause .bp-label{opacity:.45;}' +
                 // v1646 : compact — cercle à gauche, consigne à droite ; image moins haute
                 'body.awak-souffle #awakBreathPacer{flex-direction:row;justify-content:center;gap:18px;margin:10px auto 4px;}' +
@@ -29430,8 +29430,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const _yogaCalm = currentWorkout && currentWorkout._discipline === 'yoga' && exercise && !exercise.isRest;
                 if (exercise && exercise.isRest) {
                     timerDisplay.classList.remove('awak-timer-low');
-                    timerDisplay.style.color = '#67e8f9';
-                    timerDisplay.style.textShadow = '0 0 32px rgba(103,232,249,0.45),0 0 60px rgba(103,232,249,0.15)';
+                    timerDisplay.style.color = '#93c5fd';
+                    timerDisplay.style.textShadow = '0 0 32px rgba(147,197,253,0.45),0 0 60px rgba(147,197,253,0.15)';
                 } else if (_yogaCalm) {
                     timerDisplay.classList.remove('awak-timer-low');
                     timerDisplay.style.color = '#c4b5fd';
@@ -29536,7 +29536,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     const sel = busyGymEquipment.includes(eq.id);
                     return `<button data-eqid="${eq.id}" onclick="toggleBusyEquip('${eq.id}',this)"
                         style="padding:8px 6px;border-radius:14px;border:2px solid ${sel?'#16a34a':'rgba(255,255,255,0.14)'};
-                        background:${sel?'linear-gradient(135deg,#22d3ee,#0891b2)':'rgba(255,255,255,0.05)'};
+                        background:${sel?'linear-gradient(135deg,#1d5fa8,#60a8f0)':'rgba(255,255,255,0.05)'};
                         cursor:pointer;text-align:center;font-size:0.72em;font-weight:700;color:${sel?'white':'#e2e8f0'};min-height:60px;">
                         <div class="eq-icon" style="width:34px;height:34px;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;filter:${sel?'brightness(10)':'brightness(0) invert(1)'};">${eq.svgIcon||'<span style="font-size:1.3em">'+eq.name[0]+'</span>'}</div>
                         <div style="line-height:1.2;">${eq.name}</div>
@@ -29553,7 +29553,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const sel = busyGymMachines.includes(mt.id);
                 return `<button data-mtid="${mt.id}" onclick="toggleBusyMachine('${mt.id}',this)"
                     style="padding:8px 6px;border-radius:14px;border:2px solid ${sel?'#16a34a':'rgba(255,255,255,0.14)'};
-                    background:${sel?'linear-gradient(135deg,#22d3ee,#0891b2)':'rgba(255,255,255,0.05)'};
+                    background:${sel?'linear-gradient(135deg,#1d5fa8,#60a8f0)':'rgba(255,255,255,0.05)'};
                     cursor:pointer;text-align:center;font-size:0.72em;font-weight:700;color:${sel?'white':'#e2e8f0'};min-height:60px;">
                     <div style="width:34px;height:34px;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;">${mt.svg?'<div class="eq-icon" style="width:34px;height:34px;filter:'+( sel?'brightness(10)':'brightness(0) invert(1)')+'">' + mt.svg + '</div>':mt.icon}</div>
                     <div style="line-height:1.2;">${mt.name.replace('Machines ','')}</div>
@@ -29569,7 +29569,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div style="font-size:0.7em;font-weight:800;color:#8391a7;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">🔧 Machines & Câbles</div>
                     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;" id="busyMachineGrid">${machineGrid}</div>
                     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">
-                        <button onclick="selectAllBusyMachines(true)" style="padding:6px;border:1px solid #16a34a;border-radius:10px;background:rgba(34,211,238,0.12);color:#16a34a;font-size:0.75em;font-weight:700;cursor:pointer;">✓ Tout cocher</button>
+                        <button onclick="selectAllBusyMachines(true)" style="padding:6px;border:1px solid #16a34a;border-radius:10px;background:rgba(96,168,240,0.12);color:#16a34a;font-size:0.75em;font-weight:700;cursor:pointer;">✓ Tout cocher</button>
                         <button onclick="selectAllBusyMachines(false)" style="padding:6px;border:1px solid rgba(255,255,255,0.12);border-radius:10px;background:rgba(255,255,255,0.03);color:#8391a7;font-size:0.75em;font-weight:700;cursor:pointer;">✗ Tout décocher</button>
                     </div>
                 </div>
@@ -29591,7 +29591,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 if (svgDiv) svgDiv.style.filter = 'brightness(0) invert(0.85)';
             } else {
                 busyGymMachines.push(id);
-                btn.style.background = 'linear-gradient(135deg,#22d3ee,#0891b2)'; btn.style.borderColor = '#22c55e'; btn.style.color = 'white';
+                btn.style.background = 'linear-gradient(135deg,#1d5fa8,#60a8f0)'; btn.style.borderColor = '#22c55e'; btn.style.color = 'white';
                 const svgDiv = btn.querySelector('div > div');
                 if (svgDiv) svgDiv.style.filter = 'brightness(10)';
             }
@@ -29603,7 +29603,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             if (!grid) return;
             grid.querySelectorAll('button').forEach(btn => {
                 if (select) {
-                    btn.style.background = 'linear-gradient(135deg,#22d3ee,#0891b2)'; btn.style.borderColor = '#22c55e'; btn.style.color = 'white';
+                    btn.style.background = 'linear-gradient(135deg,#1d5fa8,#60a8f0)'; btn.style.borderColor = '#22c55e'; btn.style.color = 'white';
                     const svgDiv = btn.querySelector('div > div');
                     if (svgDiv) svgDiv.style.filter = 'brightness(10)';
                 } else {
@@ -29622,7 +29622,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 if (icon) icon.style.filter = 'brightness(0) invert(0.85)';
             } else {
                 busyGymEquipment.push(id);
-                btn.style.background = 'linear-gradient(135deg,#22d3ee,#0891b2)'; btn.style.borderColor = '#16a34a'; btn.style.color = 'white';
+                btn.style.background = 'linear-gradient(135deg,#1d5fa8,#60a8f0)'; btn.style.borderColor = '#16a34a'; btn.style.color = 'white';
                 if (icon) icon.style.filter = 'brightness(10)';
             }
         }
@@ -29735,15 +29735,15 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     + '<button onclick="_awakPickLocation(\'' + _id + '\')" '
                     + 'style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:13px 14px;'
                     + 'border-radius:14px;cursor:pointer;text-align:left;'
-                    + 'background:' + (sel ? 'rgba(34,211,238,0.10)' : 'rgba(255,255,255,0.03)') + ';'
-                    + 'border:1px solid ' + (sel ? 'rgba(34,211,238,0.45)' : 'rgba(255,255,255,0.08)') + ';">'
-                    + '<span style="display:flex;">' + awakLieuIcone(p.icon, 24, sel ? '#67e8f9' : '#93c5fd') + '</span>'
+                    + 'background:' + (sel ? 'rgba(96,168,240,0.10)' : 'rgba(255,255,255,0.03)') + ';'
+                    + 'border:1px solid ' + (sel ? 'rgba(96,168,240,0.45)' : 'rgba(255,255,255,0.08)') + ';">'
+                    + '<span style="display:flex;">' + awakLieuIcone(p.icon, 24, sel ? '#93c5fd' : '#93c5fd') + '</span>'
                     + '<span style="flex:1;min-width:0;">'
                     +   '<span style="display:block;font-size:0.88em;font-weight:800;color:#f1f5f9;">' + (p.name || 'Lieu') + '</span>'
                     +   '<span style="display:block;font-size:0.68em;color:#94a3b8;margin-top:1px;">'
                     +     (n ? n + ' équipement' + (n > 1 ? 's' : '') : 'Poids du corps') + '</span>'
                     + '</span>'
-                    + (sel ? '<span style="color:#67e8f9;font-size:1.1em;">✓</span>' : '')
+                    + (sel ? '<span style="color:#93c5fd;font-size:1.1em;">✓</span>' : '')
                     + '</button>'
                     + '<button onclick="document.getElementById(\'awakLocPicker\').remove();showAddLocationModal(\'' + _id + '\')" title="Modifier" aria-label="Modifier ce lieu" '
                     + 'style="flex-shrink:0;width:46px;min-height:auto;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;'
@@ -30135,7 +30135,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const home = document.getElementById('modeHomeBtn');
             const gym  = document.getElementById('modeGymBtn');
             const gymSection = document.getElementById('gymProgramsSection');
-            const active   = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+            const active   = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
 
             [home, gym].forEach(btn => {
                 if (!btn) return;
@@ -30232,9 +30232,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const on = parseInt(btn.dataset.rest) === sec;
                 ['background', 'color', 'border', 'font-weight'].forEach(p => btn.style.removeProperty(p));
                 if (on) {
-                    btn.style.setProperty('background', 'linear-gradient(135deg,#22d3ee,#0891b2)', 'important');
-                    btn.style.setProperty('color', '#04121f', 'important');
-                    btn.style.setProperty('border', '1px solid #22d3ee', 'important');
+                    btn.style.setProperty('background', 'linear-gradient(135deg,#1d5fa8,#60a8f0)', 'important');
+                    btn.style.setProperty('color', '#ffffff', 'important');
+                    btn.style.setProperty('border', '1px solid #60a8f0', 'important');
                     btn.style.setProperty('font-weight', '900', 'important');
                 }
             });
@@ -30254,7 +30254,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         }
 
         function _updateGymSubBtns() {
-            const active = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+            const active = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
             const moBtn  = document.getElementById('gymMachineOnlyBtn');
             const mxBtn  = document.getElementById('gymMixedBtn');
             const sub    = document.getElementById('gymBtnSubtext');
@@ -30262,14 +30262,14 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 moBtn.style.background  = !gymBodyweightMode ? active : 'rgba(255,255,255,0.03)';
                 moBtn.style.borderColor = !gymBodyweightMode ? 'transparent' : 'rgba(255,255,255,0.12)';
                 moBtn.querySelectorAll('div').forEach((el,i) => {
-                    el.style.color = !gymBodyweightMode ? (i===1?'#04121f':'rgba(4,18,31,0.75)') : (i===1?'#e2e8f0':'#a3b1c2');
+                    el.style.color = !gymBodyweightMode ? (i===1?'#ffffff':'rgba(4,18,31,0.75)') : (i===1?'#e2e8f0':'#a3b1c2');
                 });
             }
             if (mxBtn) {
                 mxBtn.style.background  = gymBodyweightMode ? active : 'rgba(255,255,255,0.03)';
                 mxBtn.style.borderColor = gymBodyweightMode ? 'transparent' : 'rgba(255,255,255,0.12)';
                 mxBtn.querySelectorAll('div').forEach((el,i) => {
-                    el.style.color = gymBodyweightMode ? (i===1?'#04121f':'rgba(4,18,31,0.75)') : (i===1?'#e2e8f0':'#a3b1c2');
+                    el.style.color = gymBodyweightMode ? (i===1?'#ffffff':'rgba(4,18,31,0.75)') : (i===1?'#e2e8f0':'#a3b1c2');
                 });
             }
             if (sub) sub.textContent = gymBodyweightMode ? 'Machines + Corps' : 'Machines uniquement';
@@ -30362,7 +30362,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             }
             // Choix du jour — bottom sheet au thème de l'app (via ui-kit si dispo)
             if (typeof uiBottomSheet === 'function') {
-                const s = uiBottomSheet({ id: 'gymDayModal', icon: (window.AwakIcon && AwakIcon.get('halter', 28, '#22d3ee')) || '', title: 'Choisir le jour', accent: '#22d3ee', center: true });
+                const s = uiBottomSheet({ id: 'gymDayModal', icon: (window.AwakIcon && AwakIcon.get('halter', 28, '#60a8f0')) || '', title: 'Choisir le jour', accent: '#60a8f0', center: true });
                 s.body.innerHTML = keys.map(key =>
                     uiActionRow('▶', program[key].name, (program[key].exercises || []).length + ' exercices',
                         "startGymDay('" + programId + "','" + key + "')")
@@ -30488,7 +30488,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
         function updateWeightUnitLabels() {
             const unit = useKg ? 'kg' : 'lbs';
-            const active   = 'linear-gradient(135deg,#22d3ee,#0891b2)';
+            const active   = 'linear-gradient(135deg,#1d5fa8,#60a8f0)';
             const inactive = 'rgba(255,255,255,0.03)';
             const activeTxt   = 'white';
             const inactiveTxt = '#94a3b8';
@@ -30500,15 +30500,15 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const bLbs = document.getElementById('unitBtnLbs');
             if (bKg) {
                 _imp(bKg, 'background', useKg ? active : inactive);
-                _imp(bKg, 'color', useKg ? '#04121f' : inactiveTxt);
-                _imp(bKg, 'border', useKg ? '1px solid #22d3ee' : '1px solid rgba(255,255,255,0.12)');
+                _imp(bKg, 'color', useKg ? '#ffffff' : inactiveTxt);
+                _imp(bKg, 'border', useKg ? '1px solid #60a8f0' : '1px solid rgba(255,255,255,0.12)');
                 _imp(bKg, 'font-weight', useKg ? '900' : '700');
                 bKg.textContent      = useKg ? '✅ Kilogrammes actifs' : '🇨🇦 Utiliser les kilogrammes';
             }
             if (bLbs) {
                 _imp(bLbs, 'background', !useKg ? active : inactive);
-                _imp(bLbs, 'color', !useKg ? '#04121f' : inactiveTxt);
-                _imp(bLbs, 'border', !useKg ? '1px solid #22d3ee' : '1px solid rgba(255,255,255,0.12)');
+                _imp(bLbs, 'color', !useKg ? '#ffffff' : inactiveTxt);
+                _imp(bLbs, 'border', !useKg ? '1px solid #60a8f0' : '1px solid rgba(255,255,255,0.12)');
                 _imp(bLbs, 'font-weight', !useKg ? '900' : '700');
                 bLbs.textContent      = !useKg ? '✅ Livres actives' : '🇺🇸 Utiliser les livres';
             }
@@ -30538,7 +30538,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
         // v1615 : le menu ⋯ affiche l'état (avant : « Son », « Vibreur », « Unité » sans savoir s'ils sont actifs)
         function _awakMajMenuEtats() {
-            const ligne = (id, txt, on) => { const b = document.getElementById(id); if (b) b.innerHTML = '<span style="display:flex;justify-content:space-between;gap:8px;"><span>' + txt + '</span><span style="font-weight:800;color:' + (on ? '#67e8f9' : '#8391a7') + ';">' + (on === null ? '' : '') + '</span></span>'; return b; };
+            const ligne = (id, txt, on) => { const b = document.getElementById(id); if (b) b.innerHTML = '<span style="display:flex;justify-content:space-between;gap:8px;"><span>' + txt + '</span><span style="font-weight:800;color:' + (on ? '#93c5fd' : '#8391a7') + ';">' + (on === null ? '' : '') + '</span></span>'; return b; };
             const m = ligne('optMuteBtn', 'Son', !isMuted); if (m) m.lastChild.lastChild.textContent = isMuted ? 'coupé' : 'activé';
             const v = ligne('optVibBtn', 'Vibreur', !isVibOff); if (v) v.lastChild.lastChild.textContent = isVibOff ? 'coupé' : 'activé';
             const u = ligne('optUnitBtn', 'Unité', true); if (u) u.lastChild.lastChild.textContent = useKg ? 'kg' : 'lb';
@@ -31362,7 +31362,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             fmtBar.style.cssText = 'display:flex;gap:8px;';
             const mkFmtBtn = (label, fmt) => {
                 const active = fmt === format;
-                return `<button onclick="_openShareCardModal('${fmt}')" style="background:${active?'linear-gradient(135deg,#22d3ee,#0891b2)':'rgba(255,255,255,0.08)'};color:${active?'#fff':'#94a3b8'};border:1px solid ${active?'#22d3ee':'rgba(255,255,255,0.15)'};border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:0.82em;letter-spacing:0.5px;">${label}</button>`;
+                return `<button onclick="_openShareCardModal('${fmt}')" style="background:${active?'linear-gradient(135deg,#1d5fa8,#60a8f0)':'rgba(255,255,255,0.08)'};color:${active?'#fff':'#94a3b8'};border:1px solid ${active?'#60a8f0':'rgba(255,255,255,0.15)'};border-radius:10px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:0.82em;letter-spacing:0.5px;">${label}</button>`;
             };
             fmtBar.innerHTML = mkFmtBtn('▭ Carré', 'square') + mkFmtBtn('▯ Story', 'story');
             overlay.appendChild(fmtBar);
@@ -31370,14 +31370,14 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // Conteneur image (preview)
             const imgWrap = document.createElement('div');
             imgWrap.style.cssText = 'max-height:62vh;max-width:340px;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;background:#0a0e16;';
-            imgWrap.innerHTML = '<div style="color:#67e8f9;padding:60px;font-size:0.85em;">Génération…</div>';
+            imgWrap.innerHTML = '<div style="color:#93c5fd;padding:60px;font-size:0.85em;">Génération…</div>';
             overlay.appendChild(imgWrap);
 
             // Boutons d'action
             const actions = document.createElement('div');
             actions.style.cssText = 'display:flex;gap:8px;width:100%;max-width:340px;';
             actions.innerHTML = `
-                <button id="shareCardShareBtn" style="flex:1;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;border:none;border-radius:14px;padding:14px;font-weight:800;cursor:pointer;font-size:0.92em;">📤 Partager</button>
+                <button id="shareCardShareBtn" style="flex:1;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;border:none;border-radius:14px;padding:14px;font-weight:800;cursor:pointer;font-size:0.92em;">📤 Partager</button>
                 <button id="shareCardDlBtn" style="flex:1;background:rgba(255,255,255,0.06);color:#e2e8f0;border:1px solid rgba(255,255,255,0.18);border-radius:14px;padding:14px;font-weight:800;cursor:pointer;font-size:0.92em;">⬇ Enregistrer</button>
             `;
             overlay.appendChild(actions);
@@ -31571,7 +31571,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // GitHub Pages, qui peut resservir l'ancien fichier sous le même
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1968");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.70) 38%,rgba(0,0,0,0.15) 66%,rgba(0,0,0,0) 100%), url("' + _cardBg + '?v=1969");background-size:cover,auto 138%;background-position:center,right top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -31580,7 +31580,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 { key: 'AGI', icon: '⚡', color: '#f59e0b', label: 'Agilité' },
                 { key: 'VIT', icon: '💨', color: '#60a5fa', label: 'Vitalité' },
                 { key: 'END', icon: '💚', color: '#f472b6', label: 'Endurance' },
-                { key: 'PER', icon: '🔮', color: '#22d3ee', label: 'Perception' },
+                { key: 'PER', icon: '🔮', color: '#60a8f0', label: 'Perception' },
                 { key: 'SEN', icon: '🌀', color: '#cbd5e1', label: 'Sens' }
             ];
 
@@ -31665,9 +31665,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
                         border:1.5px solid rgba(148,163,184,0.22);border-radius:14px;color:white;
                         cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;
-                        box-shadow:0 0 18px rgba(34,211,238,0.1);transition:transform 0.15s;position:relative;overflow:visible;"
+                        box-shadow:0 0 18px rgba(96,168,240,0.1);transition:transform 0.15s;position:relative;overflow:visible;"
                         onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
-                        <div style="position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.4);color:#67e8f9;">
+                        <div style="position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.4);color:#93c5fd;">
                             <img src="images/Objets/jeu_competences.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 8c-3 0-5 2-5 5v2a5 5 0 0 0 10 0v-2c0-3-2-5-5-5z"/><path d="M7 15H4"/><path d="M20 15h-3"/><path d="M9 22h6"/><circle cx="12" cy="13" r="1.5"/></svg>
                         </div>
                         <span style="font-weight:900;font-size:0.9em;color:#e2e8f0;line-height:1.2;">Compétences</span>
@@ -31711,8 +31711,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const _gs = typeof getPlayerEquipStats === 'function' ? (() => { const s = getPlayerEquipStats(); return (s.strength||0)+(s.agility||0)+(s.endurance||0)+(s.vitality||0); })() : 0;
 
             const btnEquip = document.createElement('button');
-            btnEquip.style.cssText = 'flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:14px 12px;background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));border:1.5px solid rgba(148,163,184,' + (_adv?'0.35':'0.18') + ');border-radius:14px;cursor:pointer;text-align:left;touch-action:manipulation;box-shadow:0 0 18px rgba(6,182,212,0.1);';
-            btnEquip.innerHTML = '<div style="position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;background:rgba(6,182,212,0.15);border:1px solid rgba(6,182,212,0.4);color:#67e8f9;">' + (window.AwakIcon ? window.AwakIcon.get('epee', 22, '#67e8f9') : '') + '<img src="images/Objets/jeu_equipement.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div><span style="font-weight:900;font-size:0.9em;color:#e2e8f0;line-height:1.2;">Équipement</span>';
+            btnEquip.style.cssText = 'flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:14px 12px;background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));border:1.5px solid rgba(148,163,184,' + (_adv?'0.35':'0.18') + ');border-radius:14px;cursor:pointer;text-align:left;touch-action:manipulation;box-shadow:0 0 18px rgba(59,130,214,0.1);';
+            btnEquip.innerHTML = '<div style="position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;background:rgba(59,130,214,0.15);border:1px solid rgba(59,130,214,0.4);color:#93c5fd;">' + (window.AwakIcon ? window.AwakIcon.get('epee', 22, '#93c5fd') : '') + '<img src="images/Objets/jeu_equipement.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div><span style="font-weight:900;font-size:0.9em;color:#e2e8f0;line-height:1.2;">Équipement</span>';
             btnEquip.addEventListener('click', function() { showRPGEquipmentModal('equip'); });
 
             // Conteneur flex : Compétences (déplacé) à gauche + Équipement à droite
@@ -32195,10 +32195,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             cardMuscles.innerHTML = `
                 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;">
                     <div style="font-size:16px;font-weight:800;color:#f1f5f9;">Carte musculaire</div>
-                    <div style="font-size:12.5px;color:#a3b1c2;white-space:nowrap;"><b style="color:#67e8f9;">${_actifs.length}</b> / 14 travaillés</div>
+                    <div style="font-size:12.5px;color:#a3b1c2;white-space:nowrap;"><b style="color:#93c5fd;">${_actifs.length}</b> / 14 travaillés</div>
                 </div>
                 <div style="display:flex;gap:6px;margin-bottom:12px;">
-                    ${_tuileM('Niveau moyen', _actifs.length ? String(Math.round(_moy * 10) / 10).replace('.', ',') : '—', _actifs.length ? 'sur ' + _actifs.length + ' muscles' : 'aucun encore', '#67e8f9')}
+                    ${_tuileM('Niveau moyen', _actifs.length ? String(Math.round(_moy * 10) / 10).replace('.', ',') : '—', _actifs.length ? 'sur ' + _actifs.length + ' muscles' : 'aucun encore', '#93c5fd')}
                     ${_tuileM('Le plus fort', _fort && _fort.lv ? _fort.m : '—', _fort && _fort.lv ? 'niveau ' + _fort.lv : '', '#fbbf24')}
                     ${_tuileM('À travailler', _faible ? _faible.m : '—', _faible ? (_faible.lv ? 'niveau ' + _faible.lv : 'jamais travaillé') : '', '#f87171')}
                 </div>
@@ -32287,7 +32287,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             function _renderSkill(sk) {
                 const done  = unlockedSkills.includes(sk.id);
                 const canDo = !done && profileLevel >= sk.req.level;
-                const accent = sk.type === 'class' && _classInfo ? _classInfo.color : '#22d3ee';
+                const accent = sk.type === 'class' && _classInfo ? _classInfo.color : '#60a8f0';
                 const tuile = done
                     ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="${accent}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`
                     : canDo ? _ic('eclair', 18, accent)
@@ -32295,7 +32295,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const droite = done
                     ? `<span style="flex-shrink:0;font-size:11px;font-weight:800;color:${accent};background:${accent}18;border:1px solid ${accent}44;padding:2px 9px;border-radius:99px;">Active</span>`
                     : canDo
-                    ? `<span style="flex-shrink:0;font-size:12.5px;font-weight:800;color:#04121f;background:${accent};padding:7px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 4px 12px ${accent}40;">Débloquer</span>`
+                    ? `<span style="flex-shrink:0;font-size:12.5px;font-weight:800;color:#ffffff;background:${accent};padding:7px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 4px 12px ${accent}40;">Débloquer</span>`
                     : `<span style="flex-shrink:0;font-size:11px;font-weight:700;color:#8d9cb1;white-space:nowrap;">encore ${sk.req.level - profileLevel} niv.</span>`;
                 return `<div ${canDo ? `onclick="rpgUnlockSkill('${sk.id}')" role="button"` : ''} style="
                     background:${done ? accent + '0f' : canDo ? accent + '0d' : 'rgba(255,255,255,0.02)'};
@@ -32316,17 +32316,17 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             else cardSkills.innerHTML = `
                 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px;">
                     <div style="font-size:16px;font-weight:800;color:#f1f5f9;">Arbre de compétences</div>
-                    <div style="font-size:12.5px;color:#a3b1c2;white-space:nowrap;"><b style="color:#67e8f9;">${_actives}</b> / ${_skillTree.length} actives</div>
+                    <div style="font-size:12.5px;color:#a3b1c2;white-space:nowrap;"><b style="color:#93c5fd;">${_actives}</b> / ${_skillTree.length} actives</div>
                 </div>
                 <div style="height:6px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;margin-bottom:10px;">
-                    <div style="height:100%;width:${_skillTree.length ? Math.round(_actives / _skillTree.length * 100) : 0}%;background:linear-gradient(90deg,#0891b2,#22d3ee);border-radius:99px;"></div>
+                    <div style="height:100%;width:${_skillTree.length ? Math.round(_actives / _skillTree.length * 100) : 0}%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);border-radius:99px;"></div>
                 </div>
                 <div style="font-size:12.5px;color:#a3b1c2;margin-bottom:14px;line-height:1.45;">
-                    ${_dispo ? `<b style="color:#67e8f9;">${_dispo} compétence${_dispo > 1 ? 's' : ''} à débloquer.</b> Touche-la pour l'activer : le bonus s'applique tout de suite.`
+                    ${_dispo ? `<b style="color:#93c5fd;">${_dispo} compétence${_dispo > 1 ? 's' : ''} à débloquer.</b> Touche-la pour l'activer : le bonus s'applique tout de suite.`
                              : `Niveau ${profileLevel}. Chaque compétence se débloque au niveau indiqué, puis s'active d'un toucher.`}
                 </div>
 
-                ${_titreGroupe('Compétences universelles', '#67e8f9')}
+                ${_titreGroupe('Compétences universelles', '#93c5fd')}
                 <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
                     ${_baseSkills.map(_renderSkill).join('')}
                 </div>
@@ -32426,7 +32426,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     const _rows = [
                         { key: 'STR', color: '#ef4444', label: 'Force' }, { key: 'AGI', color: '#f59e0b', label: 'Agilité' },
                         { key: 'VIT', color: '#60a5fa', label: 'Vitalité' }, { key: 'END', color: '#f472b6', label: 'Endurance' },
-                        { key: 'PER', color: '#22d3ee', label: 'Perception' }, { key: 'SEN', color: '#cbd5e1', label: 'Sens' }
+                        { key: 'PER', color: '#60a8f0', label: 'Perception' }, { key: 'SEN', color: '#cbd5e1', label: 'Sens' }
                     ];
                     cardAttr = document.createElement('div');
                     cardAttr.className = 'card';
@@ -32739,8 +32739,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 statBonus:{ PER:3, AGI:2 },
                 passive:'Œil du chasseur : voit les drops 1 niveau supérieur',
                 aiBoost:['précision','isolation','tonification'],
-                color:'#06b6d4',
-                bg:'rgba(6,182,212,0.10)',
+                color:'#3b82d6',
+                bg:'rgba(59,130,214,0.10)',
             },
             {
                 id:'arcane_mage',
@@ -33356,7 +33356,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         const STAT_POINTS_PER_LEVEL = 4;
         const STAT_POINT_STATS = ['STR','AGI','VIT','END','PER','SEN'];
         const STAT_POINT_LABELS = { STR:'⚔️ Force', AGI:'⚡ Agilité', VIT:'💙 Vitalité', END:'💚 Endurance', PER:'👁️ Perception', SEN:'🌀 Sens' };
-        const STAT_POINT_COLORS = { STR:'#ef4444', AGI:'#f59e0b', VIT:'#60a5fa', END:'#f472b6', PER:'#22d3ee', SEN:'#cbd5e1' };   // v1616 : une seule palette, ni vert ni mauve
+        const STAT_POINT_COLORS = { STR:'#ef4444', AGI:'#f59e0b', VIT:'#60a5fa', END:'#f472b6', PER:'#60a8f0', SEN:'#cbd5e1' };   // v1616 : une seule palette, ni vert ni mauve
 
         function statPointsLoad() {
             try { return JSON.parse(localStorage.getItem('fitproStatPoints') || 'null') || { available:0, allocated:{STR:0,AGI:0,VIT:0,END:0,PER:0,SEN:0}, lastLevel:1 }; }
@@ -33670,7 +33670,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         // Logique : plus tu prends des niveaux (= XP cumulé via séances), plus ton rang monte
         const AWAKENED_RANKS = [
             { id: 'E',   name: 'Rang E',   threshold:   1, color: '#94a3b8', emoji: '◦',    desc: 'Anomalie détectée' },
-            { id: 'D',   name: 'Rang D',   threshold:  10, color: '#10b981', emoji: '◆',    desc: 'Premier seuil' },
+            { id: 'D',   name: 'Rang D',   threshold:  10, color: '#cd8a4a', emoji: '◆',    desc: 'Premier seuil' },
             { id: 'C',   name: 'Rang C',   threshold:  20, color: '#3b82f6', emoji: '◆◆',   desc: 'Stable' },
             { id: 'B',   name: 'Rang B',   threshold:  35, color: '#a855f7', emoji: '◇◇◆',  desc: 'Confirmé' },
             { id: 'A',   name: 'Rang A',   threshold:  55, color: '#f59e0b', emoji: '✦✦✦',  desc: 'Élite' },
@@ -34029,7 +34029,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     const on = awakIsInvincible();
                     btn.querySelector('span').textContent = `🛡️ Invincibilité : ${on ? 'ON' : 'OFF'}`;
                     btn.style.background = on
-                        ? 'linear-gradient(135deg,#22d3ee,#0891b2)'
+                        ? 'linear-gradient(135deg,#1d5fa8,#60a8f0)'
                         : 'linear-gradient(135deg,#dc2626,#991b1b)';
                 }
             } catch(e) { _awkE(e); }
@@ -34240,7 +34240,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 ];
                 const rowsHtml = rows.map(r => `
                     <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
-                        <div style="flex-shrink:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.3);">${window.AwakIcon ? AwakIcon.get(r[0], 19, '#67e8f9') : ''}</div>
+                        <div style="flex-shrink:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(59,130,214,0.1);border:1px solid rgba(59,130,214,0.3);">${window.AwakIcon ? AwakIcon.get(r[0], 19, '#93c5fd') : ''}</div>
                         <div style="flex:1;min-width:0;">
                             <div style="font-weight:800;color:#e2e8f0;font-size:0.97em;margin-bottom:2px;">${r[1]}</div>
                             <div style="color:#94a3b8;font-size:0.84em;line-height:1.5;">${r[2]}</div>
@@ -34248,14 +34248,14 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     </div>`).join('');
 
                 const card = document.createElement('div');
-                card.style.cssText = `max-width:460px;width:100%;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(6,182,212,0.4);border-radius:20px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,0.8),0 0 60px rgba(6,182,212,0.15);animation:slideUp 0.45s cubic-bezier(0.34,1.56,0.64,1);`;
+                card.style.cssText = `max-width:460px;width:100%;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(59,130,214,0.4);border-radius:20px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,0.8),0 0 60px rgba(59,130,214,0.15);animation:slideUp 0.45s cubic-bezier(0.34,1.56,0.64,1);`;
                 card.innerHTML = `
-                    <div style="text-align:center;margin-bottom:6px;font-size:0.62em;letter-spacing:3px;color:#06b6d4;text-transform:uppercase;font-family:'Courier New',monospace;">▸ Système d'éveil ◂</div>
-                    <div style="text-align:center;font-size:1.4em;font-weight:900;color:#fff;margin-bottom:6px;text-shadow:0 0 16px rgba(6,182,212,0.5);">${(function(){ try { const n = (getUserProfile() || {}).name; return n && !/^(Athlète|Mon profil)$/i.test(n) ? 'Bienvenue, ' + String(n).replace(/[<>&"]/g, '') : 'Bienvenue'; } catch (e) { return 'Bienvenue'; } })()}</div>
+                    <div style="text-align:center;margin-bottom:6px;font-size:0.62em;letter-spacing:3px;color:#3b82d6;text-transform:uppercase;font-family:'Courier New',monospace;">▸ Système d'éveil ◂</div>
+                    <div style="text-align:center;font-size:1.4em;font-weight:900;color:#fff;margin-bottom:6px;text-shadow:0 0 16px rgba(59,130,214,0.5);">${(function(){ try { const n = (getUserProfile() || {}).name; return n && !/^(Athlète|Mon profil)$/i.test(n) ? 'Bienvenue, ' + String(n).replace(/[<>&"]/g, '') : 'Bienvenue'; } catch (e) { return 'Bienvenue'; } })()}</div>
                     <div style="text-align:center;color:#94a3b8;font-size:0.88em;line-height:1.6;margin-bottom:18px;">Le Système relie tes entraînements réels à ta progression. Voici comment ça fonctionne.</div>
                     ${rowsHtml}
-                    <div style="margin-top:16px;padding:12px 14px;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.25);border-radius:14px;color:#cbd5e1;font-size:0.82em;line-height:1.6;text-align:center;font-style:italic;">Ta progression reflète tes efforts réels. Plus tu t'entraînes, plus tu deviens ${window.awakFem && awakFem() ? 'forte' : 'fort'} — pour de vrai.</div>
-                    <button id="awakGuideStartBtn" style="margin-top:18px;width:100%;padding:14px;background:linear-gradient(135deg,#06b6d4,#0891b2);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:1em;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 24px rgba(6,182,212,0.35);">${window.awakFem && awakFem() ? 'Je suis prête' : 'Je suis prêt'}</button>`;
+                    <div style="margin-top:16px;padding:12px 14px;background:rgba(59,130,214,0.08);border:1px solid rgba(59,130,214,0.25);border-radius:14px;color:#cbd5e1;font-size:0.82em;line-height:1.6;text-align:center;font-style:italic;">Ta progression reflète tes efforts réels. Plus tu t'entraînes, plus tu deviens ${window.awakFem && awakFem() ? 'forte' : 'fort'} — pour de vrai.</div>
+                    <button id="awakGuideStartBtn" style="margin-top:18px;width:100%;padding:14px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:1em;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 24px rgba(59,130,214,0.35);">${window.awakFem && awakFem() ? 'Je suis prête' : 'Je suis prêt'}</button>`;
 
                 overlay.appendChild(card);
                 document.body.appendChild(overlay);
@@ -34300,9 +34300,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         @keyframes awakShockwave { from{transform:translate(-50%,-50%) scale(0.1);opacity:0.85} to{transform:translate(-50%,-50%) scale(3.6);opacity:0} }
                         @keyframes awakShake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-7px,4px)} 40%{transform:translate(6px,-5px)} 60%{transform:translate(-4px,-3px)} 80%{transform:translate(3px,5px)} }
                         @keyframes awakEpicFlash { 0%{opacity:0} 8%{opacity:0.95} 100%{opacity:0} }
-                        @keyframes awakBootGlitch { 0%,100%{text-shadow:0 0 8px rgba(74,222,128,0.5)} 25%{text-shadow:-2px 0 #ec4899,2px 0 #22d3ee} 50%{text-shadow:2px 0 #ec4899,-2px 0 #22d3ee} 75%{text-shadow:-1px 0 #ec4899,1px 0 #22d3ee} }
+                        @keyframes awakBootGlitch { 0%,100%{text-shadow:0 0 8px rgba(74,222,128,0.5)} 25%{text-shadow:-2px 0 #ec4899,2px 0 #60a8f0} 50%{text-shadow:2px 0 #ec4899,-2px 0 #60a8f0} 75%{text-shadow:-1px 0 #ec4899,1px 0 #60a8f0} }
                         @keyframes awakCursorBlink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
-                        @keyframes awakTitleGlow { 0%,100%{text-shadow:0 0 26px rgba(6,182,212,0.75),0 0 60px rgba(6,182,212,0.4)} 50%{text-shadow:0 0 40px rgba(6,182,212,1),0 0 95px rgba(6,182,212,0.6)} }
+                        @keyframes awakTitleGlow { 0%,100%{text-shadow:0 0 26px rgba(59,130,214,0.75),0 0 60px rgba(59,130,214,0.4)} 50%{text-shadow:0 0 40px rgba(59,130,214,1),0 0 95px rgba(59,130,214,0.6)} }
                         @keyframes awakKenBurns { from{transform:scale(1)} to{transform:scale(1.12)} }
                         @keyframes awakFissureGrow { 0%{transform:translateX(-50%) rotate(var(--ang,0deg)) scaleY(0);opacity:0} 55%{opacity:1} 100%{transform:translateX(-50%) rotate(var(--ang,0deg)) scaleY(1);opacity:0.95} }
                         @keyframes awakBeatIn { from{opacity:0;transform:translateY(10px);filter:blur(3px)} to{opacity:1;transform:translateY(0);filter:blur(0)} }
@@ -34477,7 +34477,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const fissures = [];
                 [['44%','-7deg','0s'],['50%','0deg','0.10s'],['57%','8deg','0.18s']].forEach(cfg => {
                     const f = document.createElement('div');
-                    f.style.cssText = `position:absolute;left:${cfg[0]};top:0;bottom:0;width:2px;--ang:${cfg[1]};transform:translateX(-50%) rotate(${cfg[1]}) scaleY(0);transform-origin:center;background:linear-gradient(to bottom,transparent,rgba(6,182,212,0.9),#ffffff,rgba(6,182,212,0.9),transparent);box-shadow:0 0 30px 8px rgba(6,182,212,0.5);z-index:1;opacity:0;pointer-events:none;`;
+                    f.style.cssText = `position:absolute;left:${cfg[0]};top:0;bottom:0;width:2px;--ang:${cfg[1]};transform:translateX(-50%) rotate(${cfg[1]}) scaleY(0);transform-origin:center;background:linear-gradient(to bottom,transparent,rgba(59,130,214,0.9),#ffffff,rgba(59,130,214,0.9),transparent);box-shadow:0 0 30px 8px rgba(59,130,214,0.5);z-index:1;opacity:0;pointer-events:none;`;
                     f._delay = cfg[2];
                     overlay.appendChild(f);
                     fissures.push(f);
@@ -34485,13 +34485,13 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
                 // 💍 Onde de choc du titre
                 const shock = document.createElement('div');
-                shock.style.cssText = `position:absolute;left:50%;top:50%;width:240px;height:240px;border-radius:50%;border:2px solid rgba(6,182,212,0.8);box-shadow:0 0 40px rgba(6,182,212,0.5), inset 0 0 30px rgba(6,182,212,0.3);transform:translate(-50%,-50%) scale(0.1);opacity:0;pointer-events:none;z-index:3;`;
+                shock.style.cssText = `position:absolute;left:50%;top:50%;width:240px;height:240px;border-radius:50%;border:2px solid rgba(59,130,214,0.8);box-shadow:0 0 40px rgba(59,130,214,0.5), inset 0 0 30px rgba(59,130,214,0.3);transform:translate(-50%,-50%) scale(0.1);opacity:0;pointer-events:none;z-index:3;`;
                 overlay.appendChild(shock);
 
                 // 🖼️ Key-art du titre — facultative (dégradation gracieuse)
                 const titleArt = document.createElement('img');
                 titleArt.src = 'images/story/intro_titre.webp';
-                titleArt.style.cssText = `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 1.5s ease;pointer-events:none;filter:drop-shadow(0 0 40px rgba(6,182,212,0.35));`;
+                titleArt.style.cssText = `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 1.5s ease;pointer-events:none;filter:drop-shadow(0 0 40px rgba(59,130,214,0.35));`;
                 titleArt.onerror = () => { try { titleArt.remove(); } catch(e) { _awkE(e); } };
                 overlay.appendChild(titleArt);
 
@@ -34634,7 +34634,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const _fem = (localStorage.getItem('fitproAvatarGender') || 'homme') === 'femme';
                 const _e = _fem ? 'e' : '';
                 const fmt = (txt) => String(txt)
-                    .replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#22d3ee;letter-spacing:2px;">$1</strong>')
+                    .replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#60a8f0;letter-spacing:2px;">$1</strong>')
                     .replace(/\*([^*]+)\*/g, '<em style="color:#cbd5e1;font-style:italic;">$1</em>')
                     .replace(/\n/g, '<br>');
 
@@ -34695,7 +34695,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                             @keyframes awkNfOpen { 0%{transform:scaleY(0.012);opacity:1} 100%{transform:scaleY(1);opacity:1} }
                             @keyframes awkNfScan { 0%{top:-30%} 100%{top:130%} }
                             @keyframes awkNfPulse { 0%,100%{box-shadow:0 0 0 0 rgba(96,168,240,0.7),0 0 18px rgba(96,168,240,0.8)} 50%{box-shadow:0 0 0 10px rgba(96,168,240,0),0 0 28px rgba(96,168,240,1)} }
-                            @keyframes awkNfGlitch { 0%{opacity:0;transform:translateX(0)} 10%{opacity:1;transform:translateX(-4px);text-shadow:3px 0 #ef4444,-3px 0 #22d3ee} 20%{opacity:0.2} 30%{opacity:1;transform:translateX(3px);text-shadow:-2px 0 #ef4444,2px 0 #22d3ee} 45%{transform:translateX(0);text-shadow:0 0 12px rgba(239,68,68,0.8)} 100%{opacity:1;transform:translateX(0);text-shadow:0 0 12px rgba(239,68,68,0.8)} }
+                            @keyframes awkNfGlitch { 0%{opacity:0;transform:translateX(0)} 10%{opacity:1;transform:translateX(-4px);text-shadow:3px 0 #ef4444,-3px 0 #60a8f0} 20%{opacity:0.2} 30%{opacity:1;transform:translateX(3px);text-shadow:-2px 0 #ef4444,2px 0 #60a8f0} 45%{transform:translateX(0);text-shadow:0 0 12px rgba(239,68,68,0.8)} 100%{opacity:1;transform:translateX(0);text-shadow:0 0 12px rgba(239,68,68,0.8)} }
                             @keyframes awkNfBeam { 0%{transform:translateX(-50%) scaleX(0);opacity:0} 15%{transform:translateX(-50%) scaleX(1);opacity:1} 100%{transform:translateX(-50%) scaleX(0.6);opacity:0.35} }
                             @keyframes awkNfGlow { 0%,100%{text-shadow:0 0 18px rgba(96,168,240,0.95),0 0 46px rgba(96,168,240,0.55)} 50%{text-shadow:0 0 28px rgba(147,197,253,1),0 0 80px rgba(96,168,240,0.8)} }
                             @keyframes awkNfSlide { from{opacity:0;transform:translateX(-14px)} to{opacity:1;transform:translateX(0)} }
@@ -34787,7 +34787,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         `<span style="display:inline-block;opacity:0;animation:awakLetterIn 0.55s cubic-bezier(0.2,0.9,0.2,1) ${(0.35 + k*0.07).toFixed(2)}s forwards;">${c}</span>`
                     ).join('');
                     stage.innerHTML = `
-                        <div style="font-size:0.6em;letter-spacing:6px;color:#06b6d4;text-transform:uppercase;margin-bottom:14px;font-family:'Courier New',monospace;opacity:0;animation:awakBeatIn 0.8s ease 1.15s forwards;">▸ tu es éveillé${_e} ◂</div>
+                        <div style="font-size:0.6em;letter-spacing:6px;color:#3b82d6;text-transform:uppercase;margin-bottom:14px;font-family:'Courier New',monospace;opacity:0;animation:awakBeatIn 0.8s ease 1.15s forwards;">▸ tu es éveillé${_e} ◂</div>
                         <div style="font-size:clamp(2.4em,14vw,5.2em);font-weight:900;letter-spacing:0.05em;white-space:nowrap;color:#fff;animation:awakTitleGlow 2.6s ease 1.3s infinite;">${letters}</div>
                         <div style="margin-top:18px;font-size:0.95em;color:#94a3b8;font-style:italic;opacity:0;animation:awakBeatIn 0.9s ease 1.5s forwards;">Tiens bon. Tu es une Ancre, maintenant.</div>
                         <div style="margin-top:30px;font-size:0.62em;letter-spacing:2px;color:#7c8aa0;opacity:0;animation:awakBeatIn 0.9s ease 2s forwards;">— tape pour continuer —</div>`;
@@ -34844,7 +34844,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     return d;
                 });
                 const setDot = (i) => dots.forEach((d, k) => {
-                    d.style.background = k === i ? 'rgba(6,182,212,0.95)' : (k < i ? 'rgba(6,182,212,0.35)' : 'rgba(255,255,255,0.18)');
+                    d.style.background = k === i ? 'rgba(59,130,214,0.95)' : (k < i ? 'rgba(59,130,214,0.35)' : 'rgba(255,255,255,0.18)');
                     d.style.transform = k === i ? 'scale(1.35)' : 'scale(1)';
                 });
 
@@ -35298,19 +35298,19 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             ov.style.cssText = 'position:fixed;inset:0;z-index:30010;background:rgba(0,0,0,0.94);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;animation:awakFadeIn 0.6s ease;';
             ov.innerHTML = `
                 <style>@keyframes awakFadeIn { from{opacity:0} to{opacity:1} }
-                @keyframes eveilPulse { 0%,100%{ text-shadow:0 0 24px rgba(34,211,238,0.5),0 0 60px rgba(168,85,247,0.3);} 50%{ text-shadow:0 0 40px rgba(34,211,238,0.9),0 0 90px rgba(168,85,247,0.6);} }</style>
-                <div style="position:relative;background:linear-gradient(165deg,#0a0e18,#0D0D0D);border:1px solid rgba(34,211,238,0.35);border-radius:20px;max-width:380px;width:100%;padding:30px 24px;text-align:center;overflow:hidden;">
-                    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(34,211,238,0.14),transparent 60%);pointer-events:none;"></div>
-                    <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 3px,rgba(34,211,238,0.02) 3px,rgba(34,211,238,0.02) 4px);pointer-events:none;"></div>
+                @keyframes eveilPulse { 0%,100%{ text-shadow:0 0 24px rgba(96,168,240,0.5),0 0 60px rgba(168,85,247,0.3);} 50%{ text-shadow:0 0 40px rgba(96,168,240,0.9),0 0 90px rgba(168,85,247,0.6);} }</style>
+                <div style="position:relative;background:linear-gradient(165deg,#0a0e18,#0D0D0D);border:1px solid rgba(96,168,240,0.35);border-radius:20px;max-width:380px;width:100%;padding:30px 24px;text-align:center;overflow:hidden;">
+                    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(96,168,240,0.14),transparent 60%);pointer-events:none;"></div>
+                    <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 3px,rgba(96,168,240,0.02) 3px,rgba(96,168,240,0.02) 4px);pointer-events:none;"></div>
                     <div style="font-size:2.6em;margin-bottom:6px;">👁️</div>
                     <div style="font-family:'Rajdhani',sans-serif;font-size:1.5em;font-weight:700;letter-spacing:3px;color:#fff;animation:eveilPulse 2.4s ease infinite;">${eveil.name.toUpperCase()}</div>
-                    <div style="font-size:0.8em;color:#67e8f9;letter-spacing:2px;text-transform:uppercase;margin:4px 0 18px;">${eveil.subtitle}</div>
+                    <div style="font-size:0.8em;color:#93c5fd;letter-spacing:2px;text-transform:uppercase;margin:4px 0 18px;">${eveil.subtitle}</div>
                     <p style="color:#cbd5e1;font-size:0.86em;line-height:1.7;font-style:italic;margin:0 0 20px;">« ${eveil.systemText} »</p>
-                    <div style="background:rgba(34,211,238,0.05);border:1px solid rgba(34,211,238,0.2);border-radius:12px;padding:12px 14px;margin-bottom:22px;text-align:left;">
+                    <div style="background:rgba(96,168,240,0.05);border:1px solid rgba(96,168,240,0.2);border-radius:12px;padding:12px 14px;margin-bottom:22px;text-align:left;">
                         <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);"><span style="color:#94a3b8;font-size:0.78em;">Bonus d'XP permanent</span><span style="color:#4ade80;font-size:0.84em;font-weight:800;">+${Math.round(eveil.xpBonus*100)}%</span></div>
                         <div style="display:flex;justify-content:space-between;padding:5px 0;"><span style="color:#94a3b8;font-size:0.78em;">Points de stats</span><span style="color:#4ade80;font-size:0.84em;font-weight:800;">+${eveil.statPoints}</span></div>
                     </div>
-                    <button onclick="awakAcceptEveil(${eveil.tier})" style="width:100%;padding:15px;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#050507;border:none;border-radius:14px;font-size:0.98em;font-weight:900;letter-spacing:1px;cursor:pointer;">S'ÉVEILLER</button>
+                    <button onclick="awakAcceptEveil(${eveil.tier})" style="width:100%;padding:15px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#050507;border:none;border-radius:14px;font-size:0.98em;font-weight:900;letter-spacing:1px;cursor:pointer;">S'ÉVEILLER</button>
                 </div>`;
             document.body.appendChild(ov);
             try { if (typeof hapticTap === 'function') hapticTap([40, 60, 40, 60, 140]); } catch(e) { _awkE(e); }
@@ -35587,7 +35587,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 + '<span>En stock : <b style="color:#e2e8f0;">' + total + '</b></span><span>Effet : ta prochaine Faille</span></div>';
             h += '<div style="display:flex;flex-direction:column;gap:8px;">';
             liste.forEach(it => {
-                const n = data[it.id] || 0, pret = actifs.indexOf(it.id) >= 0, c = it.color || '#22d3ee';
+                const n = data[it.id] || 0, pret = actifs.indexOf(it.id) >= 0, c = it.color || '#60a8f0';
                 const vide = n <= 0 && !pret;
                 let bouton;
                 if (pret) bouton = '<span style="position:relative;flex-shrink:0;font-size:0.72em;font-weight:900;color:#fff;padding:9px 12px;border-radius:10px;background:' + c + ';box-shadow:0 0 12px ' + c + '66;">Prêt</span>';
@@ -35699,8 +35699,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     </div>
 
                     <!-- Lore -->
-                    <div style="background:rgba(34,211,238,0.06);border-left:3px solid #22d3ee;border-radius:10px;padding:11px 13px;margin-bottom:18px;">
-                        <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:4px;">DOSSIER SYSTÈME</div>
+                    <div style="background:rgba(96,168,240,0.06);border-left:3px solid #60a8f0;border-radius:10px;padding:11px 13px;margin-bottom:18px;">
+                        <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:4px;">DOSSIER SYSTÈME</div>
                         <div style="color:#cbd5e1;font-size:0.8em;font-style:italic;line-height:1.55;">${comp.lore}</div>
                     </div>
 
@@ -35762,7 +35762,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div style="font-size:0.6em;color:#94a3b8;font-weight:800;letter-spacing:1.5px;margin-bottom:5px;">◈ CONDITION</div>
                     <div style="color:white;font-weight:700;font-size:0.85em;margin-bottom:8px;">${cond.label}</div>
                     <div style="height:6px;background:rgba(255,255,255,0.04);border-radius:99px;overflow:hidden;">
-                        <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#0891b2,#22d3ee);border-radius:99px;transition:width 0.6s;"></div>
+                        <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);border-radius:99px;transition:width 0.6s;"></div>
                     </div>
                     <div style="font-size:0.62em;color:#8391a7;margin-top:5px;">${_etat || (current + ' / ' + goal)}</div>
                 </div>
@@ -35830,7 +35830,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 id: 'whispering_tower',
                 name: 'La Tour qui Murmure',
                 emoji: '🗼',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: 'Une tour qui n\'existe pas dans la réalité, mais que tout le monde voit parfois en rêve.',
                 briefing: 'Ne réponds pas aux voix. Continue à monter. Le Système te guidera.',
                 trigger: { type: 'level', value: 29, label: 'Atteindre le niveau 29' },   // v1524 : Faille de rang C (le rang C commence au niveau 20)
@@ -36298,8 +36298,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <h2 style="margin:0;color:white;font-size:1.4em;font-weight:900;letter-spacing:0.5px;">${narrative.name}</h2>
                     <div style="margin-top:12px;color:#cbd5e1;font-size:0.85em;line-height:1.6;font-style:italic;">${narrative.description}</div>
 
-                    <div style="margin-top:18px;padding:13px 14px;background:rgba(34,211,238,0.06);border-left:3px solid #22d3ee;border-radius:10px;">
-                        <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:4px;">SYSTÈME</div>
+                    <div style="margin-top:18px;padding:13px 14px;background:rgba(96,168,240,0.06);border-left:3px solid #60a8f0;border-radius:10px;">
+                        <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:4px;">SYSTÈME</div>
                         <div style="color:#cbd5e1;font-size:0.85em;font-style:italic;line-height:1.5;text-align:left;">${narrative.briefing}</div>
                     </div>
 
@@ -36339,7 +36339,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 id: 'fragment_temps',
                 name: 'Fragment de Temps',
                 emoji: '⏳',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: '+10 % de chances de critique pendant ta prochaine Faille.',
                 effect: { critBonus: 0.10 },
                 duration: 'next_rift'
@@ -36348,7 +36348,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 id: 'larme_systeme',
                 name: 'Larme du Système',
                 emoji: '💧',
-                color: '#22d3ee',   // v1451 : cyan comme son illustration (avant : vert)
+                color: '#60a8f0',   // v1451 : cyan comme son illustration (avant : vert)
                 description: 'Te relève une fois à 30 % de PV si tu tombes (Faille ou combat final).',
                 effect: { revive: true },
                 duration: 'next_rift'
@@ -37119,7 +37119,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                             <div style="font-size:1.15em;font-weight:900;color:white;letter-spacing:-0.5px;">${title}</div>
                         </div>
                         <div style="margin-bottom:14px;">${sectionsHtml}</div>
-                        <button onclick="document.getElementById('awakInfoModal').remove()" style="width:100%;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;padding:13px;border-radius:10px;font-weight:900;font-size:0.9em;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 16px rgba(34,197,94,0.3);">✓ Compris</button>
+                        <button onclick="document.getElementById('awakInfoModal').remove()" style="width:100%;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;padding:13px;border-radius:10px;font-weight:900;font-size:0.9em;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 16px rgba(34,197,94,0.3);">✓ Compris</button>
                     </div>
                 </div>
             `;
@@ -37144,7 +37144,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 { icon: '🌀', color: '#a855f7', title: "Qu'est-ce qu'une Faille ?", text: "Un donjon temporaire qui apparaît après une vraie séance. Tu y combats des vagues de monstres en complétant des séries d'exercices au poids du corps. Chaque série inflige des dégâts." },
                 { icon: '⏱', color: '#f59e0b', title: 'Durée & états', text: "Chaque Faille a une limite de temps selon son rang (8 à 14 jours). Elle passe de STABLE → INSTABLE → BRÈCHE. Si elle expire, un monstre s'échappe et t'inflige des malus." },
                 { icon: '🩸', color: '#ef4444', title: 'Contre-attaques', text: "Les monstres normaux ont 65% de chance de te blesser après une série. Les boss contre-attaquent à 85% (100% enragés), et frappent plus fort selon leur rang. Si tes HP tombent à 0, c'est le Game Over." },
-                { icon: '👁️', color: '#06b6d4', title: 'Esquive', text: "La Perception (PER) te donne une chance d'esquiver les attaques ennemies. En cas d'esquive, aucun dégât reçu." },
+                { icon: '👁️', color: '#3b82d6', title: 'Esquive', text: "La Perception (PER) te donne une chance d'esquiver les attaques ennemies. En cas d'esquive, aucun dégât reçu." },
                 { icon: '💚', color: '#22c55e', title: 'Régénération', text: "L'Endurance (END) régénère des HP à chaque série. Tu récupères aussi 12% de tes HP entre chaque vague vaincue." },
                 { icon: '🛡', color: '#4ade80', title: 'Anti-triche', text: "Seules les répétitions sont limitées (50 max par série, au-delà ça ne compte plus). Tes stats, points alloués, compétences et équipement infligent leurs dégâts pleins — plus tu investis, plus tu frappes fort. Seul le poids du corps compte." },
                 { icon: '⚔️', color: '#fbbf24', title: 'Rangs & récompenses', text: "Les Failles vont de E à SSS. Plus le rang est élevé, plus les monstres sont puissants et les récompenses (XP, loot, items) importantes." },
@@ -37162,10 +37162,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             if (owned.length === 0) return '';
 
             return `
-            <div class="card" style="background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(34,211,238,0.25);padding:16px;margin-bottom:14px;">
+            <div class="card" style="background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(96,168,240,0.25);padding:16px;margin-bottom:14px;">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-                    <div style="font-size:0.6em;color:#67e8f9;font-weight:900;letter-spacing:2px;">CONSOMMABLES</div>
-                    <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(34,211,238,0.3),transparent);"></div>
+                    <div style="font-size:0.6em;color:#93c5fd;font-weight:900;letter-spacing:2px;">CONSOMMABLES</div>
+                    <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(96,168,240,0.3),transparent);"></div>
                     <div style="font-size:0.7em;color:#94a3b8;font-weight:700;">${owned.reduce((s, [_, n]) => s + n, 0)} objet(s)</div>
                 </div>
 
@@ -37203,7 +37203,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
             // v1600 : fiche d'objet refaite — en-tête pleine largeur (avant : coincée dans les marges
             // mobiles !important), halo autour de l'objet, bloc « Effet », bouton Utiliser cyan.
-            const c = item.color || '#22d3ee';
+            const c = item.color || '#60a8f0';
             const _ic = (n, t, col) => (window.AwakIcon ? window.AwakIcon.get(n, t, col) : '');
             const _quand = item.duration === 'next_rift' ? 'S\'applique à ta prochaine Faille' : '';
             const _fermer = "document.getElementById('awakConsumableModal').remove()";
@@ -37232,8 +37232,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     </div>
 
                     ${activeNow
-                        ? `<div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.35);border-radius:14px;padding:13px;color:#67e8f9;font-weight:800;font-size:0.86em;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg><span>Activé pour ta prochaine Faille</span></div>`
-                        : `<button onclick="awakConsumablesUse('${item.id}');${_fermer};" style="width:100%;margin-top:14px;min-height:50px;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#fff;border-radius:14px;padding:13px;font-weight:900;font-size:0.95em;letter-spacing:0.5px;cursor:pointer;box-shadow:0 6px 20px rgba(34,211,238,0.3);">Utiliser</button>`
+                        ? `<div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.35);border-radius:14px;padding:13px;color:#93c5fd;font-weight:800;font-size:0.86em;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg><span>Activé pour ta prochaine Faille</span></div>`
+                        : `<button onclick="awakConsumablesUse('${item.id}');${_fermer};" style="width:100%;margin-top:14px;min-height:50px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#fff;border-radius:14px;padding:13px;font-weight:900;font-size:0.95em;letter-spacing:0.5px;cursor:pointer;box-shadow:0 6px 20px rgba(96,168,240,0.3);">Utiliser</button>`
                     }
                     <button onclick="${_fermer}" style="width:100%;margin-top:8px;min-height:42px;background:transparent;border:none;color:#8391a7;border-radius:10px;padding:8px;font-weight:700;font-size:0.84em;cursor:pointer;">Fermer</button>
                 </div>
@@ -37294,7 +37294,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 { key: 'AGI', icon: '⚡', color: '#f59e0b', label: 'Agilité' },
                 { key: 'VIT', icon: '💨', color: '#60a5fa', label: 'Vitalité' },
                 { key: 'END', icon: '💚', color: '#f472b6', label: 'Endurance' },
-                { key: 'PER', icon: '🔮', color: '#22d3ee', label: 'Perception' },
+                { key: 'PER', icon: '🔮', color: '#60a8f0', label: 'Perception' },
                 { key: 'SEN', icon: '🌀', color: '#cbd5e1', label: 'Sens' }
             ];
 
@@ -37404,7 +37404,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const totalAlloue = Object.values(sp.allocated).reduce((a, b) => a + b, 0);
             let totaux = {};
             try { totaux = awakGetTotalStats() || {}; } catch (e) { _awkE(e); }
-            const COUL = { STR:'#ef4444', AGI:'#f59e0b', VIT:'#60a5fa', END:'#f472b6', PER:'#22d3ee', SEN:'#cbd5e1' };
+            const COUL = { STR:'#ef4444', AGI:'#f59e0b', VIT:'#60a5fa', END:'#f472b6', PER:'#60a8f0', SEN:'#cbd5e1' };
             const NOM  = { STR:'Force', AGI:'Agilité', VIT:'Vitalité', END:'Endurance', PER:'Perception', SEN:'Sens' };
             const ICO  = { STR:'epee', AGI:'eclair', VIT:'bouclier', END:'coeur', PER:'cible', SEN:'etoile' };
             const SOFT = 80;
@@ -37473,12 +37473,12 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const pied = enAttente > 0
                 ? `<div style="display:flex;gap:8px;">
                        <button type="button" data-annuler style="flex:1;min-height:50px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;">Annuler</button>
-                       <button type="button" data-confirmer style="flex:2;min-height:50px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;box-shadow:0 6px 18px rgba(34,211,238,0.25);">Confirmer ${enAttente} point${enAttente > 1 ? 's' : ''}</button>
+                       <button type="button" data-confirmer style="flex:2;min-height:50px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;box-shadow:0 6px 18px rgba(96,168,240,0.25);">Confirmer ${enAttente} point${enAttente > 1 ? 's' : ''}</button>
                    </div>
                    <div style="font-size:11px;color:#8d9cb1;text-align:center;margin-top:6px;">${resume}</div>`
                 : `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#8d9cb1;">
                        <span>${totalAlloue ? totalAlloue + ' point' + (totalAlloue > 1 ? 's' : '') + ' alloué' + (totalAlloue > 1 ? 's' : '') + ' · définitifs' : 'Aucun point alloué'}</span>
-                       <button onclick="awakShowAttributesInfo()" style="background:none;border:none;color:#67e8f9;font-weight:700;font-size:12.5px;cursor:pointer;padding:6px 0;min-height:0;font-family:inherit;white-space:nowrap;">À quoi ça sert ?</button>
+                       <button onclick="awakShowAttributesInfo()" style="background:none;border:none;color:#93c5fd;font-weight:700;font-size:12.5px;cursor:pointer;padding:6px 0;min-height:0;font-family:inherit;white-space:nowrap;">À quoi ça sert ?</button>
                    </div>`;
 
             const corpsHTML = `
@@ -37509,7 +37509,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div style="width:40px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:0 auto 10px;"></div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                         <div style="min-width:0;">
-                            <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
+                            <div style="font-size:11px;color:#93c5fd;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
                             <div style="font-size:19px;font-weight:800;color:#f1f5f9;line-height:1.2;">Points d'attribut</div>
                         </div>
                         <button data-fermer aria-label="Fermer" style="width:38px;height:38px;min-height:0;padding:0;border-radius:50%;flex-shrink:0;cursor:pointer;
@@ -37659,7 +37659,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         const RPG_RANKS = [
             // v1536 : alignée sur AWAKENED_RANKS (rang affiché) — avant : SS 120, SSS 200, autres couleurs
             { id:'E',        label:'E',        emoji:'⬛', color:'#94a3b8', levelMin:1   },
-            { id:'D',        label:'D',        emoji:'🟫', color:'#10b981', levelMin:10  },
+            { id:'D',        label:'D',        emoji:'🟫', color:'#cd8a4a', levelMin:10  },
             { id:'C',        label:'C',        emoji:'🟩', color:'#3b82f6', levelMin:20  },
             { id:'B',        label:'B',        emoji:'🟦', color:'#a855f7', levelMin:35  },
             { id:'A',        label:'A',        emoji:'🟪', color:'#f59e0b', levelMin:55  },
@@ -37847,7 +37847,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     + '<div id="lootReward" style="display:none;">'
                     + '<div style="font-size:0.66em;letter-spacing:1.5px;font-weight:800;color:' + ((rar && rar.color) || tier.color) + ';text-transform:uppercase;">Équipement · ' + ((rar && rar.labelFull) || '') + '</div>'
                     + '<div style="font-size:1.25em;font-weight:900;color:#f8fafc;margin:6px 0 14px;">' + nom + '</div>'
-                    + '<button type="button" data-voir style="width:100%;padding:12px;border-radius:14px;border:none;cursor:pointer;font-weight:800;color:#04121f;background:linear-gradient(135deg,#22d3ee,#0891b2);margin-bottom:8px;">Voir l\'objet</button></div>'
+                    + '<button type="button" data-voir style="width:100%;padding:12px;border-radius:14px;border:none;cursor:pointer;font-weight:800;color:#ffffff;background:linear-gradient(135deg,#1d5fa8,#60a8f0);margin-bottom:8px;">Voir l\'objet</button></div>'
                     + '<button type="button" data-fermer style="width:100%;padding:12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:14px;color:white;font-weight:700;cursor:pointer;">Continuer</button></div>';
                 document.body.appendChild(ov);
                 const ouvrir = () => { const el = ov.querySelector('#lootChestIcon'); if (el && !el._ouvert) { el._ouvert = true; window._awakOuvrirCoffre(el); try { if (navigator.vibrate) navigator.vibrate([40, 30, 80]); } catch (e) { _awkE(e); } } };
@@ -38453,7 +38453,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         <div style="width:40px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:0 auto 10px;"></div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                             <div style="min-width:0;">
-                                <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
+                                <div style="font-size:11px;color:#93c5fd;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
                                 <div style="font-size:19px;font-weight:800;color:#f1f5f9;line-height:1.2;">${_muscles ? 'Statistiques' : 'Compétences'}</div>
                             </div>
                             <button data-fermer aria-label="Fermer" style="width:38px;height:38px;min-height:0;padding:0;border-radius:50%;flex-shrink:0;cursor:pointer;
@@ -38590,7 +38590,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 el.style.cssText = `position:fixed;right:16px;bottom:90px;z-index:20000;background:linear-gradient(135deg,#64748b,#475569);color:white;padding:6px 14px;border-radius:99px;font-size:0.78em;font-weight:800;pointer-events:none;animation:slideInRight 0.3s ease;`;
             } else {
                 el.textContent = `+${xp} XP 💪`;
-                el.style.cssText = `position:fixed;right:16px;bottom:90px;z-index:20000;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;padding:6px 14px;border-radius:99px;font-size:0.82em;font-weight:800;pointer-events:none;animation:slideInRight 0.3s ease;`;
+                el.style.cssText = `position:fixed;right:16px;bottom:90px;z-index:20000;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;padding:6px 14px;border-radius:99px;font-size:0.82em;font-weight:800;pointer-events:none;animation:slideInRight 0.3s ease;`;
             }
             document.body.appendChild(el);
             setTimeout(() => {
@@ -38880,7 +38880,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '#ef4444': [100, 50, 200, 50, 100],  // Rock — lourd
                     '#16a34a': [80, 40, 80, 40, 160],    // Thor
                     '#f59e0b': [60, 30, 60, 30, 60, 30, 120], // Le Loup
-                    '#06b6d4': [50, 25, 150, 25, 50],    // CBum
+                    '#3b82d6': [50, 25, 150, 25, 50],    // CBum
                     '#22c55e': [40, 20, 40, 20, 200],    // Rui Salvador
                     '#a855f7': [70, 35, 70, 35, 140],    // WonderWoman
                 };
@@ -39434,7 +39434,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=1968';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=1969';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -39552,7 +39552,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     } else if (_totKg > avgVolume * 0.95) {
                         verdict = 'Bonne séance, dans ta moyenne'; emoji = '💪'; color = '#4ade80';
                     } else if (_totKg > avgVolume * 0.75) {
-                        verdict = 'Séance plus légère que d\'habitude'; emoji = '😌'; color = '#06b6d4';
+                        verdict = 'Séance plus légère que d\'habitude'; emoji = '😌'; color = '#3b82d6';
                     } else {
                         verdict = 'Séance courte — récupération possible ?'; emoji = '🌿'; color = '#94a3b8';
                     }
@@ -39804,10 +39804,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 name: 'Adam Cross',
                 nickname: 'L\'Esthète',
                 emoji: '🏆',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: 'Programme PPL catégorie physique classique, niveau championnat. Volume modéré, forme parfaite.',
                 quote: '« Vise la meilleure version de toi, pas la plus grosse. »',
-                level: 'Avancé', levelColor: '#0891b2', focus: 'Hypertrophie & Esthétique',
+                level: 'Avancé', levelColor: '#1d5fa8', focus: 'Hypertrophie & Esthétique',
                 days: 6, rest: 90, duration: '75-90 min', calories: '~600 kcal',
                 splits: [
                     { day:'Lun', name:'Push — Poitrine/Épaules/Triceps' },
@@ -40208,10 +40208,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 name: 'Mei Kobayashi',
                 nickname: 'Le Calme',
                 emoji: '🎾',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: 'Athlétisme tennis + force explosivité + agilité. Top 1 mondiale.',
                 quote: '« Le calme est une arme : il reste quand la force s\'en va. »',
-                level: 'Intermédiaire', levelColor: '#0891b2', focus: 'Explosivité & Agilité',
+                level: 'Intermédiaire', levelColor: '#1d5fa8', focus: 'Explosivité & Agilité',
                 days: 5, rest: 75, duration: '60-90 min', calories: '~580 kcal',
                 splits: [
                     { day:'Lun', name:'Force & Explosivité' }, { day:'Mar', name:'Cardio & Agilité' },
@@ -40546,10 +40546,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 name: 'Hazel Brooks',
                 nickname: 'Pro à Domicile',
                 emoji: '🏠',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: 'Entraînements maison structurés, format intervalle. Équilibre force, cardio et mobilité.',
                 quote: '« Ton salon suffit si ton intention est là. »',
-                level: 'Intermédiaire', levelColor: '#0891b2', focus: 'Maison & Équilibre',
+                level: 'Intermédiaire', levelColor: '#1d5fa8', focus: 'Maison & Équilibre',
                 days: 5, rest: 45, duration: '30-45 min', calories: '~420 kcal',
                 splits: [
                     { day:'Lun', name:'Haut du corps' }, { day:'Mar', name:'Bas du corps' },
@@ -40847,7 +40847,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                        Suivre ${p.nickname}
                    </button>
                    ${p.level==='Avancé' ? '<div style="margin-top:8px;font-size:0.7em;color:#fbbf24;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:8px 10px;">⚠ Programme de niveau avancé — adapte charges et volumes à ton niveau réel.</div>' : ''}
-                   <div style="margin-top:8px;font-size:0.68em;color:#67e8f9;font-family:'Courier New',monospace;">[ Système ] Influence « ${p.focus} » détectée. Ton signal s'adaptera.</div>`;
+                   <div style="margin-top:8px;font-size:0.68em;color:#93c5fd;font-family:'Courier New',monospace;">[ Système ] Influence « ${p.focus} » détectée. Ton signal s'adaptera.</div>`;
 
             sheet.innerHTML = `
                 <div style="width:36px;height:4px;background:rgba(255,255,255,0.2);border-radius:99px;margin:0 auto 18px;"></div>
@@ -41069,7 +41069,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
         // Phases 12 semaines
         const CELEBRITY_PHASES = {
-            phase1: { label:'Adaptation',    weeks:'1-4',  setsScale:0.75, restScale:1.25, color:'#22d3ee', desc:'Maîtriser les mouvements, adapter le corps.' },
+            phase1: { label:'Adaptation',    weeks:'1-4',  setsScale:0.75, restScale:1.25, color:'#60a8f0', desc:'Maîtriser les mouvements, adapter le corps.' },
             phase2: { label:'Progression',   weeks:'5-8',  setsScale:1.0,  restScale:1.0,  color:'#f59e0b', desc:'Programme exact de la personnalité.' },
             phase3: { label:'Intensification', weeks:'9-12', setsScale:1.25, restScale:0.85, color:'#ef4444', desc:'Volume maximum, repos réduits.' },
         };
@@ -41152,7 +41152,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     + 'style="flex:1;min-width:0;padding:9px 6px;border:none;border-radius:10px;cursor:pointer;'
                     + 'font-weight:800;font-size:0.78em;letter-spacing:0.3px;white-space:nowrap;'
                     + (active
-                        ? 'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;box-shadow:0 2px 10px rgba(59,130,246,0.35);'
+                        ? 'background:#26334a;color:#ffffff;'
                         : 'background:rgba(255,255,255,0.05);color:#94a3b8;')
                     + '">' + s.label + '</button>';
             }).join('');
@@ -41839,7 +41839,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const progs = [
                 // v1228 : noms en français (l'anglais en petit), niveau + jours + durée
                 { id: 'full_body_gym', name: 'Corps entier',             en: 'Full Body',          schema: '3 jours / semaine · ~45 min', niveau: 'Débutant', reco: true,  accent: '#fbbf24' },
-                { id: 'upper_lower',   name: 'Haut / Bas du corps',      en: 'Upper / Lower',      schema: '4 jours / semaine · ~50 min', niveau: 'Intermédiaire',            accent: '#22d3ee' },
+                { id: 'upper_lower',   name: 'Haut / Bas du corps',      en: 'Upper / Lower',      schema: '4 jours / semaine · ~50 min', niveau: 'Intermédiaire',            accent: '#60a8f0' },
                 { id: 'ppl',           name: 'Pousser / Tirer / Jambes', en: 'Push / Pull / Legs', schema: '6 jours / semaine · ~55 min', niveau: 'Avancé',                   accent: '#60a8f0' }
             ];
             const _jourFr = function (n) {
@@ -42273,7 +42273,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             <div class="card" style="padding:16px 18px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(255,255,255,0.06);">
                 <h3 style="margin:0 0 12px 0;color:white;font-size:0.95em;font-weight:900;">Actions</h3>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <button onclick="showCelebrityPrograms()" style="background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);color:#22d3ee;border-radius:10px;padding:12px 8px;font-weight:800;font-size:0.78em;cursor:pointer;">🔄 Changer programme</button>
+                    <button onclick="showCelebrityPrograms()" style="background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.35);color:#60a8f0;border-radius:10px;padding:12px 8px;font-weight:800;font-size:0.78em;cursor:pointer;">🔄 Changer programme</button>
                     <button onclick="confirmResetCelebrityProgram('${celeb.id}')" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.35);color:#fbbf24;border-radius:10px;padding:12px 8px;font-weight:800;font-size:0.78em;cursor:pointer;">↻ Réinitialiser progression</button>
                 </div>
                 <button onclick="confirmQuitCelebrityProgram('${celeb.nickname.replace(/'/g, "\\'")}')" style="width:100%;margin-top:8px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#f87171;border-radius:10px;padding:11px;font-weight:700;font-size:0.76em;cursor:pointer;">✕ Quitter ce programme</button>
@@ -42324,23 +42324,23 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // Affiche un picker élégant avec preview des programmes phares
             const previews = (typeof CELEBRITY_PROGRAMS !== 'undefined' ? CELEBRITY_PROGRAMS : []).filter(awakProgrammeAdapte).slice(0, 6);
             return `
-            <div class="card" style="text-align:center;padding:32px 20px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(34,211,238,0.25);">
-                <div style="font-size:0.62em;color:#22d3ee;font-weight:900;letter-spacing:3px;margin-bottom:8px;">AUCUN PROGRAMME EN COURS</div>
+            <div class="card" style="text-align:center;padding:32px 20px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(96,168,240,0.25);">
+                <div style="font-size:0.62em;color:#60a8f0;font-weight:900;letter-spacing:3px;margin-bottom:8px;">AUCUN PROGRAMME EN COURS</div>
                 <h2 style="margin:0 0 6px 0;color:white;font-size:1.2em;font-weight:900;">Choisis ton mentor</h2>
                 <p style="color:#94a3b8;font-size:0.85em;line-height:1.55;margin:0 0 20px 0;">Un mentor te donne un plan de plusieurs semaines, séance par séance. Chacun a son style : force, cardio, souplesse…</p>
 
                 ${previews.length > 0 ? `
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;">
                     ${previews.map(p => `
-                        <div onclick="setActiveCelebrity('${p.id}'); renderProgramTab();" style="background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.3);border-radius:12px;padding:11px 6px;cursor:pointer;text-align:center;">
-                            <div style="width:56px;height:56px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(34,211,238,0.15);">${awakMentorIco(p, 24, '#67e8f9')}</div>
+                        <div onclick="setActiveCelebrity('${p.id}'); renderProgramTab();" style="background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.3);border-radius:12px;padding:11px 6px;cursor:pointer;text-align:center;">
+                            <div style="width:56px;height:56px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(96,168,240,0.15);">${awakMentorIco(p, 24, '#93c5fd')}</div>
                             <div style="font-size:0.65em;font-weight:900;color:white;line-height:1.2;">${p.nickname}</div>
-                            <div style="font-size:0.55em;color:${({ 'Débutant': '#60a8f0', 'Intermédiaire': '#22d3ee', 'Avancé': '#f59e0b' })[p.level] || '#94a3b8'};font-weight:800;margin-top:2px;">${p.level}</div>
+                            <div style="font-size:0.55em;color:${({ 'Débutant': '#60a8f0', 'Intermédiaire': '#60a8f0', 'Avancé': '#f59e0b' })[p.level] || '#94a3b8'};font-weight:800;margin-top:2px;">${p.level}</div>
                         </div>
                     `).join('')}
                 </div>` : ''}
 
-                <button onclick="showCelebrityPrograms()" style="width:100%;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;border-radius:14px;padding:14px;font-weight:900;font-size:0.95em;letter-spacing:0.2px;cursor:pointer;box-shadow:0 4px 16px rgba(34,211,238,0.25);">Voir tous les programmes</button>
+                <button onclick="showCelebrityPrograms()" style="width:100%;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;border-radius:14px;padding:14px;font-weight:900;font-size:0.95em;letter-spacing:0.2px;cursor:pointer;box-shadow:0 4px 16px rgba(96,168,240,0.25);">Voir tous les programmes</button>
             </div>
             `;
         }
@@ -42423,7 +42423,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
 
         function renderCelebProgressCard(p, prog) {
             const phaseList = [
-                { key:'phase1', label:'Adaptation',  weeks:'1-4',  color:'#22d3ee' },
+                { key:'phase1', label:'Adaptation',  weeks:'1-4',  color:'#60a8f0' },
                 { key:'phase2', label:'Progression', weeks:'5-8',  color:'#f59e0b' },
                 { key:'phase3', label:'Intensif.',   weeks:'9-12', color:'#ef4444' },
             ];
@@ -43133,7 +43133,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         <div style="display: flex; gap: 8px;">
                             <button onclick="event.stopPropagation(); editProgram(${index})" 
                                     class="btn" 
-                                    style="padding: 8px 12px; font-size: 0.9em; background: linear-gradient(135deg,#22d3ee,#0891b2);"
+                                    style="padding: 8px 12px; font-size: 0.9em; background: linear-gradient(135deg,#1d5fa8,#60a8f0);"
                                     title="Modifier">
                                 ✏️
                             </button>
@@ -43169,7 +43169,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     
                     <button onclick="startProgramWorkout(${index})" 
                             class="btn" 
-                            style="width: 100%; background: linear-gradient(135deg,#22d3ee,#0891b2);">
+                            style="width: 100%; background: linear-gradient(135deg,#1d5fa8,#60a8f0);">
                         ▶️ Lancer le programme
                     </button>
                 </div>
@@ -43631,13 +43631,13 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         // tels quels (repli), donc aucune migration nécessaire.
         const AWAK_AVATARS = {
             'av:hunter':   { c: '#a855f7', p: '<path d="M12 2l2.4 5.6L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.6-.4z"/>' },
-            'av:sword':    { c: '#22d3ee', p: '<path d="M6 18l3-3M4 20l2-2M14.5 4.5L20 10l-8 8-2-2 8-8z" stroke-linecap="round"/>' },
+            'av:sword':    { c: '#60a8f0', p: '<path d="M6 18l3-3M4 20l2-2M14.5 4.5L20 10l-8 8-2-2 8-8z" stroke-linecap="round"/>' },
             'av:shield':   { c: '#4ade80', p: '<path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/>' },
             'av:bolt':     { c: '#fbbf24', p: '<path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/>' },
             'av:flame':    { c: '#f97316', p: '<path d="M12 3c1 4 5 5 5 9a5 5 0 01-10 0c0-2 1-3 2-4 .5 2 1.5 2 1.5 2 .5-3 1-5 1.5-7z" stroke-linejoin="round"/>' },
             'av:wolf':     { c: '#94a3b8', p: '<path d="M4 4l4 3 4-2 4 2 4-3-1 6 2 3-4 1-2 4H9l-2-4-4-1 2-3-1-6z" stroke-linejoin="round"/><path d="M9 11l1 1M15 11l-1 1" stroke-linecap="round"/>' },
             'av:crown':    { c: '#eab308', p: '<path d="M3 8l3 8h12l3-8-5 4-4-6-4 6-5-4z" stroke-linejoin="round"/>' },
-            'av:dumbbell': { c: '#22d3ee', p: '<path d="M6.5 9v6M4 8v8M18 8v8M20 9v6M6.5 12h11" stroke-linecap="round"/>' },
+            'av:dumbbell': { c: '#60a8f0', p: '<path d="M6.5 9v6M4 8v8M18 8v8M20 9v6M6.5 12h11" stroke-linecap="round"/>' },
             'av:runner':   { c: '#4ade80', p: '<circle cx="15" cy="4.5" r="1.8"/><path d="M13 8l-3 3 2 3-1 5M13 8l3 2 3-1M10 11l-3 1" stroke-linecap="round" stroke-linejoin="round"/>' },
             'av:pulse':    { c: '#ef4444', p: '<path d="M3 12h4l2-5 3 10 2-6 2 1h5" stroke-linecap="round" stroke-linejoin="round"/>' },
             'av:star':     { c: '#fbbf24', p: '<path d="M12 3l2.6 6.3L21 10l-5 4.2L17.5 21 12 17.3 6.5 21 8 14.2 3 10l6.4-.7z" stroke-linejoin="round"/>' },
@@ -44928,7 +44928,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             ov.id = 'cycleSetupModal';
             ov.style.cssText = 'position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;';
             ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
-            ov.innerHTML = '<style>#cycleSetupModal input{border:1px solid rgba(255,255,255,0.10) !important;background:#0b0e13 !important;color:#fff !important;}#cycleSetupModal input:focus{border-color:#22d3ee !important;box-shadow:none !important;outline:none !important;}</style>'
+            ov.innerHTML = '<style>#cycleSetupModal input{border:1px solid rgba(255,255,255,0.10) !important;background:#0b0e13 !important;color:#fff !important;}#cycleSetupModal input:focus{border-color:#60a8f0 !important;box-shadow:none !important;outline:none !important;}</style>'
                 + '<div style="width:100%;max-width:480px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;' + _CY_CARTE + 'border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);box-sizing:border-box;">'
                 + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">'
                 +   '<span style="' + _CY_TUILE + '">' + awakCycleLune(null, 22, '#c4b5fd') + '</span>'
@@ -44944,7 +44944,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +   '<div><label for="cycleLen" style="' + _CY_LBL + '">CYCLE (JOURS)</label><input id="cycleLen" type="number" inputmode="numeric" min="21" max="40" value="' + (c.cycleLength || 28) + '" style="' + _CY_CHAMP + 'text-align:center;font-weight:800;"></div>'
                 +   '<div><label for="cyclePeriodLen" style="' + _CY_LBL + '">RÈGLES (JOURS)</label><input id="cyclePeriodLen" type="number" inputmode="numeric" min="2" max="10" value="' + (c.periodLength || 5) + '" style="' + _CY_CHAMP + 'text-align:center;font-weight:800;"></div>'
                 + '</div>'
-                + '<button onclick="saveCycleSetup()" style="width:100%;padding:14px;border:none;border-radius:13px;background:#22d3ee;color:#04121f;font-weight:900;font-size:0.92em;cursor:pointer;font-family:inherit;margin-bottom:8px;">' + (c.enabled ? 'Enregistrer' : 'Activer le suivi') + '</button>'
+                + '<button onclick="saveCycleSetup()" style="width:100%;padding:14px;border:none;border-radius:13px;background:#60a8f0;color:#ffffff;font-weight:900;font-size:0.92em;cursor:pointer;font-family:inherit;margin-bottom:8px;">' + (c.enabled ? 'Enregistrer' : 'Activer le suivi') + '</button>'
                 + (c.enabled ? '<button onclick="disableCycle()" style="width:100%;padding:12px;border-radius:13px;background:transparent;border:1px solid rgba(239,68,68,0.35);color:#f87171;font-weight:800;font-size:0.84em;cursor:pointer;font-family:inherit;">Désactiver le suivi</button>' : '')
                 + '</div>';
             document.body.appendChild(ov);
@@ -45145,7 +45145,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     + '<div style="height:7px;background:rgba(255,255,255,0.07);border-radius:5px;overflow:hidden;margin-bottom:5px;"><div style="height:100%;width:' + pct + '%;background:' + col + ';border-radius:5px;"></div></div>'
                     + '<div style="font-size:0.7em;line-height:1.4;">' + nextLine + '</div></div>';
             }).join('');
-            const oCol = overall ? (AWAK_RANK_COLORS[overall.rank] || '#22d3ee') : '#22d3ee';
+            const oCol = overall ? (AWAK_RANK_COLORS[overall.rank] || '#60a8f0') : '#60a8f0';
             const header = overall
                 ? '<div style="text-align:center;margin-bottom:16px;"><div style="width:72px;height:72px;margin:0 auto 8px;border-radius:20px;background:' + oCol + '1f;border:2px solid ' + oCol + '66;display:flex;align-items:center;justify-content:center;"><span style="font-size:2.4em;font-weight:900;color:' + oCol + ';">' + overall.rank + '</span></div><div style="font-weight:900;color:white;font-size:1.1em;">Rang ' + overall.rank + ' — ' + overall.levelName + '</div><div style="font-size:0.72em;color:#94a3b8;">Ton rang de Chasseur, basé sur ta force relative</div></div>'
                 : '<div style="text-align:center;color:#94a3b8;font-size:0.85em;margin-bottom:14px;">Logue tes gros lifts pour révéler ton rang.</div>';
@@ -45178,15 +45178,15 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const top = ins[0];
                 const t = b.type;
                 const cta = top.cta ? '<button onclick="' + top.cta.fn + '" style="margin-top:10px;background:' + top.color + '22;border:1px solid ' + top.color + '55;color:' + top.color + ';border-radius:10px;padding:8px 13px;font-size:0.76em;font-weight:800;cursor:pointer;">' + top.cta.label + ' ›</button>' : '';
-                host.innerHTML = '<div style="background:linear-gradient(135deg,rgba(34,211,238,0.10),rgba(34,211,238,0.03));border:1px solid rgba(34,211,238,0.3);border-radius:16px;padding:14px 16px;">'
+                host.innerHTML = '<div style="background:linear-gradient(135deg,rgba(96,168,240,0.10),rgba(96,168,240,0.03));border:1px solid rgba(96,168,240,0.3);border-radius:16px;padding:14px 16px;">'
                     + '<div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">'
-                    + '<div style="font-size:0.6em;font-weight:800;letter-spacing:1px;color:#22d3ee;text-transform:uppercase;">🧠 Coach Insights</div>'
+                    + '<div style="font-size:0.6em;font-weight:800;letter-spacing:1px;color:#60a8f0;text-transform:uppercase;">🧠 Coach Insights</div>'
                     + '<div style="margin-left:auto;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:3px 10px;"><span style="font-size:0.92em;">' + t.emoji + '</span><span style="font-size:0.66em;color:#cbd5e1;font-weight:800;">' + t.label + '</span></div>'
                     + '</div>'
                     + '<div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:1.3em;flex-shrink:0;line-height:1.2;">' + top.icon + '</span>'
                     + '<div style="font-size:0.8em;color:#e2e8f0;line-height:1.5;">' + top.text + '</div></div>'
                     + cta
-                    + '<div onclick="openCoachDetail()" style="margin-top:11px;text-align:right;font-size:0.7em;color:#22d3ee;font-weight:800;cursor:pointer;">📋 Bilan complet ›</div>'
+                    + '<div onclick="openCoachDetail()" style="margin-top:11px;text-align:right;font-size:0.7em;color:#60a8f0;font-weight:800;cursor:pointer;">📋 Bilan complet ›</div>'
                     + '</div>';
             } catch (e) { host.innerHTML = ''; }
         }
@@ -45265,7 +45265,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             }
             const isChild = window.AwakYouth.isChild && window.AwakYouth.isChild();
             const txt = window.AwakYouth.warningText ? window.AwakYouth.warningText() : '';
-            const color = isChild ? '#f59e0b' : '#22d3ee';
+            const color = isChild ? '#f59e0b' : '#60a8f0';
             const emoji = isChild ? '🧒' : '🧑';
             host.innerHTML = '<div style="margin-top:12px;padding:13px 15px;border-radius:14px;'
                 + 'background:rgba(245,158,11,0.08);border:1px solid ' + color + '55;">'
@@ -45330,7 +45330,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const isFuture = d > now && !isToday;
                 if (isTrained) done++;
 
-                const bg = isTrained ? 'linear-gradient(135deg,#22d3ee,#0891b2)'
+                const bg = isTrained ? 'linear-gradient(135deg,#1d5fa8,#60a8f0)'
                          : isFuture  ? 'rgba(255,255,255,0.02)'
                                      : 'rgba(255,255,255,0.05)';
                 const col = isTrained ? '#fff' : isFuture ? '#475569' : '#64748b';
@@ -45658,7 +45658,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             host.innerHTML =
                 '<div class="card" style="padding:14px 16px;margin-bottom:14px;">'
               +   '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;">'
-              +     '<span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:2px;color:#67e8f9;font-weight:900;">' + ic('trophee', 14, '#67e8f9') + 'MES BADGES</span>'
+              +     '<span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:2px;color:#93c5fd;font-weight:900;">' + ic('trophee', 14, '#93c5fd') + 'MES BADGES</span>'
               +     '<span style="font-size:12px;color:#a3b1c2;font-weight:800;">' + n + ' / ' + b.length + '</span>'
               +   '</div>'
               +   '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">'
@@ -45672,7 +45672,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                   +   '<div style="font-size:12px;font-weight:800;color:' + (x.obtenu ? '#fde68a' : '#a3b1c2') + ';line-height:1.25;">' + x.nom + '</div>'
                   +   (x.obtenu
                         ? '<div style="font-size:11px;color:' + OR + ';font-weight:800;margin-top:4px;">Obtenu</div>'
-                        : '<div style="height:4px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;margin:6px 6px 0;"><div style="height:100%;width:' + pct + '%;background:#22d3ee;border-radius:99px;"></div></div>'
+                        : '<div style="height:4px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;margin:6px 6px 0;"><div style="height:100%;width:' + pct + '%;background:#60a8f0;border-radius:99px;"></div></div>'
                         + '<div style="font-size:11px;color:#8d9cb1;margin-top:3px;">' + Math.min(x.valeur, x.seuil) + ' / ' + x.seuil + '</div>')
                   + '</div>';
                   }).join('')
@@ -45802,7 +45802,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.1968';
+                    let ver = 'v0.95.1969';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -45875,7 +45875,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               +   '<select id="awakPickB" style="' + champ + '">' + opts + '</select>'
               +   '<button onclick="awakDoPhotoCompare()" '
               +     'style="width:100%;padding:13px;margin-top:6px;border-radius:13px;border:none;cursor:pointer;'
-              +     'background:linear-gradient(160deg,#a5f3fc,#22d3ee 45%,#0e7490);'
+              +     'background:linear-gradient(160deg,#bfdbfe,#60a8f0 45%,#174d8a);'
               +     'color:#04162b;font-weight:900;font-size:0.8em;letter-spacing:1px;">COMPARER</button>'
               +   '<button onclick="document.getElementById(\'awakPhotoPick\').remove()" '
               +     'style="width:100%;padding:11px;margin-top:8px;border-radius:13px;cursor:pointer;'
@@ -45980,7 +45980,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=1968" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=1969" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46071,7 +46071,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=1968);'
+                       +   'background-image:url(images/miroir_vide.webp?v=1969);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46138,7 +46138,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1968);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=1969);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -46732,7 +46732,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             overlay.id = 'occupiedOverlay';
             overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:10300;display:flex;align-items:center;justify-content:center;padding:16px;';
             overlay.innerHTML = `
-                <div id="occupiedBox" style="background:#0f1218;border:1px solid rgba(34,211,238,0.25);border-radius:20px;padding:20px 6px 14px;width:100%;max-width:480px;max-height:85dvh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+                <div id="occupiedBox" style="background:#0f1218;border:1px solid rgba(96,168,240,0.25);border-radius:20px;padding:20px 6px 14px;width:100%;max-width:480px;max-height:85dvh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
                     <div style="text-align:center;margin-bottom:12px;padding:0 12px;">
                         <h3 style="margin:0 0 4px;color:#f1f5f9;">Machine occupée</h3>
                         <p style="margin:0;font-size:0.85em;color:#a3b1c2;">Alternatives pour <strong>${exercise._baseName || exercise.name}</strong> (${exercise.muscle}) · touche un exercice pour voir son image</p>
@@ -47456,7 +47456,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.95em;font-weight:800;">' + titre + '</span>'
                 + '<span style="display:block;color:#94a3b8;font-size:0.74em;line-height:1.4;margin-top:2px;">' + desc + '</span></span>'
                 + '<span aria-hidden="true" style="color:#64748b;font-size:1.5em;line-height:1;flex-shrink:0;">›</span></button>';   // v1908 : l'icône « fleche » n'existe pas
-            const _GOAL_ICO = { weight_loss: ['flamme', '#fb923c'], muscle_gain: ['muscle', '#60a8f0'], endurance: ['course', '#22d3ee'],
+            const _GOAL_ICO = { weight_loss: ['flamme', '#fb923c'], muscle_gain: ['muscle', '#60a8f0'], endurance: ['course', '#60a8f0'],
                                 strength: ['halter', '#a78bfa'], fitness: ['eclair', '#fbbf24'], flexibility: ['repos', '#5eead4'], hybride: ['course', '#f472b6'] };
             const goalCards = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">' + Object.entries(userGoals).map(([id, g]) => {
                 const on = draft.goal === id, ic = _GOAL_ICO[id] || ['cible', _BLEU];
@@ -47526,10 +47526,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const frame = (inner, pct) => `
                 <style>@keyframes awakFadeIn { from{opacity:0} to{opacity:1} }</style>
                 <div style="position:relative;width:100%;max-width:440px;height:100%;max-height:100%;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;">
-                    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(96,168,240,0.13),transparent 60%),radial-gradient(ellipse 60% 40% at 50% 110%,rgba(34,211,238,0.06),transparent 60%);pointer-events:none;"></div>
+                    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(96,168,240,0.13),transparent 60%),radial-gradient(ellipse 60% 40% at 50% 110%,rgba(96,168,240,0.06),transparent 60%);pointer-events:none;"></div>
                     ${pct !== null ? `<div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;z-index:2;">
                         ${step > 0 ? `<button onclick="window._premOnbPrev()" aria-label="Retour" style="flex-shrink:0;width:34px;height:34px;min-height:auto;padding:0;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>` : ''}
-                        <div style="flex:1;height:3px;background:rgba(255,255,255,0.08);border-radius:99px;"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#0891b2,#22d3ee);border-radius:99px;transition:width 0.4s ease;"></div></div>
+                        <div style="flex:1;height:3px;background:rgba(255,255,255,0.08);border-radius:99px;"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);border-radius:99px;transition:width 0.4s ease;"></div></div>
                     </div>` : ''}
                     <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative;z-index:1;animation:awakFadeIn 0.45s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;"><div style="margin:auto 0;flex-shrink:0;width:100%;padding-bottom:6px;">${inner}</div></div>
                 </div>`;
@@ -47537,7 +47537,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // v1632 : bouton principal COLLÉ en bas de la zone qui défile (avec un fondu) :
             // toujours visible même quand l'écran est plus long que le téléphone
             // (grande police système). `apres` : un 2e bouton dans la même barre.
-            const btnPrimary = (label, action, apres) => `<div class="onb-cta" style="position:sticky;bottom:0;z-index:3;padding:16px 0 4px;margin-top:-6px;background:linear-gradient(to top,#050507 72%,rgba(5,5,7,0));"><button onclick="${action}" style="width:100%;padding:16px;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;border:none;border-radius:14px;font-size:1em;font-weight:900;letter-spacing:0.5px;cursor:pointer;box-shadow:0 6px 24px rgba(59,130,246,0.3);">${label}</button>${apres || ''}</div>`;
+            const btnPrimary = (label, action, apres) => `<div class="onb-cta" style="position:sticky;bottom:0;z-index:3;padding:16px 0 4px;margin-top:-6px;background:linear-gradient(to top,#050507 72%,rgba(5,5,7,0));"><button onclick="${action}" style="width:100%;padding:16px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;border:none;border-radius:14px;font-size:1em;font-weight:900;letter-spacing:0.5px;cursor:pointer;box-shadow:0 6px 24px rgba(59,130,246,0.3);">${label}</button>${apres || ''}</div>`;
 
             // v1631 : photo de profil (portraits) — bande qui défile, facultatif
             const _blocPortraits = () => {
@@ -47547,7 +47547,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     + '<div style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:3px 2px 8px;scrollbar-width:none;">'
                     + l.map(n => { const k = 'av:pt' + n, on = draft.avatar === k;
                         return '<button onclick="window._premOnbAvatar(\'' + k + '\')" data-av="' + k + '" aria-label="Portrait ' + n + '" style="flex-shrink:0;width:64px;height:64px;min-height:auto;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#0b0e13;'
-                            + 'border:2px solid ' + (on ? 'rgba(34,211,238,0.95)' : 'rgba(255,255,255,0.1)') + ';box-shadow:' + (on ? '0 0 12px rgba(34,211,238,0.45)' : 'none') + ';">'
+                            + 'border:2px solid ' + (on ? 'rgba(96,168,240,0.95)' : 'rgba(255,255,255,0.1)') + ';box-shadow:' + (on ? '0 0 12px rgba(96,168,240,0.45)' : 'none') + ';">'
                             + '<img src="' + awakPortraitSrc(k) + '" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;" onerror="this.parentNode.style.display=\'none\'"></button>'; }).join('')
                     + '</div>';
             };
@@ -47568,12 +47568,12 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 if (ecran === 'accueil') {
                     inner = `
                         <div style="text-align:center;">
-                            <div style="font-family:'Rajdhani',sans-serif;font-size:clamp(2.4em,11vw,3.4em);font-weight:700;letter-spacing:0.18em;color:#fff;text-shadow:0 0 30px rgba(96,168,240,0.5),0 0 60px rgba(34,211,238,0.25);margin-bottom:10px;">AWAKENED</div>
+                            <div style="font-family:'Rajdhani',sans-serif;font-size:clamp(2.4em,11vw,3.4em);font-weight:700;letter-spacing:0.18em;color:#fff;text-shadow:0 0 30px rgba(96,168,240,0.5),0 0 60px rgba(96,168,240,0.25);margin-bottom:10px;">AWAKENED</div>
                             <p style="color:#cbd5e1;font-size:0.92em;line-height:1.7;margin:0 0 30px;">${draft.name ? 'Salut ' + draft.name.replace(/</g, '&lt;') + ' !' + (step === 0 ? '<br>' : '') : ''}${step === 0 ? 'Quelques questions, et l\'app s\'adapte à toi.' : ''}</p>
                             <div style="font-size:0.72em;color:#94a3b8;font-weight:800;letter-spacing:1px;margin-bottom:10px;">QU'EST-CE QUI T'AMÈNE ?</div>
                             <div style="text-align:left;">
                             ${_carteVient('forme', 'halter', 'Me mettre en forme', 'Séances, progression et analyses, sans couche de jeu.', '#60a8f0')}
-                            ${_carteVient('jeu', 'faille', 'Me mettre en forme et jouer', 'Les mêmes séances, plus XP, rangs, Failles, boss et compagnons.', '#22d3ee')}
+                            ${_carteVient('jeu', 'faille', 'Me mettre en forme et jouer', 'Les mêmes séances, plus XP, rangs, Failles, boss et compagnons.', '#60a8f0')}
                             </div>
                             <p style="color:#8391a7;font-size:0.72em;margin:10px 0 0;">Tu pourras changer à tout moment dans les Réglages.</p>
                         </div>`;
@@ -47609,7 +47609,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         +   '<span style="font-size:0.72em;color:#94a3b8;font-weight:800;">Ton poids</span>'
                         +   '<span style="display:inline-flex;padding:3px;border-radius:11px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">'
                         +     ['lbs', 'kg'].map(u => '<button onclick="window._premOnbUnit(\'' + u + '\')" data-unit="' + u + '" style="min-height:auto;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-size:0.78em;font-weight:900;'
-                        +       (_u === u ? 'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;' : 'background:transparent;color:#94a3b8;') + '">' + u + '</button>').join('')
+                        +       (_u === u ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;' : 'background:transparent;color:#94a3b8;') + '">' + u + '</button>').join('')
                         +   '</span></div>'
                         + AwakRegle.html('_premOnbPoidsR', _u === 'kg' ? { min: 30, max: 200, pas: 1, val: _wv, unite: 'kg' } : { min: 66, max: 440, pas: 1, val: _wv, unite: 'lbs' })
                         + `<div style="font-size:0.72em;color:#94a3b8;font-weight:800;margin:22px 0 8px;">Sexe — pour des suggestions adaptées</div>
@@ -47663,7 +47663,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     inner = _sur('CE QUE TU AIMES')
                         + '<h2 style="color:#fff;font-size:1.4em;font-weight:900;margin:0 0 16px;">Qu\'est-ce que tu préfères ?</h2>'
                         + _carte('goal', 'fitness', 'eclair', 'Bouger', 'Courir, danser, jouer', '#fbbf24')
-                        + _carte('goal', 'endurance', 'course', 'Sauter', 'Sauts, corde, cardio', '#22d3ee')
+                        + _carte('goal', 'endurance', 'course', 'Sauter', 'Sauts, corde, cardio', '#60a8f0')
                         + _carte('goal', 'strength', 'muscle', 'Être fort', 'Pompes, gainage, défis', '#60a8f0')
                         + _carte('goal', 'flexibility', 'repos', 'Être souple', 'Étirements, yoga, équilibre', '#5eead4')
                         + '<div style="height:12px;"></div>' + btnPrimary('Continuer', 'window._premOnbNext()');
@@ -47678,7 +47678,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     inner = _sur('PRÉPARATION')
                         + `<h2 style="color:#fff;font-size:1.4em;font-weight:900;margin:0 0 6px;">Échauffement & étirements</h2>
                         <p style="color:#94a3b8;font-size:0.82em;line-height:1.6;margin:0 0 18px;">Chaque séance peut inclure un <strong style="color:#e2e8f0;">échauffement</strong> et des <strong style="color:#e2e8f0;">étirements</strong> adaptés aux muscles travaillés. Modifiable dans les Réglages.</p>
-                        <button onclick="window._premOnbWarmup(true)" style="width:100%;padding:15px;margin-bottom:10px;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;border-radius:14px;color:#04121f;font-weight:900;font-size:0.95em;cursor:pointer;">Oui, prépare-moi</button>
+                        <button onclick="window._premOnbWarmup(true)" style="width:100%;padding:15px;margin-bottom:10px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;border-radius:14px;color:#ffffff;font-weight:900;font-size:0.95em;cursor:pointer;">Oui, prépare-moi</button>
                         <button onclick="window._premOnbWarmup(false)" style="width:100%;padding:14px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.12);border-radius:14px;color:#94a3b8;font-weight:800;font-size:0.9em;cursor:pointer;">Non merci, j'irai direct</button>`;
                 } else if (ecran === 'finEnfant') {
                     const _l = (ico, c, t, d) => '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">' + _icoBox(ico, c) + '<span style="color:#cbd5e1;font-size:0.84em;line-height:1.45;"><strong style="color:#fff;">' + t + '</strong> ' + d + '</span></div>';
@@ -47862,7 +47862,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             };
             window._premOnbAvatar = function (k) {
                 draft.avatar = (draft.avatar === k) ? '' : k;
-                document.querySelectorAll('#_premOnbOverlay [data-av]').forEach(b => { const on = b.getAttribute('data-av') === draft.avatar; b.style.borderColor = on ? 'rgba(34,211,238,0.95)' : 'rgba(255,255,255,0.1)'; b.style.boxShadow = on ? '0 0 12px rgba(34,211,238,0.45)' : 'none'; });
+                document.querySelectorAll('#_premOnbOverlay [data-av]').forEach(b => { const on = b.getAttribute('data-av') === draft.avatar; b.style.borderColor = on ? 'rgba(96,168,240,0.95)' : 'rgba(255,255,255,0.1)'; b.style.boxShadow = on ? '0 0 12px rgba(96,168,240,0.45)' : 'none'; });
                 try { haptic.light(); } catch (e) { _awkE(e); }
             };
             window._premOnbLimites = function (oui) { draft.limites = !!oui; window._premOnbFinish(); };
@@ -48253,7 +48253,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 colors = [base, '#ffffff', base + 'aa', '#f59e0b', base];
                 haptic.celebrity(base);
             } else {
-                colors = ['#16a34a','#15803d','#ef4444','#f59e0b','#10b981','#06b6d4','#ec4899'];
+                colors = ['#16a34a','#15803d','#ef4444','#f59e0b','#10b981','#3b82d6','#ec4899'];
             }
 
             let fireworkCount = 0;
@@ -48471,7 +48471,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                             : (evt.type === 'dialogue') ? 'echange' : 'fragment';
                 const _TIERS = {
                     faille:   { lbl: '◆ FAILLE NARRATIVE', col: '#f59e0b', ic: '🌀' },
-                    chapitre: { lbl: '◆ CHAPITRE',         col: '#22d3ee', ic: '📖' },
+                    chapitre: { lbl: '◆ CHAPITRE',         col: '#60a8f0', ic: '📖' },
                     echange:  { lbl: 'ÉCHANGE',            col: '#93c5fd', ic: '💬' },
                     fragment: { lbl: 'FRAGMENT',           col: '#64748b', ic: '✦' }
                 };
@@ -48495,7 +48495,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1968");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=1969");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
@@ -48537,15 +48537,15 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 <div style="width:36px;height:4px;background:rgba(255,255,255,0.2);border-radius:99px;margin:0 auto 18px;"></div>
                 <!-- 📖 En-tête aligné sur le langage visuel du jeu : liseré
                      violet, titre en capitales espacées, compteur à droite. -->
-                <div style="border-left:2px solid #22d3ee;padding-left:11px;padding-right:46px;margin-bottom:16px;
+                <div style="border-left:2px solid #60a8f0;padding-left:11px;padding-right:46px;margin-bottom:16px;
                             display:flex;align-items:baseline;justify-content:space-between;gap:10px;">
                     <div>
-                        <div style="font-size:0.56em;letter-spacing:2.5px;color:#22d3ee;font-weight:900;">◈ ARCHIVES</div>
+                        <div style="font-size:0.56em;letter-spacing:2.5px;color:#60a8f0;font-weight:900;">◈ ARCHIVES</div>
                         <h2 style="margin:2px 0 0;color:white;font-size:1.12em;font-weight:900;
                                    font-family:var(--font-display),sans-serif;letter-spacing:0.5px;">Journal de l'Ancre</h2>
                     </div>
                     <div style="text-align:right;flex-shrink:0;">
-                        <div style="font-size:1.25em;font-weight:900;color:#22d3ee;line-height:1;">${seenCount}</div>
+                        <div style="font-size:1.25em;font-weight:900;color:#60a8f0;line-height:1;">${seenCount}</div>
                         <div style="font-size:0.5em;letter-spacing:1.5px;color:#8391a7;font-weight:800;">SUR ${events.length}</div>
                     </div>
                 </div>
@@ -49638,7 +49638,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         <div style="width:40px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:0 auto 10px;"></div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                             <div style="min-width:0;">
-                                <div style="font-size:11px;color:#67e8f9;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
+                                <div style="font-size:11px;color:#93c5fd;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;">Ancre</div>
                                 <div style="display:flex;align-items:center;gap:8px;">
                                     <span style="font-size:19px;font-weight:800;color:#f1f5f9;line-height:1.2;">Malus actifs</span>
                                     ${total ? `<span style="font-size:12.5px;font-weight:800;color:${ROUGE};background:${ROUGE}18;border:1px solid ${ROUGE}55;padding:0 9px;border-radius:99px;">${total}</span>` : ''}
@@ -49706,12 +49706,12 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const o = document.createElement('div');
             o.id = id;
             o.style.cssText = 'position:fixed;inset:0;z-index:10700;background:rgba(0,0,0,0.82);display:flex;align-items:flex-end;justify-content:center;';
-            o.innerHTML = '<div style="width:100%;max-width:520px;background:#0d0f13;border-top:1px solid rgba(34,211,238,0.3);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;">'
+            o.innerHTML = '<div style="width:100%;max-width:520px;background:#0d0f13;border-top:1px solid rgba(96,168,240,0.3);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;">'
                 + '<div style="width:36px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:0 auto 16px;"></div>' + html + '</div>';
             document.body.appendChild(o);
             return o;
         }
-        const _awkBtnPlein = 'width:100%;padding:14px;border-radius:14px;background:#22d3ee;border:none;color:#062a33;font-weight:800;font-size:0.95em;cursor:pointer;margin-top:8px;';
+        const _awkBtnPlein = 'width:100%;padding:14px;border-radius:14px;background:#60a8f0;border:none;color:#062a33;font-weight:800;font-size:0.95em;cursor:pointer;margin-top:8px;';
         const _awkBtnVide = 'width:100%;padding:13px;border-radius:14px;background:transparent;border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;font-weight:700;font-size:0.88em;cursor:pointer;margin-top:8px;';
         const _awkChoix = 'width:100%;text-align:left;padding:14px;border-radius:14px;background:#141821;border:1.5px solid #1f2430;cursor:pointer;margin-bottom:8px;font-family:inherit;';
 
@@ -49795,7 +49795,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const dessiner = () => {
                 const ch = window._awkEchAcc;
                 const pas = (on, t, f) => '<button onclick="' + f + '" style="min-height:auto;padding:9px 14px;border-radius:99px;cursor:pointer;font-family:inherit;font-weight:700;font-size:0.82em;'
-                    + (on ? 'background:#22d3ee;color:#062a33;border:1px solid #22d3ee;' : 'background:#1a1e26;color:#cbd5e1;border:1px solid #1a1e26;') + '">' + t + '</button>';
+                    + (on ? 'background:#60a8f0;color:#062a33;border:1px solid #60a8f0;' : 'background:#1a1e26;color:#cbd5e1;border:1px solid #1a1e26;') + '">' + t + '</button>';
                 _awkFeuille('awakEchauffSheet',
                     '<div style="font-size:1.15em;font-weight:800;color:#fff;margin-bottom:4px;">Échauffement avec accessoire</div>'
                     + '<div style="font-size:0.8em;color:#8b95a5;margin-bottom:14px;">Choisis ce que tu as sous la main. Charges légères : on réveille, on ne fatigue pas.</div>'
@@ -49841,7 +49841,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const dessiner = () => {
                 const st = window._awkEchMach;
                 const pas = (on, t, f) => '<button onclick="' + f + '" style="min-height:auto;padding:9px 14px;border-radius:99px;cursor:pointer;font-family:inherit;font-weight:700;font-size:0.82em;'
-                    + (on ? 'background:#22d3ee;color:#062a33;border:1px solid #22d3ee;' : 'background:#1a1e26;color:#cbd5e1;border:1px solid #1a1e26;') + '">' + t + '</button>';
+                    + (on ? 'background:#60a8f0;color:#062a33;border:1px solid #60a8f0;' : 'background:#1a1e26;color:#cbd5e1;border:1px solid #1a1e26;') + '">' + t + '</button>';
                 _awkFeuille('awakEchauffSheet',
                     '<div style="font-size:1.15em;font-weight:800;color:#fff;margin-bottom:14px;">Échauffement sur machine</div>'
                     + '<div style="font-size:0.78em;color:#8b95a5;font-weight:700;margin-bottom:8px;">Machine</div>'
@@ -49877,7 +49877,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             if (!ex || !(ex._echauff || ex._isCardioWarmup) || ex.isInfo || ex.isRest || ex.mode === 'reps') return;
             const td = document.getElementById('timerDisplay'); if (!td || !td.parentNode) return;
             const pas = _awkEchMachine(ex) ? 60 : 15, lib = pas === 60 ? '1 min' : '15 s';
-            const b = (d, t) => '<button onclick="awakEchauffAjuster(' + d + ')" style="min-height:auto;padding:6px 10px;border-radius:99px;background:rgba(2,5,16,0.72);border:1px solid rgba(34,211,238,0.45);color:#e2e8f0;font-weight:800;font-size:0.72em;cursor:pointer;font-family:inherit;touch-action:manipulation;">' + t + '</button>';
+            const b = (d, t) => '<button onclick="awakEchauffAjuster(' + d + ')" style="min-height:auto;padding:6px 10px;border-radius:99px;background:rgba(2,5,16,0.72);border:1px solid rgba(96,168,240,0.45);color:#e2e8f0;font-weight:800;font-size:0.72em;cursor:pointer;font-family:inherit;touch-action:manipulation;">' + t + '</button>';
             const d = document.createElement('div');
             d.id = 'awakEchRegl';
             d.style.cssText = 'position:absolute;top:62px;left:12px;z-index:6;display:flex;gap:6px;';
@@ -49936,7 +49936,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     + '<div style="font-size:0.84em;color:#8b95a5;margin:4px 0 14px;line-height:1.45;">Pour les muscles que tu viens de travailler. Touche un muscle pour le retirer.</div>'
                     + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">'
                     + muscles.map((m, i) => '<button onclick="awakEtirBascule(' + i + ')" style="min-height:auto;padding:8px 13px;border-radius:99px;cursor:pointer;font-family:inherit;font-weight:700;font-size:0.8em;'
-                        + (sel.includes(m) ? 'background:#22d3ee;color:#062a33;border:1px solid #22d3ee;' : 'background:#1a1e26;color:#8b95a5;border:1px solid #1a1e26;text-decoration:line-through;') + '">' + m + '</button>').join('')
+                        + (sel.includes(m) ? 'background:#60a8f0;color:#062a33;border:1px solid #60a8f0;' : 'background:#1a1e26;color:#8b95a5;border:1px solid #1a1e26;text-decoration:line-through;') + '">' + m + '</button>').join('')
                     + '</div>'
                     + '<div style="font-size:0.76em;color:#8b95a5;margin:6px 0 4px;">' + (sel.length ? _l.filter(e => !e.isInfo).length + ' étirements · ≈ ' + Math.max(1, Math.round(_sec / 60)) + ' min' : 'Choisis au moins un muscle') + '</div>'
                     + '<button onclick="awakEtirOui()" style="' + _awkBtnPlein + (sel.length ? '' : 'opacity:0.5;') + '">M\'étirer</button>'
@@ -49978,10 +49978,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const optButtons = options.map((o,i) => `
                 <button onclick="_selectCardioWarmup(${i})" data-cardio-idx="${i}" class="cardio-warmup-opt" style="
                     display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;margin-bottom:7px;
-                    background:rgba(34,211,238,0.06);border:1.5px solid rgba(34,211,238,0.25);border-radius:10px;cursor:pointer;color:#e2e8f0;">
-                    <span style="display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;background:rgba(34,211,238,0.1);">${window.AwakIcon ? AwakIcon.get('course', 18, '#67e8f9') : ''}</span>
+                    background:rgba(96,168,240,0.06);border:1.5px solid rgba(96,168,240,0.25);border-radius:10px;cursor:pointer;color:#e2e8f0;">
+                    <span style="display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;background:rgba(96,168,240,0.1);">${window.AwakIcon ? AwakIcon.get('course', 18, '#93c5fd') : ''}</span>
                     <span style="flex:1;font-size:0.88em;font-weight:700;">${o.name}</span>
-                    <span class="cardio-check" style="font-size:1.1em;color:#22d3ee;opacity:0;">✓</span>
+                    <span class="cardio-check" style="font-size:1.1em;color:#60a8f0;opacity:0;">✓</span>
                 </button>`).join('');
 
             const sheet = document.createElement('div');
@@ -49993,20 +49993,20 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <p style="margin:0;color:#94a3b8;font-size:0.78em;line-height:1.5;">Optionnel — élève ta température avant la séance. Choisis l'activité et la durée.</p>
                 </div>
 
-                <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:8px;">ACTIVITÉ</div>
+                <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:8px;">ACTIVITÉ</div>
                 ${optButtons}
 
-                <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin:16px 0 8px;">DURÉE</div>
+                <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin:16px 0 8px;">DURÉE</div>
                 <div id="cardioDurationRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
                     ${[2,3,5,7,10].map((m,i) => `
                         <button onclick="_setCardioDuration(${m})" data-dur="${m}" class="cardio-dur-btn" style="
                             flex:1;min-width:52px;padding:11px 0;border-radius:10px;cursor:pointer;font-weight:800;font-size:0.85em;
-                            background:${m===5?'rgba(34,211,238,0.15)':'rgba(255,255,255,0.04)'};
-                            border:1px solid ${m===5?'#22d3ee':'rgba(255,255,255,0.1)'};
-                            color:${m===5?'#22d3ee':'#94a3b8'};">${m} min</button>`).join('')}
+                            background:${m===5?'rgba(96,168,240,0.15)':'rgba(255,255,255,0.04)'};
+                            border:1px solid ${m===5?'#60a8f0':'rgba(255,255,255,0.1)'};
+                            color:${m===5?'#60a8f0':'#94a3b8'};">${m} min</button>`).join('')}
                 </div>
 
-                <button onclick="_confirmCardioWarmup()" id="cardioConfirmBtn" style="width:100%;padding:14px;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;border-radius:14px;color:#04121f;font-weight:900;font-size:0.95em;cursor:pointer;margin-bottom:8px;box-shadow:0 4px 16px rgba(34,197,94,0.3);opacity:0.5;pointer-events:none;"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:-1px;margin-right:6px;"><path d="M7 4.5v15l13-7.5z"/></svg>Ajouter le cardio</button>
+                <button onclick="_confirmCardioWarmup()" id="cardioConfirmBtn" style="width:100%;padding:14px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;border-radius:14px;color:#ffffff;font-weight:900;font-size:0.95em;cursor:pointer;margin-bottom:8px;box-shadow:0 4px 16px rgba(34,197,94,0.3);opacity:0.5;pointer-events:none;"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align:-1px;margin-right:6px;"><path d="M7 4.5v15l13-7.5z"/></svg>Ajouter le cardio</button>
                 <button onclick="_skipCardioWarmup()" style="width:100%;padding:13px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:#94a3b8;font-weight:700;cursor:pointer;">Passer — démarrer directement</button>`;
             overlay.appendChild(sheet);
             document.body.appendChild(overlay);
@@ -50021,8 +50021,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             st.optionIdx = idx;
             document.querySelectorAll('.cardio-warmup-opt').forEach((btn, i) => {
                 const sel = i === idx;
-                btn.style.background = sel ? 'rgba(34,211,238,0.15)' : 'rgba(34,211,238,0.06)';
-                btn.style.borderColor = sel ? '#22d3ee' : 'rgba(34,211,238,0.25)';
+                btn.style.background = sel ? 'rgba(96,168,240,0.15)' : 'rgba(96,168,240,0.06)';
+                btn.style.borderColor = sel ? '#60a8f0' : 'rgba(96,168,240,0.25)';
                 const chk = btn.querySelector('.cardio-check');
                 if (chk) chk.style.opacity = sel ? '1' : '0';
             });
@@ -50037,9 +50037,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             st.duration = min;
             document.querySelectorAll('.cardio-dur-btn').forEach(btn => {
                 const sel = parseInt(btn.dataset.dur) === min;
-                btn.style.background = sel ? 'rgba(34,211,238,0.15)' : 'rgba(255,255,255,0.04)';
-                btn.style.borderColor = sel ? '#22d3ee' : 'rgba(255,255,255,0.1)';
-                btn.style.color = sel ? '#22d3ee' : '#94a3b8';
+                btn.style.background = sel ? 'rgba(96,168,240,0.15)' : 'rgba(255,255,255,0.04)';
+                btn.style.borderColor = sel ? '#60a8f0' : 'rgba(255,255,255,0.1)';
+                btn.style.color = sel ? '#60a8f0' : '#94a3b8';
             });
         }
         window._setCardioDuration = _setCardioDuration;

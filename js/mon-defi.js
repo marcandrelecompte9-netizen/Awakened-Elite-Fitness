@@ -20,7 +20,7 @@
   'use strict';
 
   var CLE = 'awakMonDefi';
-  var BLEU = '#60a8f0', CLAIR = '#93c5fd', OR = '#fbbf24', ACC = '#22d3ee';
+  var BLEU = '#60a8f0', CLAIR = '#93c5fd', OR = '#fbbf24', ACC = '#60a8f0';
   var JOUR = 864e5, SEM = 7 * JOUR;
 
   var LEVEES = [
@@ -178,7 +178,7 @@
   }
   function bouton(on, txt, principal, c) {
     return '<button onclick="' + on + '" style="flex:1;min-height:auto;padding:12px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.82em;'
-      + (principal ? 'background:' + (c || ACC) + ';border:none;color:#04121f;' : 'background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.13);color:#cbd5e1;') + '">' + txt + '</button>';
+      + (principal ? 'background:' + (c || ACC) + ';border:none;color:#ffffff;' : 'background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.13);color:#cbd5e1;') + '">' + txt + '</button>';
   }
   function barre(pct, c) {
     pct = Math.max(0, Math.min(100, pct));
@@ -195,7 +195,7 @@
       + barre(pct, BLEU)
       + '<div style="display:flex;justify-content:space-between;font-size:0.66em;font-weight:800;color:#94a3b8;">'
       + '<span>Départ ' + esc(txtCharge(d.departKg)) + '</span><span style="color:#fff;">Aujourd\'hui ' + esc(txtCharge(act)) + '</span><span>But ' + esc(txtCharge(d.cibleKg)) + '</span></div>'
-      + '<div style="text-align:right;margin-top:3px;"><button onclick="AwakMonDefi.corrigerMax()" style="min-height:auto;padding:2px 0;background:none;border:none;color:#67e8f9;font-size:0.64em;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:underline;">Corriger mon max</button></div>';
+      + '<div style="text-align:right;margin-top:3px;"><button onclick="AwakMonDefi.corrigerMax()" style="min-height:auto;padding:2px 0;background:none;border:none;color:#93c5fd;font-size:0.64em;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:underline;">Corriger mon max</button></div>';
     if (E.atteint) {
       h += '<div style="margin-top:12px;padding:11px 12px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.4);">'
         + '<div style="font-size:0.6em;font-weight:900;letter-spacing:1.5px;color:' + OR + ';">DÉFI RÉUSSI</div>'
@@ -207,7 +207,7 @@
     h += '<div style="font-size:0.72em;color:#cbd5e1;line-height:1.5;margin-top:10px;">'
       + 'Arrivée estimée : <b style="color:#fff;">' + dateTxt(E.arrivee) + '</b> (environ ' + E.semaines + ' semaine' + (E.semaines > 1 ? 's' : '') + ')'
       + (E.observe ? ', d\'après tes progrès réels.' : ', au rythme habituel pour ton niveau. L\'estimation se précisera avec tes séances.')
-      + (d.date ? '<br>Ta date visée : <b style="color:#fff;">' + dateTxt(d.date) + '</b> · ' + (E.arrivee <= d.date ? '<span style="color:#67e8f9;">dans les temps</span>' : '<span style="color:' + OR + ';">un peu juste : garde le rythme de 3 séances par semaine</span>') : '')
+      + (d.date ? '<br>Ta date visée : <b style="color:#fff;">' + dateTxt(d.date) + '</b> · ' + (E.arrivee <= d.date ? '<span style="color:#93c5fd;">dans les temps</span>' : '<span style="color:' + OR + ';">un peu juste : garde le rythme de 3 séances par semaine</span>') : '')
       + '</div>';
     if (w) {
       var app = w.exercises.slice(1).map(function (e) { return e.name; });
@@ -233,7 +233,7 @@
       var pct = ecart <= 0 ? 100 : Math.max(0, 100 - ecart / d.cible * 400);
       h += barre(pct, OR)
         + '<div style="font-size:0.7em;color:#cbd5e1;line-height:1.5;">Tes sorties récentes prédisent <b style="color:#fff;">' + esc(hms(pred)) + '</b>'
-        + (ecart <= 0 ? ' : <span style="color:#67e8f9;">ton objectif est à ta portée</span>.' : ' : encore ' + esc(hms(ecart)) + ' à gagner.') + '</div>';
+        + (ecart <= 0 ? ' : <span style="color:#93c5fd;">ton objectif est à ta portée</span>.' : ' : encore ' + esc(hms(ecart)) + ' à gagner.') + '</div>';
     } else {
       h += '<div style="font-size:0.7em;color:#94a3b8;line-height:1.5;margin-top:8px;">Fais une sortie de 3 km ou plus : l\'app pourra comparer ton niveau à ton objectif.</div>';
     }
@@ -255,7 +255,7 @@
     var d = lire();
     if (!d) {
       hote.innerHTML = carte('<div style="font-size:0.78em;color:#cbd5e1;line-height:1.5;margin-bottom:11px;">Fixe-toi un objectif chiffré : une charge à soulever ou un temps de course. L\'app te prépare un programme sur mesure et te montre quand tu y seras.</div>'
-        + '<div style="display:flex;gap:8px;">' + bouton('AwakMonDefi.creer(\'charge\')', ico('halter', 16, '#04121f') + ' Une charge', true) + bouton('AwakMonDefi.creer(\'course\')', ico('course', 16, '#cbd5e1') + ' Une course', false) + '</div>');
+        + '<div style="display:flex;gap:8px;">' + bouton('AwakMonDefi.creer(\'charge\')', ico('halter', 16, '#ffffff') + ' Une charge', true) + bouton('AwakMonDefi.creer(\'course\')', ico('course', 16, '#cbd5e1') + ' Une course', false) + '</div>');
       return;
     }
     try { hote.innerHTML = d.type === 'course' ? rendreCourse(d) : rendreCharge(d); } catch (e) { hote.innerHTML = ''; }
@@ -268,7 +268,7 @@
     ov.id = id;
     ov.style.cssText = 'position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;';
     ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
-    ov.innerHTML = '<style>#' + id + ' input,#' + id + ' select{width:100%;box-sizing:border-box;padding:12px;background:#0b0e13 !important;border:1px solid rgba(255,255,255,0.10) !important;border-radius:12px;color:#fff !important;font-size:0.95em;font-family:inherit;}#' + id + ' input:focus,#' + id + ' select:focus{border-color:#22d3ee !important;outline:none;box-shadow:none !important;}</style>'
+    ov.innerHTML = '<style>#' + id + ' input,#' + id + ' select{width:100%;box-sizing:border-box;padding:12px;background:#0b0e13 !important;border:1px solid rgba(255,255,255,0.10) !important;border-radius:12px;color:#fff !important;font-size:0.95em;font-family:inherit;}#' + id + ' input:focus,#' + id + ' select:focus{border-color:#60a8f0 !important;outline:none;box-shadow:none !important;}</style>'
       + '<div style="width:100%;max-width:480px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);box-sizing:border-box;">' + html + '</div>';
     document.body.appendChild(ov);
     return ov;
@@ -300,7 +300,7 @@
       + '<label style="' + LBL + '">POUR QUAND ? (FACULTATIF)</label><input id="awakDefiDate" type="date">'
       + '<div id="awakDefiDuree" style="font-size:0.72em;color:#cbd5e1;margin-top:8px;"></div>'
       + '<div id="awakDefiAvis" style="margin-top:10px;"></div>'
-      + '<button id="awakDefiGo" style="width:100%;margin-top:14px;padding:14px;border:none;border-radius:13px;background:#22d3ee;color:#04121f;font-weight:900;font-size:0.92em;cursor:pointer;font-family:inherit;">Créer mon défi</button>');
+      + '<button id="awakDefiGo" style="width:100%;margin-top:14px;padding:14px;border:none;border-radius:13px;background:#60a8f0;color:#ffffff;font-weight:900;font-size:0.92em;cursor:pointer;font-family:inherit;">Créer mon défi</button>');
     var sel = ov.querySelector('#awakDefiExo');
     var champMax = ov.querySelector('#awakDefiMax');
     var lireMaxKg = function () { var v = parseFloat(champMax.value) || 0; return v > 0 ? versKg(v) : 0; };
@@ -447,7 +447,7 @@
     var ov = feuille('awakDefiMaxFix', entete('Corriger mon max', esc(d.exo))
       + '<div style="font-size:0.72em;color:#cbd5e1;line-height:1.5;margin-top:8px;">Estimation actuelle : <b style="color:#fff;">' + txtCharge(act) + '</b>. Elle vient de tes séries à plusieurs répétitions et peut être trop haute ou trop basse.</div>'
       + '<label style="' + LBL + '">TON VRAI MAX (' + unite().toUpperCase() + ')</label><input id="awakDefiMaxFixV" type="number" inputmode="decimal" min="1" value="' + arrAff(versAff(act)) + '">'
-      + '<button id="awakDefiMaxFixGo" style="width:100%;margin-top:14px;padding:14px;border:none;border-radius:13px;background:#22d3ee;color:#04121f;font-weight:900;font-size:0.92em;cursor:pointer;font-family:inherit;">Enregistrer</button>');
+      + '<button id="awakDefiMaxFixGo" style="width:100%;margin-top:14px;padding:14px;border:none;border-radius:13px;background:#60a8f0;color:#ffffff;font-weight:900;font-size:0.92em;cursor:pointer;font-family:inherit;">Enregistrer</button>');
     ov.querySelector('#awakDefiMaxFixGo').onclick = function () {
       var v = parseFloat(ov.querySelector('#awakDefiMaxFixV').value) || 0;
       if (!v) { toast('Indique ton max.', 'warning'); return; }

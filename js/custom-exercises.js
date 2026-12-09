@@ -152,7 +152,7 @@
   }
 
   function chip(txt, actif, onclick, couleur) {
-    var c = couleur || '#22d3ee';
+    var c = couleur || '#60a8f0';
     return '<button onclick="' + onclick + '" style="padding:5px 10px;border-radius:99px;cursor:pointer;' +
       'font-family:inherit;font-size:0.72em;font-weight:700;' +
       'background:' + (actif ? c + '22' : 'rgba(255,255,255,0.04)') + ';' +
@@ -186,7 +186,7 @@
     var eq = equipements();
 
     var primaires = mus.map(function (m) {
-      return chip(m, form.primaire === m, "AwakCustomEx.setPrimaire('" + attr(m).replace(/'/g, "\\'") + "')", '#22d3ee');
+      return chip(m, form.primaire === m, "AwakCustomEx.setPrimaire('" + attr(m).replace(/'/g, "\\'") + "')", '#60a8f0');
     }).join('');
 
     var secondaires = mus.filter(function (m) { return m !== form.primaire; }).map(function (m) {
@@ -214,9 +214,9 @@
             'width:30px;height:30px;min-height:auto;cursor:pointer;font-weight:900;line-height:1;">×</button>' +
         '</div>'
       : '<label style="display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;' +
-          'padding:18px;border:1.5px dashed rgba(34,211,238,0.35);border-radius:12px;' +
-          'background:rgba(34,211,238,0.04);color:#67e8f9;font-size:0.8em;font-weight:700;">' +
-          (window.AwakIcon ? AwakIcon.get('image', 16, '#67e8f9') : '') + 'Ajouter une photo' +
+          'padding:18px;border:1.5px dashed rgba(96,168,240,0.35);border-radius:12px;' +
+          'background:rgba(96,168,240,0.04);color:#93c5fd;font-size:0.8em;font-weight:700;">' +
+          (window.AwakIcon ? AwakIcon.get('image', 16, '#93c5fd') : '') + 'Ajouter une photo' +
           '<input type="file" accept="image/*" onchange="AwakCustomEx.choisirImage(this)" style="display:none;">' +
         '</label>';
 
@@ -228,13 +228,13 @@
 
     modal.innerHTML =
       '<div style="width:100%;max-width:540px;background:#0F1014;border-radius:18px;max-height:88vh;' +
-        'display:flex;flex-direction:column;border:1px solid rgba(34,211,238,0.3);' +
-        'border-top:2px solid #22d3ee;box-shadow:0 24px 60px rgba(0,0,0,0.7);overflow:hidden;">' +
+        'display:flex;flex-direction:column;border:1px solid rgba(96,168,240,0.3);' +
+        'border-top:2px solid #60a8f0;box-shadow:0 24px 60px rgba(0,0,0,0.7);overflow:hidden;">' +
         '<div style="padding:14px 18px 11px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,0.07);' +
           'display:flex;align-items:center;gap:10px;">' +
-          '<span style="flex-shrink:0;display:flex;">' + (window.AwakIcon ? AwakIcon.get('crayon', 20, '#22d3ee') : '') + '</span>' +
+          '<span style="flex-shrink:0;display:flex;">' + (window.AwakIcon ? AwakIcon.get('crayon', 20, '#60a8f0') : '') + '</span>' +
           '<div style="min-width:0;flex:1;">' +
-            '<div style="font-size:0.56em;letter-spacing:2px;color:#22d3ee;font-weight:900;">CATALOGUE</div>' +
+            '<div style="font-size:0.56em;letter-spacing:2px;color:#60a8f0;font-weight:900;">CATALOGUE</div>' +
             '<div style="font-size:0.98em;font-weight:900;color:#fff;">' +
               (form.editId ? 'Modifier l\'exercice' : 'Créer un exercice') + '</div>' +
           '</div>' +
@@ -248,12 +248,12 @@
           '<div style="font-size:0.58em;letter-spacing:1.6px;color:#8391a7;font-weight:900;margin-bottom:6px;">NOM DE L\'EXERCICE</div>' +
           '<input type="text" id="awakCxNom" value="' + attr(form.nom) + '" maxlength="46" autocomplete="off" ' +
             'placeholder="Ex. Tirage horizontal à la sangle" oninput="AwakCustomEx.setNom(this.value)" ' +
-            'style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(34,211,238,0.3);' +
+            'style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(96,168,240,0.3);' +
             'color:#e8f0f8;border-radius:11px;padding:11px 13px;font-size:0.9em;font-weight:700;' +
             'font-family:inherit;box-sizing:border-box;">' +
           '<div id="awakCxErr" style="display:none;color:#f87171;font-size:0.74em;font-weight:700;margin-top:6px;"></div>' +
 
-          '<div style="font-size:0.58em;letter-spacing:1.6px;color:#22d3ee;font-weight:900;margin:16px 0 7px;">MUSCLE PRINCIPAL <span style="color:#8391a7;">· obligatoire</span></div>' +
+          '<div style="font-size:0.58em;letter-spacing:1.6px;color:#60a8f0;font-weight:900;margin:16px 0 7px;">MUSCLE PRINCIPAL <span style="color:#8391a7;">· obligatoire</span></div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + primaires + '</div>' +
 
           '<div style="font-size:0.58em;letter-spacing:1.6px;color:#a855f7;font-weight:900;margin:16px 0 7px;">MUSCLES SECONDAIRES <span style="color:#8391a7;">· facultatif</span></div>' +
@@ -290,7 +290,7 @@
 
           '<button onclick="AwakCustomEx.enregistrer()" ' +
             'style="width:100%;margin-top:20px;padding:14px;border-radius:13px;border:none;' +
-            'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:900;' +
+            'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;font-weight:900;' +
             'font-size:0.92em;cursor:pointer;font-family:inherit;">' +
             (form.editId ? 'Enregistrer les modifications' : 'Créer l\'exercice') + '</button>' +
         '</div>' +

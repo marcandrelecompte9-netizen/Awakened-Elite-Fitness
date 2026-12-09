@@ -61,8 +61,8 @@ function generateShareCard(data) {
 
         // Glow vert/violet décoratifs
         const radial1 = ctx.createRadialGradient(W * 0.15, H * 0.12, 0, W * 0.15, H * 0.12, W * 0.5);
-        radial1.addColorStop(0, 'rgba(34,211,238,0.12)');
-        radial1.addColorStop(1, 'rgba(34,211,238,0)');
+        radial1.addColorStop(0, 'rgba(96,168,240,0.12)');
+        radial1.addColorStop(1, 'rgba(96,168,240,0)');
         ctx.fillStyle = radial1;
         ctx.fillRect(0, 0, W, H);
         const radial2 = ctx.createRadialGradient(W * 0.85, H * 0.9, 0, W * 0.85, H * 0.9, W * 0.5);
@@ -72,7 +72,7 @@ function generateShareCard(data) {
         ctx.fillRect(0, 0, W, H);
 
         // Cadre néon
-        ctx.strokeStyle = 'rgba(34,211,238,0.35)';
+        ctx.strokeStyle = 'rgba(96,168,240,0.35)';
         ctx.lineWidth = 3;
         roundRect(ctx, 30, 30, W - 60, H - 60, 28);
         ctx.stroke();
@@ -82,7 +82,7 @@ function generateShareCard(data) {
 
         // ── En-tête "SYSTÈME" ──
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#22d3ee';
+        ctx.fillStyle = '#60a8f0';
         ctx.font = '700 32px Arial';
         ctx.fillText('AWAKENED · LE SYSTÈME', cx, y);
         y += isStory ? 90 : 70;
@@ -133,7 +133,7 @@ function generateShareCard(data) {
 
         // ── Grille de stats ──
         const stats = [
-            { val: data.minutes + '', label: 'MIN', color: '#22d3ee' },
+            { val: data.minutes + '', label: 'MIN', color: '#60a8f0' },
             { val: data.exercises + '', label: 'EXERCICES', color: '#93c5fd' },
             { val: data.kcal + '', label: 'KCAL', color: '#fbbf24' }
         ];
@@ -143,8 +143,8 @@ function generateShareCard(data) {
         let stats2;
         if (data.rank) {
             stats2 = [
-                { val: '+' + (data.xp || 0), label: 'XP', color: '#22d3ee' },
-                { val: data.sets + '', label: 'SÉRIES', color: '#06b6d4' },
+                { val: '+' + (data.xp || 0), label: 'XP', color: '#60a8f0' },
+                { val: data.sets + '', label: 'SÉRIES', color: '#3b82d6' },
                 { val: (data.streak || 0) + 'j', label: 'SÉRIE DE JOURS', color: '#f59e0b' }
             ];
         } else {
@@ -152,7 +152,7 @@ function generateShareCard(data) {
                 ? (data.volume >= 1000 ? (Math.round(data.volume / 100) / 10) + 'k' : data.volume + '')
                 : '—';
             stats2 = [
-                { val: data.sets + '', label: 'SÉRIES', color: '#06b6d4' },
+                { val: data.sets + '', label: 'SÉRIES', color: '#3b82d6' },
                 { val: volShort, label: 'VOLUME', color: '#93c5fd' },
                 { val: (data.streak || 0) + 'j', label: 'SÉRIE DE JOURS', color: '#f59e0b' }
             ];
@@ -202,14 +202,14 @@ function generateShareCard(data) {
             let px = cx - totalW / 2;
             const pillH = 56;
             pills.forEach((m, i) => {
-                ctx.fillStyle = 'rgba(34,211,238,0.15)';
+                ctx.fillStyle = 'rgba(96,168,240,0.15)';
                 roundRect(ctx, px, y, widths[i], pillH, pillH / 2);
                 ctx.fill();
-                ctx.strokeStyle = 'rgba(34,211,238,0.4)';
+                ctx.strokeStyle = 'rgba(96,168,240,0.4)';
                 ctx.lineWidth = 2;
                 roundRect(ctx, px, y, widths[i], pillH, pillH / 2);
                 ctx.stroke();
-                ctx.fillStyle = '#22d3ee';
+                ctx.fillStyle = '#60a8f0';
                 ctx.textAlign = 'center';
                 ctx.fillText(m, px + widths[i] / 2, y + 38);
                 px += widths[i] + gaps;

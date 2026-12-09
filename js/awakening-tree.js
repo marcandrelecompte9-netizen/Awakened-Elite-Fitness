@@ -12,7 +12,7 @@
     { id: 'force',     ic: '⚔️', nm: 'Force',     col: '#ef4444', base: "Le Colosse",   adj: "de Fer",  mat: "de Fer",      angle: 158, anchor: [156, 247], len: 96 },
     { id: 'endurance', ic: '💚', nm: 'Endurance', col: '#22c55e', base: "L'Increvable", adj: "Tenace",  mat: "de Ténacité", angle: 130, anchor: [158, 223], len: 94 },
     { id: 'mental',    ic: '🌀', nm: 'Mental',    col: '#a855f7', base: "Le Moine",     adj: "Serein",  mat: "de Sérénité", angle: 103, anchor: [160, 199], len: 84 },
-    { id: 'equilibre', ic: '🪶', nm: 'Équilibre', col: '#06b6d4', base: "Le Funambule", adj: "Stable",  mat: "d'Équilibre", angle: 77,  anchor: [160, 199], len: 84 },
+    { id: 'equilibre', ic: '🪶', nm: 'Équilibre', col: '#3b82d6', base: "Le Funambule", adj: "Stable",  mat: "d'Équilibre", angle: 77,  anchor: [160, 199], len: 84 },
     { id: 'agilite',   ic: '⚡', nm: 'Agilité',   col: '#eab308', base: "Le Félin",     adj: "Vif",     mat: "de Vivacité", angle: 50,  anchor: [162, 223], len: 94 },
     { id: 'cardio',    ic: '🔥', nm: 'Cardio',    col: '#f97316', base: "Le Brasier",   adj: "Ardent",  mat: "de Feu",      angle: 22,  anchor: [164, 247], len: 96 }
   ];
@@ -28,7 +28,7 @@
   var STAGE_NAMES = ['Graine', 'Bourgeon', 'Pousse', 'Jeune', 'Mûr', 'En fleur'];
   var THRESHOLDS = [0, 1, 5, 12, 22, 35];       // ⚙️ AJUSTABLE : cumul (≈ séances-équivalent) → palier
   var RANKS = ['E', 'D', 'C', 'B', 'A', 'S'];
-  var RANK_COL = ['#64748b', '#22c55e', '#22d3ee', '#a855f7', '#f97316', '#fbbf24'];
+  var RANK_COL = ['#64748b', '#22c55e', '#60a8f0', '#a855f7', '#f97316', '#fbbf24'];
 
   // ── Mapping ACTIVITÉ → qualités (poids relatifs, normalisés à l'usage) ──
   // ⚙️ AJUSTABLE : profil de qualités par discipline.
@@ -555,7 +555,7 @@
         + '@media(min-width:820px){'
         +   '#awakeningTreeOverlay{align-items:center!important;}'
         +   '#awkSheet{max-width:940px!important;border-radius:20px!important;'
-        +     'border:1px solid rgba(34,211,238,0.3)!important;}'
+        +     'border:1px solid rgba(96,168,240,0.3)!important;}'
         +   '#awkSheet .awk-two{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start;}'
         + '}';
         document.head.appendChild(stl);
@@ -568,7 +568,7 @@
 
       var sheet = document.createElement('div');
       sheet.id = 'awkSheet';
-      sheet.style.cssText = 'background:#0f1218;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:2px solid rgba(34,211,238,0.35);';
+      sheet.style.cssText = 'background:#0f1218;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:2px solid rgba(96,168,240,0.35);';
       sheet.innerHTML =
         '<div style="width:36px;height:4px;background:rgba(255,255,255,0.2);border-radius:99px;margin:0 auto 14px;"></div>'
         + '<div style="text-align:center;font-size:0.6em;letter-spacing:3px;text-transform:uppercase;color:#94a3b8;font-weight:800;">Awakened · Arbre de l\'Éveil</div>'
@@ -578,7 +578,7 @@
         + '</div>'
         + '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 2px;">'
         + '<div style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:1em;font-weight:900;border:1px solid ' + RANK_COL[ri] + '66;background:rgba(255,255,255,0.03);color:' + RANK_COL[ri] + ';box-shadow:0 0 14px ' + RANK_COL[ri] + '33;">' + RANKS[ri] + '</div>'
-        + '<div style="width:150px;height:7px;border-radius:6px;background:rgba(255,255,255,0.07);overflow:hidden;"><div style="height:100%;width:' + Math.round(t.gl / 30 * 100) + '%;background:linear-gradient(90deg,#60a8f0,#22d3ee,#fbbf24);"></div></div>'
+        + '<div style="width:150px;height:7px;border-radius:6px;background:rgba(255,255,255,0.07);overflow:hidden;"><div style="height:100%;width:' + Math.round(t.gl / 30 * 100) + '%;background:linear-gradient(90deg,#60a8f0,#60a8f0,#fbbf24);"></div></div>'
         + '<small style="font-size:0.58em;color:#94a3b8;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Rang ' + RANKS[ri] + '</small>'
         + '</div>'
         + '<div class="awk-two">'

@@ -16,7 +16,7 @@
                  'Ischio-jambiers', 'Fessiers', 'Mollets', 'Trapèzes', 'Obliques', 'Avant-bras'];
   // Petits muscles : jamais mis en avant comme « négligés » s'ils n'ont jamais été faits
   var ACCESSOIRES = { 'Obliques': 1, 'Avant-bras': 1, 'Trapèzes': 1, 'Mollets': 1 };
-  var C = { bleu: '#60a8f0', cyan: '#22d3ee', violet: '#a855f7', ambre: '#f59e0b', rouge: '#f87171', gris: '#94a3b8' };
+  var C = { bleu: '#60a8f0', cyan: '#60a8f0', violet: '#a855f7', ambre: '#f59e0b', rouge: '#f87171', gris: '#94a3b8' };
 
   function ic(n, t, c) { try { return window.AwakIcon ? window.AwakIcon.get(n, t || 14, c) : ''; } catch (e) { return ''; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

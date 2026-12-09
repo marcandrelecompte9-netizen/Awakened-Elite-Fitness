@@ -170,7 +170,7 @@
 
   function pastille(on, label, clic, extra) {
     return '<button onclick="' + clic + '" style="min-height:auto;flex-shrink:0;padding:8px 13px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:0.78em;font-weight:700;'
-      + (on ? 'background:#22d3ee;color:#04121f;border:1px solid #22d3ee;' : 'background:#1a1e26;color:#cbd5e1;border:1px solid #1a1e26;')
+      + (on ? 'background:#60a8f0;color:#ffffff;border:1px solid #60a8f0;' : 'background:#1a1e26;color:#cbd5e1;border:1px solid #1a1e26;')
       + (extra || '') + '">' + label + '</button>';
   }
   // v1674 : choix des muscles sur le personnage (même silhouette que l'onglet Séance)
@@ -191,7 +191,7 @@
     var g = zonesCorps(face).map(function (z) {
       var on = etat.muscles.indexOf(z[1]) >= 0;
       return '<g role="button" tabindex="0" aria-label="' + esc(z[1]) + (on ? ' (choisi)' : '') + '" onclick="AwakEtir.muscle(\'' + z[1].replace(/'/g, "\\'") + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.onclick();}" style="cursor:pointer;'
-        + (on ? 'fill:#22d3ee;fill-opacity:0.62;stroke:#67e8f9;stroke-width:1.1;' : 'fill:#cbd5e1;fill-opacity:0.2;stroke:#94a3b8;stroke-width:0.8;') + 'stroke-linejoin:round;">' + z[2] + '</g>';
+        + (on ? 'fill:#60a8f0;fill-opacity:0.62;stroke:#93c5fd;stroke-width:1.1;' : 'fill:#cbd5e1;fill-opacity:0.2;stroke:#94a3b8;stroke-width:0.8;') + 'stroke-linejoin:round;">' + z[2] + '</g>';
     }).join('');
     var choisis = MUSCLES.filter(function (m) { return etat.muscles.indexOf(m) >= 0; });
     return '<div style="display:flex;gap:12px;align-items:flex-start;">'
@@ -209,8 +209,8 @@
       +   '<div style="font-size:0.74em;color:#8b95a5;line-height:1.4;margin-bottom:8px;">Touche un muscle pour le choisir, retouche pour l\'enlever.</div>'
       +   (choisis.length
             ? '<div style="display:flex;flex-direction:column;gap:5px;">' + choisis.map(function (m) {
-                return '<button onclick="AwakEtir.muscle(\'' + m + '\')" style="display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:auto;padding:6px 10px;border-radius:9px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.4);color:#a5f3fc;font-size:0.74em;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;">'
-                  + '<span>' + esc(m) + '</span><span aria-hidden="true" style="color:#67e8f9;">×</span></button>';
+                return '<button onclick="AwakEtir.muscle(\'' + m + '\')" style="display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:auto;padding:6px 10px;border-radius:9px;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.4);color:#bfdbfe;font-size:0.74em;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;">'
+                  + '<span>' + esc(m) + '</span><span aria-hidden="true" style="color:#93c5fd;">×</span></button>';
               }).join('') + '</div>'
             : '<div style="font-size:0.74em;color:#64748b;font-style:italic;">Aucun muscle choisi</div>')
       + '</div></div>';
@@ -230,7 +230,7 @@
     var carte = function (id, t, s) {
       var on = etat.but === id;
       return '<button onclick="AwakEtir.but(\'' + id + '\')" style="flex:1;min-width:0;text-align:left;padding:13px 13px;border-radius:14px;cursor:pointer;font-family:inherit;'
-        + (on ? 'background:rgba(34,211,238,0.12);border:1.5px solid #22d3ee;' : 'background:#141821;border:1.5px solid #1f2430;') + '">'
+        + (on ? 'background:rgba(96,168,240,0.12);border:1.5px solid #60a8f0;' : 'background:#141821;border:1.5px solid #1f2430;') + '">'
         + '<div style="color:#fff;font-weight:800;font-size:0.9em;">' + t + '</div>'
         + '<div style="color:#8b95a5;font-size:0.74em;margin-top:3px;line-height:1.35;">' + s + '</div></button>';
     };
@@ -245,7 +245,7 @@
           + 'Reste dans une amplitude sans douleur (3/10 au maximum) et travaille autour de la zone, pas dessus. Douleur vive, gonflement ou engourdissement : arrête et consulte un professionnel de la santé.</div>' : '')
       + titre('Muscles à étirer')
       + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">'
-      +   (derniere.length ? pastille(false, 'Ma dernière séance', 'AwakEtir.derniere()', 'border-style:dashed;border-color:#22d3ee;color:#67e8f9;background:transparent;') : '')
+      +   (derniere.length ? pastille(false, 'Ma dernière séance', 'AwakEtir.derniere()', 'border-style:dashed;border-color:#60a8f0;color:#93c5fd;background:transparent;') : '')
       +   pastille(etat.muscles.length === MUSCLES.length, 'Tout le corps', 'AwakEtir.tout()')
       +   (etat.muscles.length ? pastille(false, 'Effacer', 'AwakEtir.effacer()', 'background:transparent;border-color:rgba(255,255,255,0.14);') : '')
       + '</div>'
@@ -269,7 +269,7 @@
         + '</div>'
         + '<div style="display:flex;gap:8px;margin-top:16px;">'
         +   '<button onclick="AwakEtir.renouveler()" style="flex-shrink:0;padding:14px 14px;border-radius:14px;background:transparent;border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;font-weight:700;font-size:0.85em;cursor:pointer;">Autres</button>'
-        +   '<button onclick="AwakEtir.libre()" style="flex:1;padding:14px;border-radius:14px;background:#22d3ee;border:none;color:#062a33;font-weight:800;font-size:0.95em;cursor:pointer;">Commencer</button>'
+        +   '<button onclick="AwakEtir.libre()" style="flex:1;padding:14px;border-radius:14px;background:#60a8f0;border:none;color:#062a33;font-weight:800;font-size:0.95em;cursor:pointer;">Commencer</button>'
         + '</div>';
     } else {
       html += '<div style="margin-top:16px;padding:14px;border-radius:12px;background:#141821;color:#8b95a5;font-size:0.8em;text-align:center;">Choisis au moins un muscle pour voir ta séance.</div>';
@@ -294,7 +294,7 @@
       o.querySelector('.awk-el-corps').innerHTML = '<div style="text-align:center;padding:40px 10px;">'
         + '<div style="font-size:1.4em;font-weight:800;color:#fff;margin-bottom:6px;">Terminé</div>'
         + '<div style="color:#8b95a5;font-size:0.9em;margin-bottom:22px;">Bien joué. Prends un verre d\'eau.</div>'
-        + '<button onclick="AwakEtir.fermerLibre()" style="padding:14px 28px;border-radius:14px;background:#22d3ee;border:none;color:#062a33;font-weight:800;cursor:pointer;">Fermer</button></div>';
+        + '<button onclick="AwakEtir.fermerLibre()" style="padding:14px 28px;border-radius:14px;background:#60a8f0;border:none;color:#062a33;font-weight:800;cursor:pointer;">Fermer</button></div>';
       return;
     }
     var mm = Math.floor(L.reste / 60), ss = L.reste % 60;
@@ -302,7 +302,7 @@
         '<div style="font-size:0.76em;color:#8b95a5;font-weight:700;text-align:center;margin-bottom:4px;">' + (L.i + 1) + ' / ' + L.liste.length + (e.bilateral ? ' · ' + (L.cote === 1 ? 'côté droit' : 'côté gauche') : '') + '</div>'
       + '<div style="font-size:1.25em;font-weight:800;color:#fff;text-align:center;margin-bottom:12px;">' + esc(e.name) + '</div>'
       + imageDe(e)
-      + '<div style="font-size:2.6em;font-weight:800;color:' + (L.pause ? '#64748b' : '#22d3ee') + ';text-align:center;font-variant-numeric:tabular-nums;">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</div>'
+      + '<div style="font-size:2.6em;font-weight:800;color:' + (L.pause ? '#64748b' : '#60a8f0') + ';text-align:center;font-variant-numeric:tabular-nums;">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</div>'
       + '<ul style="margin:12px 0 0;padding-left:18px;color:#cbd5e1;font-size:0.84em;line-height:1.55;">' + (e.instructions || []).slice(0, 6).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
     var bp = o.querySelector('.awk-el-pause'); if (bp) bp.textContent = L.pause ? 'Reprendre' : 'Pause';
   }
@@ -319,7 +319,7 @@
     b.innerHTML = j
       ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
       : '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-    b.style.color = j ? '#22d3ee' : '#e2e8f0';
+    b.style.color = j ? '#60a8f0' : '#e2e8f0';
   }
   function tic() {
     if (!L) return;
@@ -386,7 +386,7 @@
         + '<div style="display:flex;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));">'
         + '<button onclick="AwakEtir.precLibre()" style="flex:1;padding:14px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-weight:700;cursor:pointer;">Préc.</button>'
         + '<button class="awk-el-pause" onclick="AwakEtir.pauseLibre()" style="flex:1;padding:14px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-weight:700;cursor:pointer;">Pause</button>'
-        + '<button onclick="AwakEtir.suivLibre()" style="flex:1;padding:14px;border-radius:14px;background:#22d3ee;border:none;color:#062a33;font-weight:800;cursor:pointer;">Suivant</button></div>';
+        + '<button onclick="AwakEtir.suivLibre()" style="flex:1;padding:14px;border-radius:14px;background:#60a8f0;border:none;color:#062a33;font-weight:800;cursor:pointer;">Suivant</button></div>';
       document.body.appendChild(o);
       try { if (window.AwakMusique && AwakMusique.zenLibre) AwakMusique.zenLibre(true); } catch (e) { /* rien */ }
       majMusique(); setTimeout(majMusique, 900);

@@ -256,7 +256,7 @@
         + '<div id="grpRows_' + p.id + '">'
         +   _setRowHtml(p.id, 1)
         + '</div>'
-        + '<button onclick="AwakGroupAddRow(\'' + p.id + '\')" style="width:100%;margin-top:4px;padding:7px;border:1px dashed rgba(34,211,238,0.4);border-radius:9px;cursor:pointer;background:rgba(34,211,238,0.05);color:#67e8f9;font-size:0.74em;font-weight:700;">+ série</button>'
+        + '<button onclick="AwakGroupAddRow(\'' + p.id + '\')" style="width:100%;margin-top:4px;padding:7px;border:1px dashed rgba(96,168,240,0.4);border-radius:9px;cursor:pointer;background:rgba(96,168,240,0.05);color:#93c5fd;font-size:0.74em;font-weight:700;">+ série</button>'
         + '</div>';
     }).join('');
 
@@ -264,18 +264,18 @@
     overlay.id = 'awakGroupSetModal';
     // champs : bordure neutre, cyan au focus (pas de vert)
     if (!document.getElementById('awakGroupSetCss')) { var st = document.createElement('style'); st.id = 'awakGroupSetCss';
-      st.textContent = '#awakGroupSetModal input{border:1px solid rgba(255,255,255,0.14) !important;box-shadow:none !important;}#awakGroupSetModal input:focus{border-color:#22d3ee !important;outline:none !important;}';
+      st.textContent = '#awakGroupSetModal input{border:1px solid rgba(255,255,255,0.14) !important;box-shadow:none !important;}#awakGroupSetModal input:focus{border-color:#60a8f0 !important;outline:none !important;}';
       document.head.appendChild(st); }
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:99998;display:flex;align-items:flex-end;justify-content:center;padding:0;';
-    overlay.innerHTML = '<div style="background:linear-gradient(160deg,#16121f,#0d0d12);border-top:1px solid rgba(34,211,238,0.35);border-radius:22px 22px 0 0;padding:20px;max-width:460px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,0.6);">'
+    overlay.innerHTML = '<div style="background:linear-gradient(160deg,#16121f,#0d0d12);border-top:1px solid rgba(96,168,240,0.35);border-radius:22px 22px 0 0;padding:20px;max-width:460px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,0.6);">'
       + '<div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;">'
-      +   '<span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(34,211,238,0.14);border:1px solid rgba(103,232,249,0.35);">' + _ico('groupe', 20, '#a5f3fc') + '</span>'
-      +   '<div style="flex:1;"><div style="font-size:0.6em;color:#67e8f9;font-weight:800;letter-spacing:0.5px;">SÉANCE À PLUSIEURS' + (isWarmup ? ' · ÉCHAUFFEMENT' : '') + '</div>'
+      +   '<span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(96,168,240,0.14);border:1px solid rgba(147,197,253,0.35);">' + _ico('groupe', 20, '#bfdbfe') + '</span>'
+      +   '<div style="flex:1;"><div style="font-size:0.6em;color:#93c5fd;font-weight:800;letter-spacing:0.5px;">SÉANCE À PLUSIEURS' + (isWarmup ? ' · ÉCHAUFFEMENT' : '') + '</div>'
       +   '<div style="font-size:0.98em;font-weight:900;color:#fff;">' + esc(exerciseName) + '</div></div>'
       + '</div>'
       + '<div style="font-size:0.72em;color:#94a3b8;margin-bottom:14px;">Saisis les séries de chacun (répétitions + poids en ' + ((typeof useKg !== 'undefined' && useKg) ? 'kg' : 'lb') + '). « + série » pour en ajouter. Laisse vide pour passer.</div>'
       + blocks
-      + '<button onclick="AwakGroupSaveSet(\'' + encodeURIComponent(exerciseName) + '\',' + setNum + ',' + (isWarmup ? 'true' : 'false') + ')" style="width:100%;margin-top:8px;padding:13px;border:1px solid rgba(103,232,249,0.34);border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;font-weight:800;font-size:0.9em;">Valider et continuer</button>'
+      + '<button onclick="AwakGroupSaveSet(\'' + encodeURIComponent(exerciseName) + '\',' + setNum + ',' + (isWarmup ? 'true' : 'false') + ')" style="width:100%;margin-top:8px;padding:13px;border:1px solid rgba(147,197,253,0.34);border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#fff;font-weight:800;font-size:0.9em;">Valider et continuer</button>'
       + '<button onclick="AwakGroupSkipSet()" style="width:100%;margin-top:8px;padding:10px;border:none;border-radius:10px;cursor:pointer;background:transparent;color:#8391a7;font-size:0.8em;">Passer</button>'
       + '</div>';
     document.body.appendChild(overlay);

@@ -23,7 +23,7 @@
 (function () {
   'use strict';
 
-  var ACCENT = '#22d3ee';
+  var ACCENT = '#60a8f0';
   var JOURS_LONG = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
   var LETTRES = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -114,7 +114,7 @@
       '.ahp-lbl{font-size:0.7em;color:#94a3b8;font-weight:600;}' +
       '.ahp-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:12px;' +
         'padding:13px 14px;font-family:inherit;font-size:0.9em;font-weight:800;cursor:pointer;}' +
-      '.ahp-btn-p{background:' + ACCENT + ';color:#04121f;}' +
+      '.ahp-btn-p{background:' + ACCENT + ';color:#ffffff;}' +
       '.ahp-btn-s{background:rgba(255,255,255,0.05);color:#e2e8f0;border:1px solid rgba(255,255,255,0.08);}' +
       '.ahp-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;background:none;border:none;' +
         'border-top:1px solid rgba(255,255,255,0.05);cursor:pointer;font-family:inherit;text-align:left;color:#e2e8f0;}' +
@@ -123,7 +123,7 @@
       '.ahp-raccs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}' +
       '.ahp-row.ahp-tq{flex-direction:column;align-items:flex-start;gap:9px;padding:12px;min-height:96px;border:1px solid rgba(255,255,255,0.07);' +
         'border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,0.035),rgba(255,255,255,0.01));transition:transform .15s,border-color .2s;}' +
-      '.ahp-row.ahp-tq:active{transform:scale(.97);border-color:rgba(34,211,238,0.35);}' +
+      '.ahp-row.ahp-tq:active{transform:scale(.97);border-color:rgba(96,168,240,0.35);}' +
       '.ahp-row.ahp-tq .ahp-tq-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}' +
       '.ahp-raccs > .ahp-tq:last-child:nth-child(odd){grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;}' +
       '.ahp-ic{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.04);' +
@@ -136,7 +136,7 @@
       '.ahp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font-size:0.8em;color:#e2e8f0;}' +
       '.ahp-m{display:inline-flex;align-items:center;gap:6px;}' +
       '.ahp-cta{display:block;width:100%;min-height:auto;border:none;border-radius:12px;padding:15px 14px;font-family:inherit;' +
-        'font-size:0.98em;font-weight:800;letter-spacing:0.2px;cursor:pointer;background:' + ACCENT + ';color:#04121f;}' +
+        'font-size:0.98em;font-weight:800;letter-spacing:0.2px;cursor:pointer;background:' + ACCENT + ';color:#ffffff;}' +
       '.ahp-cta-s{background:rgba(255,255,255,0.06);color:#e2e8f0;border:1px solid rgba(255,255,255,0.1);}' +
       '.ahp-tile{display:block;width:100%;min-width:0;min-height:auto;text-align:left;cursor:pointer;font-family:inherit;color:inherit;' +
         'background:#12161c;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:13px 13px 12px;box-sizing:border-box;}' +
@@ -186,7 +186,7 @@
       return '<button ' + (vide ? 'disabled ' : '') + 'onclick="awakPlanSrcSet(\'' + k + '\')" style="display:flex;align-items:center;gap:12px;width:100%;min-height:auto;' +
           'padding:12px;margin-bottom:7px;border-radius:12px;cursor:' + (vide ? 'default' : 'pointer') + ';font-family:inherit;text-align:left;' +
           'opacity:' + (vide ? '0.45' : '1') + ';' +
-          'background:' + (sel ? 'rgba(34,211,238,0.10)' : 'rgba(255,255,255,0.03)') + ';border:1px solid ' + (sel ? 'rgba(34,211,238,0.55)' : 'rgba(255,255,255,0.08)') + ';">' +
+          'background:' + (sel ? 'rgba(96,168,240,0.10)' : 'rgba(255,255,255,0.03)') + ';border:1px solid ' + (sel ? 'rgba(96,168,240,0.55)' : 'rgba(255,255,255,0.08)') + ';">' +
           '<span style="width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);">' + ico(L.ic, 18, sel ? ACCENT : '#94a3b8') + '</span>' +
           '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.88em;font-weight:800;color:#f1f5f9;">' + L.t + '</span>' +
           '<span style="display:block;font-size:0.72em;color:#94a3b8;margin-top:2px;">' + esc(desc) + '</span></span>' +
@@ -556,13 +556,13 @@
       if (!L.length) return '';
       var cle = ymd(auj);
       return '<div style="height:1px;background:rgba(255,255,255,0.06);margin:14px -16px 12px;"></div>' +
-        '<div class="ahp-kick" style="color:#67e8f9;">RITUEL DU JOUR</div>' +
+        '<div class="ahp-kick" style="color:#93c5fd;">RITUEL DU JOUR</div>' +
         L.map(function (r) {
           var fait = (hist || []).some(function (w) { return ymd(dateSeance(w)) === cle && w.workoutData && w.workoutData._discipline === r.disciplineId; });
           return '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;">' +
             '<span style="flex:1;min-width:0;font-weight:800;color:#f8fafc;font-size:0.92em;">' + esc(r.nom) + '</span>' +
-            (fait ? '<span style="font-size:0.7em;font-weight:900;color:#67e8f9;">FAIT</span>'
-                  : '<button onclick="if(typeof startDisciplineSession===\'function\')startDisciplineSession(\'' + esc(r.disciplineId) + '\')" style="flex-shrink:0;min-height:auto;padding:8px 13px;border-radius:10px;border:1px solid rgba(103,232,249,0.4);background:rgba(103,232,249,0.1);color:#67e8f9;font-weight:800;font-size:0.78em;cursor:pointer;">Lancer</button>') +
+            (fait ? '<span style="font-size:0.7em;font-weight:900;color:#93c5fd;">FAIT</span>'
+                  : '<button onclick="if(typeof startDisciplineSession===\'function\')startDisciplineSession(\'' + esc(r.disciplineId) + '\')" style="flex-shrink:0;min-height:auto;padding:8px 13px;border-radius:10px;border:1px solid rgba(147,197,253,0.4);background:rgba(147,197,253,0.1);color:#93c5fd;font-weight:800;font-size:0.78em;cursor:pointer;">Lancer</button>') +
           '</div>';
         }).join('');
     } catch (e) { return ''; }
@@ -593,7 +593,7 @@
       var e = seanceDu(pl, id, d), f = !!faites[ymd(d)], estAuj = ymd(d) === ymd(today);
       if (e) { prevues++; if (f) prevuesFaites++; }
       points += '<span title="' + LETTRES[i] + '" style="width:9px;height:9px;border-radius:50%;box-sizing:border-box;' +
-        (f ? 'background:' + ACCENT + ';' : 'border:1.5px solid ' + (estAuj ? ACCENT : (e ? 'rgba(103,232,249,0.55)' : 'rgba(255,255,255,0.14)')) + ';') + '"></span>';
+        (f ? 'background:' + ACCENT + ';' : 'border:1.5px solid ' + (estAuj ? ACCENT : (e ? 'rgba(147,197,253,0.55)' : 'rgba(255,255,255,0.14)')) + ';') + '"></span>';
     }
     // v1399 : TOUTES les séances de la semaine comptent (avant, avec un planning,
     // une séance faite un jour non prévu ne comptait pas : « 0 / 5 » après une
@@ -609,9 +609,9 @@
     var _pts = '<div style="display:flex;justify-content:space-between;margin:9px 0 2px;">' + points + '</div>';
     if (_recup) {   // v1543 : mode récupération → pas d'objectif (ni mission)
       _semaine = { fait: fait2, visee: 0 };
-      return tuile('calendrier', '#22d3ee', 'CETTE SEMAINE', 'En pause', _pts, 'Mode récupération', 'switchTab(\'calendar\')');
+      return tuile('calendrier', '#60a8f0', 'CETTE SEMAINE', 'En pause', _pts, 'Mode récupération', 'switchTab(\'calendar\')');
     }
-    return tuile('calendrier', '#22d3ee', 'CETTE SEMAINE', Math.min(fait2, 99) + ' / ' + visee2 + ' séance' + (visee2 > 1 ? 's' : ''),
+    return tuile('calendrier', '#60a8f0', 'CETTE SEMAINE', Math.min(fait2, 99) + ' / ' + visee2 + ' séance' + (visee2 > 1 ? 's' : ''),
       _pts, sous, 'switchTab(\'calendar\')');
    }
   }
@@ -643,7 +643,7 @@
           : 'Les quêtes du jour sont accomplies. De nouvelles arrivent demain.';
         var detail = a ? '+' + (a.xpReward || 0) + ' XP' + (reste ? ' · ' + esc(reste) : '') : (q.length + ' / ' + q.length + ' terminées');
         return '<button class="ahp-card ahp-quest" onclick="switchTab(\'game\')">' +
-            '<span style="display:flex;align-items:center;gap:9px;">' + ico('bouclier', 19, '#22d3ee') +
+            '<span style="display:flex;align-items:center;gap:9px;">' + ico('bouclier', 19, '#60a8f0') +
               '<span style="font-size:0.95em;font-weight:800;color:#f8fafc;">' + (a ? 'Une quête à accomplir' : 'Quêtes du jour accomplies') + '</span></span>' +
             '<span style="display:block;font-size:0.82em;color:#e2e8f0;margin-top:8px;line-height:1.45;">' + texte + '</span>' +
             '<span style="display:block;font-size:0.72em;color:#94a3b8;margin-top:5px;">' + detail + '</span>' +
@@ -664,7 +664,7 @@
     var aPrevoir = MUSCLES_CLES.filter(function (m) { return !compte[m]; });
     if (!aPrevoir.length || aPrevoir.length === MUSCLES_CLES.length) return '';
     return '<div class="ahp-card ahp-quest" style="cursor:default;">' +
-        '<span style="display:flex;align-items:center;gap:9px;">' + ico('cible', 19, '#22d3ee') +
+        '<span style="display:flex;align-items:center;gap:9px;">' + ico('cible', 19, '#60a8f0') +
           '<span style="font-size:0.95em;font-weight:800;color:#f8fafc;">À prévoir cette semaine</span></span>' +
         '<span style="display:block;font-size:0.82em;color:#e2e8f0;margin-top:8px;line-height:1.45;">Pas encore travaillés : ' +
           esc(aPrevoir.slice(0, 5).join(', ')) + (aPrevoir.length > 5 ? '…' : '') + '</span>' +
@@ -697,10 +697,10 @@
       ['course', '#93c5fd', 'Course, marche ou vélo', 'Sortie au GPS ou sur tapis', f + 'switchTab(\'course\')'],
       ['soleil', '#fbbf24', 'Réveil du corps', 'Mobilité douce, sans matériel', f + 'if(typeof showMorningRoutineModal===\'function\')showMorningRoutineModal()'],
       // v1400 : yoga, pilates, sérénité (avant : rangés dans Séance › Programme › Sports)
-      ['repos', '#22d3ee', 'Yoga, pilates, sérénité', 'Postures, respiration, cours de 5 à 45 min', f + 'awakOuvrirCalme()'],
+      ['repos', '#60a8f0', 'Yoga, pilates, sérénité', 'Postures, respiration, cours de 5 à 45 min', f + 'awakOuvrirCalme()'],
       // v1403 : les sports (boxe en tête) — avant : seulement dans Séance › Programme › Sports
       ['cible', '#f87171', 'Boxe, calisthénie, HIIT', 'Séances en rounds, guide pour débuter', f + 'awakOuvrirCalme(\'' + (function () { try { var a = ((typeof getUserProfile === 'function' ? getUserProfile() : {}) || {}).aime || []; return a.indexOf('boxe') >= 0 || a.indexOf('hiit') < 0 ? 'boxe' : 'hiit'; } catch (e) { return 'boxe'; } })() + '\')'],
-      ['calendrier', '#22d3ee', 'Planifier ma semaine', 'Choisir quoi faire chaque jour', f + 'if(typeof openManualPlanEditor===\'function\')openManualPlanEditor();else switchTab(\'calendar\')']
+      ['calendrier', '#60a8f0', 'Planifier ma semaine', 'Choisir quoi faire chaque jour', f + 'if(typeof openManualPlanEditor===\'function\')openManualPlanEditor();else switchTab(\'calendar\')']
     ].map(function (x) {
       return '<button class="ahp-row" onclick="' + x[4] + '">' +
           '<span class="ahp-ic">' + ico(x[0], 18, x[1]) + '</span>' +

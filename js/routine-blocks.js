@@ -153,7 +153,7 @@
         champ('sets', parseInt(ex.sets, 10) || 3, 1, 20) +
         '<span style="color:#7c8aa0;font-weight:900;flex-shrink:0;">×</span>' +
         (timed
-          ? champ('duration', parseInt(ex.duration, 10) || 45, 5, 3600, 5, '', 'width:66px;') + unite('s (' + esc(shortDur(ex.duration || 45)) + ')', '#67e8f9')
+          ? champ('duration', parseInt(ex.duration, 10) || 45, 5, 3600, 5, '', 'width:66px;') + unite('s (' + esc(shortDur(ex.duration || 45)) + ')', '#93c5fd')
           : champ('reps', parseInt(ex.reps, 10) || 10, 1, 100) + unite('reps', '#86efac')) +
       '</div>';
     var bascule =
@@ -164,7 +164,7 @@
           'background:' + (timed ? 'transparent' : 'rgba(74,222,128,0.2)') + ';color:' + (timed ? '#8391a7' : '#86efac') + ';">Reps</button>' +
         '<button onclick="AwakRoutineEditor.setMode(' + i + ',\'timer\')" ' +
           'style="border:none;cursor:pointer;padding:6px 11px;min-height:0;font-size:0.68em;font-weight:800;font-family:inherit;' +
-          'background:' + (timed ? 'rgba(34,211,238,0.2)' : 'transparent') + ';color:' + (timed ? '#67e8f9' : '#8391a7') + ';">Durée</button>' +
+          'background:' + (timed ? 'rgba(96,168,240,0.2)' : 'transparent') + ';color:' + (timed ? '#93c5fd' : '#8391a7') + ';">Durée</button>' +
       '</div>';
     // ⏱ Repos après la série (vide = réglage global). En superset, c'est
     // le repos de FIN DE TOUR (réglé sur le 1er exercice du groupe).
@@ -256,7 +256,7 @@
     var aide = '<div style="font-size:0.64em;color:#8391a7;line-height:1.5;margin-bottom:10px;padding:9px 11px;' +
       'background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:9px;">' +
       '💡 Règle chaque exercice en <strong style="color:#86efac;">reps</strong> ou en ' +
-      '<strong style="color:#67e8f9;">durée</strong> (ex. 5 min de vélo). ' +
+      '<strong style="color:#93c5fd;">durée</strong> (ex. 5 min de vélo). ' +
       '<strong style="color:#fb923c;">⚡ Lier au suivant</strong> crée un superset : ' +
       'les exercices s\'enchaînent sans repos. ' +
       '<strong style="color:#cbd5e1;">Appui long</strong> sur une carte pour la déplacer, l\'icône image pour voir l\'exercice.</div>';
@@ -494,11 +494,12 @@
 
       var el = document.createElement('div');
       el.id = 'awakSSBanner';
-      el.style.cssText = 'background:rgba(251,146,60,0.12);border:1px solid rgba(251,146,60,0.4);' +
+      // v1968 : rendu « app pro » : ligne neutre (avant : bandeau orange)
+      el.style.cssText = 'background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);' +
         'border-radius:10px;padding:7px 11px;margin-bottom:8px;text-align:center;';
       el.innerHTML =
-        '<div style="font-size:0.62em;color:#fb923c;font-weight:900;letter-spacing:1.5px;">' +
-          '⚡ SUPERSET · ' + (LETTRES[pos] || '•') + ' sur ' + SS.st.members.length +
+        '<div style="font-size:0.62em;color:#cbd5e1;font-weight:900;letter-spacing:1.5px;"><span style="color:#7db7f2;">SUPERSET</span>' +
+          ' · ' + (LETTRES[pos] || '•') + ' sur ' + SS.st.members.length +
           ' · TOUR ' + SS.st.round + '/' + SS.st.total + '</div>' +
         (nomSuivant
           ? '<div style="font-size:0.66em;color:#94a3b8;margin-top:2px;">enchaîne sans repos → ' + esc(nomSuivant) + '</div>'

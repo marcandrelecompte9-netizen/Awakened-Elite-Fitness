@@ -99,7 +99,7 @@
 
   // v1582 : icône SVG par type (au lieu des emojis)
   var TYPE_ICO = { sessions: 'flamme', jours: 'calendrier', ensemble: 'groupe', varietes: 'boussole', matins: 'soleil', volume: 'halter', duration: 'chrono', exercises: 'cible' };
-  function _ico(type, t, c) { try { return window.AwakIcon ? AwakIcon.get(TYPE_ICO[type] || 'cible', t || 26, c || '#67e8f9') : ''; } catch (e) { return ''; } }
+  function _ico(type, t, c) { try { return window.AwakIcon ? AwakIcon.get(TYPE_ICO[type] || 'cible', t || 26, c || '#93c5fd') : ''; } catch (e) { return ''; } }
 
   function _load() {
     try { return JSON.parse(localStorage.getItem(GOAL_KEY) || 'null'); }
@@ -446,7 +446,7 @@
 
     var def = st.def;
     var inf = GOAL_INFO[st.type] || {};
-    var couleur = st.reached ? '#fbbf24' : '#22d3ee';
+    var couleur = st.reached ? '#fbbf24' : '#60a8f0';
 
     // Dates de la fenêtre
     var dDeb = '', dFin = '';
@@ -530,7 +530,7 @@
           var champ = '<div style="display:flex;gap:6px;margin-top:8px;">'
             + '<input id="awakGoalRewardInput" maxlength="60" value="' + esc(st.reward || '') + '" placeholder="Ex. : une sortie au cinéma" '
             +   'style="flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#0b0f17;color:#e2e8f0;font-family:inherit;font-size:0.82em;">'
-            + '<button onclick="AwakFamilyGoalSaveReward()" style="flex-shrink:0;min-height:auto;padding:9px 12px;border:none;border-radius:10px;cursor:pointer;background:#22d3ee;color:#04121f;font-weight:800;font-size:0.78em;">OK</button>'
+            + '<button onclick="AwakFamilyGoalSaveReward()" style="flex-shrink:0;min-height:auto;padding:9px 12px;border:none;border-radius:10px;cursor:pointer;background:#60a8f0;color:#ffffff;font-weight:800;font-size:0.78em;">OK</button>'
             + '</div>';
           return '<div style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.3);border-radius:12px;padding:11px 13px;margin-bottom:14px;">'
             + '<div style="display:flex;align-items:center;gap:8px;font-size:0.58em;letter-spacing:1.6px;font-weight:900;color:#fbbf24;">' + ico + (st.reached && st.reward ? 'RÉCOMPENSE GAGNÉE' : 'LA RÉCOMPENSE') + '</div>'
@@ -573,7 +573,7 @@
 
     // Pas d'objectif → carte d'invitation
     if (!st) {
-      return '<div style="background:linear-gradient(160deg,#0f1520,#0d0d12);border:1px solid rgba(34,211,238,0.25);border-radius:18px;padding:20px;margin-bottom:14px;">'
+      return '<div style="background:linear-gradient(160deg,#0f1520,#0d0d12);border:1px solid rgba(96,168,240,0.25);border-radius:18px;padding:20px;margin-bottom:14px;">'
         + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
         +   '<span style="display:flex;">' + _ico('exercises') + '</span>'
         +   '<div style="font-size:1.05em;font-weight:900;color:#fff;">Objectif commun</div>'
@@ -586,14 +586,14 @@
               + t.actuel.emoji + ' ' + t.actuel.nom + '</div>';
           })()
         + '</div>'
-        + '<p style="font-size:0.82em;color:#94a3b8;line-height:1.5;margin:0 0 14px;">Fixez un but à atteindre <b style="color:#67e8f9;">ensemble</b> — chaque séance de chacun fait avancer toute la famille.</p>'
-        + '<button onclick="AwakFamilyGoalOpen()" style="width:100%;padding:12px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:800;font-size:0.9em;">🎯 Créer un objectif commun</button>'
+        + '<p style="font-size:0.82em;color:#94a3b8;line-height:1.5;margin:0 0 14px;">Fixez un but à atteindre <b style="color:#93c5fd;">ensemble</b> — chaque séance de chacun fait avancer toute la famille.</p>'
+        + '<button onclick="AwakFamilyGoalOpen()" style="width:100%;padding:12px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;font-weight:800;font-size:0.9em;">🎯 Créer un objectif commun</button>'
         + '</div>';
     }
 
 
     var def = st.def;
-    var barColor = st.reached ? '#fbbf24' : '#22d3ee';
+    var barColor = st.reached ? '#fbbf24' : '#60a8f0';
     var members = st.perMember.map(function (m) {
       var share = st.total > 0 ? Math.round((m.value / st.total) * 100) : 0;
       return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;">'
@@ -645,7 +645,7 @@
           + '<div style="font-size:1.05em;font-weight:900;color:#e2e8f0;">Objectif non atteint</div>'
           + '<div style="font-size:0.74em;color:#94a3b8;margin-top:5px;line-height:1.45;">Le temps est écoulé : ' + _fmt(_dispVal(st.type, st.total)) + ' / ' + _fmt(_dispVal(st.type, st.target)) + _dispUnit(st.type, def) + '. Vous ferez mieux ensemble au prochain.</div>'
           + '<button onclick="event.stopPropagation();AwakFamilyGoalClore()" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:none;cursor:pointer;'
-          +   'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:900;font-size:0.78em;letter-spacing:0.5px;">CLORE ET EN LANCER UN AUTRE</button>'
+          +   'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;font-weight:900;font-size:0.78em;letter-spacing:0.5px;">CLORE ET EN LANCER UN AUTRE</button>'
           + '</div>'
         : '');
     // 👁️ Ce profil vient de voir l'annonce : on le note pour que le bandeau
@@ -654,9 +654,9 @@
 
     // 📖 La carte entière ouvre la fiche détaillée (sauf les boutons, qui
     //    arrêtent la propagation pour garder leur propre action).
-    return '<div onclick="AwakFamilyGoalInfo()" style="cursor:pointer;background:linear-gradient(160deg,#0f1520,#0d0d12);border:1px solid ' + (st.reached ? 'rgba(251,191,36,0.4)' : 'rgba(34,211,238,0.3)') + ';border-radius:18px;padding:20px;margin-bottom:14px;">'
+    return '<div onclick="AwakFamilyGoalInfo()" style="cursor:pointer;background:linear-gradient(160deg,#0f1520,#0d0d12);border:1px solid ' + (st.reached ? 'rgba(251,191,36,0.4)' : 'rgba(96,168,240,0.3)') + ';border-radius:18px;padding:20px;margin-bottom:14px;">'
       + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">'
-      +   '<span style="display:flex;">' + _ico(st.type, 26, st.reached ? '#fbbf24' : '#67e8f9') + '</span>'
+      +   '<span style="display:flex;">' + _ico(st.type, 26, st.reached ? '#fbbf24' : '#93c5fd') + '</span>'
       +   '<div style="flex:1;min-width:0;"><div style="font-size:1.05em;font-weight:900;color:#fff;">Objectif commun</div>'
       +   '<div style="font-size:0.74em;color:#94a3b8;">' + (st.expired ? 'Terminé' : st.daysLeft + ' jour' + (st.daysLeft > 1 ? 's' : '') + ' restant' + (st.daysLeft > 1 ? 's' : '')) + '</div></div>'
       +   '<span style="flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;'
@@ -736,7 +736,7 @@
     overlay.id = 'awakGoalModal';
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:center;justify-content:center;';
     overlay.onclick = function (e) { if (e.target === overlay) overlay.remove(); };
-    overlay.innerHTML = '<div style="background:linear-gradient(160deg,#0f1520,#0d0d12);border-top:1px solid rgba(34,211,238,0.35);border-radius:22px 22px 0 0;padding:22px;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;">'
+    overlay.innerHTML = '<div style="background:linear-gradient(160deg,#0f1520,#0d0d12);border-top:1px solid rgba(96,168,240,0.35);border-radius:22px 22px 0 0;padding:22px;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;">'
       + '<div style="font-size:1.15em;font-weight:900;color:#fff;margin-bottom:4px;">🎯 Objectif commun</div>'
       + '<div style="font-size:0.78em;color:#94a3b8;margin-bottom:16px;">Choisissez ce que vous voulez accomplir ensemble.</div>'
       + '<div style="font-size:0.72em;color:#8391a7;font-weight:700;margin-bottom:6px;">TYPE</div>'
@@ -778,13 +778,13 @@
     var grid = document.getElementById('goalTypeGrid');
     if (grid) Array.prototype.forEach.call(grid.children, function (b) {
       var on = b.getAttribute('data-goaltype') === type;
-      b.style.borderColor = on ? '#22d3ee' : 'rgba(255,255,255,0.1)';
-      b.style.background = on ? 'rgba(34,211,238,0.15)' : 'rgba(255,255,255,0.03)';
+      b.style.borderColor = on ? '#60a8f0' : 'rgba(255,255,255,0.1)';
+      b.style.background = on ? 'rgba(96,168,240,0.15)' : 'rgba(255,255,255,0.03)';
     });
     var zone = document.getElementById('goalTargetZone');
     if (!zone) return;
     var presetBtns = _presetList(type, d).map(function (pr) {
-      return '<button onclick="AwakFamilyGoalCreate(\'' + type + '\',' + pr.store + ')" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 6px;border-radius:11px;cursor:pointer;border:1px solid rgba(34,211,238,0.3);background:rgba(34,211,238,0.08);color:#67e8f9;font-weight:800;font-size:0.82em;">'
+      return '<button onclick="AwakFamilyGoalCreate(\'' + type + '\',' + pr.store + ')" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 6px;border-radius:11px;cursor:pointer;border:1px solid rgba(96,168,240,0.3);background:rgba(96,168,240,0.08);color:#93c5fd;font-weight:800;font-size:0.82em;">'
         + '<span>' + _fmt(pr.disp) + _dispUnit(type, d) + '</span>'
         + '<span style="font-size:0.66em;color:#94a3b8;font-weight:700;">👥 ~' + pr.m + ' membres</span>'
         + '</button>';

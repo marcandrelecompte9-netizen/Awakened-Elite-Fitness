@@ -143,20 +143,20 @@
       + 'display:flex;align-items:center;justify-content:center;padding:24px 18px;overflow-y:auto;';
     ov.innerHTML =
       '<div style="width:100%;max-width:400px;text-align:center;color:#e2e8f0;font-family:inherit;">'
-      + '<div style="width:64px;height:64px;margin:0 auto 18px;border-radius:18px;display:grid;place-items:center;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.45);">'
-      +   '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+      + '<div style="width:64px;height:64px;margin:0 auto 18px;border-radius:18px;display:grid;place-items:center;background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.45);">'
+      +   '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
       + '</div>'
-      + '<div style="font-size:0.66em;font-weight:900;letter-spacing:3px;color:#22d3ee;margin-bottom:8px;">ESSAI TERMINÉ</div>'
+      + '<div style="font-size:0.66em;font-weight:900;letter-spacing:3px;color:#60a8f0;margin-bottom:8px;">ESSAI TERMINÉ</div>'
       + '<div style="font-size:1.45em;font-weight:900;color:#fff;line-height:1.25;margin-bottom:10px;">Ta semaine d\'essai est finie</div>'
       + '<div style="font-size:0.92em;color:#cbd5e1;line-height:1.55;margin-bottom:6px;">Débloque Awakened pour continuer : séances, histoire, Failles, course et profils de toute la famille.</div>'
       + '<div style="font-size:0.84em;color:#94a3b8;line-height:1.5;margin-bottom:22px;">' + esc(resume()) + '</div>'
       + '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;text-align:left;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px 14px;font-size:0.84em;color:#cbd5e1;">'
       +   ['Un seul paiement pour l\'application', 'Pour tous les profils de l\'appareil', 'Mises à jour du contenu de base incluses'].map(function (t) {
-            return '<div style="display:flex;align-items:center;gap:9px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>' + t + '</div>';
+            return '<div style="display:flex;align-items:center;gap:9px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>' + t + '</div>';
           }).join('')
       + '</div>'
       + '<button id="awakEssaiAcheter" style="width:100%;padding:16px !important;border:none;border-radius:14px;cursor:pointer;font-family:inherit;font-weight:900;font-size:1.02em;'
-      +   'background:linear-gradient(135deg,#22d3ee,#0891b2) !important;color:#04121f !important;box-shadow:0 8px 24px rgba(34,211,238,0.3);">Débloquer Awakened · <span id="awakEssaiPrix">' + esc(mg ? mg.prix() : PRIX_DEFAUT) + '</span></button>'
+      +   'background:linear-gradient(135deg,#1d5fa8,#60a8f0) !important;color:#ffffff !important;box-shadow:0 8px 24px rgba(96,168,240,0.3);">Débloquer Awakened · <span id="awakEssaiPrix">' + esc(mg ? mg.prix() : PRIX_DEFAUT) + '</span></button>'
       + '<button id="awakEssaiRestaurer" style="width:100%;margin-top:10px;padding:12px !important;border:1px solid rgba(255,255,255,0.14);border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;font-size:0.86em;background:rgba(255,255,255,0.04) !important;color:#cbd5e1 !important;">Restaurer mon achat</button>'
       + '<div id="awakEssaiMsg" style="min-height:1.4em;margin-top:12px;font-size:0.8em;color:#fbbf24;"></div>'
       + '</div>';

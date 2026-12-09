@@ -368,11 +368,11 @@
     st.textContent =
       '@keyframes awakVisIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}' +
       '#awakVisiteOverlay{position:fixed;inset:0;z-index:100050;}' +
-      '#awakVisiteSpot{position:fixed;border-radius:14px;border:2px solid #22d3ee;pointer-events:none;' +
-        'box-shadow:0 0 0 9999px rgba(4,6,12,0.80),0 0 26px rgba(34,211,238,0.55);' +
+      '#awakVisiteSpot{position:fixed;border-radius:14px;border:2px solid #60a8f0;pointer-events:none;' +
+        'box-shadow:0 0 0 9999px rgba(4,6,12,0.80),0 0 26px rgba(96,168,240,0.55);' +
         'transition:top .35s ease,left .35s ease,width .35s ease,height .35s ease;}' +
       '#awakVisiteBulle{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;' +
-        'background:linear-gradient(165deg,#0F1014,#161a2c) !important;border:1px solid rgba(34,211,238,0.35);' +
+        'background:linear-gradient(165deg,#0F1014,#161a2c) !important;border:1px solid rgba(96,168,240,0.35);' +
         'border-radius:16px;padding:16px 16px 12px;color:#e2e8f0;box-shadow:0 18px 50px rgba(0,0,0,0.6);' +
         'animation:awakVisIn .3s ease;}' +
       '#awakVisiteBulle button{min-height:auto !important;font-family:inherit;cursor:pointer;}';
@@ -430,14 +430,14 @@
     function rendre() {
       var e = etapes[i], dernier = i === etapes.length - 1;
       bulle.innerHTML =
-        '<div style="font-size:0.6em;font-weight:900;letter-spacing:2.5px;color:#22d3ee;margin-bottom:4px;">PREMIER PASSAGE · ' + (i + 1) + '/' + etapes.length + '</div>' +
+        '<div style="font-size:0.6em;font-weight:900;letter-spacing:2.5px;color:#60a8f0;margin-bottom:4px;">PREMIER PASSAGE · ' + (i + 1) + '/' + etapes.length + '</div>' +
         '<div style="font-size:1.05em;font-weight:800;color:#f1f5f9;margin-bottom:4px;">' + e.t + '</div>' +
         '<div style="font-size:0.88em;line-height:1.5;color:#cbd5e1;margin-bottom:12px;">' + e.d + '</div>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
           (dernier ? '<span></span>' :
           '<button data-v="passer" style="background:none !important;border:none;color:#8391a7;font-size:0.8em;font-weight:800;padding:8px 4px !important;">Passer</button>') +
-          '<button data-v="suite" style="background:linear-gradient(135deg,#22d3ee,#0891b2) !important;border:none;border-radius:11px;' +
-            'color:#04121f !important;font-weight:900;font-size:0.85em;letter-spacing:0.5px;padding:10px 18px !important;">' +
+          '<button data-v="suite" style="background:linear-gradient(135deg,#1d5fa8,#60a8f0) !important;border:none;border-radius:11px;' +
+            'color:#ffffff !important;font-weight:900;font-size:0.85em;letter-spacing:0.5px;padding:10px 18px !important;">' +
             (dernier ? 'Compris' : 'Suivant ›') + '</button>' +
         '</div>';
       var el = elCourant = cible();

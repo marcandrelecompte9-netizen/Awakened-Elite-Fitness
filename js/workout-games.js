@@ -1756,7 +1756,7 @@
     var pc = partenaireChoisi;
     var puce = function (on, onclick, contenu) {
       return '<button onclick="' + onclick + '" style="display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:11px;cursor:pointer;font-weight:800;font-size:0.78em;'
-        + (on ? 'background:rgba(34,211,238,0.14);border:1.5px solid #22d3ee;color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#94a3b8;') + '">' + contenu + '</button>';
+        + (on ? 'background:rgba(96,168,240,0.14);border:1.5px solid #60a8f0;color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#94a3b8;') + '">' + contenu + '</button>';
     };
     var puces = autresProfils().map(function (x) {
       return puce(!pc.invite && pc.id === x.id, 'AwakGamesPartenaire(\'' + esc(x.id) + '\')', avatarDe(x.nom, 20) + esc(x.nom));
@@ -1770,7 +1770,7 @@
                 + [['enfant', 'Enfant'], ['beginner', 'Débutant'], ['intermediate', 'Intermédiaire'], ['advanced', 'Avancé'], ['senior', '65 ans et plus']].map(function (o) {
                     var on = cur === o[0];
                     return '<button onclick="AwakGamesProfilInvite(\'' + o[0] + '\')" style="padding:6px 9px;border-radius:9px;cursor:pointer;font-weight:800;font-size:0.7em;'
-                      + (on ? 'background:rgba(34,211,238,0.14);border:1.5px solid #22d3ee;color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#94a3b8;') + '">' + o[1] + '</button>';
+                      + (on ? 'background:rgba(96,168,240,0.14);border:1.5px solid #60a8f0;color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#94a3b8;') + '">' + o[1] + '</button>';
                   }).join('') + '</div>';
             })() : '');
   }
@@ -1831,7 +1831,7 @@
       +     '<p style="margin:0;color:#94a3b8;font-size:0.82em;">' + nb + ' formats ludiques, adaptés à ton matériel et ta forme.</p>'
       +   '</div>'
       + '</div>'
-      + '<button onclick="AwakGamesOpenPicker()" style="width:100%;margin-top:14px;padding:14px;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);border:none;border-radius:14px;color:#04121f;font-weight:900;font-size:0.95em;cursor:pointer;">Choisir un jeu ›</button>'
+      + '<button onclick="AwakGamesOpenPicker()" style="width:100%;margin-top:14px;padding:14px;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);border:none;border-radius:14px;color:#ffffff;font-weight:900;font-size:0.95em;cursor:pointer;">Choisir un jeu ›</button>'
       + '</div>';
   }
 

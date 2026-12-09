@@ -107,8 +107,8 @@
     return r;
   }
   function pointsSemaine(sm, taille, dore) {
-    var cOn = dore ? 'background:linear-gradient(160deg,#fde68a,' + OR + ');color:#3a2a06;box-shadow:0 0 8px rgba(251,191,36,0.45);' : 'background:#22d3ee;color:#04121f;';
-    var cAuj = dore ? 'rgba(251,191,36,0.6)' : 'rgba(34,211,238,0.6)';
+    var cOn = dore ? 'background:linear-gradient(160deg,#fde68a,' + OR + ');color:#3a2a06;box-shadow:0 0 8px rgba(251,191,36,0.45);' : 'background:#60a8f0;color:#ffffff;';
+    var cAuj = dore ? 'rgba(251,191,36,0.6)' : 'rgba(96,168,240,0.6)';
     return '<div style="display:flex;gap:' + (taille > 24 ? 6 : 4) + 'px;">' + sm.jours.map(function (j, i) {
       var on = j.n > 0, auj = i === 6;
       return '<div style="width:' + taille + 'px;text-align:center;"><div style="width:' + taille + 'px;height:' + taille + 'px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:' + Math.round(taille * 0.42) + 'px;font-weight:900;'
@@ -298,8 +298,8 @@
         +   '<button onclick="AwakEtoiles.ajouter(\'' + e.id + '\')" aria-label="Ajouter des étoiles à ' + esc(e.name || '') + '" style="' + BTN + 'padding:7px 11px;font-size:0.78em;background:rgba(251,191,36,0.14);color:#fde68a;border:1px solid rgba(251,191,36,0.45);">+ Étoiles</button>'
         + '</div>'
         + (pr ? '<div style="margin-top:8px;">' + barre(Math.max(0, dispo), pr.cout) + '<div style="font-size:0.7em;color:#94a3b8;margin-top:4px;">Prochaine : ' + esc(pr.nom) + ' (' + Math.max(0, dispo) + ' / ' + pr.cout + ')</div></div>' : '')
-        + (function () { var sm = semaine(f); return '<button onclick="AwakEtoiles.ouvrirParent(\'semaine\',\'' + e.id + '\')" aria-label="Semaine de ' + esc(e.name || '') + '" style="' + BTN + 'display:flex;align-items:center;gap:10px;width:100%;margin-top:9px;padding:8px 10px;background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.2);text-align:left;">'
-            + pointsSemaine(sm, 20) + '<span style="flex:1;min-width:0;font-size:0.72em;color:#a5f3fc;font-weight:700;">' + (sm.activites ? sm.activites + ' activité' + (sm.activites > 1 ? 's' : '') + ' · ' + sm.minutes + ' min' : 'Rien cette semaine') + '</span></button>'; })()
+        + (function () { var sm = semaine(f); return '<button onclick="AwakEtoiles.ouvrirParent(\'semaine\',\'' + e.id + '\')" aria-label="Semaine de ' + esc(e.name || '') + '" style="' + BTN + 'display:flex;align-items:center;gap:10px;width:100%;margin-top:9px;padding:8px 10px;background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.2);text-align:left;">'
+            + pointsSemaine(sm, 20) + '<span style="flex:1;min-width:0;font-size:0.72em;color:#bfdbfe;font-weight:700;">' + (sm.activites ? sm.activites + ' activité' + (sm.activites > 1 ? 's' : '') + ' · ' + sm.minutes + ' min' : 'Rien cette semaine') + '</span></button>'; })()
         + '</div>';
     }).join('');
     return '<div style="margin:0 0 14px;padding:14px 14px 6px;border-radius:16px;background:linear-gradient(160deg,#1c1607,#0d0f13);border:1px solid rgba(251,191,36,0.3);">'

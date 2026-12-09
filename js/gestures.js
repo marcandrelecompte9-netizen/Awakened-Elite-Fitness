@@ -102,7 +102,7 @@
       + 'padding:10px 10px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;">'
       + '<div style="width:40px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:2px auto 10px;"></div>'
       + '<div style="font-size:0.95em;font-weight:900;color:#fff;padding:0 12px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + nom + '</div>'
-      + ((r.exercises || []).length ? ligne('start', '<path d="M7 4v16l13-8z"/>', 'Démarrer', '#67e8f9') : '')
+      + ((r.exercises || []).length ? ligne('start', '<path d="M7 4v16l13-8z"/>', 'Démarrer', '#93c5fd') : '')
       + ligne('edit', '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>', 'Modifier')
       + ligne('dup', '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', 'Dupliquer')
       + ligne('print', '<path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/>', 'Imprimer')
@@ -404,7 +404,7 @@
       + 'padding:10px 10px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;">'
       + '<div style="width:40px;height:4px;background:rgba(255,255,255,0.18);border-radius:99px;margin:2px auto 10px;"></div>'
       + '<div style="font-size:0.95em;font-weight:900;color:#fff;padding:0 12px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + nom + '</div>'
-      + (e.workoutData ? ligne('replay', '<path d="M7 4v16l13-8z"/>', 'Rejouer', '#67e8f9') : '')
+      + (e.workoutData ? ligne('replay', '<path d="M7 4v16l13-8z"/>', 'Rejouer', '#93c5fd') : '')
       + ligne('fav', '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', fav ? 'Retirer des favoris' : 'Ajouter aux favoris', '#fbbf24')
       + '<div style="height:1px;background:rgba(255,255,255,0.06);margin:4px 8px;"></div>'
       + ligne('del', '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', 'Supprimer', '#f87171')

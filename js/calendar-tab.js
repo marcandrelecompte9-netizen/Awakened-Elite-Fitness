@@ -29,7 +29,7 @@
   // Palette d'accents attribuée par ordre dans getAllProfiles(). Couleurs
   // distinctes et lisibles sur fond sombre — pas d'arc-en-ciel criard.
   var PALETTE = [
-    { base: '#22d3ee', soft: 'rgba(34,211,238,0.15)',  line: 'rgba(34,211,238,0.50)' },  // cyan
+    { base: '#60a8f0', soft: 'rgba(96,168,240,0.15)',  line: 'rgba(96,168,240,0.50)' },  // cyan
     { base: '#a855f7', soft: 'rgba(168,85,247,0.15)',  line: 'rgba(168,85,247,0.50)' },  // violet
     { base: '#60a8f0', soft: 'rgba(96,168,240,0.15)',  line: 'rgba(96,168,240,0.50)' },  // bleu
     { base: '#fbbf24', soft: 'rgba(251,191,36,0.15)',  line: 'rgba(251,191,36,0.50)' },  // ambre
@@ -263,13 +263,13 @@
 
   // Libellé et couleur de la pastille de provenance
   var SOURCES = {
-    routine: { txt: 'ROUTINE', col: '#22d3ee' },
+    routine: { txt: 'ROUTINE', col: '#60a8f0' },
     manuel:  { txt: 'MANUEL',  col: '#60a8f0' },
     plan:    { txt: 'PLAN',    col: '#c084fc' },
     programme: { txt: 'PROGRAMME', col: '#fbbf24' },
     mentor: { txt: 'MENTOR', col: '#fbbf24' },
     famille: { txt: 'FAMILLE', col: '#ec4899' },
-    rituel: { txt: 'RITUEL', col: '#67e8f9' }
+    rituel: { txt: 'RITUEL', col: '#93c5fd' }
   };
   function sourceChip(src) {
     var m = SOURCES[src];
@@ -615,9 +615,9 @@
             : delta < 60 ? 'dans ' + delta + ' min'
             : 'dans ' + Math.floor(delta / 60) + ' h' + (delta % 60 ? String(delta % 60).padStart(2, '0') : '');
     return '<div style="margin-top:10px;display:flex;align-items:center;gap:7px;">' +
-        '<span style="flex-shrink:0;display:inline-flex;">' + (window.AwakIcon ? window.AwakIcon.get('chrono', 15, '#67e8f9') : '⏳') + '</span>' +
+        '<span style="flex-shrink:0;display:inline-flex;">' + (window.AwakIcon ? window.AwakIcon.get('chrono', 15, '#93c5fd') : '⏳') + '</span>' +
         '<span style="font-size:0.76em;color:#e8f0f8;font-weight:700;min-width:0;">' +
-          esc(suivante.seance.label || 'Séance') + ' · <span style="color:#67e8f9;font-weight:900;">' + txt + '</span></span>' +
+          esc(suivante.seance.label || 'Séance') + ' · <span style="color:#93c5fd;font-weight:900;">' + txt + '</span></span>' +
       '</div>';
   }
 
@@ -665,7 +665,7 @@
       : debut.getDate() + ' ' + MOIS_COURT[debut.getMonth()] + ' – ' + fin.getDate() + ' ' + MOIS_COURT[fin.getMonth()];
     var estSemaineCourante = memeJour(debut, lundiDe(today));
     var sous = estSemaineCourante ? '' :
-      '<button onclick="awakCalToday()" style="background:none;border:none;color:#22d3ee;padding:0;' +
+      '<button onclick="awakCalToday()" style="background:none;border:none;color:#60a8f0;padding:0;' +
         'font-size:0.64em;font-weight:700;cursor:pointer;font-family:inherit;">Cette semaine</button>';
     var nav = navBarHTML(titre, sous, 'Semaine précédente', 'Semaine suivante');
 
@@ -696,16 +696,16 @@
         corps = '<div style="font-size:0.78em;color:#7c8aa0;">Repos</div>';
       }
 
-      var jourCol = estAujourdhui ? '#22d3ee' : '#94a3b8';
+      var jourCol = estAujourdhui ? '#60a8f0' : '#94a3b8';
       lignes += '<div onclick="awakCalOpenDay(' + d.getFullYear() + ',' + d.getMonth() + ',' + d.getDate() + ')" ' +
           'style="display:flex;align-items:' + (entries.length ? 'flex-start' : 'center') + ';gap:12px;cursor:pointer;' +
           'padding:' + (entries.length ? '11px' : '8px') + ' 8px;margin:0 -8px;border-radius:10px;' +
           (i ? 'border-top:1px solid rgba(255,255,255,0.045);' : '') +
-          (estAujourdhui ? 'background:rgba(34,211,238,0.06);border-top-color:transparent;' : '') +
+          (estAujourdhui ? 'background:rgba(96,168,240,0.06);border-top-color:transparent;' : '') +
           (estPasse && !estAujourdhui ? 'opacity:0.5;' : '') + '">' +
           '<div style="flex-shrink:0;width:34px;text-align:center;line-height:1.1;">' +
             '<div style="font-size:0.6em;font-weight:700;color:' + jourCol + ';">' + JOURS_ENT[i] + '</div>' +
-            '<div style="font-family:var(--font-display);font-size:1.02em;font-weight:800;color:' + (estAujourdhui ? '#22d3ee' : '#e2e8f0') + ';">' + d.getDate() + '</div>' +
+            '<div style="font-family:var(--font-display);font-size:1.02em;font-weight:800;color:' + (estAujourdhui ? '#60a8f0' : '#e2e8f0') + ';">' + d.getDate() + '</div>' +
           '</div>' +
           '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;">' + corps + '</div>' +
         '</div>';
@@ -762,7 +762,7 @@
 
       var numStyle = isToday
         ? 'display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;' +
-          'border-radius:50%;background:#22d3ee;color:#04121f;font-weight:900;font-size:0.8em;' +
+          'border-radius:50%;background:#60a8f0;color:#ffffff;font-weight:900;font-size:0.8em;' +
           'font-family:var(--font-display);'
         : 'color:#cbd5e1;font-weight:800;font-size:0.8em;font-family:var(--font-display);padding-left:1px;';
 
@@ -782,7 +782,7 @@
 
     // Navigation du mois
     var nav = navBarHTML(MOIS[cal.month] + ' ' + cal.year,
-      isCurMonth ? '' : '<button onclick="awakCalToday()" style="background:none;border:none;color:#22d3ee;padding:0;' +
+      isCurMonth ? '' : '<button onclick="awakCalToday()" style="background:none;border:none;color:#60a8f0;padding:0;' +
         'font-size:0.64em;font-weight:700;cursor:pointer;font-family:inherit;">Aujourd\'hui</button>',
       'Mois précédent', 'Mois suivant');
 
@@ -822,12 +822,12 @@
     // le fichier n'est pas encore en ligne — le texte suffit alors.
     return '<div class="card" onclick="if(typeof openManualPlanEditor===\'function\')openManualPlanEditor()" ' +
       'style="cursor:pointer;padding:0;overflow:hidden;background:linear-gradient(160deg,#0a1420 0%,#0d0a1f 100%);' +
-      'border:1.5px dashed rgba(34,211,238,0.35);">' +
+      'border:1.5px dashed rgba(96,168,240,0.35);">' +
       '<img src="images/calendar_empty.webp" alt="" onerror="this.remove()" ' +
         'style="display:block;width:100%;max-width:330px;margin:6px auto -4px;height:auto;' +
-        'filter:drop-shadow(0 0 26px rgba(34,211,238,0.22));">' +
+        'filter:drop-shadow(0 0 26px rgba(96,168,240,0.22));">' +
       '<div style="padding:4px 16px 16px;text-align:center;">' +
-        '<div style="font-size:0.58em;letter-spacing:2px;color:#22d3ee;font-weight:900;margin-bottom:4px;">◈ PLANNING</div>' +
+        '<div style="font-size:0.58em;letter-spacing:2px;color:#60a8f0;font-weight:900;margin-bottom:4px;">◈ PLANNING</div>' +
         '<div style="font-size:0.9em;color:#e8f0f8;font-weight:800;margin-bottom:3px;">Aucune séance planifiée</div>' +
         '<div style="font-size:0.75em;color:#94a3b8;line-height:1.4;">Touche ici pour organiser ta semaine</div>' +
       '</div>' +
@@ -855,14 +855,14 @@
         'transition:flex .35s cubic-bezier(.22,.9,.3,1);overflow:hidden;}' +
       '.awak-k-day.past{opacity:0.26;}' +
       '.awak-k-day.today{flex:3.4 1 0;padding:22px 18px;' +
-        'border:1px solid rgba(34,211,238,0.45);' +
-        'background:linear-gradient(168deg,rgba(34,211,238,0.13) 0%,rgba(168,85,247,0.07) 55%,rgba(10,14,20,0.4) 100%);' +
-        'box-shadow:0 0 0 1px rgba(34,211,238,0.12),0 18px 60px rgba(34,211,238,0.16),' +
+        'border:1px solid rgba(96,168,240,0.45);' +
+        'background:linear-gradient(168deg,rgba(96,168,240,0.13) 0%,rgba(168,85,247,0.07) 55%,rgba(10,14,20,0.4) 100%);' +
+        'box-shadow:0 0 0 1px rgba(96,168,240,0.12),0 18px 60px rgba(96,168,240,0.16),' +
           'inset 0 1px 0 rgba(255,255,255,0.10);}' +
       // liseré lumineux en haut de la colonne du jour
       '.awak-k-day.today::before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;' +
-        'background:linear-gradient(90deg,transparent,#22d3ee,transparent);' +
-        'box-shadow:0 0 14px rgba(34,211,238,0.8);}' +
+        'background:linear-gradient(90deg,transparent,#60a8f0,transparent);' +
+        'box-shadow:0 0 14px rgba(96,168,240,0.8);}' +
       // 📐 PAYSAGE / grand écran : les colonnes descendent jusqu'en bas.
       // Sans ça elles s'arrêtaient à la hauteur du contenu et laissaient les
       // trois quarts de l'écran vides sur une tablette couchée.
@@ -923,14 +923,14 @@
       // ── En-tête de colonne ──
       var tete =
         '<div style="text-align:center;padding-bottom:' + (auj ? '13px' : '10px') + ';margin-bottom:' + (auj ? '13px' : '10px') + ';' +
-          'border-bottom:1px solid ' + (auj ? 'rgba(34,211,238,0.28)' : 'rgba(255,255,255,0.06)') + ';">' +
+          'border-bottom:1px solid ' + (auj ? 'rgba(96,168,240,0.28)' : 'rgba(255,255,255,0.06)') + ';">' +
           '<div style="font-size:' + (auj ? '0.8em' : '0.66em') + ';font-weight:900;letter-spacing:3px;' +
-            'color:' + (auj ? '#67e8f9' : '#8391a7') + ';">' + JOURS_ENT[i % 7].toUpperCase() + '</div>' +
+            'color:' + (auj ? '#93c5fd' : '#8391a7') + ';">' + JOURS_ENT[i % 7].toUpperCase() + '</div>' +
           '<div style="font-family:var(--font-display);font-weight:800;line-height:0.95;margin-top:' + (auj ? '6px' : '4px') + ';' +
             'font-size:' + (auj ? '3em' : '1.6em') + ';letter-spacing:-1px;' +
             (auj
-              ? 'background:linear-gradient(160deg,#e8f4ff,#67e8f9 60%,#c4b5fd);-webkit-background-clip:text;' +
-                'background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(34,211,238,0.45));'
+              ? 'background:linear-gradient(160deg,#e8f4ff,#93c5fd 60%,#c4b5fd);-webkit-background-clip:text;' +
+                'background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(96,168,240,0.45));'
               : 'color:#8a9bb0;') + '">' + d.getDate() + '</div>' +
           (auj && entries.length
             ? '<div style="font-size:0.6em;color:#8391a7;font-weight:700;letter-spacing:1px;margin-top:5px;">'
@@ -954,7 +954,7 @@
             return '<div style="background:rgba(0,0,0,0.25);border-left:4px solid ' + c.base + ';' +
                 'border-radius:11px;padding:11px 13px;margin-bottom:9px;">' +
                 '<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px;">' +
-                  (e.heure ? '<span style="background:' + c.base + ';color:#04121f;padding:3px 11px;border-radius:8px;' +
+                  (e.heure ? '<span style="background:' + c.base + ';color:#ffffff;padding:3px 11px;border-radius:8px;' +
                       'font-size:1em;font-weight:900;font-family:var(--font-display);">' + esc(fmtTime(e.heure)) + '</span>' : '') +
                   '<span style="font-size:1.05em;font-weight:800;color:#e8f0f8;">' + esc(lbl) + '</span>' +
                   (e.faite ? '<span style="color:' + c.base + ';font-size:1.1em;font-weight:900;">✓</span>' : '') +
@@ -1049,21 +1049,21 @@
         'rgba(6,9,13,0.52) 70%,rgba(6,9,13,0.78) 100%);"></div>' +
       '<div style="position:relative;z-index:1;max-width:1500px;margin:0 auto;">' +
         '<div class="awak-k-head" style="display:flex;align-items:flex-end;gap:16px;margin-bottom:18px;padding-bottom:14px;' +
-          'border-bottom:1px solid rgba(34,211,238,0.16);">' +
+          'border-bottom:1px solid rgba(96,168,240,0.16);">' +
           '<div style="min-width:0;flex:1;">' +
             '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">' +
-              '<span style="width:22px;height:2px;background:linear-gradient(90deg,#22d3ee,transparent);"></span>' +
-              '<span style="font-size:0.62em;color:#22d3ee;font-weight:900;letter-spacing:4px;">MODE SALLE</span>' +
+              '<span style="width:22px;height:2px;background:linear-gradient(90deg,#60a8f0,transparent);"></span>' +
+              '<span style="font-size:0.62em;color:#60a8f0;font-weight:900;letter-spacing:4px;">MODE SALLE</span>' +
             '</div>' +
             '<div class="awak-k-title" style="font-family:var(--font-display);font-size:2.1em;font-weight:800;line-height:1.05;' +
-              'letter-spacing:0.02em;background:linear-gradient(100deg,#e8f4ff 0%,#67e8f9 45%,#c4b5fd 100%);' +
+              'letter-spacing:0.02em;background:linear-gradient(100deg,#e8f4ff 0%,#93c5fd 45%,#c4b5fd 100%);' +
               '-webkit-background-clip:text;background-clip:text;color:transparent;">CETTE SEMAINE</div>' +
             '<div id="awakKioskDate" class="awak-k-date" style="font-size:0.76em;color:#8391a7;font-weight:700;' +
               'letter-spacing:1px;margin-top:5px;text-transform:uppercase;">—</div>' +
           '</div>' +
           '<div style="text-align:right;flex-shrink:0;">' +
             '<div id="awakKioskClock" class="awak-k-clock" style="font-family:var(--font-display);font-size:3.2em;font-weight:900;' +
-              'line-height:0.9;color:#e8f4ff;letter-spacing:-1px;text-shadow:0 0 34px rgba(34,211,238,0.5);">--</div>' +
+              'line-height:0.9;color:#e8f4ff;letter-spacing:-1px;text-shadow:0 0 34px rgba(96,168,240,0.5);">--</div>' +
             '<div id="awakKioskLock" style="font-size:0.64em;color:#7c8aa0;margin-top:6px;font-weight:600;"></div>' +
           '</div>' +
           '<button onclick="awakCalKioskExit()" style="flex-shrink:0;background:rgba(255,255,255,0.05);' +
@@ -1137,11 +1137,11 @@
       // plus aucun bouton ne permettait de le modifier.
       (!showCTA && cur && cal.selected.has(cur)
         ? '<button onclick="if(typeof openManualPlanEditor===\'function\')openManualPlanEditor()" style="display:flex;align-items:center;gap:11px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;min-height:auto;' +
-            'background:#12161c;border:1px solid rgba(34,211,238,0.3);">' +
-            '<span style="flex-shrink:0;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(34,211,238,0.12);">' + (window.AwakIcon ? AwakIcon.get('calendrier', 18, '#22d3ee') : '') + '</span>' +
+            'background:#12161c;border:1px solid rgba(96,168,240,0.3);">' +
+            '<span style="flex-shrink:0;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(96,168,240,0.12);">' + (window.AwakIcon ? AwakIcon.get('calendrier', 18, '#60a8f0') : '') + '</span>' +
             '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.86em;font-weight:800;color:#f1f5f9;">Modifier mon planning</span>' +
             '<span style="display:block;font-size:0.7em;color:#a3b1c2;margin-top:2px;">Les muscles de chaque jour de la semaine</span></span>' +
-            '<span style="color:#67e8f9;flex-shrink:0;">›</span></button>'
+            '<span style="color:#93c5fd;flex-shrink:0;">›</span></button>'
         : '') +
       resumeHTML(list, colorById, plans, dones) +
       (cal.vue === 'semaine' ? weekHTML(list, colorById, plans, dones) : gridHTML(list, colorById, plans, dones));
@@ -1180,7 +1180,7 @@
       // v1570 : rituel — simple carte (pas de réglage d'heure), lançable pour le profil actif
       if (e.rituel) {
         var moi = false; try { moi = window.getCurrentProfileId && window.getCurrentProfileId() === e.profil.id; } catch (x) { _awkE(x); }
-        return '<div style="background:rgba(103,232,249,0.04);border:1px solid rgba(103,232,249,0.2);' +
+        return '<div style="background:rgba(147,197,253,0.04);border:1px solid rgba(147,197,253,0.2);' +
             'border-left:3px solid ' + c.base + ';border-radius:12px;padding:12px 14px;margin-bottom:9px;">' +
             '<div style="display:flex;align-items:center;gap:9px;">' +
               '<span style="display:inline-flex;flex-shrink:0;">' + av(e.profil.avatar, 30) + '</span>' +
@@ -1189,7 +1189,7 @@
               sourceChip('rituel') +
             '</div>' +
             (moi && s.discipline ? '<button onclick="var m=document.getElementById(\'awakCalDayModal\');if(m)m.remove();if(typeof startDisciplineSession===\'function\')startDisciplineSession(\'' + esc(s.discipline) + '\')" ' +
-              'style="margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid rgba(103,232,249,0.4);background:rgba(103,232,249,0.1);color:#67e8f9;font-weight:800;font-size:0.8em;cursor:pointer;">Lancer le rituel</button>' : '') +
+              'style="margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid rgba(147,197,253,0.4);background:rgba(147,197,253,0.1);color:#93c5fd;font-weight:800;font-size:0.8em;cursor:pointer;">Lancer le rituel</button>' : '') +
           '</div>';
       }
       if (e.horsPlan) {
@@ -1199,7 +1199,7 @@
               '<span style="display:inline-flex;flex-shrink:0;">' + av(e.profil.avatar, 30) + '</span>' +
               '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.9em;font-weight:800;color:#e8f0f8;">' + esc(label) + '</span>' +
               '<span style="display:block;font-size:0.72em;color:#94a3b8;margin-top:2px;">' + esc(e.profil.name || 'Membre') + ' · faite sans être prévue</span></span>' +
-              '<span style="background:' + c.base + ';color:#04121f;padding:2px 9px;border-radius:99px;font-size:0.62em;font-weight:900;">FAITE</span>' +
+              '<span style="background:' + c.base + ';color:#ffffff;padding:2px 9px;border-radius:99px;font-size:0.62em;font-weight:900;">FAITE</span>' +
             '</div></div>';
       }
       var chips = s.muscles.map(function (mu) {
@@ -1208,7 +1208,7 @@
       }).join('');
 
       var badgeHeure = e.heure
-        ? '<span style="background:' + c.base + ';color:#04121f;padding:2px 9px;border-radius:7px;' +
+        ? '<span style="background:' + c.base + ';color:#ffffff;padding:2px 9px;border-radius:7px;' +
             'font-size:0.76em;font-weight:900;font-family:var(--font-display);">' + esc(fmtTime(e.heure)) + '</span>'
         : '<span style="color:#8391a7;font-size:0.7em;font-weight:700;">heure non définie</span>';
 
@@ -1218,7 +1218,7 @@
         : '';
 
       var etat = e.faite
-        ? '<span style="background:' + c.base + ';color:#04121f;padding:2px 9px;border-radius:99px;font-size:0.62em;font-weight:900;">✓ FAITE</span>'
+        ? '<span style="background:' + c.base + ';color:#ffffff;padding:2px 9px;border-radius:99px;font-size:0.62em;font-weight:900;">✓ FAITE</span>'
         : '<span style="border:1px solid ' + c.line + ';color:' + c.base + ';padding:2px 9px;border-radius:99px;font-size:0.62em;font-weight:800;">PRÉVUE</span>';
 
       // Réglage de l'heure
@@ -1227,13 +1227,13 @@
           '<div style="font-size:0.58em;letter-spacing:1.5px;color:#8391a7;font-weight:900;margin-bottom:7px;">RÉGLER L\'HEURE</div>' +
           '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
             '<input type="time" id="awakCalT' + i + '" value="' + esc(e.heure || '') + '" ' +
-              'style="background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.3);color:#67e8f9;' +
+              'style="background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.3);color:#93c5fd;' +
               'border-radius:8px;padding:7px 9px;font-size:0.82em;font-weight:800;font-family:inherit;cursor:pointer;">' +
             '<button onclick="awakCalSetTime(' + i + ',\'once\')" ' +
               'style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;' +
               'border-radius:8px;padding:7px 10px;font-size:0.7em;font-weight:800;cursor:pointer;">Cette date</button>' +
             '<button onclick="awakCalSetTime(' + i + ',\'always\')" ' +
-              'style="background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);color:#22d3ee;' +
+              'style="background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.35);color:#60a8f0;' +
               'border-radius:8px;padding:7px 10px;font-size:0.7em;font-weight:800;cursor:pointer;">Tous les ' + esc(JOURS_LONG[dayKey].toLowerCase()) + 's</button>' +
           '</div>' +
           (e.exception
@@ -1309,12 +1309,12 @@
 
     modal.innerHTML =
       '<div style="width:100%;max-width:520px;background:#0F1014;border-radius:18px;max-height:82vh;' +
-        'display:flex;flex-direction:column;border:1px solid rgba(34,211,238,0.3);' +
-        'border-top:2px solid rgba(34,211,238,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.7);overflow:hidden;">' +
-        '<div style="padding:14px 18px 11px;flex-shrink:0;border-bottom:1px solid rgba(34,211,238,0.15);' +
+        'display:flex;flex-direction:column;border:1px solid rgba(96,168,240,0.3);' +
+        'border-top:2px solid rgba(96,168,240,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.7);overflow:hidden;">' +
+        '<div style="padding:14px 18px 11px;flex-shrink:0;border-bottom:1px solid rgba(96,168,240,0.15);' +
           'display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
           '<div style="min-width:0;">' +
-            '<div style="font-size:0.58em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:2px;">' +
+            '<div style="font-size:0.58em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:2px;">' +
               (isToday ? "AUJOURD'HUI" : 'JOURNÉE') + '</div>' +
             '<h2 style="margin:0;color:#fff;font-size:1em;font-weight:900;overflow:hidden;' +
               'text-overflow:ellipsis;white-space:nowrap;">' + esc(titre) + '</h2>' +

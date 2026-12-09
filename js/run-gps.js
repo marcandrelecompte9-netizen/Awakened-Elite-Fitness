@@ -29,7 +29,7 @@
     velo:   { nom: 'Vélo',   vmax: 22, exo: 'Vélo stationnaire', nomExo: 'Vélo (extérieur)', ico: '<circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9l2 8"/>' }
   };
   var PRECISION_MAX = 35, COUPURE_S = 20;
-  var ACCENT = '#22d3ee';
+  var ACCENT = '#60a8f0';
 
   var R = null;          // course en cours
   var wake = null;
@@ -64,8 +64,8 @@
           + '.awk-carte .leaflet-control-attribution a{color:#94a3b8 !important;}'
           + '@keyframes awkPouls{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}'
           + '.awk-moi-wrap{background:none !important;border:none !important;}'
-          + '.awk-moi{position:relative;width:16px;height:16px;border-radius:50%;background:#22d3ee;border:3px solid #fff;box-shadow:0 0 10px rgba(34,211,238,.8);box-sizing:border-box;}'
-          + '.awk-moi::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:#22d3ee;animation:awkPouls 1.6s ease-out infinite;}';
+          + '.awk-moi{position:relative;width:16px;height:16px;border-radius:50%;background:#60a8f0;border:3px solid #fff;box-shadow:0 0 10px rgba(96,168,240,.8);box-sizing:border-box;}'
+          + '.awk-moi::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:#60a8f0;animation:awkPouls 1.6s ease-out infinite;}';
         document.head.appendChild(st);
       }
       var sc = document.createElement('script'); sc.src = LEAFLET_JS; sc.async = true;
@@ -472,7 +472,7 @@
       // v1241 : barre segmentée compacte (au lieu de 3 grosses cartes)
       return '<button data-act="' + k + '" class="awak-run-act" style="flex:1;min-width:0;min-height:auto;padding:8px 4px;border-radius:9px;cursor:pointer;'
         + 'display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-weight:800;font-size:0.78em;border:1.5px solid transparent;'
-        + (i === 0 ? 'background:rgba(34,211,238,0.14);border-color:' + ACCENT + ';color:#fff;' : 'background:transparent;color:#94a3b8;')
+        + (i === 0 ? 'background:rgba(96,168,240,0.14);border-color:' + ACCENT + ';color:#fff;' : 'background:transparent;color:#94a3b8;')
         + '">' + ico(a.ico, 16) + a.nom + '</button>';
     }).join('');
     var dernieres = hist.slice(0, 3).map(ligneSortie).join('')
@@ -492,7 +492,7 @@
       +   '<div style="display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">' + choix + '</div>'
       +   '<div id="awakRunCoachChoix"></div>'
       +   '<button id="awakRunGo" style="width:100%;margin-top:12px;min-height:auto;padding:16px;border:none;border-radius:14px;cursor:pointer;'
-      +     'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:900;font-size:1em;letter-spacing:1px;">Démarrer</button>'
+      +     'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;font-weight:900;font-size:1em;letter-spacing:1px;">Démarrer</button>'
       +   noteGPS
       + '</div>'
       + (hero ? '' : '<div id="awakRunPlanHote">' + (C ? C.rendrePlan() : '') + '</div>')
@@ -508,7 +508,7 @@
     ov.id = 'awakRunHome';
     ov.style.cssText = 'position:fixed;inset:0;z-index:11500;background:rgba(0,0,0,0.75);display:flex;align-items:flex-end;justify-content:center;';
     ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
-    ov.innerHTML = '<div style="width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;background:#0d1117;border:1px solid rgba(34,211,238,0.25);border-radius:20px 20px 0 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));">'
+    ov.innerHTML = '<div style="width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;background:#0d1117;border:1px solid rgba(96,168,240,0.25);border-radius:20px 20px 0 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));">'
       + '<div style="width:40px;height:4px;background:rgba(255,255,255,0.15);border-radius:99px;margin:0 auto 12px;"></div>'
       + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">'
       +   '<div style="flex:1;"><div style="font-size:0.6em;letter-spacing:2px;color:' + ACCENT + ';font-weight:900;">GPS</div>'
@@ -524,7 +524,7 @@
         choisi = b.getAttribute('data-act');
         ov.querySelectorAll('.awak-run-act').forEach(function (x) {
           var on = x === b;
-          x.style.background = on ? 'rgba(34,211,238,0.14)' : 'transparent';
+          x.style.background = on ? 'rgba(96,168,240,0.14)' : 'transparent';
           x.style.borderColor = on ? ACCENT : 'transparent';
           x.style.color = on ? '#fff' : '#94a3b8';
         });
@@ -699,8 +699,8 @@
     if (!R || R.precision == null) return { t: 'Recherche du GPS…', c: '#fbbf24', n: 0 };
     if (R.dernierFix && (Date.now() - R.dernierFix) / 1000 > COUPURE_S) return { t: 'Signal perdu', c: '#f87171', n: 0 };
     var a = R.precision;
-    if (a <= 10) return { t: 'GPS excellent', c: '#22d3ee', n: 3 };
-    if (a <= 20) return { t: 'GPS bon', c: '#22d3ee', n: 2 };
+    if (a <= 10) return { t: 'GPS excellent', c: '#60a8f0', n: 3 };
+    if (a <= 20) return { t: 'GPS bon', c: '#60a8f0', n: 2 };
     if (a <= PRECISION_MAX) return { t: 'GPS moyen', c: '#fbbf24', n: 1 };
     return { t: 'GPS imprécis (' + Math.round(a) + ' m)', c: '#f87171', n: 0 };
   }
@@ -1061,7 +1061,7 @@
       return '<div style="flex:1;min-width:0;text-align:center;"><div style="font-family:var(--font-display);font-size:1.3em;font-weight:900;">' + v + '</div>'
         + '<div style="font-size:0.58em;color:#8391a7;font-weight:800;letter-spacing:1px;">' + t + '</div></div>';
     };
-    ov.innerHTML = '<div style="width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;background:#0d1117;border:1px solid rgba(34,211,238,0.25);border-radius:20px 20px 0 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));">'
+    ov.innerHTML = '<div style="width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-sizing:border-box;background:#0d1117;border:1px solid rgba(96,168,240,0.25);border-radius:20px 20px 0 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));">'
       + '<div style="width:40px;height:4px;background:rgba(255,255,255,0.15);border-radius:99px;margin:0 auto 12px;"></div>'
       + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">'
       +   '<span style="color:' + ACCENT + ';">' + ico(a.ico, 24) + '</span>'
@@ -1070,9 +1070,9 @@
       +   '<button onclick="document.getElementById(\'awakRunDetail\').remove()" aria-label="Fermer" style="width:36px;height:36px;min-height:auto;padding:0;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#94a3b8;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">' + ico('<path d="M6 6l12 12M18 6L6 18"/>', 16) + '</button>'
       + '</div>'
       + (nouveaux && nouveaux[0] === '__premiere'
-          ? '<div style="background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.35);border-radius:12px;padding:10px 12px;margin-bottom:12px;">'
-            + '<div style="font-size:0.6em;letter-spacing:1.6px;color:#22d3ee;font-weight:900;">PREMIÈRE SORTIE</div>'
-            + '<div style="font-size:0.84em;font-weight:800;color:#cffafe;margin-top:2px;">Tes repères sont posés. Les prochaines sorties se mesureront à celle-ci.</div></div>'
+          ? '<div style="background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.35);border-radius:12px;padding:10px 12px;margin-bottom:12px;">'
+            + '<div style="font-size:0.6em;letter-spacing:1.6px;color:#60a8f0;font-weight:900;">PREMIÈRE SORTIE</div>'
+            + '<div style="font-size:0.84em;font-weight:800;color:#dbeafe;margin-top:2px;">Tes repères sont posés. Les prochaines sorties se mesureront à celle-ci.</div></div>'
         : nouveaux && nouveaux.length
           ? '<div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.4);border-radius:12px;padding:10px 12px;margin-bottom:12px;">'
             + '<div style="font-size:0.6em;letter-spacing:1.6px;color:#fbbf24;font-weight:900;">NOUVEAU RECORD</div>'
@@ -1093,7 +1093,7 @@
           : (s.traceRetire ? '<div style="font-size:0.66em;color:#8391a7;margin-top:10px;">Tracé allégé pour libérer de la mémoire : les chiffres de cette sortie sont conservés.</div>' : ''))
       + '<div style="display:flex;gap:8px;margin-top:10px;">'
       +   '<button onclick="AwakRun.supprimer(' + i + ')" style="flex:1;min-height:auto;padding:12px;border-radius:12px;cursor:pointer;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;font-weight:800;font-size:0.8em;">Supprimer</button>'
-      +   '<button onclick="document.getElementById(\'awakRunDetail\').remove();AwakRun.ouvrir()" style="flex:2;min-height:auto;padding:12px;border-radius:12px;cursor:pointer;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.4);color:#a5f3fc;font-weight:800;font-size:0.8em;">Mes sorties</button>'
+      +   '<button onclick="document.getElementById(\'awakRunDetail\').remove();AwakRun.ouvrir()" style="flex:2;min-height:auto;padding:12px;border-radius:12px;cursor:pointer;background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.4);color:#bfdbfe;font-weight:800;font-size:0.8em;">Mes sorties</button>'
       + '</div></div>';
     document.body.appendChild(ov);
     // 🗺️ v1231 : la carte remplace le tracé dès qu'elle est disponible

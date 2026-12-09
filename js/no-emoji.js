@@ -234,8 +234,8 @@
   function rendreInterrupteur() {
     var on = actif();
     return '<div onclick="AwakSansEmoji.basculer()" style="cursor:pointer;display:flex;align-items:center;'
-      + 'gap:12px;padding:13px 14px;border-radius:13px;background:' + (on ? 'rgba(34,211,238,0.08)' : 'rgba(255,255,255,0.025)')
-      + ';border:1px solid ' + (on ? 'rgba(34,211,238,0.35)' : 'rgba(255,255,255,0.08)') + ';">'
+      + 'gap:12px;padding:13px 14px;border-radius:13px;background:' + (on ? 'rgba(96,168,240,0.08)' : 'rgba(255,255,255,0.025)')
+      + ';border:1px solid ' + (on ? 'rgba(96,168,240,0.35)' : 'rgba(255,255,255,0.08)') + ';">'
       + '<div style="flex:1;min-width:0;">'
       +   '<div style="font-size:0.84em;font-weight:800;color:#e8f0f8;">Interface sans emoji</div>'
       +   '<div style="font-size:0.7em;color:#94a3b8;margin-top:2px;line-height:1.4;">'
@@ -243,7 +243,7 @@
       +     'Les avatars des membres sont toujours conservés.</div>'
       + '</div>'
       + '<span style="flex-shrink:0;width:44px;height:25px;border-radius:99px;position:relative;'
-      +   'background:' + (on ? '#22d3ee' : 'rgba(255,255,255,0.12)') + ';transition:background .2s;">'
+      +   'background:' + (on ? '#60a8f0' : 'rgba(255,255,255,0.12)') + ';transition:background .2s;">'
       +   '<span style="position:absolute;top:3px;left:' + (on ? '22px' : '3px') + ';width:19px;height:19px;'
       +     'border-radius:50%;background:#fff;transition:left .2s;"></span>'
       + '</span>'

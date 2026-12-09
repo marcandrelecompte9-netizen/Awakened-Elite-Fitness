@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   var KEY = 'awakDuo';
-  var C = '#22d3ee';
+  var C = '#60a8f0';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -471,7 +471,7 @@
     var m = moi(), ep = etatPartenaire(s);
     var seg = function (on, nom, avatar, sous, sousC, clic, classe) {
       return '<button onclick="' + clic + '" aria-pressed="' + (on ? 'true' : 'false') + '" style="flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;cursor:pointer;text-align:left;font-family:inherit;'
-        + (on ? 'background:rgba(34,211,238,0.14);border:1.5px solid rgba(34,211,238,0.6);' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);') + '">'
+        + (on ? 'background:rgba(96,168,240,0.14);border:1.5px solid rgba(96,168,240,0.6);' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);') + '">'
         + '<span style="flex-shrink:0;display:inline-flex;">' + av(avatar, 26) + '</span>'
         + '<span style="min-width:0;flex:1;"><span style="display:block;font-size:0.8em;font-weight:900;color:' + (on ? '#fff' : '#cbd5e1') + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(nom) + '</span>'
         + '<span' + (classe ? ' class="' + classe + '"' : '') + ' style="display:block;font-size:0.66em;font-weight:800;color:' + sousC + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sous) + '</span></span></button>';
@@ -496,7 +496,7 @@
       var top = document.getElementById('workoutTopBar'); if (!top || !top.parentNode) return;
       b = document.createElement('div');
       b.id = 'awakDuoBar';
-      b.style.cssText = 'padding:8px 12px;background:#020510;border-bottom:1px solid rgba(34,211,238,0.15);';
+      b.style.cssText = 'padding:8px 12px;background:#020510;border-bottom:1px solid rgba(96,168,240,0.15);';
       top.parentNode.insertBefore(b, top.nextSibling);
     }
     majTexte(b, 'moi');
@@ -535,12 +535,12 @@
     var cible = tenue ? (ex.duration + ' s') : (ex.reps + ' reps');
     var h = '<div style="max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 24px);">';
     h += '<div id="awakDuoSheetBar">' + barreHTML('lui') + '</div>';
-    if (_attente) h += '<div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.35);color:#a5f3fc;font-size:0.8em;font-weight:700;line-height:1.45;">Ta séance est finie. Termine celle de ' + esc(s.nom) + ' : tout sera enregistré à la fin.</div>';
-    h += '<div style="margin-top:16px;font-size:0.6em;letter-spacing:2px;color:#67e8f9;font-weight:900;text-transform:uppercase;">Séance de ' + esc(s.nom) + ' · ' + esc(s.nomSeance) + '</div>';
+    if (_attente) h += '<div style="margin-top:12px;padding:11px 13px;border-radius:12px;background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.35);color:#bfdbfe;font-size:0.8em;font-weight:700;line-height:1.45;">Ta séance est finie. Termine celle de ' + esc(s.nom) + ' : tout sera enregistré à la fin.</div>';
+    h += '<div style="margin-top:16px;font-size:0.6em;letter-spacing:2px;color:#93c5fd;font-weight:900;text-transform:uppercase;">Séance de ' + esc(s.nom) + ' · ' + esc(s.nomSeance) + '</div>';
 
     if (s.fini) {
       h += '<div style="margin-top:22px;text-align:center;padding:26px 16px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">'
-        + '<div style="display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;background:rgba(34,211,238,0.12);border:1.5px solid ' + C + ';color:' + C + ';"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>'
+        + '<div style="display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;background:rgba(96,168,240,0.12);border:1.5px solid ' + C + ';color:' + C + ';"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>'
         + '<div style="margin-top:10px;font-size:1.1em;font-weight:900;color:#fff;">Séance terminée pour ' + esc(s.nom) + '</div>'
         + '<div style="margin-top:4px;font-size:0.8em;color:#a3b1c2;">Elle sera enregistrée dans son profil à la fin de ta séance.</div>'
         + '<button onclick="AwakDuo.annuler(' + (s.exercises.length - 1) + ')" style="margin-top:14px;min-height:40px;padding:8px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.14);color:#cbd5e1;font-size:0.8em;font-weight:700;cursor:pointer;">Annuler la dernière série</button>'
@@ -548,14 +548,14 @@
     } else {
       h += '<div style="margin-top:4px;font-size:0.7em;color:#8391a7;font-weight:800;">Exercice ' + (i + 1) + ' sur ' + s.exercises.length + '</div>';
       var gS = groupe(s, i);
-      if (gS.length > 1) h += '<div style="margin-top:4px;display:inline-block;font-size:0.62em;font-weight:900;letter-spacing:1.2px;color:#67e8f9;padding:2px 8px;border-radius:6px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);">SUPERSET · ' + 'ABCDEF'.charAt(gS.indexOf(i)) + '</div>';
+      if (gS.length > 1) h += '<div style="margin-top:4px;display:inline-block;font-size:0.62em;font-weight:900;letter-spacing:1.2px;color:#93c5fd;padding:2px 8px;border-radius:6px;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.3);">SUPERSET · ' + 'ABCDEF'.charAt(gS.indexOf(i)) + '</div>';
       h += '<button onclick="AwakDuo.fiche()" style="display:flex;align-items:center;gap:8px;width:100%;min-height:0;margin-top:4px;padding:0;background:transparent;border:none;text-align:left;cursor:pointer;color:#fff;font-family:inherit;">'
         + '<span style="flex:1;min-width:0;font-size:1.35em;font-weight:900;line-height:1.2;">' + esc(ex.name) + '</span>'
-        + (ex.perso ? '' : '<span style="flex-shrink:0;font-size:0.68em;font-weight:800;color:#67e8f9;padding:4px 9px;border-radius:99px;border:1px solid rgba(34,211,238,0.35);">Fiche</span>') + '</button>';
+        + (ex.perso ? '' : '<span style="flex-shrink:0;font-size:0.68em;font-weight:800;color:#93c5fd;padding:4px 9px;border-radius:99px;border:1px solid rgba(96,168,240,0.35);">Fiche</span>') + '</button>';
       if (ex.perso && ex.consigne) h += '<div style="margin-top:4px;font-size:0.74em;color:#a3b1c2;line-height:1.45;">' + esc(ex.consigne) + '</div>';
       h += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">'
         + (ex.muscle ? '<span style="font-size:0.7em;font-weight:800;color:#a3b1c2;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">' + esc(ex.muscle) + '</span>' : '')
-        + '<span style="font-size:0.7em;font-weight:800;color:#67e8f9;padding:3px 9px;border-radius:99px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);">' + n + ' × ' + esc(cible) + '</span>'
+        + '<span style="font-size:0.7em;font-weight:800;color:#93c5fd;padding:3px 9px;border-radius:99px;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.3);">' + n + ' × ' + esc(cible) + '</span>'
         + (!f2.length ? '<button onclick="AwakDuo.remplacer()" style="min-height:0;font-size:0.7em;font-weight:800;color:#cbd5e1;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);cursor:pointer;">' + (_remp ? 'Annuler' : 'Remplacer') + '</button>' : '')
         + '</div>';
       var manque = materielManquant(ex);
@@ -565,11 +565,11 @@
       if (_remp && !f2.length) {
         var L = remplacants(s, ex);
         h += '<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">'
-          + '<input id="awakDuoCherche" type="text" placeholder="Chercher un exercice" oninput="AwakDuo._filtrer()" style="width:100%;box-sizing:border-box;height:40px;padding:0 10px !important;border-radius:10px;border:1px solid rgba(34,211,238,0.3) !important;background:rgba(255,255,255,0.04) !important;color:#fff;font-size:0.85em;margin-bottom:8px;">'
+          + '<input id="awakDuoCherche" type="text" placeholder="Chercher un exercice" oninput="AwakDuo._filtrer()" style="width:100%;box-sizing:border-box;height:40px;padding:0 10px !important;border-radius:10px;border:1px solid rgba(96,168,240,0.3) !important;background:rgba(255,255,255,0.04) !important;color:#fff;font-size:0.85em;margin-bottom:8px;">'
           + '<div id="awakDuoRempl">' + listeRempl(L) + '</div></div>';
       }
       var sg = !f2.length && !tenue ? suggestion(s, i) : null;
-      if (sg) h += '<div style="margin-top:8px;font-size:0.74em;font-weight:700;color:' + (sg.monte ? '#67e8f9' : '#a3b1c2') + ';">'
+      if (sg) h += '<div style="margin-top:8px;font-size:0.74em;font-weight:700;color:' + (sg.monte ? '#93c5fd' : '#a3b1c2') + ';">'
         + (sg.monte ? 'Prêt à monter : ' + sg.poids + ' ' + unite() + ' (dernière fois ' + sg.avant + ' × ' + sg.reps + ')' : 'Dernière fois : ' + sg.avant + ' ' + unite() + ' × ' + sg.reps) + '</div>';
 
       if (s.reposFin) {
@@ -596,27 +596,27 @@
         if (fait) {
           var txt = tenue ? (ex.duration + ' s') : (fait.reps + ' reps' + (fait.kg ? ' × ' + arrondi(depuisKg(fait.kg)) + ' ' + unite() : ''));
           var dern = k === f2.length - 1;
-          h += '<div style="' + base + 'background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.25);">'
-            + '<span style="width:28px;font-size:0.72em;font-weight:900;color:#67e8f9;">S' + (k + 1) + '</span>'
+          h += '<div style="' + base + 'background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.25);">'
+            + '<span style="width:28px;font-size:0.72em;font-weight:900;color:#93c5fd;">S' + (k + 1) + '</span>'
             + '<span style="flex:1;font-size:0.86em;font-weight:800;color:#e2e8f0;">' + esc(txt) + '</span>'
             + '<span style="color:' + C + ';display:inline-flex;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span>'
             + (dern ? '<button onclick="AwakDuo.annuler(' + i + ')" aria-label="Annuler cette série" style="min-height:0;width:30px;height:30px;padding:0;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.12);color:#8391a7;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '')
             + '</div>';
         } else if (k === f2.length) {
-          var champ = 'width:100%;box-sizing:border-box;height:44px;padding:0 8px !important;border-radius:10px;border:1px solid rgba(34,211,238,0.35) !important;background:rgba(255,255,255,0.05) !important;color:#fff;font-size:1em;font-weight:800;text-align:center;';
+          var champ = 'width:100%;box-sizing:border-box;height:44px;padding:0 8px !important;border-radius:10px;border:1px solid rgba(96,168,240,0.35) !important;background:rgba(255,255,255,0.05) !important;color:#fff;font-size:1em;font-weight:800;text-align:center;';
           var repsDef = (f2.length ? f2[f2.length - 1].reps : parseInt(ex.reps, 10)) || '';
           var eM = !!s.modeEchauf && !tenue;
-          h += '<div style="' + base + (eM ? 'background:rgba(251,191,36,0.06);border:1.5px dashed rgba(251,191,36,0.6);">' : 'background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.5);">')
+          h += '<div style="' + base + (eM ? 'background:rgba(251,191,36,0.06);border:1.5px dashed rgba(251,191,36,0.6);">' : 'background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.5);">')
             + '<span style="width:28px;font-size:0.72em;font-weight:900;color:' + (eM ? '#fbbf24' : '#fff') + ';">' + (eM ? 'É' + (((s.echs && s.echs[i]) || []).length + 1) : 'S' + (k + 1)) + '</span>'
             + (tenue
               ? (s.effortFin && s.effortIdx === i
                   ? '<span style="flex:1;display:flex;align-items:center;gap:10px;"><span id="awakDuoEffort" style="font-size:1.6em;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;">' + mmss((s.effortFin - Date.now()) / 1000) + '</span>'
                     + '<button onclick="AwakDuo.arreter()" style="min-height:36px;padding:6px 10px;border-radius:9px;background:transparent;border:1px solid rgba(255,255,255,0.14);color:#a3b1c2;font-size:0.72em;font-weight:800;cursor:pointer;">Arrêter</button></span>'
                   : '<span style="flex:1;display:flex;align-items:center;gap:10px;"><span style="font-size:0.9em;font-weight:800;color:#e2e8f0;">' + ex.duration + ' s</span>'
-                    + '<button onclick="AwakDuo.lancer(' + i + ')" style="min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.5);color:#a5f3fc;font-size:0.78em;font-weight:900;cursor:pointer;"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>Lancer</button></span>')
+                    + '<button onclick="AwakDuo.lancer(' + i + ')" style="min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.5);color:#bfdbfe;font-size:0.78em;font-weight:900;cursor:pointer;"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>Lancer</button></span>')
               : '<label style="flex:1;min-width:0;"><span style="display:block;font-size:0.58em;color:#8391a7;font-weight:800;margin-bottom:2px;">REPS</span><input id="awakDuoReps" type="number" inputmode="numeric" value="' + repsDef + '" style="' + champ + '"></label>'
               + '<label style="flex:1;min-width:0;"><span style="display:block;font-size:0.58em;color:#8391a7;font-weight:800;margin-bottom:2px;">' + unite().toUpperCase() + '</span><input id="awakDuoPoids" type="number" inputmode="decimal" step="0.5" value="' + dernierPoids(s, i) + '" placeholder="—" style="' + champ + '"></label>')
-            + '<button onclick="AwakDuo.valider(' + i + ')" aria-label="Valider la série" style="flex-shrink:0;min-height:0;width:52px;height:52px;padding:0;border-radius:12px;border:none;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(34,211,238,0.3);"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></button>'
+            + '<button onclick="AwakDuo.valider(' + i + ')" aria-label="Valider la série" style="flex-shrink:0;min-height:0;width:52px;height:52px;padding:0;border-radius:12px;border:none;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(96,168,240,0.3);"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></button>'
             + '</div>';
         } else {
           h += '<div style="' + base + 'background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">'
@@ -625,16 +625,16 @@
         }
       }
       h += '<div style="display:flex;gap:6px;">'
-        + '<button onclick="AwakDuo.ajouterSerie()" style="flex:1;min-height:38px;padding:7px;border-radius:10px;border:1px dashed rgba(34,211,238,0.4);background:rgba(34,211,238,0.04);color:#67e8f9;font-size:0.76em;font-weight:800;cursor:pointer;">+ série</button>'
+        + '<button onclick="AwakDuo.ajouterSerie()" style="flex:1;min-height:38px;padding:7px;border-radius:10px;border:1px dashed rgba(96,168,240,0.4);background:rgba(96,168,240,0.04);color:#93c5fd;font-size:0.76em;font-weight:800;cursor:pointer;">+ série</button>'
         + (!tenue && f2.length < n ? '<button onclick="AwakDuo.basculerEchauf()" style="flex:1;min-height:38px;padding:7px;border-radius:10px;border:1px dashed rgba(251,191,36,0.45);background:' + (s.modeEchauf ? 'rgba(251,191,36,0.14)' : 'rgba(251,191,36,0.04)') + ';color:#fcd34d;font-size:0.76em;font-weight:800;cursor:pointer;">' + (s.modeEchauf ? 'Annuler l\'échauffement' : '+ échauffement') + '</button>' : '')
         + '</div>';
       h += '</div>';
 
       var suiv = s.exercises[i + 1];
-      if (suiv) h += '<div style="margin-top:12px;font-size:0.74em;color:#8391a7;"><span style="color:#67e8f9;font-weight:900;letter-spacing:1px;">ENSUITE</span> ' + esc(suiv.name) + '</div>';
+      if (suiv) h += '<div style="margin-top:12px;font-size:0.74em;color:#8391a7;"><span style="color:#93c5fd;font-weight:900;letter-spacing:1px;">ENSUITE</span> ' + esc(suiv.name) + '</div>';
       h += '<div style="display:flex;gap:8px;margin-top:14px;">'
         + '<button onclick="AwakDuo.aller(-1)" ' + (i === 0 ? 'disabled ' : '') + 'style="flex:1;min-height:46px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:' + (i === 0 ? '#4b5563' : '#e2e8f0') + ';font-weight:800;font-size:0.85em;cursor:pointer;">Préc.</button>'
-        + (suiv ? '<button onclick="AwakDuo.aller(1)" style="flex:1.4;min-height:46px;border-radius:12px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.45);color:#a5f3fc;font-weight:900;font-size:0.85em;cursor:pointer;">Exercice suivant</button>' : '')
+        + (suiv ? '<button onclick="AwakDuo.aller(1)" style="flex:1.4;min-height:46px;border-radius:12px;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.45);color:#bfdbfe;font-weight:900;font-size:0.85em;cursor:pointer;">Exercice suivant</button>' : '')
         + '</div>';
     }
     h += '<button onclick="AwakDuo.fermer()" style="width:100%;margin-top:16px;min-height:46px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;font-weight:800;font-size:0.85em;cursor:pointer;">' + (_attente ? 'Tout terminer maintenant' : 'Retour à ma séance') + '</button>';
@@ -672,11 +672,11 @@
     var b = _bilan;
     var c = document.createElement('div');
     c.id = 'awakDuoBilan';
-    c.style.cssText = 'margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.3);text-align:left;';
+    c.style.cssText = 'margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.3);text-align:left;';
     c.innerHTML = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' + av(b.avatar, 24)
-      + '<div style="flex:1;min-width:0;"><div style="font-size:0.62em;font-weight:900;letter-spacing:1.4px;color:#67e8f9;text-transform:uppercase;">Séance de ' + esc(b.nom) + '</div>'
+      + '<div style="flex:1;min-width:0;"><div style="font-size:0.62em;font-weight:900;letter-spacing:1.4px;color:#93c5fd;text-transform:uppercase;">Séance de ' + esc(b.nom) + '</div>'
       + '<div style="font-size:0.88em;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(b.seance) + '</div></div>'
-      + (b.xp ? '<span style="font-size:0.78em;font-weight:900;color:#22d3ee;">+' + b.xp + ' XP</span>' : '') + '</div>'
+      + (b.xp ? '<span style="font-size:0.78em;font-weight:900;color:#60a8f0;">+' + b.xp + ' XP</span>' : '') + '</div>'
       + '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
       + ['' + b.exos + ' exercice' + (b.exos > 1 ? 's' : ''), b.series + ' série' + (b.series > 1 ? 's' : ''), b.volume ? arrondi(depuisKg(b.volume)) + ' ' + unite() + ' soulevées' : '']
         .filter(Boolean).map(function (t) { return '<span style="font-size:0.7em;font-weight:800;color:#cbd5e1;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">' + esc(t) + '</span>'; }).join('')
@@ -721,12 +721,12 @@
     }
     var so = solo();
     el.style.cssText = 'margin-top:12px;display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;text-align:left;'
-      + (so ? 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);' : 'background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.35);');
+      + (so ? 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);' : 'background:rgba(96,168,240,0.07);border:1px solid rgba(96,168,240,0.35);');
     el.innerHTML = '<span style="flex-shrink:0;display:inline-flex;">' + av(s.avatar, 26) + '</span>'
       + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.78em;font-weight:900;color:#fff;">' + (so ? 'Solo cette fois' : 'En duo avec ' + esc(s.nom)) + '</span>'
       + '<span style="display:block;font-size:0.66em;color:#a3b1c2;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (so ? esc(s.nom) + ' ne s\'entraîne pas avec toi' : 'Sa séance : ' + esc(s.nomSeance)) + '</span></span>'
       + '<button onclick="AwakDuo.basculerSolo()" style="flex-shrink:0;min-height:36px;padding:6px 11px;border-radius:10px;cursor:pointer;font-size:0.72em;font-weight:900;'
-      + (so ? 'background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.5);color:#a5f3fc;">Remettre en duo' : 'background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;">Solo cette fois') + '</button>';
+      + (so ? 'background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.5);color:#bfdbfe;">Remettre en duo' : 'background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;">Solo cette fois') + '</button>';
   }
   function basculerSolo() { setSolo(!solo()); notePrep(); }
 

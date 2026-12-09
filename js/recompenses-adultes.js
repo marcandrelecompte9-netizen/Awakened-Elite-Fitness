@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var CLE = 'awakRecompAdultes';
-  var OR = '#fbbf24', CY = '#22d3ee';
+  var OR = '#fbbf24', CY = '#60a8f0';
   var SUGG = [
     { nom: 'Nouvelle gourde', mode: 'seances', cible: 8 },
     { nom: 'Une sortie au choix', mode: 'seances', cible: 10 },
@@ -134,7 +134,7 @@
   // ── Feuille ──
   var BTN = 'min-height:auto;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;';
   // v1710 : bouton principal en cyan comme le reste de l'app (le jaune plein faisait mal aux yeux)
-  var PLEIN = BTN + 'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;border:none;padding:13px;width:100%;font-size:0.92em;';
+  var PLEIN = BTN + 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;border:none;padding:13px;width:100%;font-size:0.92em;';
   var VIDE = BTN + 'background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.14);padding:12px;width:100%;font-size:0.86em;';
   function feuille(html) {
     var v = document.getElementById('awakRecompSheet'); if (v) v.remove();
@@ -179,7 +179,7 @@
         return '<div style="padding:12px;border-radius:12px;background:#141821;margin-bottom:8px;' + (fini ? 'border:1px solid rgba(251,191,36,0.5);' : '') + '">'
           + '<div style="display:flex;align-items:flex-start;gap:8px;">'
           +   '<div style="flex:1;min-width:0;"><div style="color:#f1f5f9;font-weight:800;font-size:0.9em;">' + esc(r.nom) + '</div>'
-          +   '<div style="font-size:0.72em;color:#94a3b8;margin-top:2px;">' + (r.hebdo ? '<b style="color:#67e8f9;">Chaque semaine</b> · ' : '') + (r.offreur ? 'Offerte par ' + esc(nomDe(r.offreur)) : 'Je me l\'offre') + (r.hebdo && r.fois ? ' · obtenue ' + r.fois + ' fois' : '') + '</div></div>'
+          +   '<div style="font-size:0.72em;color:#94a3b8;margin-top:2px;">' + (r.hebdo ? '<b style="color:#93c5fd;">Chaque semaine</b> · ' : '') + (r.offreur ? 'Offerte par ' + esc(nomDe(r.offreur)) : 'Je me l\'offre') + (r.hebdo && r.fois ? ' · obtenue ' + r.fois + ' fois' : '') + '</div></div>'
           +   '<button onclick="AwakRecomp.editer(\'' + r.id + '\')" style="' + BTN + 'padding:6px 9px;font-size:0.72em;background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.12);">Modifier</button>'
           + '</div>'
           + '<div style="margin-top:10px;">' + barre(n, r.cible) + '</div>'

@@ -36,7 +36,7 @@
   var FAMILY_BOSSES = [
     { id: 'colosse',   name: 'Colosse de Pierre',   emoji: '🗿', hp: 5000,  color: '#94a3b8',
       desc: 'Un géant de granit réveillé. Seule la constance de toute la famille peut le fissurer.' },
-    { id: 'hydre',     name: 'Hydre des Abysses',   emoji: '🐉', hp: 8000,  color: '#06b6d4',
+    { id: 'hydre',     name: 'Hydre des Abysses',   emoji: '🐉', hp: 8000,  color: '#3b82d6',
       desc: 'Chaque tête repousse. Il faut frapper vite, ensemble, sans relâche.' },
     { id: 'golem',     name: 'Golem Runique',       emoji: '🌋', hp: 12000, color: '#f59e0b',
       desc: 'Forgé dans la lave. Sa carapace ne cède qu\'à un effort collectif prolongé.' },

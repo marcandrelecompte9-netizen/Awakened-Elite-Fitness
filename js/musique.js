@@ -402,8 +402,8 @@
   }
   function styleRepeter(btn) {
     if (!btn) return; var on = !!reglages().repeter;
-    btn.style.color = on ? '#22d3ee' : '#64748b';
-    btn.style.background = on ? 'rgba(34,211,238,0.12)' : 'transparent';
+    btn.style.color = on ? '#60a8f0' : '#64748b';
+    btn.style.background = on ? 'rgba(96,168,240,0.12)' : 'transparent';
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.setAttribute('aria-label', on ? 'Répéter activé' : 'Répéter le morceau');
   }
@@ -418,7 +418,7 @@
       + '.awk-eq.on i:nth-child(2){animation-delay:-.3s}.awk-eq.on i:nth-child(3){animation-delay:-.6s}'
       + '@keyframes awkEq{0%,100%{height:25%}50%{height:100%}}'
       + '.awk-mus-prog{height:3px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden}'
-      + '.awk-mus-prog>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#60a5fa);transition:width .3s linear}'
+      + '.awk-mus-prog>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#60a8f0,#60a5fa);transition:width .3s linear}'
       + '#awakMusBar button:active,#awakMusReglages [data-mus-ctl]:active{transform:scale(.92)}'
       + '@media (prefers-reduced-motion: reduce){.awk-eq.on i{animation:none;height:70%}}';
     document.head.appendChild(st);
@@ -447,16 +447,16 @@
       styles();
       // v1588 : pochette avec égaliseur, titre + source/temps, lecture en cyan, progression en bas
       b.style.cssText = 'position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;margin:6px 12px 0;padding:6px 6px 8px 6px;border-radius:14px;'
-        + 'background:linear-gradient(135deg,rgba(34,211,238,0.07),rgba(96,165,250,0.04) 60%,rgba(255,255,255,0.02));border:1px solid rgba(34,211,238,0.18);';
+        + 'background:linear-gradient(135deg,rgba(96,168,240,0.07),rgba(96,165,250,0.04) 60%,rgba(255,255,255,0.02));border:1px solid rgba(96,168,240,0.18);';
       var btn = 'min-height:0;width:34px;height:34px;padding:0;border-radius:50%;border:none;background:transparent;color:#cbd5e1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .12s;';
       b.innerHTML = '<span class="awk-mus-poch" style="width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;'
-        +   'background:linear-gradient(135deg,rgba(34,211,238,0.22),rgba(96,165,250,0.12));color:#67e8f9;">' + eq(false) + '</span>'
+        +   'background:linear-gradient(135deg,rgba(96,168,240,0.22),rgba(96,165,250,0.12));color:#93c5fd;">' + eq(false) + '</span>'
         + '<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;">'
         +   '<span class="awk-mus-titre" style="display:block;font-size:12.5px;font-weight:800;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>'
         +   '<span style="font-size:10.5px;font-weight:700;color:#8391a7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span class="awk-mus-src"></span> · <span class="awk-mus-temps">0:00</span></span>'
         + '</span>'
         + '<button data-a="prec" aria-label="Musique précédente" style="' + btn + '">' + IC.prec + '</button>'
-        + '<button data-a="lect" aria-label="Lecture ou pause" style="' + btn + 'width:38px;height:38px;background:linear-gradient(135deg,#22d3ee,#3b82f6);color:#04121f;box-shadow:0 2px 10px rgba(34,211,238,0.3);">' + IC.lect + '</button>'
+        + '<button data-a="lect" aria-label="Lecture ou pause" style="' + btn + 'width:38px;height:38px;background:linear-gradient(135deg,#60a8f0,#3b82f6);color:#ffffff;box-shadow:0 2px 10px rgba(96,168,240,0.3);">' + IC.lect + '</button>'
         + '<button data-a="suiv" aria-label="Musique suivante" style="' + btn + '">' + IC.suiv + '</button>'
         + '<button data-a="rep" aria-label="Répéter le morceau" style="' + btn + 'width:30px;height:30px;">' + IC.rep + '</button>'
         + '<span class="awk-mus-prog" style="position:absolute;left:10px;right:10px;bottom:3px;height:2px;"><i></i></span>';
@@ -568,7 +568,7 @@
         + 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);color:#e2e8f0;' + (off ? 'opacity:0.45;pointer-events:none;' : '') + '">'
         + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:800;color:#f1f5f9;">' + titre + '</span>'
         + '<span style="display:block;font-size:12px;color:#94a3b8;margin-top:1px;">' + sous + '</span></span>'
-        + '<span style="flex-shrink:0;width:44px;height:26px;border-radius:99px;position:relative;transition:background .2s;background:' + (on ? '#22d3ee' : 'rgba(255,255,255,0.15)') + ';">'
+        + '<span style="flex-shrink:0;width:44px;height:26px;border-radius:99px;position:relative;transition:background .2s;background:' + (on ? '#60a8f0' : 'rgba(255,255,255,0.15)') + ';">'
         + '<span style="position:absolute;top:3px;left:' + (on ? '21px' : '3px') + ';width:20px;height:20px;border-radius:50%;background-color:rgb(248,250,252);transition:left .2s;"></span></span></button>';
     };
     var l = candidats(), ex = exclus(), cur = courant(), kid = profilEnfant();
@@ -585,7 +585,7 @@
       +   '<div style="display:flex;align-items:center;gap:10px;">'
       +     '<div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:800;color:#f1f5f9;">Mes musiques</div>'
       +     '<div style="font-size:12px;color:#94a3b8;margin-top:2px;">Tes fichiers MP3, M4A… depuis ton téléphone. Gardés sur cet appareil seulement.</div></div>'
-      +     '<button data-mus="importer" style="min-height:0;flex-shrink:0;padding:9px 14px;border-radius:99px;border:1px solid rgba(34,211,238,0.5);background:rgba(34,211,238,0.12);color:#a5f3fc;font-weight:800;font-size:13px;cursor:pointer;">Ajouter</button>'
+      +     '<button data-mus="importer" style="min-height:0;flex-shrink:0;padding:9px 14px;border-radius:99px;border:1px solid rgba(96,168,240,0.5);background:rgba(96,168,240,0.12);color:#bfdbfe;font-weight:800;font-size:13px;cursor:pointer;">Ajouter</button>'
       +   '</div>'
       +   '<input type="file" accept="audio/*" multiple data-mus="fichier" style="display:none;">'
       +   (nPer && !kid ? '<div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">' + PERSO.map(function (m) {
@@ -598,23 +598,23 @@
       + '</div>'
       + (kid ? '</div>' : '')
       + '<label style="display:flex;align-items:center;gap:12px;margin:14px 2px 6px;font-size:13px;color:#cbd5e1;font-weight:700;">Volume'
-      + '<input type="range" min="0" max="100" value="' + Math.round(r.volume * 100) + '" data-r="volume" style="flex:1;accent-color:#22d3ee;"></label>'
+      + '<input type="range" min="0" max="100" value="' + Math.round(r.volume * 100) + '" data-r="volume" style="flex:1;accent-color:#60a8f0;"></label>'
       // v1588 : carte « En cours » (titre, source, progression, commandes)
       + (cur && !r.externe ? (function () {
           var j = !!(audio && !audio.paused), cb = 'min-height:0;width:40px;height:40px;padding:0;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .12s;';
-          return '<div style="margin:12px 0 4px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(34,211,238,0.10),rgba(59,130,246,0.06));border:1px solid rgba(34,211,238,0.25);">'
+          return '<div style="margin:12px 0 4px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(96,168,240,0.10),rgba(59,130,246,0.06));border:1px solid rgba(96,168,240,0.25);">'
             + '<div style="display:flex;align-items:center;gap:12px;">'
-            +   '<span style="width:46px;height:46px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(34,211,238,0.28),rgba(59,130,246,0.18));color:#67e8f9;"><span style="display:inline-flex;transform:scale(1.6);">' + eq(j) + '</span></span>'
-            +   '<span style="flex:1;min-width:0;"><span style="display:block;font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:#67e8f9;">' + (j ? 'EN COURS' : 'EN PAUSE') + '</span>'
+            +   '<span style="width:46px;height:46px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(96,168,240,0.28),rgba(59,130,246,0.18));color:#93c5fd;"><span style="display:inline-flex;transform:scale(1.6);">' + eq(j) + '</span></span>'
+            +   '<span style="flex:1;min-width:0;"><span style="display:block;font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:#93c5fd;">' + (j ? 'EN COURS' : 'EN PAUSE') + '</span>'
             +   '<span style="display:block;font-size:15px;font-weight:900;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;">' + String(cur.titre).replace(/[<>&"]/g, '') + '</span>'
             +   '<span style="display:block;font-size:11.5px;color:#8391a7;font-weight:700;margin-top:1px;">' + source(cur) + ' · <span class="awk-mus-temps">0:00</span></span></span>'
             + '</div>'
             + '<div class="awk-mus-prog" style="margin:12px 0 10px;"><i></i></div>'
             + '<div style="display:flex;align-items:center;justify-content:center;gap:18px;">'
             +   '<button data-mus-ctl="prec" aria-label="Musique précédente" style="' + cb + 'background:rgba(255,255,255,0.05);color:#cbd5e1;">' + IC.prec + '</button>'
-            +   '<button data-mus-ctl="lect" aria-label="' + (j ? 'Pause' : 'Lecture') + '" style="' + cb + 'width:52px;height:52px;background:linear-gradient(135deg,#22d3ee,#3b82f6);color:#04121f;box-shadow:0 4px 16px rgba(34,211,238,0.3);">' + (j ? IC.paus : IC.lect) + '</button>'
+            +   '<button data-mus-ctl="lect" aria-label="' + (j ? 'Pause' : 'Lecture') + '" style="' + cb + 'width:52px;height:52px;background:linear-gradient(135deg,#60a8f0,#3b82f6);color:#ffffff;box-shadow:0 4px 16px rgba(96,168,240,0.3);">' + (j ? IC.paus : IC.lect) + '</button>'
             +   '<button data-mus-ctl="suiv" aria-label="Musique suivante" style="' + cb + 'background:rgba(255,255,255,0.05);color:#cbd5e1;">' + IC.suiv + '</button>'
-            +   '<button data-mus-ctl="rep" aria-label="Répéter le morceau" style="' + cb + 'color:' + (r.repeter ? '#22d3ee' : '#64748b') + ';background:' + (r.repeter ? 'rgba(34,211,238,0.12)' : 'rgba(255,255,255,0.05)') + ';">' + IC.rep + '</button>'
+            +   '<button data-mus-ctl="rep" aria-label="Répéter le morceau" style="' + cb + 'color:' + (r.repeter ? '#60a8f0' : '#64748b') + ';background:' + (r.repeter ? 'rgba(96,168,240,0.12)' : 'rgba(255,255,255,0.05)') + ';">' + IC.rep + '</button>'
             + '</div></div>';
         })() : '')
       + (l.length ? '<div style="margin-top:8px;font-size:12px;color:#94a3b8;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Morceaux</div>'
@@ -624,13 +624,13 @@
             var hors = ex.indexOf(m.fichier) >= 0, t = String(m.titre).replace(/[<>&"]/g, '');
             return '<div style="display:flex;align-items:center;gap:6px;">'
               + '<button data-piste="' + m.fichier + '"' + (hors ? ' disabled' : '') + ' style="min-height:0;flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;cursor:' + (hors ? 'default' : 'pointer') + ';'
-              + 'background:' + (ici ? 'rgba(34,211,238,0.10)' : 'rgba(255,255,255,0.03)') + ';border:1px solid ' + (ici ? 'rgba(34,211,238,0.45)' : 'rgba(255,255,255,0.08)') + ';color:#e2e8f0;' + (hors ? 'opacity:0.4;' : '') + '">'
-              + '<span style="display:inline-flex;width:18px;justify-content:center;color:' + (ici ? '#67e8f9' : '#94a3b8') + ';">' + (ici ? eq(true) : IC.lect) + '</span>'
+              + 'background:' + (ici ? 'rgba(96,168,240,0.10)' : 'rgba(255,255,255,0.03)') + ';border:1px solid ' + (ici ? 'rgba(96,168,240,0.45)' : 'rgba(255,255,255,0.08)') + ';color:#e2e8f0;' + (hors ? 'opacity:0.4;' : '') + '">'
+              + '<span style="display:inline-flex;width:18px;justify-content:center;color:' + (ici ? '#93c5fd' : '#94a3b8') + ';">' + (ici ? eq(true) : IC.lect) + '</span>'
               + '<span style="flex:1;min-width:0;font-size:13px;font-weight:' + (ici ? '800' : '700') + ';color:' + (ici ? '#f8fafc' : '#e2e8f0') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + (hors ? 'text-decoration:line-through;' : '') + '">' + t + '</span>'
               // v1588 : pastille de source colorée (jeu = or, entraînement = cyan, à moi = bleu)
-              + (function () { var k = hors ? ['Retiré', '#94a3b8', 'rgba(148,163,184,0.10)'] : m.type === 'perso' ? ['À moi', '#93c5fd', 'rgba(96,165,250,0.12)'] : m.type === 'enfant' ? ['Enfants', '#fdba74', 'rgba(251,146,60,0.12)'] : m.type === 'enfantzen' ? ['Calme', '#bae6fd', 'rgba(56,189,248,0.12)'] : m.type === 'jeu' ? ['Jeu', '#fcd34d', 'rgba(251,191,36,0.12)'] : ['Entraînement', '#67e8f9', 'rgba(34,211,238,0.10)'];
+              + (function () { var k = hors ? ['Retiré', '#94a3b8', 'rgba(148,163,184,0.10)'] : m.type === 'perso' ? ['À moi', '#93c5fd', 'rgba(96,165,250,0.12)'] : m.type === 'enfant' ? ['Enfants', '#fdba74', 'rgba(251,146,60,0.12)'] : m.type === 'enfantzen' ? ['Calme', '#bae6fd', 'rgba(56,189,248,0.12)'] : m.type === 'jeu' ? ['Jeu', '#fcd34d', 'rgba(251,191,36,0.12)'] : ['Entraînement', '#93c5fd', 'rgba(96,168,240,0.10)'];
                   return '<span style="flex-shrink:0;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;color:' + k[1] + ';background:' + k[2] + ';">' + k[0] + '</span>'; })() + '</button>'
-              + '<button data-exclure="' + m.fichier + '" aria-label="' + (hors ? 'Remettre ' : 'Retirer de la liste ') + t + '" title="' + (hors ? 'Remettre dans la liste' : 'Retirer de la liste') + '" style="min-height:0;flex-shrink:0;width:38px;height:38px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:' + (hors ? '#67e8f9' : '#94a3b8') + ';cursor:pointer;display:flex;align-items:center;justify-content:center;">'
+              + '<button data-exclure="' + m.fichier + '" aria-label="' + (hors ? 'Remettre ' : 'Retirer de la liste ') + t + '" title="' + (hors ? 'Remettre dans la liste' : 'Retirer de la liste') + '" style="min-height:0;flex-shrink:0;width:38px;height:38px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:' + (hors ? '#93c5fd' : '#94a3b8') + ';cursor:pointer;display:flex;align-items:center;justify-content:center;">'
               + '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">' + (hors ? '<path d="M12 5v14M5 12h14"/>' : '<path d="M5 12h14"/>') + '</svg></button></div>';
           }).join('') + '</div>'
         : '<p class="settings-sub-desc" style="margin-top:8px;">' + (r.externe ? 'La musique de l\'app est coupée : celle de ton autre app continue pendant la séance.' : 'Aucun morceau avec ces filtres.') + '</p>');

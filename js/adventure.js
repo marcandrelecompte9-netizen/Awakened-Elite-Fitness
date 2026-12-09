@@ -27,7 +27,7 @@ const RARITIES = {
     common:    { id:'common',    label:'E', labelFull:'Commun',     color:'#94a3b8', bg:'rgba(148,163,184,0.10)', glow:'rgba(148,163,184,0.18)', dropRate:0.60 },
     uncommon:  { id:'uncommon',  label:'D', labelFull:'Peu Commun', color:'#22c55e', bg:'rgba(34,197,94,0.10)',   glow:'rgba(34,197,94,0.26)',   dropRate:0.40 },
     rare:      { id:'rare',      label:'C', labelFull:'Rare',       color:'#3b82f6', bg:'rgba(59,130,246,0.10)',  glow:'rgba(59,130,246,0.28)',  dropRate:0.28 },
-    superior:  { id:'superior',  label:'B', labelFull:'Supérieur',  color:'#06b6d4', bg:'rgba(6,182,212,0.10)',   glow:'rgba(6,182,212,0.34)',   dropRate:0.18 },
+    superior:  { id:'superior',  label:'B', labelFull:'Supérieur',  color:'#3b82d6', bg:'rgba(59,130,214,0.10)',   glow:'rgba(59,130,214,0.34)',   dropRate:0.18 },
     epic:      { id:'epic',      label:'A', labelFull:'Épique',     color:'#a855f7', bg:'rgba(168,85,247,0.10)', glow:'rgba(168,85,247,0.38)', dropRate:0.10 },
     legendary: { id:'legendary', label:'S', labelFull:'Légendaire', color:'#f59e0b', bg:'rgba(245,158,11,0.10)', glow:'rgba(245,158,11,0.45)', dropRate:0.02 },
     mythic:    { id:'mythic',    label:'SS', labelFull:'Mythique',  color:'#f43f5e', bg:'rgba(244,63,94,0.12)',  glow:'rgba(244,63,94,0.55)',  dropRate:0.008 },
@@ -1013,7 +1013,7 @@ function showItemDetail(itemId, context, invId) {
         <div style="background:#0a0a0a;border-radius:14px;padding:12px;margin-bottom:12px;border:1px solid #1a1a1a;">
             <div style="font-size:0.56em;color:#1e293b;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;">Statistiques</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                ${[['⚔️','STR','STR','#ef4444'],['⚡','AGI','AGI','#f59e0b'],['💚','END','END','#f472b6'],['💙','VIT','VIT','#60a5fa'],['👁️','PER','PER','#22d3ee'],['🌀','SEN','SEN','#cbd5e1']].map(([icon,label,key,c])=>`
+                ${[['⚔️','STR','STR','#ef4444'],['⚡','AGI','AGI','#f59e0b'],['💚','END','END','#f472b6'],['💙','VIT','VIT','#60a5fa'],['👁️','PER','PER','#60a8f0'],['🌀','SEN','SEN','#cbd5e1']].map(([icon,label,key,c])=>`
                 <div style="display:flex;align-items:center;gap:6px;background:#0d0d0d;padding:7px 9px;border-radius:10px;border:1px solid #1a1a1a;">
                     <span style="font-size:0.82em;">${icon}</span>
                     <span style="font-size:0.68em;color:#1e293b;flex:1;">${label}</span>
@@ -1056,7 +1056,7 @@ function showDropModal(item, rarityInfo, qualityScore) {
         <div style="font-size:0.75em;color:#334155;margin-bottom:8px;line-height:1.5;">${item.description}</div>
         ${item.passive ? `<div style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.18);border-radius:10px;padding:7px 10px;margin-bottom:10px;"><span style="font-size:0.62em;color:#22c55e;font-weight:700;text-transform:uppercase;letter-spacing:1px;">⚡ Passif</span><div style="font-size:0.7em;color:#4ade80;margin-top:2px;line-height:1.4;">${item.passive}</div></div>` : ''}
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:12px;">
-            ${[['⚔️','STR','STR','#ef4444'],['⚡','AGI','AGI','#f59e0b'],['💚','END','END','#f472b6'],['💙','VIT','VIT','#60a5fa'],['👁️','PER','PER','#22d3ee'],['🌀','SEN','SEN','#cbd5e1']].map(([icon,label,key,c])=>`<div style="background:#111;border-radius:6px;padding:5px;border:1px solid #1a1a1a;"><span style="font-size:0.72em;">${icon}</span><span style="font-size:0.62em;color:#1e293b;"> ${label} </span><span style="font-size:0.75em;font-weight:800;color:${(item.stats[key]||0)<0?'#f87171':c};">${(item.stats[key]||0)<0?'':'+'}${item.stats[key]||0}</span></div>`).join('')}
+            ${[['⚔️','STR','STR','#ef4444'],['⚡','AGI','AGI','#f59e0b'],['💚','END','END','#f472b6'],['💙','VIT','VIT','#60a5fa'],['👁️','PER','PER','#60a8f0'],['🌀','SEN','SEN','#cbd5e1']].map(([icon,label,key,c])=>`<div style="background:#111;border-radius:6px;padding:5px;border:1px solid #1a1a1a;"><span style="font-size:0.72em;">${icon}</span><span style="font-size:0.62em;color:#1e293b;"> ${label} </span><span style="font-size:0.75em;font-weight:800;color:${(item.stats[key]||0)<0?'#f87171':c};">${(item.stats[key]||0)<0?'':'+'}${item.stats[key]||0}</span></div>`).join('')}
         </div>
         <!-- Qualité de l'entraînement -->
         <div style="background:#111;border:1px solid #1a1a1a;border-radius:14px;padding:10px 12px;margin-bottom:14px;">
@@ -1201,7 +1201,7 @@ function showItemPopup(item, invId, equippedSlot) {
                 <div style="font-size:3em;line-height:1;margin-bottom:8px;filter:drop-shadow(0 0 14px ${r.glow});">${item.icon}</div>
                 <div style="font-weight:900;color:white;font-size:1.05em;line-height:1.3;margin-bottom:4px;">${item.name}</div>
                 <div style="display:inline-block;background:${r.color}25;color:${r.color};border:1px solid ${r.color}50;padding:2px 8px;border-radius:6px;font-size:0.6em;font-weight:900;letter-spacing:1.5px;">${(r.labelFull || r.label || '').toUpperCase()}</div>
-                ${isEquipped ? `<div style="margin-top:6px;display:inline-block;background:rgba(34,211,238,0.14);color:#67e8f9;border:1px solid rgba(34,211,238,0.4);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;">Équipé</div>` : ''}
+                ${isEquipped ? `<div style="margin-top:6px;display:inline-block;background:rgba(96,168,240,0.14);color:#93c5fd;border:1px solid rgba(96,168,240,0.4);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;">Équipé</div>` : ''}
             </div>
 
             <!-- Corps -->
@@ -1212,8 +1212,8 @@ function showItemPopup(item, invId, equippedSlot) {
 
                 <!-- Passif / Malédiction -->
                 ${item.passive ? `
-                <div style="background:${item.cursed?'rgba(168,85,247,0.10)':'rgba(34,211,238,0.07)'};border:1px solid ${item.cursed?'rgba(168,85,247,0.35)':'rgba(34,211,238,0.25)'};border-radius:12px;padding:10px 12px;margin-bottom:12px;">
-                    <div style="font-size:11px;color:${item.cursed?'#c084fc':'#67e8f9'};font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">${item.cursed?'Malédiction':'Effet passif'}</div>
+                <div style="background:${item.cursed?'rgba(168,85,247,0.10)':'rgba(96,168,240,0.07)'};border:1px solid ${item.cursed?'rgba(168,85,247,0.35)':'rgba(96,168,240,0.25)'};border-radius:12px;padding:10px 12px;margin-bottom:12px;">
+                    <div style="font-size:11px;color:${item.cursed?'#c084fc':'#93c5fd'};font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">${item.cursed?'Malédiction':'Effet passif'}</div>
                     <div style="font-size:14px;color:${item.cursed?'#d8b4fe':'#e2e8f0'};line-height:1.4;font-weight:600;">${item.passive}</div>
                     ${item.cursed && item.curse && item.curse.label ? `<div style="margin-top:7px;padding-top:7px;border-top:1px solid rgba(168,85,247,0.2);font-size:0.72em;color:#f0abfc;font-weight:700;display:flex;align-items:center;gap:5px;"><span>⚠️</span> ${item.curse.label}</div>` : ''}
                 </div>` : ''}
@@ -1221,10 +1221,10 @@ function showItemPopup(item, invId, equippedSlot) {
                 <!-- 💍 Effet d'anneau -->
                 ${item.ringEffect ? (() => {
                     const isCmd = ['compFailReduce','compSpeed','compStamina','compAll'].includes(item.ringEffect.type);
-                    const ec = isCmd ? '#f5b942' : '#22d3ee';
-                    const ecLight = isCmd ? '#fcd34d' : '#67e8f9';
-                    const ecBg = isCmd ? 'rgba(245,185,66,0.10)' : 'rgba(34,211,238,0.08)';
-                    const ecBd = isCmd ? 'rgba(245,185,66,0.4)' : 'rgba(34,211,238,0.3)';
+                    const ec = isCmd ? '#f5b942' : '#60a8f0';
+                    const ecLight = isCmd ? '#fcd34d' : '#93c5fd';
+                    const ecBg = isCmd ? 'rgba(245,185,66,0.10)' : 'rgba(96,168,240,0.08)';
+                    const ecBd = isCmd ? 'rgba(245,185,66,0.4)' : 'rgba(96,168,240,0.3)';
                     const label = isCmd ? '👑 ANNEAU DE COMMANDEMENT' : '💍 EFFET D\'ANNEAU';
                     return `<div style="background:${ecBg};border:1px solid ${ecBd};border-radius:10px;padding:10px 12px;margin-bottom:12px;">
                         <div style="font-size:0.58em;color:${ec};font-weight:900;letter-spacing:2px;margin-bottom:4px;">${label}</div>
@@ -1251,7 +1251,7 @@ function showItemPopup(item, invId, equippedSlot) {
                             };
                             const effectText = effects[k] || '';
                             const statColor = neg ? '#f87171' : r.color;
-                            const effColor = neg ? '#f87171' : '#67e8f9';
+                            const effColor = neg ? '#f87171' : '#93c5fd';
                             return `
                             <div style="background:#0a0e18;border:1px solid ${neg?'rgba(239,68,68,0.25)':'rgba(255,255,255,0.06)'};border-radius:10px;padding:6px 4px;text-align:center;">
                                 <div style="font-size:0.55em;color:#8391a7;font-weight:800;letter-spacing:0.5px;">${k}</div>
@@ -1277,7 +1277,7 @@ function showItemPopup(item, invId, equippedSlot) {
                     ` : (invId !== null && invId !== undefined ? (block ? `
                         <button disabled style="flex:1;padding:13px;border-radius:10px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);color:#f87171;font-weight:700;font-size:0.82em;">${block.reason === 'muscle_too_weak' ? '💪' : '🔒'} ${block.label}</button>
                     ` : `
-                        <button onclick="tryEquipWithFeedback(${invId},function(){document.getElementById('itemPopupModal')?.remove();});" style="flex:1;padding:13px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;font-weight:800;cursor:pointer;font-size:15px;font-family:inherit;box-shadow:0 6px 18px rgba(34,211,238,0.22);">Équiper</button>
+                        <button onclick="tryEquipWithFeedback(${invId},function(){document.getElementById('itemPopupModal')?.remove();});" style="flex:1;padding:13px;border-radius:12px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;font-weight:800;cursor:pointer;font-size:15px;font-family:inherit;box-shadow:0 6px 18px rgba(96,168,240,0.22);">Équiper</button>
                     `) : '')}
                 </div>
 
@@ -1582,9 +1582,9 @@ function showRPGEquipmentModal(defaultTab) {
 
     // ─── v1361 : habillage au goût du jour (palette cyan/neutre, libellés
     // en minuscules, grille d'inventaire compacte). Logique inchangée.
-    const EQ_C = '#22d3ee', EQ_CL = '#67e8f9', EQ_LIGNE = 'rgba(255,255,255,0.08)', EQ_TXT2 = '#a3b1c2';
+    const EQ_C = '#60a8f0', EQ_CL = '#93c5fd', EQ_LIGNE = 'rgba(255,255,255,0.08)', EQ_TXT2 = '#a3b1c2';
     const SLOT_NOMS = { head:'Tête', weapon:'Arme', hands:'Mains', legs:'Jambes', accessory:'Anneau', chest:'Torse', feet:'Pieds' };
-    const _svgCoche = '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#04121f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const _svgCoche = '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     const _svgCadenas = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
     const _svgPoubelle = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>';
     const _etiquette = (txt, bord) => `<div style="font-size:11px;color:#e2e8f0;font-weight:700;background:rgba(5,7,11,0.78);padding:1px 7px;border-radius:6px;border:1px solid ${bord || 'rgba(255,255,255,0.10)'};white-space:nowrap;">${txt}</div>`;
@@ -1619,7 +1619,7 @@ function showRPGEquipmentModal(defaultTab) {
             </div>`;
         }
 
-        const coin = (pos) => `<div style="position:absolute;${pos};width:22px;height:22px;pointer-events:none;z-index:4;border-color:rgba(34,211,238,0.55);border-style:solid;border-width:0;"></div>`;
+        const coin = (pos) => `<div style="position:absolute;${pos};width:22px;height:22px;pointer-events:none;z-index:4;border-color:rgba(96,168,240,0.55);border-style:solid;border-width:0;"></div>`;
         return `
         <div style="position:relative;width:100%;aspect-ratio:1066/1476;min-height:490px;max-height:700px;overflow:hidden;border-radius:16px;background:#05070b;">
             <img src="${path}" alt="Avatar ${gender}"
@@ -1640,12 +1640,12 @@ function showRPGEquipmentModal(defaultTab) {
             <div style="position:absolute;top:206px;right:12px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;">
                 <button onclick="window.toggleAvatarGender && window.toggleAvatarGender()" title="Changer d'avatar" aria-label="Changer d'avatar"
                         style="width:56px;height:56px;border-radius:12px;cursor:pointer;padding:0;
-                               background:rgba(34,211,238,0.10);border:1px solid rgba(34,211,238,0.45);color:${EQ_CL};
+                               background:rgba(96,168,240,0.10);border:1px solid rgba(96,168,240,0.45);color:${EQ_CL};
                                display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.45);
                                backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">
                     <span style="display:flex;width:28px;height:28px;">${toggleIcon.replace('width="17" height="17"', 'width="28" height="28"')}</span>
                 </button>
-                ${_etiquette('Avatar', 'rgba(34,211,238,0.35)')}
+                ${_etiquette('Avatar', 'rgba(96,168,240,0.35)')}
             </div>
 
             ${coin('top:10px;left:10px;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:10px')}
@@ -1753,14 +1753,14 @@ function showRPGEquipmentModal(defaultTab) {
                     ? `<span style="flex-shrink:0;font-size:11px;font-weight:800;color:#60a5fa;border:1px solid rgba(96,165,250,0.4);border-radius:99px;padding:2px 7px;">Libre</span>`
                     : _dq.total ? `<span style="flex-shrink:0;font-size:12px;font-weight:900;color:${_dq.total > 0 ? '#60a5fa' : '#f87171'};font-variant-numeric:tabular-nums;">${_dq.total > 0 ? '▴ +' : '▾ '}${_dq.total}</span>` : '<span style="flex-shrink:0;font-size:12px;font-weight:800;color:#8391a7;">=</span>';
                 const etat = isEq
-                    ? `<span style="flex-shrink:0;font-size:11px;font-weight:800;color:#04121f;background:${EQ_C};border-radius:99px;padding:3px 8px;">Équipé</span>`
+                    ? `<span style="flex-shrink:0;font-size:11px;font-weight:800;color:#ffffff;background:${EQ_C};border-radius:99px;padding:3px 8px;">Équipé</span>`
                     : block
                         ? `<span style="flex-shrink:0;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:${EQ_TXT2};">${_svgCadenas}</span>`
                         : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M9 6l6 6-6 6"/></svg>`;
                 return `<div onclick="window._rpgEqInvSelect('${item.id}',${entry.id})" class="awk-inv-ligne" style="
                     display:flex;align-items:center;gap:11px;padding:9px 11px 9px 9px;border-radius:12px;cursor:pointer;
-                    background:${isEq ? 'rgba(34,211,238,0.06)' : 'rgba(255,255,255,0.025)'};
-                    border:1px solid ${isEq ? 'rgba(34,211,238,0.35)' : EQ_LIGNE};
+                    background:${isEq ? 'rgba(96,168,240,0.06)' : 'rgba(255,255,255,0.025)'};
+                    border:1px solid ${isEq ? 'rgba(96,168,240,0.35)' : EQ_LIGNE};
                     border-left:3px solid ${r2.color};opacity:${block ? 0.6 : 1};">
                     <div style="width:42px;height:42px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
                         background:${r2.bg};border:1px solid ${r2.color}55;font-size:1.35em;line-height:1;${block ? 'filter:grayscale(0.7);' : ''}">${item.icon}</div>

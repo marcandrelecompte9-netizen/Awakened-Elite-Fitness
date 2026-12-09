@@ -57,7 +57,7 @@
       + 'white-space:nowrap;touch-action:manipulation;'
       // v1657 : pastilles calmes — une seule couleur pour le choix actif
       + (actif
-        ? 'background:#22d3ee;border:1px solid #22d3ee;color:#062a33;'
+        ? 'background:#60a8f0;border:1px solid #60a8f0;color:#062a33;'
         : 'background:#1a1e26;border:1px solid #1a1e26;color:#9aa4b2;')
       + '">' + label + '</button>';
   }
@@ -106,7 +106,7 @@
             var on = c.name === act.name;
             return '<button type="button" onclick="AwakSessUX._activite(' + CARDIO.indexOf(c) + ')" '
               + 'style="padding:8px 11px;border-radius:99px;cursor:pointer;font-weight:800;font-size:0.72em;white-space:nowrap;touch-action:manipulation;'
-              + (on ? 'background:#22d3ee;border:1px solid #22d3ee;color:#062a33;'
+              + (on ? 'background:#60a8f0;border:1px solid #60a8f0;color:#062a33;'
                     : 'background:#1a1e26;border:1px solid #1a1e26;color:#9aa4b2;')
               + '">' + c.court + '</button>';
           }).join('')

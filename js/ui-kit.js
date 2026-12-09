@@ -5,7 +5,7 @@
    répéter le même cssText dans chaque écran.
 
    Usage type :
-     const s = uiBottomSheet({ id:'monOverlay', accent:'#22d3ee',
+     const s = uiBottomSheet({ id:'monOverlay', accent:'#60a8f0',
                                title:'Mon écran', icon:'⚙️',
                                subtitle:'Description courte' });
      s.body.innerHTML = uiCard('contenu…') + uiCloseButton('monOverlay');
@@ -34,8 +34,8 @@
     txt:       '#e2e8f0',
     mut:       '#94a3b8',
     dim:       '#64748b',
-    brand:     '#22d3ee',
-    brandDark: '#0891b2',
+    brand:     '#60a8f0',
+    brandDark: '#1d5fa8',
     brandFlash:'#39FF14',
     adventure: '#a855f7',
     danger:    '#ef4444',
@@ -59,7 +59,7 @@
     overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.72);display:flex;align-items:' + alignment + ';justify-content:center;backdrop-filter:blur(3px);' + pad;
     overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.remove(); });
 
-    var accent = opts.accent || '#22d3ee';
+    var accent = opts.accent || '#60a8f0';
     var sheet = document.createElement('div');
     // Coins : arrondis en haut seulement (bas), ou tous arrondis (centré).
     var radius = opts.center ? 'border-radius:20px;' : 'border-radius:20px 20px 0 0;';
@@ -115,7 +115,7 @@
   // ── Boutons standards ────────────────────────────────────────
   function uiPrimaryButton(label, onclick, accent) {
     var a = accent || T.brand;
-    return '<button onclick="' + onclick + '" style="width:100%;padding:14px;background:linear-gradient(135deg,' + a + ',' + (accent ? a + 'cc' : T.brandDark) + ');color:' + (accent ? 'white' : '#04121f') + ';border:none;border-radius:14px;font-size:0.95em;font-weight:900;cursor:pointer;">' + label + '</button>';
+    return '<button onclick="' + onclick + '" style="width:100%;padding:14px;background:linear-gradient(135deg,' + a + ',' + (accent ? a + 'cc' : T.brandDark) + ');color:' + (accent ? 'white' : '#ffffff') + ';border:none;border-radius:14px;font-size:0.95em;font-weight:900;cursor:pointer;">' + label + '</button>';
   }
   window.uiPrimaryButton = uiPrimaryButton;
 

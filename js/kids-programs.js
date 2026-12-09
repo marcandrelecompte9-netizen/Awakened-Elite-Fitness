@@ -270,7 +270,7 @@
       });
     }
     var w = { type: 'kids', name: p.name + ' — ' + se.name, exercises: exos, _kidsProg: { id: id, idx: idx }, _discipline: p.calme ? 'yoga' : undefined, _cardioAsked: true, // la mission contient déjà son échauffement
-      badgeHTML: 'Mission : ' + esc(se.name), badgeStyle: 'linear-gradient(135deg,#22d3ee,#0891b2)' };
+      badgeHTML: 'Mission : ' + esc(se.name), badgeStyle: 'linear-gradient(135deg,#1d5fa8,#60a8f0)' };
     // L'écran de préparation vit dans l'onglet Séance : y aller d'abord.
     try { if (typeof window.switchTab === 'function') window.switchTab('workouts'); } catch (e) { _awkE(e); }
     setTimeout(function () {
@@ -315,7 +315,7 @@
           +   '<span style="display:block;font-size:0.66em;color:#94a3b8;line-height:1.4;margin-top:2px;">' + s.exercises.map(esc).join(' · ') + '</span>'
           + '</span>'
           + '<button onclick="AwakKidsPrograms.lancer(\'' + p.id + '\',' + i + ')" style="flex-shrink:0;padding:9px 12px;border:none;border-radius:10px;cursor:pointer;'
-          +   'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:900;font-size:0.72em;">' + (fait ? 'Refaire' : 'Go !') + '</button>'
+          +   'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;font-weight:900;font-size:0.72em;">' + (fait ? 'Refaire' : 'Go !') + '</button>'
           + '</div>';
       }).join('');
       return '<div style="background:linear-gradient(160deg,#121826,#0d0d12);border:1px solid ' + (ouvert ? 'rgba(96,168,240,0.55)' : 'rgba(96,168,240,0.22)') + ';border-radius:18px;padding:14px;margin-bottom:12px;">'
@@ -361,7 +361,7 @@
         +   '<span style="color:#7c8aa0;font-size:1.2em;flex-shrink:0;">' + (ouvert ? '⌄' : '›') + '</span></button>'
         + (ouvert ? '<div style="padding:0 13px 13px;">'
             + p.sessions.map(function (se) { return '<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,0.06);"><div style="font-size:0.84em;font-weight:800;color:#e2e8f0;">' + esc(se.name) + '</div><div style="font-size:0.72em;color:#94a3b8;margin-top:2px;">' + se.exercises.map(esc).join(' · ') + '</div></div>'; }).join('')
-            + '<button onclick="AwakKidsPrograms.importer(\'' + p.id + '\')" style="width:100%;min-height:auto;margin-top:8px;padding:12px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.88em;background:#22d3ee;color:#04121f;">Ajouter à mes routines</button>'
+            + '<button onclick="AwakKidsPrograms.importer(\'' + p.id + '\')" style="width:100%;min-height:auto;margin-top:8px;padding:12px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.88em;background:#60a8f0;color:#ffffff;">Ajouter à mes routines</button>'
             + '</div>' : '')
         + '</div>';
     }).join('');

@@ -379,7 +379,7 @@
              ohp: [0.3, 0.42, 0.55, 0.7], row: [0.4, 0.55, 0.7, 0.9], pullup: [0.8, 1.0, 1.2, 1.4] }
   };
   var NIV = ['Débutant', 'Novice', 'Intermédiaire', 'Avancé', 'Élite'];
-  var NIV_COUL = ['#94a3b8', '#60a8f0', '#22d3ee', '#a78bfa', '#fbbf24'];
+  var NIV_COUL = ['#94a3b8', '#60a8f0', '#60a8f0', '#a78bfa', '#fbbf24'];
   function niveaux(trouves, bw) {
     if (!(bw > 0)) return [];
     var tab = STD[sexe()], out = [];
@@ -461,7 +461,7 @@
   }
 
   // ═══ SILHOUETTE COLORÉE ═════════════════════════════════════════════
-  var COUL = { retard: '#fbbf24', ok: '#22d3ee', fort: '#a78bfa', vide: '#475569' };
+  var COUL = { retard: '#fbbf24', ok: '#60a8f0', fort: '#a78bfa', vide: '#475569' };
   function silhouette(a) {
     var st = {};
     a.groupes.forEach(function (g) { st[g.muscle] = g.statut; });
@@ -519,9 +519,9 @@
     };
     var liste = '';
     if (a.trouves.length) {
-      liste += titre('DÉJÀ COMPTÉS (' + a.trouves.length + '/' + a.requis + ')', '#22d3ee');
+      liste += titre('DÉJÀ COMPTÉS (' + a.trouves.length + '/' + a.requis + ')', '#60a8f0');
       a.trouves.forEach(function (t) {
-        liste += puce('<strong style="color:#e8f0f8;">' + esc(nomEx(t.exercice)) + '</strong> <span style="color:#8391a7;">· ' + esc(t.lift.muscle) + '</span>', '#22d3ee');
+        liste += puce('<strong style="color:#e8f0f8;">' + esc(nomEx(t.exercice)) + '</strong> <span style="color:#8391a7;">· ' + esc(t.lift.muscle) + '</span>', '#60a8f0');
       });
     }
     if (a.rejetes && a.rejetes.length) {
@@ -536,15 +536,15 @@
     var pris = {};
     a.trouves.forEach(function (t) { pris[t.lift.muscle] = 1; });
     var sugg = CLES.filter(function (m) { return !pris[m]; }).slice(0, 6);
-    liste += titre('À FAIRE : ' + manque + ' PARMI CEUX-CI', '#67e8f9');
+    liste += titre('À FAIRE : ' + manque + ' PARMI CEUX-CI', '#93c5fd');
     sugg.forEach(function (m) {
       var L = lift(SUGG[m]);
-      liste += puce('<strong style="color:#e8f0f8;">' + esc(L ? L.nom : m) + '</strong> <span style="color:#8391a7;">· ' + esc(m) + '</span>', '#67e8f9');
+      liste += puce('<strong style="color:#e8f0f8;">' + esc(L ? L.nom : m) + '</strong> <span style="color:#8391a7;">· ' + esc(m) + '</span>', '#93c5fd');
     });
     return '<div style="padding:10px 4px 4px;">'
       + '<div style="text-align:center;font-size:0.95em;font-weight:800;color:#e8f0f8;margin-bottom:8px;">Pas encore assez de données</div>'
       + '<div style="text-align:center;font-size:0.8em;color:#94a3b8;line-height:1.5;">L\'analyse compare tes muscles entre eux : il faut au moins '
-      + a.requis + ' mouvements de référence avec une charge. Il t\'en manque <strong style="color:#67e8f9;">' + manque + '</strong>.</div>'
+      + a.requis + ' mouvements de référence avec une charge. Il t\'en manque <strong style="color:#93c5fd;">' + manque + '</strong>.</div>'
       + '<div style="font-size:0.8em;color:#cbd5e1;line-height:1.45;">' + liste + '</div>'
       + '<div style="font-size:0.72em;color:#8391a7;margin-top:12px;line-height:1.45;">Une série compte si elle a 12 répétitions ou moins. Les haltères se notent par haltère.</div>'
       + '</div>';
@@ -555,7 +555,7 @@
     var prec = h.length > 1 ? h[h.length - 2] : null;
 
     // 1. Indice
-    var ic = a.indice >= 85 ? '#22d3ee' : (a.indice >= 70 ? '#fbbf24' : '#f87171');
+    var ic = a.indice >= 85 ? '#60a8f0' : (a.indice >= 70 ? '#fbbf24' : '#f87171');
     var delta = prec ? a.indice - prec.indice : null;
     c += '<div style="display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,' + ic + '14,transparent);border:1px solid ' + ic + '44;border-radius:14px;padding:13px 14px;">'
       + '<div style="width:62px;height:62px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;'
@@ -564,7 +564,7 @@
       + '<div style="flex:1;min-width:0;"><div style="font-size:0.9em;font-weight:900;color:#fff;">Indice d\'équilibre</div>'
       +   '<div style="font-size:0.72em;color:#94a3b8;margin-top:3px;line-height:1.4;">' + a.groupes.length + ' muscles comparés · '
       +   (a.ancien ? 'tout l\'historique' : '90 derniers jours') + '</div>'
-      +   (delta !== null ? '<div style="font-size:0.72em;font-weight:800;margin-top:3px;color:' + (delta >= 0 ? '#22d3ee' : '#fbbf24') + ';">'
+      +   (delta !== null ? '<div style="font-size:0.72em;font-weight:800;margin-top:3px;color:' + (delta >= 0 ? '#60a8f0' : '#fbbf24') + ';">'
       +     (delta >= 0 ? '+' : '') + delta + ' depuis ' + moisLib(prec.m) + '</div>' : '')
       + '</div></div>';
 
@@ -574,7 +574,7 @@
     // 3. Rattrapage
     var f = focus();
     if (f) {
-      c += '<div style="margin-top:14px;background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.35);border-radius:12px;padding:12px;">'
+      c += '<div style="margin-top:14px;background:rgba(96,168,240,0.07);border:1px solid rgba(96,168,240,0.35);border-radius:12px;padding:12px;">'
         + '<div style="font-size:0.82em;font-weight:900;color:#e8f0f8;">Rattrapage actif</div>'
         + '<div style="font-size:0.72em;color:#94a3b8;margin:3px 0 9px;line-height:1.45;">' + esc(f.muscles.join(', '))
         + ' · jusqu\'au ' + new Date(f.jusqu).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' })
@@ -582,13 +582,13 @@
         + '<button onclick="AwakBalance.arreter()" style="width:100%;min-height:auto;padding:9px;border-radius:10px;cursor:pointer;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;font-weight:800;font-size:0.78em;">Arrêter le rattrapage</button></div>';
     } else if (a.retards.length) {
       c += '<button onclick="AwakBalance.corriger()" style="width:100%;margin-top:14px;min-height:auto;padding:13px;border-radius:12px;cursor:pointer;border:none;'
-        + 'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;font-weight:900;font-size:0.86em;">Corriger mes retards</button>'
+        + 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;font-weight:900;font-size:0.86em;">Corriger mes retards</button>'
         + '<div style="font-size:0.68em;color:#8391a7;text-align:center;margin-top:6px;line-height:1.4;">Pendant 4 semaines, la séance intelligente donne la priorité à '
         + esc(a.retards.slice(0, 3).map(function (g) { return g.muscle; }).join(', ')) + '.</div>';
     }
 
     // 4. Par muscle
-    c += titre('PAR MUSCLE', '#67e8f9');
+    c += titre('PAR MUSCLE', '#93c5fd');
     a.groupes.forEach(function (g) {
       var col = COUL[g.statut];
       var w = Math.max(4, Math.min(100, g.pct / 1.5));
@@ -605,7 +605,7 @@
       }
       c += carte('<div style="display:flex;align-items:center;gap:8px;">'
         + '<span style="flex:1;min-width:0;font-size:0.84em;font-weight:800;color:#e8f0f8;">' + esc(g.muscle) + '</span>'
-        + (avant ? '<span style="font-size:0.66em;font-weight:800;color:' + (avant > 0 ? '#22d3ee' : '#fbbf24') + ';">' + (avant > 0 ? '▲ +' : '▼ ') + avant + '</span>' : '')
+        + (avant ? '<span style="font-size:0.66em;font-weight:800;color:' + (avant > 0 ? '#60a8f0' : '#fbbf24') + ';">' + (avant > 0 ? '▲ +' : '▼ ') + avant + '</span>' : '')
         + '<span style="font-size:0.8em;font-weight:900;color:' + col + ';min-width:44px;text-align:right;">' + g.pct + '%</span></div>'
         + '<div style="position:relative;height:6px;background:rgba(255,255,255,0.06);border-radius:4px;margin-top:7px;">'
         +   '<div style="position:absolute;left:0;top:0;bottom:0;width:' + w + '%;background:' + col + ';border-radius:4px;"></div>'
@@ -629,7 +629,7 @@
           +   '<div style="width:' + pa + '%;background:' + (p.statut === 'a-faible' ? COUL.retard : COUL.ok) + ';"></div>'
           +   '<div style="width:2px;background:#0F1014;"></div>'
           +   '<div style="flex:1;background:' + (p.statut === 'b-faible' ? COUL.retard : COUL.fort) + ';"></div></div>'
-          + '<div style="font-size:0.7em;color:' + (ok ? '#22d3ee' : '#fbbf24') + ';font-weight:700;">'
+          + '<div style="font-size:0.7em;color:' + (ok ? '#60a8f0' : '#fbbf24') + ';font-weight:700;">'
           + (ok ? 'Équilibré' : esc(faible) + ' en retard · ' + esc(p.statut === 'b-faible' ? p.conseil : p.conseilA)) + '</div>');
       });
     }
@@ -662,12 +662,12 @@
 
     // 8. Évolution
     if (h.length > 1) {
-      c += titre('ÉVOLUTION', '#22d3ee');
+      c += titre('ÉVOLUTION', '#60a8f0');
       var pts = h.slice(-6);
       c += carte('<div style="display:flex;align-items:flex-end;gap:6px;height:70px;">' + pts.map(function (x) {
         return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;">'
           + '<span style="font-size:0.6em;color:#cbd5e1;font-weight:800;">' + x.indice + '</span>'
-          + '<div style="width:100%;max-width:26px;height:' + Math.max(4, x.indice * 0.45) + 'px;background:#22d3ee;border-radius:4px 4px 0 0;opacity:' + (x === pts[pts.length - 1] ? 1 : 0.5) + ';"></div>'
+          + '<div style="width:100%;max-width:26px;height:' + Math.max(4, x.indice * 0.45) + 'px;background:#60a8f0;border-radius:4px 4px 0 0;opacity:' + (x === pts[pts.length - 1] ? 1 : 0.5) + ';"></div>'
           + '<span style="font-size:0.56em;color:#8391a7;">' + moisLib(x.m, true) + '</span></div>';
       }).join('') + '</div>');
     }

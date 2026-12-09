@@ -41,7 +41,7 @@
         sapphire:  { id:'sapphire',  name:'Saphir',           icon:'🔵', value:13,   color:'#3b82f6' },
         ruby:      { id:'ruby',      name:'Rubis',            icon:'🔴', value:26,   color:'#ef4444' },
         diamond:   { id:'diamond',   name:'Diamant',          icon:'💎', value:57,   color:'#e0f2fe' },
-        ethercore: { id:'ethercore', name:'Cœur d\u2019Éther', icon:'🌟', value:130,  color:'#22d3ee' },
+        ethercore: { id:'ethercore', name:'Cœur d\u2019Éther', icon:'🌟', value:130,  color:'#60a8f0' },
     };
     // v1452 : vraies illustrations (images/Objets/). `icon` devient une image de 1 em (même
     // taille que l'emoji d'avant) ; l'emoji reste dans `emoji` pour les notifications.

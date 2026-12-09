@@ -181,10 +181,10 @@
       // globaux des boutons et des listes déroulantes les faisaient déborder)
       '.awak-bld-cat [data-ong]{flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:34px!important;padding:7px 2px!important;display:flex!important;align-items:center;justify-content:center;}' +
       '.awak-bld-cat select{flex:1 1 0!important;min-width:0!important;width:0!important;font-size:13px!important;padding:8px 6px!important;min-height:auto!important;height:auto!important;}' +
-      '.awak-cat-row:active{background:rgba(34,211,238,0.12);}' +
-      '.awak-drop-on{border-color:rgba(34,211,238,0.7)!important;background:rgba(34,211,238,0.07)!important;}' +
+      '.awak-cat-row:active{background:rgba(96,168,240,0.12);}' +
+      '.awak-drop-on{border-color:rgba(96,168,240,0.7)!important;background:rgba(96,168,240,0.07)!important;}' +
       '.awak-ghost{position:fixed;z-index:10500;pointer-events:none;opacity:0.92;' +
-        'background:#111827;border:1.5px solid rgba(34,211,238,0.6);border-radius:10px;' +
+        'background:#111827;border:1.5px solid rgba(96,168,240,0.6);border-radius:10px;' +
         'padding:8px 12px;font-size:0.8em;font-weight:800;color:#e8f0f8;box-shadow:0 12px 30px rgba(0,0,0,0.6);}';
     document.head.appendChild(st);
   }
@@ -242,8 +242,8 @@
           (e.custom && e.customId
             ? '<button onclick="event.stopPropagation();AwakCustomEx.ouvrir(\'' + attr(e.customId) + '\')" ' +
                 'title="Modifier" style="flex-shrink:0;width:29px;height:32px;min-height:auto;border-radius:9px;' +
-                'cursor:pointer;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);' +
-                'color:#67e8f9;font-size:0.78em;font-weight:900;font-family:inherit;line-height:1;">✎</button>' +
+                'cursor:pointer;background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.35);' +
+                'color:#93c5fd;font-size:0.78em;font-weight:900;font-family:inherit;line-height:1;">✎</button>' +
               '<button onclick="event.stopPropagation();AwakBuilder.supprimerPerso(\'' + attr(e.customId) + '\',\'' + attr(e.name).replace(/'/g, "\\'") + '\')" ' +
                 'title="Supprimer" style="flex-shrink:0;width:29px;height:32px;min-height:auto;border-radius:9px;' +
                 'cursor:pointer;background:rgba(239,68,68,0.10);border:1px solid rgba(239,68,68,0.3);' +
@@ -251,7 +251,7 @@
             : '') +
           '<button data-ajout="' + attr(e.name) + '" onclick="AwakBuilder.add(\'' + attr(e.name).replace(/'/g, "\\'") + '\')" ' +
             'style="flex-shrink:0;width:32px;height:32px;min-height:auto;border-radius:9px;cursor:pointer;' +
-            'background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.4);color:#67e8f9;' +
+            'background:rgba(96,168,240,0.12);border:1px solid rgba(96,168,240,0.4);color:#93c5fd;' +
             'font-size:1em;font-weight:900;font-family:inherit;line-height:1;">+</button>' +
         '</div>';
     }).join('');
@@ -282,8 +282,8 @@
       var on = (ETAT.onglet === id);
       return '<button data-ong="' + id + '" onclick="AwakBuilder.setOnglet(\'' + id + '\')" style="flex:1;padding:7px 6px;border:none;' +
         'cursor:pointer;font-family:inherit;font-size:0.7em;font-weight:900;letter-spacing:0.3px;' +
-        'background:' + (on ? 'rgba(34,211,238,0.18)' : 'transparent') + ';' +
-        'color:' + (on ? '#67e8f9' : '#8391a7') + ';">' + txt + '</button>';
+        'background:' + (on ? 'rgba(96,168,240,0.18)' : 'transparent') + ';' +
+        'color:' + (on ? '#93c5fd' : '#8391a7') + ';">' + txt + '</button>';
     }
 
     // v1638 : filtres en pastilles, comme la bibliothèque d'exercices (avant : listes déroulantes)
@@ -305,9 +305,9 @@
 
     return '<div class="awak-bld-cat">' +
         '<div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;">' +
-          '<span style="font-size:0.6em;letter-spacing:2px;color:#22d3ee;font-weight:900;">◈ CATALOGUE</span>' +
+          '<span style="font-size:0.6em;letter-spacing:2px;color:#60a8f0;font-weight:900;">◈ CATALOGUE</span>' +
           '<span id="awakBldCount" style="font-size:0.68em;color:#8391a7;font-weight:700;">' + total + '</span>' +
-          '<span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(34,211,238,0.25),transparent);"></span>' +
+          '<span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(96,168,240,0.25),transparent);"></span>' +
         '</div>' +
         '<div style="display:flex;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);' +
           'border-radius:9px;overflow:hidden;margin-bottom:8px;">' +
@@ -318,14 +318,14 @@
         '</div>' +
         '<input type="text" id="awakBldSearch" value="' + attr(ETAT.q) + '" placeholder="Rechercher un exercice…" ' +
           'oninput="AwakBuilder.setQ(this.value)" autocomplete="off" ' +
-          'style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(34,211,238,0.25);' +
+          'style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(96,168,240,0.25);' +
           'color:#e8f0f8;border-radius:9px;padding:9px 11px;font-size:0.82em;font-weight:600;' +
           'font-family:inherit;box-sizing:border-box;margin-bottom:7px;">' +
         rangee('muscle', 'MUSCLE', muscles(), ETAT.muscle, 'Tous') +
         rangee('equip', 'ÉQUIPEMENT', equipements(), ETAT.equip, 'Tout') +
         '<button onclick="if(window.awakCreerExercice)awakCreerExercice()" ' +
           'style="width:100%;margin-bottom:9px;padding:9px;border-radius:10px;cursor:pointer;' +
-          'background:rgba(34,211,238,0.08);border:1.5px dashed rgba(34,211,238,0.4);color:#67e8f9;' +
+          'background:rgba(96,168,240,0.08);border:1.5px dashed rgba(96,168,240,0.4);color:#93c5fd;' +
           'font-size:0.76em;font-weight:800;font-family:inherit;">✎ Créer un exercice</button>' +
         '<div style="font-size:0.64em;color:#8391a7;margin:-2px 2px 7px;">Touche un exercice pour voir son image, ou + pour l\'ajouter.</div>' +
         '<div id="awakBldList">' + lignes + '</div>' +
@@ -380,8 +380,8 @@
     var btns = document.querySelectorAll('[data-ong]');
     for (var i = 0; i < btns.length; i++) {
       var on = (btns[i].getAttribute('data-ong') === ETAT.onglet);
-      btns[i].style.background = on ? 'rgba(34,211,238,0.18)' : 'transparent';
-      btns[i].style.color = on ? '#67e8f9' : '#64748b';
+      btns[i].style.background = on ? 'rgba(96,168,240,0.18)' : 'transparent';
+      btns[i].style.color = on ? '#93c5fd' : '#64748b';
     }
   }
 
@@ -441,9 +441,9 @@
         if (bs[i].getAttribute('data-ajout') !== ex.name) continue;
         var b = bs[i];
         b.textContent = '✓';
-        b.style.background = 'rgba(34,211,238,0.35)';
+        b.style.background = 'rgba(96,168,240,0.35)';
         b.style.color = '#fff';
-        setTimeout(function (bt) { return function () { bt.textContent = '+'; bt.style.background = 'rgba(34,211,238,0.12)'; bt.style.color = '#67e8f9'; }; }(b), 900);
+        setTimeout(function (bt) { return function () { bt.textContent = '+'; bt.style.background = 'rgba(96,168,240,0.12)'; bt.style.color = '#93c5fd'; }; }(b), 900);
       }
     } catch (e) { _awkE(e); }
     try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { _awkE(e); }

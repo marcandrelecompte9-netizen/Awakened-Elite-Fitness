@@ -72,7 +72,7 @@ if (typeof window.awakJourLocal !== 'function') window.awakJourLocal = function 
       // v1429 : couleurs du système visuel (cyan, surfaces #12161c), plus de vert
       var stat = function (val, lbl) {
         return '<div style="flex:1;min-width:0;text-align:center;background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:12px 4px;">'
-          + '<div style="font-size:19px;font-weight:900;color:#67e8f9;font-variant-numeric:tabular-nums;white-space:nowrap;">' + val + '</div>'
+          + '<div style="font-size:19px;font-weight:900;color:#93c5fd;font-variant-numeric:tabular-nums;white-space:nowrap;">' + val + '</div>'
           + '<div style="font-size:11px;color:#8d9cb1;font-weight:700;margin-top:3px;">' + lbl + '</div></div>';
       };
       var titre = function (t) { return '<div style="font-size:11px;color:#8d9cb1;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">' + t + '</div>'; };
@@ -105,9 +105,9 @@ if (typeof window.awakJourLocal !== 'function') window.awakJourLocal = function 
           + '<div style="font-size:12.5px;color:#a3b1c2;margin-top:2px;">' + arch.sub + '</div>',
           'cursor:pointer;', '');
       }
-      html += '<button onclick="document.getElementById(\'weeklyRecapOverlay\').remove(); if (typeof showAwakeningTree===\'function\') setTimeout(showAwakeningTree, 120);" style="width:100%;padding:13px;margin-top:6px;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;border-radius:14px;color:#04121f;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(34,211,238,0.25);">Voir mon arbre</button>';
+      html += '<button onclick="document.getElementById(\'weeklyRecapOverlay\').remove(); if (typeof showAwakeningTree===\'function\') setTimeout(showAwakeningTree, 120);" style="width:100%;padding:13px;margin-top:6px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;border-radius:14px;color:#ffffff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(96,168,240,0.25);">Voir mon arbre</button>';
 
-      var s = uiBottomSheet({ id: 'weeklyRecapOverlay', icon: (window.AwakIcon && AwakIcon.get('calendrier', 28, '#22d3ee')) || '', title: label, subtitle: 'Ce que ton effort a construit.', accent: '#22d3ee', center: true });
+      var s = uiBottomSheet({ id: 'weeklyRecapOverlay', icon: (window.AwakIcon && AwakIcon.get('calendrier', 28, '#60a8f0')) || '', title: label, subtitle: 'Ce que ton effort a construit.', accent: '#60a8f0', center: true });
       s.body.innerHTML = html + uiCloseButton('weeklyRecapOverlay');
       s.mount();
     } catch (e) { _awkE(e); }

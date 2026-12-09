@@ -15,7 +15,7 @@
 
 // ── PERSONNAGES (référence pour couleurs/images) ───────────────────
 const STORY_CHARS = {
-    systeme: { name: 'Le Système', color: '#22d3ee', image: null },
+    systeme: { name: 'Le Système', color: '#60a8f0', image: null },
     esen:    { name: 'Esen',  color: '#4ade80', image: null },   // le silencieux (image à fournir)
     nyra:    { name: 'Nyra',  color: '#a855f7', image: null },   // la joueuse (image à fournir)
     // jamais nommé avant la scène « Le Nom »
@@ -23,7 +23,7 @@ const STORY_CHARS = {
     // compagnons (images déjà en place)
     marcus:  { name: 'Marcus Ironfist', color: '#ef4444', image: 'images/companions/marcus.webp' },
     kira:    { name: 'Kira Shadowstep', color: '#a855f7', image: 'images/companions/kira.webp' },
-    chen:    { name: 'Maître Chen',     color: '#06b6d4', image: 'images/companions/chen.webp' },
+    chen:    { name: 'Maître Chen',     color: '#3b82d6', image: 'images/companions/chen.webp' },
     elise:   { name: 'Élise Vorn',      color: '#22c55e', image: 'images/companions/elise.webp' },
     yuna:    { name: 'Yuna Veilbreaker',color: '#3b82f6', image: 'images/companions/yuna.webp' },
     marchand:{ name: 'Le Marchand', color: '#fbbf24', image: 'images/story/marchand.webp' }
@@ -2130,7 +2130,7 @@ function storyShowEvent(evt) {
         try {
             const _sp = evt.content && evt.content.speaker;
             const _ch = STORY_CHARS[_sp] || STORY_CHARS.systeme;
-            const _c = _ch.color || '#22d3ee';
+            const _c = _ch.color || '#60a8f0';
             const _ligne = (!_sp || _sp === 'systeme') ? 'Le Système souhaite te parler.' : 'Quelqu\'un approche…';
             if (!document.getElementById('storyPreludeCss')) {
                 const st = document.createElement('style');

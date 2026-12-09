@@ -407,7 +407,7 @@
       var n = Object.keys(g.poses).length;
       return '<div class="awk-pm-case' + (choix.indexOf(g.cle) >= 0 ? ' on' : '') + '" data-cle="' + esc(g.cle) + '">'
         + '<div class="awk-pm-img"><img src="' + g.principale.dataUrl + '" alt="" loading="lazy"' + (flou ? ' class="awk-pm-flou"' : '') + '>'
-        +   '<span class="awk-pm-coche"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#04121f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
+        +   '<span class="awk-pm-coche"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
         +   (n > 1 ? '<span class="awk-pm-nb">' + n + ' poses</span>' : '') + '</div>'
         + '<div class="awk-pm-date">' + esc(dateCourte(g.date)) + '</div>'
         + (info ? '<div class="awk-pm-info">' + esc(info) + '</div>'

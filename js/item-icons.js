@@ -20,7 +20,7 @@
   'use strict';
 
   var COULEUR = {
-    common: '#94a3b8', uncommon: '#22c55e', rare: '#3b82f6', superior: '#06b6d4',
+    common: '#94a3b8', uncommon: '#22c55e', rare: '#3b82f6', superior: '#3b82d6',
     epic: '#a855f7', legendary: '#f59e0b', mythic: '#f43f5e'
   };
   var HALO = { superior: 2, epic: 3, legendary: 4, mythic: 6 };

@@ -118,7 +118,7 @@
       +   '<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,19,34,0.55) 0%,rgba(13,19,34,0.15) 48%,rgba(13,19,34,0) 60%),linear-gradient(180deg,rgba(20,29,51,0) 62%,#141d33 100%);"></div>'
       +   '<div style="position:absolute;left:5.5%;top:18px;width:' + T + 'px;height:' + T + 'px;">'
       +   '<svg width="' + T + '" height="' + T + '" viewBox="0 0 ' + T + ' ' + T + '" style="transform:rotate(-90deg);" aria-hidden="true">'
-      +     '<defs><linearGradient id="awkFamDeg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#60a8f0"/></linearGradient></defs>'
+      +     '<defs><linearGradient id="awkFamDeg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a8f0"/><stop offset="1" stop-color="#60a8f0"/></linearGradient></defs>'
       +     '<circle cx="' + T / 2 + '" cy="' + T / 2 + '" r="' + r + '" fill="rgba(10,15,28,0.55)" stroke="rgba(255,255,255,0.12)" stroke-width="' + E + '"/>'
       +     '<circle cx="' + T / 2 + '" cy="' + T / 2 + '" r="' + r + '" fill="none" stroke="url(#awkFamDeg)" stroke-width="' + E + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - part)).toFixed(1) + '" style="--c:' + c.toFixed(1) + ';--o:' + (c * (1 - part)).toFixed(1) + ';animation:awkFamTrace 1.1s cubic-bezier(.3,.8,.3,1) both;' + (part ? 'filter:drop-shadow(0 0 6px rgba(96,168,240,0.7));' : 'opacity:0;') + '"/>'
       +   '</svg>'

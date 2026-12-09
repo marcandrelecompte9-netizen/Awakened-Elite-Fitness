@@ -238,23 +238,23 @@
     if (old) old.remove();
 
     var ICO = { overhead: 'halter', epaule: 'bouclier', genou: 'course', dos: 'sante', penche: 'personne', impact: 'eclair', sol: 'repos', prehension: 'lien', poignet: 'bouclier', assis: 'personne' };
-    var ic = function (n, c) { return window.AwakIcon ? window.AwakIcon.get(n, 20, c || '#67e8f9') : ''; };
+    var ic = function (n, c) { return window.AwakIcon ? window.AwakIcon.get(n, 20, c || '#93c5fd') : ''; };
     var D = dates();
     var lignes = LIMITATIONS.map(function (l) {
       var on = ids.indexOf(l.id) >= 0;
       return '<div onclick="AwakLimitations.toggle(\'' + l.id + '\')" ' +
           'style="cursor:pointer;display:flex;align-items:flex-start;gap:11px;padding:12px 13px;margin-bottom:8px;' +
-          'background:' + (on ? 'rgba(34,211,238,0.10)' : 'rgba(255,255,255,0.025)') + ';' +
-          'border:1.5px solid ' + (on ? 'rgba(34,211,238,0.45)' : 'rgba(255,255,255,0.07)') + ';border-radius:13px;">' +
-          '<span style="flex-shrink:0;line-height:1;margin-top:1px;">' + ic(ICO[l.id] || 'sante', on ? '#22d3ee' : '#94a3b8') + '</span>' +
+          'background:' + (on ? 'rgba(96,168,240,0.10)' : 'rgba(255,255,255,0.025)') + ';' +
+          'border:1.5px solid ' + (on ? 'rgba(96,168,240,0.45)' : 'rgba(255,255,255,0.07)') + ';border-radius:13px;">' +
+          '<span style="flex-shrink:0;line-height:1;margin-top:1px;">' + ic(ICO[l.id] || 'sante', on ? '#60a8f0' : '#94a3b8') + '</span>' +
           '<div style="flex:1;min-width:0;">' +
             '<div style="font-size:0.84em;font-weight:800;color:#e8f0f8;margin-bottom:3px;">' + esc(l.titre) +
-              (on && D[l.id] ? ' <span style="font-size:0.82em;font-weight:700;color:#67e8f9;">· depuis ' + esc(moisFr(D[l.id])) + '</span>' : '') + '</div>' +
+              (on && D[l.id] ? ' <span style="font-size:0.82em;font-weight:700;color:#93c5fd;">· depuis ' + esc(moisFr(D[l.id])) + '</span>' : '') + '</div>' +
             '<div style="font-size:0.7em;color:#94a3b8;line-height:1.45;">' + esc(l.detail) + '</div>' +
           '</div>' +
           '<span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;display:inline-flex;' +
             'align-items:center;justify-content:center;font-size:0.7em;font-weight:900;' +
-            (on ? 'background:#22d3ee;color:#04121f;">' + (window.AwakIcon ? window.AwakIcon.get('valide', 13, '#04121f') : '') : 'border:1.5px dashed rgba(148,163,184,0.5);color:#8391a7;">+') +
+            (on ? 'background:#60a8f0;color:#ffffff;">' + (window.AwakIcon ? window.AwakIcon.get('valide', 13, '#ffffff') : '') : 'border:1.5px dashed rgba(148,163,184,0.5);color:#8391a7;">+') +
           '</span>' +
         '</div>';
     }).join('');
@@ -267,13 +267,13 @@
 
     modal.innerHTML =
       '<div style="width:100%;max-width:520px;background:#0F1014;border-radius:18px;max-height:86vh;' +
-        'display:flex;flex-direction:column;border:1px solid rgba(34,211,238,0.3);' +
-        'border-top:2px solid #22d3ee;box-shadow:0 24px 60px rgba(0,0,0,0.7);overflow:hidden;">' +
+        'display:flex;flex-direction:column;border:1px solid rgba(96,168,240,0.3);' +
+        'border-top:2px solid #60a8f0;box-shadow:0 24px 60px rgba(0,0,0,0.7);overflow:hidden;">' +
         '<div style="padding:15px 18px 12px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,0.07);' +
           'display:flex;align-items:center;gap:11px;">' +
-          '<span style="flex-shrink:0;">' + ic('sante', '#22d3ee') + '</span>' +
+          '<span style="flex-shrink:0;">' + ic('sante', '#60a8f0') + '</span>' +
           '<div style="min-width:0;flex:1;">' +
-            '<div style="font-size:0.56em;letter-spacing:2px;color:#22d3ee;font-weight:900;">ADAPTATION</div>' +
+            '<div style="font-size:0.56em;letter-spacing:2px;color:#60a8f0;font-weight:900;">ADAPTATION</div>' +
             '<div style="font-size:1em;font-weight:900;color:#fff;">Mes limitations</div>' +
           '</div>' +
           '<button onclick="document.getElementById(\'awakLimitModal\').remove()" ' +
@@ -289,12 +289,12 @@
           '<div id="awakLimitList">' + lignes + '</div>' +
           // v1408 : mode « garder mes capacités » — pour une condition qui évolue
           '<div onclick="AwakLimitations.basculerMaintien()" style="cursor:pointer;display:flex;align-items:flex-start;gap:11px;padding:12px 13px;margin:6px 0 8px;' +
-            'background:' + (maintien() ? 'rgba(34,211,238,0.1)' : 'rgba(255,255,255,0.025)') + ';border:1.5px solid ' + (maintien() ? 'rgba(34,211,238,0.5)' : 'rgba(255,255,255,0.07)') + ';border-radius:13px;">' +
-            '<span style="flex-shrink:0;margin-top:1px;">' + ic('coeur', maintien() ? '#67e8f9' : '#94a3b8') + '</span>' +
+            'background:' + (maintien() ? 'rgba(96,168,240,0.1)' : 'rgba(255,255,255,0.025)') + ';border:1.5px solid ' + (maintien() ? 'rgba(96,168,240,0.5)' : 'rgba(255,255,255,0.07)') + ';border-radius:13px;">' +
+            '<span style="flex-shrink:0;margin-top:1px;">' + ic('coeur', maintien() ? '#93c5fd' : '#94a3b8') + '</span>' +
             '<div style="flex:1;min-width:0;"><div style="font-size:0.84em;font-weight:800;color:#e8f0f8;margin-bottom:3px;">Garder mes capacités</div>' +
             '<div style="font-size:0.7em;color:#94a3b8;line-height:1.45;">Pour une condition qui évolue : l\'app ne propose plus de charge plus lourde. Tenir sa charge, c\'est réussir.</div></div>' +
             '<span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.7em;font-weight:900;' +
-              (maintien() ? 'background:#22d3ee;color:#04121f;">' + (window.AwakIcon ? window.AwakIcon.get('valide', 13, '#04121f') : '') : 'border:1.5px dashed rgba(148,163,184,0.5);color:#8391a7;">+') + '</span>' +
+              (maintien() ? 'background:#60a8f0;color:#ffffff;">' + (window.AwakIcon ? window.AwakIcon.get('valide', 13, '#ffffff') : '') : 'border:1.5px dashed rgba(148,163,184,0.5);color:#8391a7;">+') + '</span>' +
           '</div>' +
           '<div id="awakLimitImpact" style="margin-top:6px;"></div>' +
           '<div style="margin-top:14px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);' +
@@ -308,7 +308,7 @@
         // on ne savait pas comment continuer sans rien cocher)
         '<div style="flex-shrink:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,0.07);">' +
           '<button onclick="document.getElementById(\'awakLimitModal\').remove()" style="width:100%;min-height:46px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.92em;' +
-            'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;">Terminé</button>' +
+            'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;">Terminé</button>' +
           '<div style="text-align:center;font-size:0.68em;color:#8391a7;margin-top:7px;">Rien à cocher ? Touche simplement Terminé. Modifiable dans Réglages.</div>' +
         '</div>' +
       '</div>';
@@ -333,8 +333,8 @@
 
     var critique = restants < 30;
     hote.innerHTML =
-      '<div style="background:' + (critique ? 'rgba(239,68,68,0.10)' : 'rgba(34,211,238,0.07)') + ';' +
-        'border:1px solid ' + (critique ? 'rgba(239,68,68,0.35)' : 'rgba(34,211,238,0.25)') + ';' +
+      '<div style="background:' + (critique ? 'rgba(239,68,68,0.10)' : 'rgba(96,168,240,0.07)') + ';' +
+        'border:1px solid ' + (critique ? 'rgba(239,68,68,0.35)' : 'rgba(96,168,240,0.25)') + ';' +
         'border-radius:11px;padding:10px 12px;font-size:0.75em;line-height:1.5;' +
         'color:' + (critique ? '#fca5a5' : '#94a3b8') + ';">' +
         ecartes + ' exercice' + (ecartes > 1 ? 's' : '') + ' écarté' + (ecartes > 1 ? 's' : '') +
@@ -354,7 +354,7 @@
       el.style.color = '#94a3b8';
       return;
     }
-    el.innerHTML = '<strong style="color:#67e8f9;">' + act.length + ' limitation' + (act.length > 1 ? 's' : '') +
+    el.innerHTML = '<strong style="color:#93c5fd;">' + act.length + ' limitation' + (act.length > 1 ? 's' : '') +
       '</strong> : ' + act.map(function (l) { return esc(l.titre); }).join(' · ');
     el.style.color = '#cbd5e1';
   }

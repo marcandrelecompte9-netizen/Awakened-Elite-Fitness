@@ -57,7 +57,7 @@
     { id: 'machines',      name: 'Machines seulement',       en: 'Machines only',      schema: '2 à 3 jours / semaine · ~40 min', niveau: 'Débutant',      accent: '#60a8f0', reco: true,
       intro: 'Tout sur machines guidées : on apprend les mouvements sans barre libre.' },
     { id: 'full_body_gym', name: 'Corps entier',             en: 'Full Body',          schema: '3 jours / semaine · ~45 min',     niveau: 'Débutant',      accent: '#fbbf24' },
-    { id: 'upper_lower',   name: 'Haut / Bas du corps',      en: 'Upper / Lower',      schema: '4 jours / semaine · ~50 min',     niveau: 'Intermédiaire', accent: '#22d3ee',
+    { id: 'upper_lower',   name: 'Haut / Bas du corps',      en: 'Upper / Lower',      schema: '4 jours / semaine · ~50 min',     niveau: 'Intermédiaire', accent: '#60a8f0',
       intro: 'Alterne Haut A, Bas A, Haut B, Bas B.' },
     { id: 'fessiers',      name: 'Fessiers & jambes',        en: 'Glutes & Legs',      schema: '2 jours / semaine · ~45 min',     niveau: 'Tous niveaux',  accent: '#f472b6' },
     { id: 'circuit',       name: 'Circuit machines 30 min',  en: 'Machine circuit',    schema: '2 à 3 jours / semaine · 30 min',  niveau: 'Tous niveaux',  accent: '#34d399',
@@ -198,7 +198,7 @@
       name: jourFr(day.name), mode: 'reps', isGym: true, type: 'salle',
       restBetweenSets: (progId === 'circuit') ? 30 : 90,
       exercises: exercices, _salleProg: progId, _salleJour: dayKey,
-      badgeHTML: 'Salle', badgeStyle: 'linear-gradient(135deg,#22d3ee,#0891b2)'
+      badgeHTML: 'Salle', badgeStyle: 'linear-gradient(135deg,#1d5fa8,#60a8f0)'
     };
     var rp = L.filter(function (x) { return x.remplace && !x.adapte; });
     if (nAdapte && typeof window.showToast === 'function') {

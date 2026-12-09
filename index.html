@@ -33,11 +33,11 @@
     <title>Awakened Elite Fitness</title>
 
     <!-- PWA -->
-    <link rel="manifest" href="manifest.json?v=1968">
-    <link rel="apple-touch-icon" href="icons/icon-192.png?v=1968">
-    <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png?v=1968">
-    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1968">
-    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1968">
+    <link rel="manifest" href="manifest.json?v=1969">
+    <link rel="apple-touch-icon" href="icons/icon-192.png?v=1969">
+    <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png?v=1969">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1969">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1969">
 
     <!-- ⚠️ CAPTURE PRÉCOCE DE L'INVITE D'INSTALLATION.
          Chrome déclenche « beforeinstallprompt » très tôt, souvent AVANT la fin
@@ -150,7 +150,7 @@
                 var o = document.createElement('div');
                 o.style.cssText = 'position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,0.92);display:flex;flex-direction:column;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));';
                 var pre = document.createElement('pre');
-                pre.style.cssText = 'flex:1;overflow:auto;margin:0 0 12px;padding:12px;background:#0b0f17;border:1px solid rgba(34,211,238,0.3);border-radius:12px;color:#cbd5e1;font-size:11px;line-height:1.45;white-space:pre-wrap;word-break:break-word;';
+                pre.style.cssText = 'flex:1;overflow:auto;margin:0 0 12px;padding:12px;background:#0b0f17;border:1px solid rgba(96,168,240,0.3);border-radius:12px;color:#cbd5e1;font-size:11px;line-height:1.45;white-space:pre-wrap;word-break:break-word;';
                 pre.textContent = texte() || 'Aucune erreur enregistrée.';
                 var b = document.createElement('button');
                 b.textContent = 'Fermer';
@@ -163,13 +163,13 @@
     })();
     </script>
     <!-- v1398 : mode dev « Avancer le temps » — doit précéder tous les scripts -->
-    <script src="js/dev-temps.js?v=1968"></script>
+    <script src="js/dev-temps.js?v=1969"></script>
 
     <!-- Fonts -->
     <!-- v1288 : police Outfit embarquée (fonts/ + css/style.css) : plus besoin d'Internet -->
 
     <!-- App styles -->
-    <link rel="stylesheet" href="css/style.css?v=1968">
+    <link rel="stylesheet" href="css/style.css?v=1969">
 </head>
 <body>
 
@@ -268,7 +268,7 @@
             border-radius:20px; padding:14px 16px; box-shadow:0 8px 32px rgba(0,0,0,0.35);
             align-items:center; gap:14px; border:1px solid rgba(255,255,255,0.15);
             animation:slideUpSheet 0.4s cubic-bezier(0.34,1.2,0.64,1);">
-        <img src="icons/icon-192.png?v=1968" alt="" width="44" height="44" style="flex-shrink:0;border-radius:11px;display:block;">
+        <img src="icons/icon-192.png?v=1969" alt="" width="44" height="44" style="flex-shrink:0;border-radius:11px;display:block;">
         <div style="flex:1;min-width:0;">
             <div style="font-weight:800;color:white;font-size:0.97em;margin-bottom:2px;">Installer Awakened Elite Fitness</div>
             <div style="font-size:0.78em;color:rgba(196,181,253,0.85);">Accès rapide · Fonctionne hors-ligne · Aucun store requis</div>
@@ -314,8 +314,8 @@
                 position: relative;
                 overflow: hidden;
                 background: #000;
-                border: 1px solid rgba(34,211,238,0.22);
-                box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 0 24px rgba(34,211,238,0.06);
+                border: 1px solid rgba(96,168,240,0.22);
+                box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 0 24px rgba(96,168,240,0.06);
                 width: 100%;
                 max-width: 900px;">
 
@@ -326,8 +326,8 @@
                  (ratio 1,55), donc plus haute et lisible.
                  <picture> laisse le navigateur choisir, sans JavaScript. -->
             <picture>
-                <source media="(min-width: 700px)" srcset="images/banner_v4.webp?v=1968">
-                <img src="images/banner_v4_mobile.webp?v=1968"
+                <source media="(min-width: 700px)" srcset="images/banner_v4.webp?v=1969">
+                <img src="images/banner_v4_mobile.webp?v=1969"
                      alt="Awakened Elite Fitness"
                      onerror="var p=this.closest('picture');if(p&&p.parentElement)p.parentElement.style.display='none';"
                      style="width:100%;height:auto;display:block;" />
@@ -337,13 +337,13 @@
                  bannière sans texte : le A du logo + AWAKENED espacé, sur un fondu sombre -->
             <div aria-hidden="true" class="awk-ban-fondu" style="position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,transparent,rgba(3,5,9,0.72) 55%,rgba(3,5,9,0.92));pointer-events:none;"></div>
             <div id="awakBanTitre" class="awk-ban-titre" style="position:absolute;left:0;right:0;bottom:7%;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,14px);pointer-events:none;">
-                <img src="icons/logo.svg?v=1968" alt="" style="height:clamp(22px,5.2vw,40px);width:auto;display:block;filter:drop-shadow(0 0 10px rgba(34,211,238,0.35));">
+                <img src="icons/logo.svg?v=1969" alt="" style="height:clamp(22px,5.2vw,40px);width:auto;display:block;filter:drop-shadow(0 0 10px rgba(96,168,240,0.35));">
                 <span style="font-weight:900;color:#f1f5f9;font-size:clamp(17px,4.6vw,34px);letter-spacing:clamp(4px,1.3vw,11px);line-height:1;text-shadow:0 2px 14px rgba(0,0,0,0.6);margin-right:calc(-1 * clamp(4px,1.3vw,11px));">AWAKENED</span>
             </div>
 
             <!-- Lignes d'accent (cyan, comme le logo) -->
-            <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);opacity:0.45;pointer-events:none;"></div>
-            <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);opacity:0.45;pointer-events:none;"></div>
+            <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#60a8f0,transparent);opacity:0.45;pointer-events:none;"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#60a8f0,transparent);opacity:0.45;pointer-events:none;"></div>
         </div>
 
 <!-- Navigation Tabs -->
@@ -493,7 +493,7 @@
             <div id="quickActionsCard" style="padding:0;margin-top:4px;">
                 <div style="font-size:0.6em;color:#94a3b8;font-weight:900;letter-spacing:2px;margin-bottom:10px;">ACTIONS RAPIDES</div>
                 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-                    <button onclick="switchTab('workouts'); window.scrollTo(0,0);" style="background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;border-radius:14px;padding:13px 10px;font-weight:800;font-size:0.85em;cursor:pointer;box-shadow:0 3px 12px rgba(34,197,94,0.3);">🏋️ Démarrer séance</button>
+                    <button onclick="switchTab('workouts'); window.scrollTo(0,0);" style="background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;border-radius:14px;padding:13px 10px;font-weight:800;font-size:0.85em;cursor:pointer;box-shadow:0 3px 12px rgba(34,197,94,0.3);">🏋️ Démarrer séance</button>
                     <button onclick="switchTab('routines');" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#e2e8f0;border-radius:14px;padding:13px 10px;font-weight:800;font-size:0.85em;cursor:pointer;">🔄 Routines</button>
                     <button id="quickFailleBtn" onclick="switchTab('game');" style="display:none;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.35);color:#c4b5fd;border-radius:14px;padding:13px 10px;font-weight:800;font-size:0.85em;cursor:pointer;">🌌 Failles</button>
                     <button onclick="switchTab('exercises');" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#e2e8f0;border-radius:14px;padding:13px 10px;font-weight:800;font-size:0.85em;cursor:pointer;">📚 Exercices</button>
@@ -624,7 +624,7 @@
             <!-- Barre de segments « Entraîner » -->
             <div style="display:flex;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:5px;margin-bottom:8px;">
                 <button onclick="switchTab('workouts')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Libre</button>
-                <button onclick="switchTab('routines')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;">Routines</button>
+                <button onclick="switchTab('routines')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:#26334a;color:#ffffff;">Routines</button>
                 <button onclick="switchTab('program')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Programme</button>
                 <button onclick="switchTab('course')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Course</button>
                             <button onclick="switchTab('challenges')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Défis</button>
@@ -640,7 +640,7 @@
                         <div style="font-size:0.74em;color:#cbd5e1;margin-top:3px;text-shadow:0 1px 4px #000;">Relance en un tap</div>
                     </div>
                     <button onclick="showTemplatesModal()" style="flex-shrink:0;min-height:auto !important;padding:8px 11px !important;border-radius:10px;cursor:pointer;font-weight:800;font-size:0.74em;color:#e2e8f0;background:rgba(9,12,18,0.6) !important;border:1px solid rgba(255,255,255,0.18) !important;">Modèles</button>
-                    <button onclick="openCreateRoutineModal()" style="flex-shrink:0;min-height:auto !important;padding:8px 12px !important;border-radius:10px;cursor:pointer;font-weight:900;font-size:0.74em;color:#04121f;background:#60a8f0 !important;border:none !important;">+ Nouvelle</button>
+                    <button onclick="openCreateRoutineModal()" style="flex-shrink:0;min-height:auto !important;padding:8px 12px !important;border-radius:10px;cursor:pointer;font-weight:900;font-size:0.74em;color:#ffffff;background:#60a8f0 !important;border:none !important;">+ Nouvelle</button>
                 </div>
             </div>
 
@@ -656,7 +656,7 @@
                     <div style="font-family:var(--font-display),sans-serif;font-size:1.02em;margin-bottom:7px;font-weight:800;color:#e2e8f0;">Aucune routine pour l'instant</div>
                     <div style="font-size: 0.82em; margin-bottom: 18px; line-height:1.5; max-width:280px; margin-left:auto; margin-right:auto;">Une routine, c'est une séance que tu réutilises. Pars d'un modèle ou compose la tienne.</div>
                     <!-- v1319 : secondaire (le cyan est déjà sur « Nouvelle », juste au-dessus) -->
-                    <button onclick="showTemplatesModal()" class="btn" style="background:transparent !important;border:1px solid rgba(34,211,238,0.5) !important;color:#67e8f9 !important;padding:12px 24px;box-shadow:none !important;">
+                    <button onclick="showTemplatesModal()" class="btn" style="background:transparent !important;border:1px solid rgba(96,168,240,0.5) !important;color:#93c5fd !important;padding:12px 24px;box-shadow:none !important;">
                         Voir les modèles
                     </button>
                 </div>
@@ -671,7 +671,7 @@
             <div style="display:flex;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:5px;margin-bottom:8px;">
                 <button onclick="switchTab('workouts')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Libre</button>
                 <button onclick="switchTab('routines')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Routines</button>
-                <button onclick="switchTab('program')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;">Programme</button>
+                <button onclick="switchTab('program')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:#26334a;color:#ffffff;">Programme</button>
                 <button onclick="switchTab('course')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Course</button>
                 <button onclick="switchTab('challenges')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Défis</button>
                 <button onclick="switchTab('etirements')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Étirer</button>
@@ -703,19 +703,19 @@
                  ⚠️ Avant : 4 boutons en flex:1 sur UNE ligne — étroits et tronqués
                  sur mobile, comme la barre famille avant v994. En grille 2×2 avec
                  icône et sous-titre, chacun est lisible et dit ce qu'il ouvre. -->
-            <div style="display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:18px;">
-            <button onclick="showAwakeningTree()" style="text-align:left;position:relative;overflow:hidden;min-height:92px;display:flex;align-items:center;gap:12px;padding-right:40% !important;
+            <div class="awk-pro-liste" style="display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:18px;">
+            <button onclick="showAwakeningTree()" style="text-align:left;position:relative;overflow:hidden;min-height:92px;display:flex;align-items:center;gap:12px;
                     padding:13px 12px;border-radius:14px;cursor:pointer;
-                    background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.26);">
+                    background:rgba(96,168,240,0.07);border:1px solid rgba(96,168,240,0.26);">
                 <!-- v1854 : image de la tuile (images/progres/arbre.webp) ; absente → tuile d'avant -->
                 <span aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:65%;pointer-events:none;-webkit-mask-image:linear-gradient(270deg,#000 45%,transparent 100%);mask-image:linear-gradient(270deg,#000 45%,transparent 100%);"><img src="images/progres/arbre.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:60% 35%;display:block;" onerror="this.parentNode.remove()"></span>
-                <span style="position:relative;flex-shrink:0;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#22d3ee1a;border:1px solid #22d3ee40;" data-awk-ico="arbre" data-awk-col="#22d3ee"></span>
+                <span style="position:relative;flex-shrink:0;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#60a8f01a;border:1px solid #60a8f040;" data-awk-ico="arbre" data-awk-col="#60a8f0"></span>
                 <span style="position:relative;flex:1;min-width:0;text-shadow:0 1px 4px #000;">
                     <span style="display:block;font-size:0.78em;font-weight:800;color:#f1f5f9;">Arbre de l'Éveil</span>
                     <span style="display:block;font-size:0.7em;color:#b4c0cf;margin-top:2px;line-height:1.3;">Ce que tes séances font pousser</span>
                 </span>
             </button>
-            <button id="awakTuileAnalyse" onclick="showSystemAnalysis()" style="text-align:left;position:relative;overflow:hidden;min-height:92px;display:flex;align-items:center;gap:12px;padding-right:40% !important;
+            <button id="awakTuileAnalyse" onclick="showSystemAnalysis()" style="text-align:left;position:relative;overflow:hidden;min-height:92px;display:flex;align-items:center;gap:12px;
                     padding:13px 12px;border-radius:14px;cursor:pointer;
                     background:rgba(96,168,240,0.07);border:1px solid rgba(96,168,240,0.26);">
                 <!-- v1854 : image de la tuile (images/progres/analyse.webp) ; absente → tuile d'avant -->
@@ -726,18 +726,18 @@
                     <span style="display:block;font-size:0.7em;color:#b4c0cf;margin-top:2px;line-height:1.3;">Ton état et quoi faire ensuite</span>
                 </span>
             </button>
-            <button id="awakTuileEquilibre" onclick="awakOuvrirEquilibre()" style="text-align:left;position:relative;overflow:hidden;min-height:92px;display:flex;align-items:center;gap:12px;padding-right:40% !important;
+            <button id="awakTuileEquilibre" onclick="awakOuvrirEquilibre()" style="text-align:left;position:relative;overflow:hidden;min-height:92px;display:flex;align-items:center;gap:12px;
                     padding:13px 12px;border-radius:14px;cursor:pointer;
-                    background:rgba(34,211,238,0.07);border:1px solid rgba(34,211,238,0.26);">
+                    background:rgba(96,168,240,0.07);border:1px solid rgba(96,168,240,0.26);">
                 <!-- v1854 : image de la tuile (images/progres/equilibre.webp) ; absente → tuile d'avant -->
                 <span aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:65%;pointer-events:none;-webkit-mask-image:linear-gradient(270deg,#000 45%,transparent 100%);mask-image:linear-gradient(270deg,#000 45%,transparent 100%);"><img src="images/progres/equilibre.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:60% 35%;display:block;" onerror="this.parentNode.remove()"></span>
-                <span style="position:relative;flex-shrink:0;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#22d3ee1a;border:1px solid #22d3ee40;" data-awk-ico="bouclier" data-awk-col="#22d3ee"></span>
+                <span style="position:relative;flex-shrink:0;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#60a8f01a;border:1px solid #60a8f040;" data-awk-ico="bouclier" data-awk-col="#60a8f0"></span>
                 <span style="position:relative;flex:1;min-width:0;text-shadow:0 1px 4px #000;">
                     <span style="display:block;font-size:0.78em;font-weight:800;color:#f1f5f9;">Équilibre</span>
                     <span style="display:block;font-size:0.7em;color:#b4c0cf;margin-top:2px;line-height:1.3;">Quel muscle est en retard</span>
                 </span>
             </button>
-            <button onclick="awakHallOpen()" style="text-align:left;position:relative;overflow:hidden;min-height:92px;display:flex;align-items:center;gap:12px;padding-right:40% !important;
+            <button onclick="awakHallOpen()" style="text-align:left;position:relative;overflow:hidden;min-height:92px;display:flex;align-items:center;gap:12px;
                     padding:13px 12px;border-radius:14px;cursor:pointer;
                     background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.26);">
                 <!-- v1854 : image de la tuile (images/progres/records.webp) ; absente → tuile d'avant -->
@@ -808,7 +808,7 @@
             <div class="card">
                 <h2 style="color: #16a34a; margin-bottom: 20px;">Graphiques de Progression</h2>
 
-                <div style="background: linear-gradient(135deg, rgba(34,211,238,0.08) 0%, rgba(168,85,247,0.04) 100%); padding: 18px; border-radius: 14px; margin-bottom: 20px; border-left: 3px solid #22d3ee;">
+                <div style="background: linear-gradient(135deg, rgba(96,168,240,0.08) 0%, rgba(168,85,247,0.04) 100%); padding: 18px; border-radius: 14px; margin-bottom: 20px; border-left: 3px solid #60a8f0;">
                     <div style="display: flex; align-items: center; gap: 15px;">
                         <div style="font-size: 2.2em;">📊</div>
                         <div>
@@ -838,7 +838,7 @@
                     <!-- Graph Type Tabs -->
                     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
                         <button id="graphBtn-weight" class="btn" onclick="showExerciseGraph('weight')"
-                                style="background: linear-gradient(135deg,#22d3ee,#0891b2); flex: 1; min-width: 140px; padding: 10px; font-size: 0.9em;">
+                                style="background: linear-gradient(135deg,#1d5fa8,#60a8f0); flex: 1; min-width: 140px; padding: 10px; font-size: 0.9em;">
                             ⚖️ Poids Moyen
                         </button>
                         <button id="graphBtn-reps" class="btn btn-secondary" onclick="showExerciseGraph('reps')"
@@ -885,7 +885,7 @@
                     <div class="accordion-content">
             <!-- Badges Section -->
             <div class="card">
-                <h2 style="color: #22d3ee; margin-bottom: 20px;">Vos succès</h2>
+                <h2 style="color: #60a8f0; margin-bottom: 20px;">Vos succès</h2>
                 <div id="badgesGrid" class="equipment-grid" style="margin-top: 20px;">
                     <!-- Badges will be rendered here -->
                 </div>
@@ -909,9 +909,9 @@
                     <div class="accordion-content">
             <!-- RPE Analytics Section -->
             <div class="card">
-                <h2 style="color: #22d3ee; margin-bottom: 20px;">Analyse RPE (Intensité d\'entraînement)</h2>
+                <h2 style="color: #60a8f0; margin-bottom: 20px;">Analyse RPE (Intensité d\'entraînement)</h2>
 
-                <div style="background: linear-gradient(135deg, #22d3ee15 0%, #0891b205 100%); padding: 20px; border-radius: 14px; margin-bottom: 20px; border-left: 4px solid #22d3ee;">
+                <div style="background: linear-gradient(135deg, #60a8f015 0%, #1d5fa805 100%); padding: 20px; border-radius: 14px; margin-bottom: 20px; border-left: 4px solid #60a8f0;">
                     <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
                         <div style="font-size: 2.5em;">💪</div>
                         <div>
@@ -923,11 +923,11 @@
                     <!-- RPE Summary Stats -->
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px;">
                         <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 10px; text-align: center;">
-                            <div style="font-size: 2em; font-weight: bold; color: #22d3ee;" id="avgRPEGlobal">-</div>
+                            <div style="font-size: 2em; font-weight: bold; color: #60a8f0;" id="avgRPEGlobal">-</div>
                             <div style="font-size: 0.85em; color: #94a3b8; margin-top: 5px;">RPE Moyen Global</div>
                         </div>
                         <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 10px; text-align: center;">
-                            <div style="font-size: 2em; font-weight: bold; color: #22d3ee;" id="avgRPEWeek">-</div>
+                            <div style="font-size: 2em; font-weight: bold; color: #60a8f0;" id="avgRPEWeek">-</div>
                             <div style="font-size: 0.85em; color: #94a3b8; margin-top: 5px;">Cette Semaine</div>
                         </div>
                         <div style="background: rgba(255,255,255,0.04); padding: 15px; border-radius: 10px; text-align: center;">
@@ -950,7 +950,7 @@
 
                 <!-- RPE by Exercise -->
                 <div style="margin-bottom: 20px;">
-                    <h3 style="color: #22d3ee; margin-bottom: 15px;">RPE Moyen par Exercice</h3>
+                    <h3 style="color: #60a8f0; margin-bottom: 15px;">RPE Moyen par Exercice</h3>
                     <div id="rpeByExerciseList" style="display: flex; flex-direction: column; gap: 10px;">
                         <!-- Will be populated by JavaScript -->
                     </div>
@@ -963,7 +963,7 @@
 
                 <!-- RPE Trend Graph -->
                 <div style="margin-top: 20px;">
-                    <h3 style="color: #22d3ee; margin-bottom: 15px;">Tendance RPE (30 derniers jours)</h3>
+                    <h3 style="color: #60a8f0; margin-bottom: 15px;">Tendance RPE (30 derniers jours)</h3>
                     <div style="position: relative; height: 300px; background: rgba(255,255,255,0.04); border-radius: 14px; padding: 15px;">
                         <canvas id="rpeTrendChart"></canvas>
                     </div>
@@ -972,7 +972,7 @@
 
             <!-- Stats Summary -->
             <div class="card">
-                <h2 style="color: #22d3ee; margin-bottom: 20px;">Statistiques</h2>
+                <h2 style="color: #60a8f0; margin-bottom: 20px;">Statistiques</h2>
                 <div class="stats">
                     <div class="stat-box">
                         <div class="stat-value" id="historyTotalWorkouts">0</div>
@@ -995,20 +995,20 @@
 
             <!-- Advanced Statistics -->
             <div class="card">
-                <h2 style="color: #22d3ee; margin-bottom: 20px;">Statistiques Avancées</h2>
+                <h2 style="color: #60a8f0; margin-bottom: 20px;">Statistiques Avancées</h2>
 
                 <!-- Main Stats Grid -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
-                    <div class="stat-card" style="background: linear-gradient(135deg, #22d3ee15 0%, #22d3ee05 100%); padding: 20px; border-radius: 14px; border-left: 4px solid #22d3ee;">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #60a8f015 0%, #60a8f005 100%); padding: 20px; border-radius: 14px; border-left: 4px solid #60a8f0;">
                         <div style="font-size: 2em; margin-bottom: 10px;">💪</div>
-                        <div style="font-size: 2.5em; font-weight: bold; color: #22d3ee;" id="advTotalVolume">0</div>
+                        <div style="font-size: 2.5em; font-weight: bold; color: #60a8f0;" id="advTotalVolume">0</div>
                         <div style="font-weight: 600; color: #e2e8f0; margin-top: 5px;">Volume Total</div>
                         <div style="font-size: 0.85em; color: #94a3b8; margin-top: 5px;">exercices effectués</div>
                     </div>
 
-                    <div class="stat-card" style="background: linear-gradient(135deg, #22d3ee15 0%, #22d3ee05 100%); padding: 20px; border-radius: 14px; border-left: 4px solid #22d3ee;">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #60a8f015 0%, #60a8f005 100%); padding: 20px; border-radius: 14px; border-left: 4px solid #60a8f0;">
                         <div style="font-size: 2em; margin-bottom: 10px;">⭐</div>
-                        <div style="font-size: 1.8em; font-weight: bold; color: #22d3ee;" id="advFavoriteExercise">-</div>
+                        <div style="font-size: 1.8em; font-weight: bold; color: #60a8f0;" id="advFavoriteExercise">-</div>
                         <div style="font-weight: 600; color: #e2e8f0; margin-top: 5px;">Exercice Préféré</div>
                         <div style="font-size: 0.85em; color: #94a3b8; margin-top: 5px;" id="advFavoriteCount">le plus pratiqué</div>
                     </div>
@@ -1030,7 +1030,7 @@
 
                 <!-- Top 10 Exercises -->
                 <div style="background: rgba(255,255,255,0.04); padding: 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 20px;">
-                    <h3 style="color: #22d3ee; margin-top: 0;">Top 10 Exercices</h3>
+                    <h3 style="color: #60a8f0; margin-top: 0;">Top 10 Exercices</h3>
                     <div id="topExercisesList" style="display: flex; flex-direction: column; gap: 8px;">
                         <!-- Will be populated by JS -->
                     </div>
@@ -1038,7 +1038,7 @@
 
                 <!-- Muscle Distribution -->
                 <div style="background: rgba(255,255,255,0.04); padding: 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 20px;">
-                    <h3 style="color: #22d3ee; margin-top: 0;">Répartition Musculaire</h3>
+                    <h3 style="color: #60a8f0; margin-top: 0;">Répartition Musculaire</h3>
                     <div id="muscleDistributionBars" style="display: flex; flex-direction: column; gap: 10px;">
                         <!-- Will be populated by JS -->
                     </div>
@@ -1077,7 +1077,7 @@
                 <!-- v1319 : un seul titre (celui de l'accordéon) ; l'export devient un lien discret -->
                 <div style="display:flex;justify-content:flex-end;margin:-4px 0 10px;">
                     <button onclick="exportHistoryPDF()"
-                            style="min-height:auto;background:none;border:none;color:#67e8f9;padding:4px 2px;font-size:0.76em;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;">
+                            style="min-height:auto;background:none;border:none;color:#93c5fd;padding:4px 2px;font-size:0.76em;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;">
                         Exporter en PDF ›
                     </button>
                 </div>
@@ -1087,7 +1087,7 @@
                     <input type="text" id="historySearchInput" placeholder="Rechercher une séance ou un muscle"
                            oninput="filterWorkoutHistory(window._histFilter||'all')"
                            style="width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,0.12);border-radius:14px;font-size:1em;margin-bottom:10px;"
-                           onfocus="this.style.borderColor='#22d3ee'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'">
+                           onfocus="this.style.borderColor='#60a8f0'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'">
                     <div style="display:flex;gap:6px;">
                         <button onclick="filterWorkoutHistory('all')" id="filterAll" class="awk-hist-chip actif">Toutes</button>
                         <button onclick="filterWorkoutHistory('favorites')" id="filterFavorites" class="awk-hist-chip">Favorites</button>
@@ -1129,9 +1129,9 @@
                  ⚠️ Le bloc RESTE dans le DOM : #progressPhotoInput et
                  #progressPhotosGallery sont utilisés par le JS. -->
             <div class="card" style="display:none;">
-                <h2 style="color: #22d3ee; margin-bottom: 20px;">Photos de Progression</h2>
+                <h2 style="color: #60a8f0; margin-bottom: 20px;">Photos de Progression</h2>
 
-                <div style="background: linear-gradient(135deg, #22d3ee15 0%, #0891b205 100%); padding: 20px; border-radius: 14px; margin-bottom: 20px; border-left: 4px solid #22d3ee;">
+                <div style="background: linear-gradient(135deg, #60a8f015 0%, #1d5fa805 100%); padding: 20px; border-radius: 14px; margin-bottom: 20px; border-left: 4px solid #60a8f0;">
                     <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
                         <div style="font-size: 2.5em;">📷</div>
                         <div>
@@ -1144,7 +1144,7 @@
                 <!-- Camera Capture -->
                 <div style="text-align: center; margin-bottom: 25px;">
                     <input type="file" id="progressPhotoInput" accept="image/*" capture="environment" style="display: none;">
-                    <button onclick="takeProgressPhoto()" class="btn" style="background: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%); font-size: 1.1em; padding: 15px 30px;">
+                    <button onclick="takeProgressPhoto()" class="btn" style="background: linear-gradient(135deg, #1d5fa8 0%, #60a8f0 100%); font-size: 1.1em; padding: 15px 30px;">
                         📸 Prendre une photo
                     </button>
                     <div style="margin-top: 10px; color: #94a3b8; font-size: 0.85em;">
@@ -1247,7 +1247,7 @@
         <div id="workoutsTab" class="tab-content">
             <!-- Barre de segments « Entraîner » -->
             <div style="display:flex;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:5px;margin-bottom:8px;">
-                <button onclick="switchTab('workouts')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;">Libre</button>
+                <button onclick="switchTab('workouts')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:#26334a;color:#ffffff;">Libre</button>
                 <button onclick="switchTab('routines')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Routines</button>
                 <button onclick="switchTab('program')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Programme</button>
                 <button onclick="switchTab('course')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Course</button>
@@ -1266,37 +1266,37 @@
                         <p style="margin:0;color:#94a3b8;font-size:0.78em;line-height:1.5;">Sélectionne le mode adapté à tes objectifs.</p>
                     </div>
 
-                    <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:8px;">MODE</div>
-                        <button onclick="selectWorkoutMode('timer')" style="width:100%;padding:15px 14px;text-align:left;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;cursor:pointer;color:#e2e8f0;display:block;margin-bottom:8px;">
+                    <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:8px;">MODE</div>
+                        <button onclick="selectWorkoutMode('timer')" style="width:100%;padding:15px 14px;text-align:left;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;cursor:pointer;color:#e2e8f0;display:block;margin-bottom:8px;">
                             <div style="display:flex;align-items:center;gap:13px;">
-                                <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+                                <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
                                 <div style="flex:1;min-width:0;">
                                     <div style="font-size:1em;font-weight:900;margin-bottom:3px;color:#fff;">Mode Timer</div>
                                     <div style="font-size:0.76em;line-height:1.45;color:#94a3b8;">Parfait pour cardio, HIIT, endurance — exercices chronométrés.</div>
                                 </div>
                             </div>
                         </button>
-                        <button onclick="selectWorkoutMode('reps')" style="width:100%;padding:15px 14px;text-align:left;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;cursor:pointer;color:#e2e8f0;display:block;margin-bottom:8px;">
+                        <button onclick="selectWorkoutMode('reps')" style="width:100%;padding:15px 14px;text-align:left;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;cursor:pointer;color:#e2e8f0;display:block;margin-bottom:8px;">
                             <div style="display:flex;align-items:center;gap:13px;">
-                                <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="M3 6l3-3 3 3-3 3z"/><path d="M21 18l-3 3-3-3 3-3z"/><path d="M3.5 8.5 1.5 10.5"/><path d="M20.5 15.5 22.5 13.5"/></svg></div>
+                                <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="M3 6l3-3 3 3-3 3z"/><path d="M21 18l-3 3-3-3 3-3z"/><path d="M3.5 8.5 1.5 10.5"/><path d="M20.5 15.5 22.5 13.5"/></svg></div>
                                 <div style="flex:1;min-width:0;">
                                     <div style="font-size:1em;font-weight:900;margin-bottom:3px;color:#fff;">Mode Répétitions</div>
                                     <div style="font-size:0.76em;line-height:1.45;color:#94a3b8;">Idéal pour hypertrophie, force et muscle — suivi reps + poids.</div>
                                 </div>
                             </div>
                         </button>
-                        <button onclick="selectWorkoutMode('hybrid')" style="width:100%;padding:15px 14px;text-align:left;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;cursor:pointer;color:#e2e8f0;display:block;margin-bottom:8px;">
+                        <button onclick="selectWorkoutMode('hybrid')" style="width:100%;padding:15px 14px;text-align:left;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;cursor:pointer;color:#e2e8f0;display:block;margin-bottom:8px;">
                             <div style="display:flex;align-items:center;gap:13px;">
-                                <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1 .5-2 1-2.5C9 10 12 8 12 2z"/><path d="M8 11a4 4 0 1 0 8 0c0-3-2-4-2-4"/></svg></div>
+                                <div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1 .5-2 1-2.5C9 10 12 8 12 2z"/><path d="M8 11a4 4 0 1 0 8 0c0-3-2-4-2-4"/></svg></div>
                                 <div style="flex:1;min-width:0;">
-                                    <div style="font-size:1em;font-weight:900;margin-bottom:3px;color:#fff;">Mode Hybride <span style="font-size:0.7em;color:#22d3ee;font-weight:800;">Recommandé</span></div>
+                                    <div style="font-size:1em;font-weight:900;margin-bottom:3px;color:#fff;">Mode Hybride <span style="font-size:0.7em;color:#60a8f0;font-weight:800;">Recommandé</span></div>
                                     <div style="font-size:0.76em;line-height:1.45;color:#94a3b8;">Le meilleur des deux mondes — force (reps) + cardio (timer).</div>
                                 </div>
                             </div>
                         </button>
 
-                    <div style="margin-top:16px;padding:13px 14px;background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.2);border-radius:12px;">
-                        <div style="color:#22d3ee;font-size:0.74em;font-weight:900;letter-spacing:1px;margin-bottom:5px;">RECOMMANDATION</div>
+                    <div style="margin-top:16px;padding:13px 14px;background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.2);border-radius:12px;">
+                        <div style="color:#60a8f0;font-size:0.74em;font-weight:900;letter-spacing:1px;margin-bottom:5px;">RECOMMANDATION</div>
                         <div style="color:#94a3b8;font-size:0.78em;line-height:1.5;">Le mode Hybride combine force et cardio pour une transformation physique optimale. Utilisé dans les programmes modernes de coaching.</div>
                     </div>
                 </div>
@@ -1311,47 +1311,47 @@
                         <p style="margin:0;color:#94a3b8;font-size:0.78em;line-height:1.5;">Le Système génère automatiquement les exercices adaptés à ton profil et ton lieu.</p>
                     </div>
 
-                    <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:8px;">DURÉE</div>
+                    <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:8px;">DURÉE</div>
                     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
-                        <button onclick="selectDuration(15)" style="padding:16px 10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;transition:transform 0.15s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
-                            <div style="display:flex;justify-content:center;margin-bottom:7px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+                        <button onclick="selectDuration(15)" style="padding:16px 10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;transition:transform 0.15s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
+                            <div style="display:flex;justify-content:center;margin-bottom:7px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
                             <div style="font-size:1.15em;font-weight:900;color:#fff;">15 min</div>
                             <div style="font-size:0.68em;color:#94a3b8;margin-top:3px;letter-spacing:1px;text-transform:uppercase;">Éclair</div>
                         </button>
-                        <button onclick="selectDuration(30)" style="padding:16px 10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;transition:transform 0.15s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
-                            <div style="display:flex;justify-content:center;margin-bottom:7px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1 .5-2 1-2.5C9 10 12 8 12 2z"/><path d="M8 11a4 4 0 1 0 8 0c0-3-2-4-2-4"/></svg></div>
+                        <button onclick="selectDuration(30)" style="padding:16px 10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;transition:transform 0.15s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
+                            <div style="display:flex;justify-content:center;margin-bottom:7px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1 .5-2 1-2.5C9 10 12 8 12 2z"/><path d="M8 11a4 4 0 1 0 8 0c0-3-2-4-2-4"/></svg></div>
                             <div style="font-size:1.15em;font-weight:900;color:#fff;">30 min</div>
                             <div style="font-size:0.68em;color:#94a3b8;margin-top:3px;letter-spacing:1px;text-transform:uppercase;">Standard</div>
                         </button>
-                        <button onclick="selectDuration(45)" style="padding:16px 10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;transition:transform 0.15s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
-                            <div style="display:flex;justify-content:center;margin-bottom:7px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="M3 6l3-3 3 3-3 3z"/><path d="M21 18l-3 3-3-3 3-3z"/><path d="M3.5 8.5 1.5 10.5"/><path d="M20.5 15.5 22.5 13.5"/></svg></div>
+                        <button onclick="selectDuration(45)" style="padding:16px 10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;transition:transform 0.15s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
+                            <div style="display:flex;justify-content:center;margin-bottom:7px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="M3 6l3-3 3 3-3 3z"/><path d="M21 18l-3 3-3-3 3-3z"/><path d="M3.5 8.5 1.5 10.5"/><path d="M20.5 15.5 22.5 13.5"/></svg></div>
                             <div style="font-size:1.15em;font-weight:900;color:#fff;">45 min</div>
                             <div style="font-size:0.68em;color:#94a3b8;margin-top:3px;letter-spacing:1px;text-transform:uppercase;">Intense</div>
                         </button>
-                        <button onclick="selectDuration(60)" style="padding:16px 10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;transition:transform 0.15s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
-                            <div style="display:flex;justify-content:center;margin-bottom:7px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0z"/><path d="M6 6H3v1a3 3 0 0 0 3 3"/><path d="M18 6h3v1a3 3 0 0 1-3 3"/><line x1="12" y1="14" x2="12" y2="17"/><path d="M8 20h8l-1-3H9z"/></svg></div>
+                        <button onclick="selectDuration(60)" style="padding:16px 10px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;transition:transform 0.15s;" onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'" onmouseleave="this.style.transform='scale(1)'">
+                            <div style="display:flex;justify-content:center;margin-bottom:7px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60a8f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v4a6 6 0 0 1-12 0z"/><path d="M6 6H3v1a3 3 0 0 0 3 3"/><path d="M18 6h3v1a3 3 0 0 1-3 3"/><line x1="12" y1="14" x2="12" y2="17"/><path d="M8 20h8l-1-3H9z"/></svg></div>
                             <div style="font-size:1.15em;font-weight:900;color:#fff;">60 min</div>
                             <div style="font-size:0.68em;color:#94a3b8;margin-top:3px;letter-spacing:1px;text-transform:uppercase;">Maximum</div>
                         </button>
                     </div>
-                    <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin:18px 0 8px;">OU PAR NOMBRE D'EXERCICES</div>
+                    <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin:18px 0 8px;">OU PAR NOMBRE D'EXERCICES</div>
                     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
-                        <button onclick="selectExerciseCount(3)" style="padding:13px 6px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;">
+                        <button onclick="selectExerciseCount(3)" style="padding:13px 6px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;">
                             <div style="font-size:1.1em;font-weight:900;color:#fff;">3</div>
                             <div style="font-size:0.62em;color:#94a3b8;margin-top:2px;">EXOS</div>
                             <div style="font-size:0.55em;color:#8391a7;margin-top:2px;">~15 min</div>
                         </button>
-                        <button onclick="selectExerciseCount(5)" style="padding:13px 6px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;">
+                        <button onclick="selectExerciseCount(5)" style="padding:13px 6px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;">
                             <div style="font-size:1.1em;font-weight:900;color:#fff;">5</div>
                             <div style="font-size:0.62em;color:#94a3b8;margin-top:2px;">EXOS</div>
                             <div style="font-size:0.55em;color:#8391a7;margin-top:2px;">~25 min</div>
                         </button>
-                        <button onclick="selectExerciseCount(8)" style="padding:13px 6px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;">
+                        <button onclick="selectExerciseCount(8)" style="padding:13px 6px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;">
                             <div style="font-size:1.1em;font-weight:900;color:#fff;">8</div>
                             <div style="font-size:0.62em;color:#94a3b8;margin-top:2px;">EXOS</div>
                             <div style="font-size:0.55em;color:#8391a7;margin-top:2px;">~40 min</div>
                         </button>
-                        <button onclick="selectExerciseCount(12)" style="padding:13px 6px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(34,211,238,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;">
+                        <button onclick="selectExerciseCount(12)" style="padding:13px 6px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(96,168,240,0.25);border-radius:12px;color:#e2e8f0;cursor:pointer;">
                             <div style="font-size:1.1em;font-weight:900;color:#fff;">12</div>
                             <div style="font-size:0.62em;color:#94a3b8;margin-top:2px;">EXOS</div>
                             <div style="font-size:0.55em;color:#8391a7;margin-top:2px;">~60 min</div>
@@ -1523,7 +1523,7 @@
                 <button id="awakAutresToggle" aria-expanded="false"
                         onclick="var c=document.getElementById('awakAutresCorps');var o=c.style.display==='none';c.style.display=o?'':'none';this.setAttribute('aria-expanded',o?'true':'false');var v=this.querySelector('.awak-chev');if(v)v.style.transform=o?'rotate(180deg)':'none';"
                         style="width:100%;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font-family:inherit;margin:4px 0 12px;padding:14px 16px !important;min-height:auto !important;border-radius:16px;background:rgba(255,255,255,0.03) !important;border:1px solid rgba(255,255,255,0.09);color:#e2e8f0;">
-                    <span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:rgba(34,211,238,0.10);color:#67e8f9;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                    <span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:rgba(96,168,240,0.10);color:#93c5fd;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
                     <span style="flex:1;min-width:0;">
                         <span style="display:block;font-size:0.95em;font-weight:800;color:#f1f5f9;">Autres façons de s'entraîner</span>
                         <span class="awk-txt-adulte" style="display:block;font-size:0.76em;color:#a3b1c2;margin-top:2px;">Tabata, superset, circuit, AMRAP et 15 jeux d'entraînement</span><span class="awk-txt-enfant" style="display:none;font-size:0.76em;color:#a3b1c2;margin-top:2px;">15 jeux d'entraînement</span>
@@ -1594,32 +1594,32 @@
             <!-- Exercise View (shown during workout) -->
             <div id="exerciseView" class="hidden">
                 <!-- ── Barre top sci-fi cyberpunk ── -->
-                <div id="workoutTopBar" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;background:linear-gradient(180deg,#020510 0%,#020510 100%);gap:6px;border-bottom:1px solid rgba(34,211,238,0.25);position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.5),inset 0 -1px 0 rgba(34,211,238,0.15);flex-wrap:wrap;">
+                <div id="workoutTopBar" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;background:linear-gradient(180deg,#020510 0%,#020510 100%);gap:6px;border-bottom:1px solid rgba(96,168,240,0.25);position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.5),inset 0 -1px 0 rgba(96,168,240,0.15);flex-wrap:wrap;">
                     <!-- Glow accent line bottom -->
                     <div style="position:absolute;bottom:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 10%,#60a8f0 40%,#60a8f0 60%,transparent 90%);box-shadow:0 0 8px #60a8f0;"></div>
                     <!-- Corner accents top -->
 
                     <!-- Groupe gauche : titre + chrono + volume -->
                     <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow:hidden;">
-                        <div id="workoutTopTitle" style="font-size:0.62em;color:#cbd5e1;font-weight:900;letter-spacing:2px;text-transform:uppercase;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 0 8px rgba(34,211,238,0.3);min-width:0;"></div>
+                        <div id="workoutTopTitle" style="font-size:0.62em;color:#cbd5e1;font-weight:900;letter-spacing:2px;text-transform:uppercase;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 0 8px rgba(96,168,240,0.3);min-width:0;"></div>
                         <!-- ⏱ Chrono session totale -->
-                        <div id="sessionTimerChip" style="display:flex;align-items:center;gap:4px;font-size:0.65em;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.4);padding:5px 8px;border-radius:6px;flex-shrink:0;color:#cbd5e1;font-weight:900;letter-spacing:0.5px;font-variant-numeric:tabular-nums;text-shadow:0 0 6px rgba(34,211,238,0.4);">
+                        <div id="sessionTimerChip" style="display:flex;align-items:center;gap:4px;font-size:0.65em;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.4);padding:5px 8px;border-radius:6px;flex-shrink:0;color:#cbd5e1;font-weight:900;letter-spacing:0.5px;font-variant-numeric:tabular-nums;text-shadow:0 0 6px rgba(96,168,240,0.4);">
                             <span style="font-size:1em;line-height:1;">⏱</span>
                             <span id="sessionTimerValue">00:00</span>
                         </div>
-                        <div id="liveVolumeChip" style="font-size:0.62em;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.4);padding:5px 9px;border-radius:6px;flex-shrink:0;color:#cbd5e1;font-weight:700;letter-spacing:0.5px;"></div>
+                        <div id="liveVolumeChip" style="font-size:0.62em;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.4);padding:5px 9px;border-radius:6px;flex-shrink:0;color:#cbd5e1;font-weight:700;letter-spacing:0.5px;"></div>
                     </div>
 
                     <!-- Groupe droite : actions (toujours visibles) -->
                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                         <button onclick="toggleFullscreenMode()" title="Plein écran"
-                                style="background:rgba(34,211,238,0.1);color:#cbd5e1;border:1px solid rgba(34,211,238,0.4);
+                                style="background:rgba(96,168,240,0.1);color:#cbd5e1;border:1px solid rgba(96,168,240,0.4);
                                        border-radius:10px;padding:6px 9px;font-size:0.95em;font-weight:700;cursor:pointer;
                                        min-width:34px;min-height:34px;flex-shrink:0;touch-action:manipulation;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" aria-label="Plein écran">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
                         </button>
                         <button onclick="toggleWorkoutOptionsPanel()" id="sessionMenuBtn" title="Options" aria-label="Options"
-                                style="background:rgba(34,211,238,0.1);color:#cbd5e1;border:1px solid rgba(34,211,238,0.4);
+                                style="background:rgba(96,168,240,0.1);color:#cbd5e1;border:1px solid rgba(96,168,240,0.4);
                                        border-radius:10px;padding:6px 9px;font-size:0.95em;font-weight:900;cursor:pointer;
                                        min-width:34px;min-height:34px;flex-shrink:0;touch-action:manipulation;letter-spacing:2px;line-height:1;">
                             ···
@@ -1635,22 +1635,22 @@
                         </button>
                     </div>
                 </div>
-                <div class="card workout-main-card cyber-scanlines" style="background:linear-gradient(160deg,#020510 0%,#020510 50%,#020510 100%);border:1px solid rgba(34,211,238,0.18);border-radius:0;border-top:none;box-shadow:0 0 40px rgba(34,211,238,0.04) inset;color:#e2e8f0;position:relative;overflow:hidden;">
+                <div class="card workout-main-card cyber-scanlines" style="background:linear-gradient(160deg,#020510 0%,#020510 50%,#020510 100%);border:1px solid rgba(96,168,240,0.18);border-radius:0;border-top:none;box-shadow:0 0 40px rgba(96,168,240,0.04) inset;color:#e2e8f0;position:relative;overflow:hidden;">
                     <!-- Scan lines decorative -->
-                    <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0px,transparent 3px,rgba(34,211,238,0.012) 3px,rgba(34,211,238,0.012) 4px);pointer-events:none;z-index:0;"></div>
+                    <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0px,transparent 3px,rgba(96,168,240,0.012) 3px,rgba(96,168,240,0.012) 4px);pointer-events:none;z-index:0;"></div>
 
                     <!-- Workout Type Badge -->
-                    <div id="workoutTypeBadge" style="background:linear-gradient(90deg,rgba(34,211,238,0.12),rgba(34,211,238,0.04));border:1px solid rgba(34,211,238,0.4);color:#cbd5e1;padding:8px 16px;border-radius:6px;text-align:center;font-weight:900;font-size:0.7em;letter-spacing:2.5px;margin-bottom:10px;display:none;text-transform:uppercase;text-shadow:0 0 8px rgba(34,211,238,0.4);position:relative;z-index:1;">
+                    <div id="workoutTypeBadge" style="background:linear-gradient(90deg,rgba(96,168,240,0.12),rgba(96,168,240,0.04));border:1px solid rgba(96,168,240,0.4);color:#cbd5e1;padding:8px 16px;border-radius:6px;text-align:center;font-weight:900;font-size:0.7em;letter-spacing:2.5px;margin-bottom:10px;display:none;text-transform:uppercase;text-shadow:0 0 8px rgba(96,168,240,0.4);position:relative;z-index:1;">
                         🧠 Séance Intelligente
                     </div>
 
                     <!-- Muscles Overview Badge -->
-                    <div id="musclesOverviewBadge" style="background:rgba(34,211,238,0.08);color:#67e8f9;padding:8px 14px;border-radius:6px;text-align:center;font-weight:800;margin-bottom:14px;font-size:0.74em;border:1px solid rgba(34,211,238,0.3);display:none;letter-spacing:1px;position:relative;z-index:1;">
+                    <div id="musclesOverviewBadge" style="background:rgba(96,168,240,0.08);color:#93c5fd;padding:8px 14px;border-radius:6px;text-align:center;font-weight:800;margin-bottom:14px;font-size:0.74em;border:1px solid rgba(96,168,240,0.3);display:none;letter-spacing:1px;position:relative;z-index:1;">
                         💪 Muscles : Pectoraux • Dos • Épaules
                     </div>
 
-                    <div class="progress-bar" style="background:#020510;border-radius:6px;overflow:hidden;height:8px;margin-bottom:18px;border:1px solid rgba(34,211,238,0.25);position:relative;z-index:1;box-shadow:inset 0 0 8px rgba(0,0,0,0.6);">
-                        <div class="progress-fill" id="progressFill" style="background:linear-gradient(90deg,#0891b2,#60a8f0,#60a8f0);box-shadow:0 0 16px rgba(34,211,238,0.8);height:100%;"></div>
+                    <div class="progress-bar" style="background:#020510;border-radius:6px;overflow:hidden;height:8px;margin-bottom:18px;border:1px solid rgba(96,168,240,0.25);position:relative;z-index:1;box-shadow:inset 0 0 8px rgba(0,0,0,0.6);">
+                        <div class="progress-fill" id="progressFill" style="background:linear-gradient(90deg,#1d5fa8,#60a8f0,#60a8f0);box-shadow:0 0 16px rgba(96,168,240,0.8);height:100%;"></div>
                     </div>
 
                     <div class="timer" style="text-align:center;padding:8px 0;position:relative;z-index:1;">
@@ -1659,8 +1659,8 @@
                             <div class="next-exercise-name" id="nextExerciseName" style="font-size:0.85em;color:#8391a7;font-weight:700;">-</div>
                         </div>
                         <!-- Exercise number with HUD corners -->
-                        <div class="exercise-number" id="exerciseNumber" style="font-size:0.65em;color:#cbd5e1;font-weight:900;letter-spacing:3.5px;text-transform:uppercase;margin-bottom:8px;text-shadow:0 0 8px rgba(34,211,238,0.5);">Exercise 1/10</div>
-                        <div class="exercise-name" id="exerciseName" style="font-family:var(--font-display);font-size:1.18em;font-weight:700;color:white;letter-spacing:-0.2px;line-height:1.15;margin-bottom:12px;text-transform:uppercase;text-shadow:0 0 10px rgba(34,211,238,0.2);">Échauffement</div>
+                        <div class="exercise-number" id="exerciseNumber" style="font-size:0.65em;color:#cbd5e1;font-weight:900;letter-spacing:3.5px;text-transform:uppercase;margin-bottom:8px;text-shadow:0 0 8px rgba(96,168,240,0.5);">Exercise 1/10</div>
+                        <div class="exercise-name" id="exerciseName" style="font-family:var(--font-display);font-size:1.18em;font-weight:700;color:white;letter-spacing:-0.2px;line-height:1.15;margin-bottom:12px;text-transform:uppercase;text-shadow:0 0 10px rgba(96,168,240,0.2);">Échauffement</div>
                         <!-- Muscle Indicator (Tags style cyberpunk) - conservé pour JS, masqué visuellement -->
                         <div id="muscleBadge" style="display:none;"></div>
                         <!-- 🎯 Fourchette de répétitions, très visible pendant l'effort
@@ -1672,29 +1672,29 @@
                         <!-- (Timer déplacé dans le cadre image, coin haut-gauche) -->
 
                                             <!-- ━━━ FRAME VISUEL EXERCICE (cyberpunk HUD) ━━━ -->
-                    <div id="exerciseVisualFrame" style="display:none;margin:14px 0 16px;position:relative;background:linear-gradient(160deg,#020510,#020510 50%,#020510);border:1px solid rgba(34,211,238,0.35);border-radius:14px;overflow:hidden;box-shadow:0 0 24px rgba(34,211,238,0.08),0 8px 32px rgba(0,0,0,0.5),inset 0 0 50px rgba(34,211,238,0.04);min-height:240px;">
+                    <div id="exerciseVisualFrame" style="display:none;margin:14px 0 16px;position:relative;background:linear-gradient(160deg,#020510,#020510 50%,#020510);border:1px solid rgba(96,168,240,0.35);border-radius:14px;overflow:hidden;box-shadow:0 0 24px rgba(96,168,240,0.08),0 8px 32px rgba(0,0,0,0.5),inset 0 0 50px rgba(96,168,240,0.04);min-height:240px;">
 
                         <!-- Coins HUD décoratifs avec glow -->
 
                         <!-- Scan lines décoratives -->
-                        <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 3px,rgba(34,211,238,0.015) 3px,rgba(34,211,238,0.015) 4px);pointer-events:none;z-index:1;"></div>
+                        <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 3px,rgba(96,168,240,0.015) 3px,rgba(96,168,240,0.015) 4px);pointer-events:none;z-index:1;"></div>
 
                         <!-- Logo "A" Awakened watermark en haut -->
-                        <div id="exerciseVisualWatermark" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;font-family:'Outfit',sans-serif;font-size:1.6em;font-weight:900;color:rgba(34,211,238,0.18);letter-spacing:-2px;line-height:1;pointer-events:none;text-shadow:0 0 12px rgba(34,211,238,0.3);">⩘</div>
+                        <div id="exerciseVisualWatermark" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;font-family:'Outfit',sans-serif;font-size:1.6em;font-weight:900;color:rgba(96,168,240,0.18);letter-spacing:-2px;line-height:1;pointer-events:none;text-shadow:0 0 12px rgba(96,168,240,0.3);">⩘</div>
 
                         <!-- Bouton Pause (cercle, icône seule) — haut droite de l'image -->
                         <button id="pauseBtn" onclick="togglePause()" aria-label="Pause"
                                 style="position:absolute;top:12px;right:12px;z-index:6;width:46px;height:46px;border-radius:50%;
                                        display:flex;align-items:center;justify-content:center;
                                        background:rgba(2,5,16,0.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-                                       border:1px solid rgba(34,211,238,0.55);color:#cbd5e1;font-size:1.15em;cursor:pointer;line-height:1;
-                                       box-shadow:0 2px 14px rgba(0,0,0,0.55),0 0 14px rgba(34,211,238,0.15);touch-action:manipulation;"><svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:-0.15em;" fill="currentColor" aria-hidden="true"><path d="M6 4 h4 v16 h-4 Z M14 4 h4 v16 h-4 Z"/></svg></button>
+                                       border:1px solid rgba(96,168,240,0.55);color:#cbd5e1;font-size:1.15em;cursor:pointer;line-height:1;
+                                       box-shadow:0 2px 14px rgba(0,0,0,0.55),0 0 14px rgba(96,168,240,0.15);touch-action:manipulation;"><svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:-0.15em;" fill="currentColor" aria-hidden="true"><path d="M6 4 h4 v16 h-4 Z M14 4 h4 v16 h-4 Z"/></svg></button>
 
                         <!-- Timer (coin haut-gauche de l'image) -->
-                        <div class="timer-display" id="timerDisplay" style="color:white;font-family:var(--font-display);text-shadow:0 0 8px rgba(34,211,238,0.3);font-variant-numeric:tabular-nums;">00:45</div>
+                        <div class="timer-display" id="timerDisplay" style="color:white;font-family:var(--font-display);text-shadow:0 0 8px rgba(96,168,240,0.3);font-variant-numeric:tabular-nums;">00:45</div>
 
                         <!-- Tag muscle (masqué — dispo dans les détails) -->
-                        <div id="visualMuscleTag" style="display:none;position:absolute;top:12px;left:14px;z-index:2;font-size:0.55em;font-weight:900;color:#22d3ee;letter-spacing:1.5px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);padding:3px 8px;border-radius:6px;text-transform:uppercase;"></div>
+                        <div id="visualMuscleTag" style="display:none;position:absolute;top:12px;left:14px;z-index:2;font-size:0.55em;font-weight:900;color:#60a8f0;letter-spacing:1.5px;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.3);padding:3px 8px;border-radius:6px;text-transform:uppercase;"></div>
 
                         <!-- Équipement requis (masqué — dispo dans les détails) -->
                         <div id="equipmentBadges" style="display:none;position:absolute;top:32px;left:14px;z-index:2;flex-wrap:wrap;gap:4px;justify-content:flex-start;max-width:160px;"></div>
@@ -1703,8 +1703,8 @@
                         <div id="exerciseVisualContent" style="position:relative;z-index:1;padding:40px 14px 14px;min-height:240px;display:flex;align-items:center;justify-content:center;"></div>
 
                         <!-- Glow lines top et bottom -->
-                        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,0.6),transparent);z-index:2;pointer-events:none;"></div>
-                        <div style="position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,0.6),transparent);z-index:2;pointer-events:none;"></div>
+                        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(96,168,240,0.6),transparent);z-index:2;pointer-events:none;"></div>
+                        <div style="position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(96,168,240,0.6),transparent);z-index:2;pointer-events:none;"></div>
                     </div>
 
                         <!-- Optional Tracking Inputs (visible only in REPS mode) -->
@@ -1722,7 +1722,7 @@
                                     <div id="setIndicator" style="font-size:0.7em;font-weight:900;color:#cbd5e1;letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 8px rgba(96,168,240,0.4);">SÉRIE 1 / 3</div>
                                     <!-- 🏋️ Type de résistance (rempli dynamiquement par JS) -->
                                     <div id="resistanceTypeChip" style="display:none;margin-top:6px;font-size:0.58em;color:#94a3b8;font-weight:800;letter-spacing:2px;text-transform:uppercase;">
-                                        <span style="background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.3);color:#67e8f9;padding:3px 9px;border-radius:99px;">🏋️ <span id="resistanceTypeText">Poids du corps</span></span>
+                                        <span style="background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.3);color:#93c5fd;padding:3px 9px;border-radius:99px;">🏋️ <span id="resistanceTypeText">Poids du corps</span></span>
                                     </div>
                                     <div id="setProgressDots" style="display:flex;gap:5px;justify-content:center;margin-top:8px;"></div>
                                 </div>
@@ -1807,7 +1807,7 @@
                                 <button id="swapBtn" onclick="showSwapExercise()" aria-label="Remplacer l'exercice"
                                         style="display:flex;align-items:center;justify-content:center;gap:5px;
                                                padding:11px 4px;border-radius:10px;cursor:pointer;transition:all 0.15s;
-                                               background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.3);color:#cbd5e1;
+                                               background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.3);color:#cbd5e1;
                                                font-size:0.58em;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;white-space:nowrap;">
                                     <span style="font-size:1.1em;line-height:1;">⇄</span>
                                     <span>Remplacer</span>
@@ -1914,8 +1914,8 @@
                             <div class="progress-stat-value" id="completedCount" style="font-size:1.4em;font-weight:900;color:#cbd5e1;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(96,168,240,0.4);">0</div>
                             <div class="progress-stat-label" style="font-size:0.55em;color:#94a3b8;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;">Complétés</div>
                         </div>
-                        <div class="progress-stat" style="background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.3);border-radius:10px;padding:10px 8px;text-align:center;">
-                            <div class="progress-stat-value" id="remainingCount" style="font-size:1.4em;font-weight:900;color:#67e8f9;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(34,211,238,0.4);">0</div>
+                        <div class="progress-stat" style="background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.3);border-radius:10px;padding:10px 8px;text-align:center;">
+                            <div class="progress-stat-value" id="remainingCount" style="font-size:1.4em;font-weight:900;color:#93c5fd;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(96,168,240,0.4);">0</div>
                             <div class="progress-stat-label" style="font-size:0.55em;color:#94a3b8;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;">Restants</div>
                         </div>
                         <div class="progress-stat" style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:10px 8px;text-align:center;">
@@ -2041,7 +2041,7 @@
                         <div id="prepQuick"></div>
 
                         <div style="display:grid;gap:10px;">
-                            <button class="btn" id="startPreparedBtn" onclick="startPreparedWorkout()" style="background:#22d3ee;color:#062a33;font-size:1em;padding:16px;font-weight:800;border:none;border-radius:14px;box-shadow:none;">
+                            <button class="btn" id="startPreparedBtn" onclick="startPreparedWorkout()" style="background:#60a8f0;color:#062a33;font-size:1em;padding:16px;font-weight:800;border:none;border-radius:14px;box-shadow:none;">
                                 Démarrer la séance
                             </button>
                             <button class="btn btn-secondary" id="awakPartagerBtn" onclick="AwakPartage.partager()" style="background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);font-weight:600;font-size:0.84em;border-radius:14px;padding:12px;">
@@ -2138,8 +2138,8 @@
                         </div>
 
                         <!-- 🌿 Bonnes habitudes post-séance : hydratation + cible calorique du jour -->
-                        <div id="completionHabits" style="display:none;background:linear-gradient(160deg,rgba(6,182,212,0.08),rgba(6,182,212,0.02));border-radius:10px;padding:12px 14px;margin-bottom:10px;border:1px solid rgba(103,232,249,0.3);text-align:left;">
-                            <div style="font-size:0.6em;color:#67e8f9;font-weight:900;margin-bottom:6px;letter-spacing:2px;text-transform:uppercase;">Et maintenant ?</div>
+                        <div id="completionHabits" style="display:none;background:linear-gradient(160deg,rgba(59,130,214,0.08),rgba(59,130,214,0.02));border-radius:10px;padding:12px 14px;margin-bottom:10px;border:1px solid rgba(147,197,253,0.3);text-align:left;">
+                            <div style="font-size:0.6em;color:#93c5fd;font-weight:900;margin-bottom:6px;letter-spacing:2px;text-transform:uppercase;">Et maintenant ?</div>
                             <div id="completionHydration" style="font-size:0.78em;color:#e2e8f0;line-height:1.5;margin-bottom:7px;"></div>
                             <div id="completionIntake" style="font-size:0.78em;color:#e2e8f0;line-height:1.5;"></div>
                         </div>
@@ -2173,7 +2173,7 @@
 
                         <!-- Boutons -->
                         <div style="display:grid;gap:10px;">
-                            <button class="btn" onclick="backToHome()" style="background:linear-gradient(135deg,#22d3ee,#0891b2);font-size:1em;min-height:54px;letter-spacing:2px;text-transform:uppercase;font-weight:900;border:1px solid #60a8f0;box-shadow:0 0 24px rgba(96,168,240,0.4);">
+                            <button class="btn" onclick="backToHome()" style="background:linear-gradient(135deg,#1d5fa8,#60a8f0);font-size:1em;min-height:54px;letter-spacing:2px;text-transform:uppercase;font-weight:900;border:1px solid #60a8f0;box-shadow:0 0 24px rgba(96,168,240,0.4);">
                                 🏠 Retour à l'accueil
                             </button>
                             <button class="btn" onclick="exportSessionSummary()" style="background:rgba(168,85,247,0.1);color:#c084fc;border:1px solid rgba(168,85,247,0.4);min-height:48px;font-size:0.85em;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;">
@@ -2332,7 +2332,7 @@
                 <button onclick="showOnlyFavorites()" class="awk-hist-chip" style="flex:0 0 auto;padding:8px 14px;">Mes favoris</button>
                 <!-- v1578 : exercices personnalisés, aussi depuis la Bibliothèque -->
                 <button onclick="awakMesExercices()" class="awk-hist-chip" style="flex:0 0 auto;padding:8px 14px;">Mes exercices</button>
-                <button onclick="if(window.awakCreerExercice)awakCreerExercice()" class="awk-hist-chip" style="flex:0 0 auto;padding:8px 14px;border-style:dashed;color:#67e8f9;">+ Créer</button>
+                <button onclick="if(window.awakCreerExercice)awakCreerExercice()" class="awk-hist-chip" style="flex:0 0 auto;padding:8px 14px;border-style:dashed;color:#93c5fd;">+ Créer</button>
                 <button onclick="resetFilters()" class="awk-hist-chip" style="flex:0 0 auto;padding:8px 14px;">Tout voir</button>
                 <span id="awakExoCompte" style="margin-left:auto;font-size:0.7em;color:#8391a7;font-weight:700;"></span>
             </div>
@@ -2525,7 +2525,7 @@
                                 <button data-variete="variete" onclick="awakSetVarietePref('variete')" style="min-height:auto;padding:10px 4px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:0.76em;font-weight:800;line-height:1.25;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#cbd5e1;">Variété</button>
                             </div>
                             <p class="settings-sub-desc" style="margin-top:8px;">Équilibré : piliers seulement si ton objectif est la force ou la prise de muscle.</p>
-                            <div id="awakPiliersInfo" class="settings-sub-desc" style="margin-top:6px;color:#67e8f9;"></div>
+                            <div id="awakPiliersInfo" class="settings-sub-desc" style="margin-top:6px;color:#93c5fd;"></div>
                         </div>
 
                         <!-- v1437 : animation des nouvelles images d'exercices -->
@@ -2561,7 +2561,7 @@
                                     <b style="color:#10b981;">💪 S1</b><span><b>Hypertrophie</b> — 8-12 reps. Volume modéré pour construire du muscle.</span>
                                     <b style="color:#ef4444;">🏋️ S2</b><span><b>Force</b> — 3-6 reps, repos longs. Charges lourdes, gain de force pure.</span>
                                     <b style="color:#f59e0b;">🔥 S3</b><span><b>Hypertrophie+</b> — 10-15 reps, repos courts. Volume maximum.</span>
-                                    <b style="color:#06b6d4;">🌿 S4</b><span><b>Décharge</b> — volume réduit. Semaine allégée pour récupérer et repartir plus fort.</span>
+                                    <b style="color:#3b82d6;">🌿 S4</b><span><b>Décharge</b> — volume réduit. Semaine allégée pour récupérer et repartir plus fort.</span>
                                 </div>
                                 <div style="margin-top:9px;font-size:0.68em;color:#94a3b8;line-height:1.45;">
                                     💡 C'est le principe utilisé en préparation physique : alterner volume et intensité évite de stagner et laisse le corps récupérer. La semaine en cours s'affiche sur ton accueil.
@@ -2662,7 +2662,7 @@
                                         oninput="previewAvailWeights('cable', this.value)">
                                     <div id="cablePreview" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;min-height:28px;"></div>
                                 </div>
-                                <button onclick="saveAllAvailableWeights()" class="btn" style="background:linear-gradient(135deg,#22d3ee,#0891b2);">
+                                <button onclick="saveAllAvailableWeights()" class="btn" style="background:linear-gradient(135deg,#1d5fa8,#60a8f0);">
                                     💾 Sauvegarder mes poids
                                 </button>
                             </div>
@@ -2768,7 +2768,7 @@
                             <button id="awakVoixDecompteBtn" role="switch" aria-checked="true" onclick="awakBasculerVoixDecompte()" style="min-height:0;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 12px;border-radius:12px;cursor:pointer;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);color:#e2e8f0;">
                                 <span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:800;color:#f1f5f9;">Décompte vocal</span>
                                 <span style="display:block;font-size:12px;color:#94a3b8;margin-top:1px;">« 5, 4, 3, 2, 1 » à voix haute à la fin d'un exercice au temps</span></span>
-                                <span class="awk-vd-piste" style="flex-shrink:0;width:44px;height:26px;border-radius:99px;position:relative;transition:background .2s;background:#22d3ee;">
+                                <span class="awk-vd-piste" style="flex-shrink:0;width:44px;height:26px;border-radius:99px;position:relative;transition:background .2s;background:#60a8f0;">
                                 <span class="awk-vd-bille" style="position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background-color:rgb(248,250,252);transition:left .2s;"></span></span>
                             </button>
                         </div>
@@ -2878,8 +2878,8 @@
                             <div class="settings-sub-title">Gestion des profils</div>
                             <p class="settings-sub-desc">Gère tes profils d'utilisateurs pour un suivi personnalisé.</p>
                             <div style="display: grid; gap: 10px; margin-bottom: 14px;">
-                                <button class="btn" onclick="showProfileSetup()" style="background: linear-gradient(135deg,#22d3ee,#0891b2);">⚙️ Modifier mon profil</button>
-                                <button class="btn" onclick="showProfileSelectionModal()" style="background: linear-gradient(135deg,#22d3ee,#0891b2);">👥 Changer de profil</button>
+                                <button class="btn" onclick="showProfileSetup()" style="background: linear-gradient(135deg,#1d5fa8,#60a8f0);">⚙️ Modifier mon profil</button>
+                                <button class="btn" onclick="showProfileSelectionModal()" style="background: linear-gradient(135deg,#1d5fa8,#60a8f0);">👥 Changer de profil</button>
                                 <button class="btn btn-secondary" onclick="showCreateProfileModal()">➕ Créer un nouveau profil</button>
                             </div>
                             <div style="background: rgba(148,163,184,0.08); padding: 14px; border-radius: 10px; font-size: 0.9em; color: #94a3b8;">
@@ -2965,10 +2965,10 @@
                         <div class="settings-sub">
                             <div class="settings-sub-title">Version</div>
                             <div style="display:flex;align-items:center;gap:14px;">
-                                <div onclick="awakVersionTap()" style="flex-shrink:0;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:flex;" id="awakVersionIco"><img src="icons/icon-192.png?v=1968" alt="" width="44" height="44" style="border-radius:11px;display:block;"></div>
+                                <div onclick="awakVersionTap()" style="flex-shrink:0;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:flex;" id="awakVersionIco"><img src="icons/icon-192.png?v=1969" alt="" width="44" height="44" style="border-radius:11px;display:block;"></div>
                                 <div style="flex:1;min-width:0;">
                                     <div style="font-weight:900;color:#e2e8f0;font-size:0.95em;letter-spacing:3.5px;">AWAKENED</div>
-                                    <div onclick="awakVersionTap()" style="font-size:0.78em;color:#93c5fd;font-weight:700;margin-top:2px;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;">v0.95.1968 · awakened</div>
+                                    <div onclick="awakVersionTap()" style="font-size:0.78em;color:#93c5fd;font-weight:700;margin-top:2px;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;">v0.95.1969 · awakened</div>
                                 </div>
                                 <button onclick="showConfirm('Le cache sera nettoyé et la dernière version de l\'app sera rechargée. Tes données ne sont pas touchées.', function(){ forceAppUpdate(); }, null, { title: 'Forcer la mise à jour ?', confirmLabel: 'Mettre à jour', cancelLabel: 'Annuler' })" style="flex-shrink:0;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.35);color:#93c5fd;border-radius:10px;padding:8px 12px;font-size:0.72em;font-weight:800;cursor:pointer;">🔄 Mettre à jour</button>
                             </div>
@@ -2984,7 +2984,7 @@
                 <div class="settings-sub-title" style="color:#a855f7; margin-bottom:6px;">Mode développeur</div>
                 <p class="settings-sub-desc" style="margin-bottom:14px;">Outils de test pour visualiser l'histoire et la progression. Le mode jeu doit être activé.</p>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <button class="btn" onclick="awakAdminLevelUp(1)" style="flex:1; min-width:120px; background: linear-gradient(135deg,#22d3ee,#0891b2); display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <button class="btn" onclick="awakAdminLevelUp(1)" style="flex:1; min-width:120px; background: linear-gradient(135deg,#1d5fa8,#60a8f0); display:flex; align-items:center; justify-content:center; gap:8px;">
                         <span>⬆️ +1 Niveau</span>
                     </button>
                     <button class="btn" onclick="awakAdminLevelUp(5)" style="flex:1; min-width:120px; background: linear-gradient(135deg,#7c3aed,#6d28d9); display:flex; align-items:center; justify-content:center; gap:8px;">
@@ -3021,11 +3021,11 @@
                 </div>
                 <!-- v1622 : journal d'erreurs (script inline en tête de page) -->
                 <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);">
-                    <div style="font-size:0.7em;letter-spacing:1.5px;color:#22d3ee;font-weight:900;margin-bottom:4px;">JOURNAL D'ERREURS</div>
+                    <div style="font-size:0.7em;letter-spacing:1.5px;color:#60a8f0;font-weight:900;margin-bottom:4px;">JOURNAL D'ERREURS</div>
                     <div id="devJournalEtat" style="font-size:0.78em;color:#94a3b8;margin-bottom:8px;">Aucune erreur enregistrée</div>
                     <div style="display:flex;gap:6px;">
-                        <button class="btn" onclick="AwakJournal.voir()" style="flex:1;min-width:0;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.4);color:#a5f3fc;font-weight:800;">Voir</button>
-                        <button class="btn" onclick="AwakJournal.copier()" style="flex:1;min-width:0;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.4);color:#a5f3fc;font-weight:800;">Copier</button>
+                        <button class="btn" onclick="AwakJournal.voir()" style="flex:1;min-width:0;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.4);color:#bfdbfe;font-weight:800;">Voir</button>
+                        <button class="btn" onclick="AwakJournal.copier()" style="flex:1;min-width:0;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.4);color:#bfdbfe;font-weight:800;">Copier</button>
                         <button class="btn" onclick="AwakJournal.vider()" style="flex:1;min-width:0;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#cbd5e1;font-weight:700;">Vider</button>
                     </div>
                 </div>
@@ -3066,7 +3066,7 @@
         <div id="awakCalcSrc_frc" style="">
         <div class="card">
             <h2 data-ico="stats" data-col="#a78bfa" data-sous="Compare ta force à celle des autres" style="color: #93c5fd; margin-bottom: 20px;">Ton rang de force</h2>
-            <div style="background: rgba(34,211,238,0.05); padding: 16px; border-radius: 14px; margin-bottom: 20px; border-left: 3px solid #22d3ee;">
+            <div style="background: rgba(96,168,240,0.05); padding: 16px; border-radius: 14px; margin-bottom: 20px; border-left: 3px solid #60a8f0;">
                 <div style="font-size:0.9em;color:#9ca3af;line-height:1.5;">
                     Entre une charge que tu as soulevée : on la compare aux standards de force pour ton sexe et ton poids.
                 </div>
@@ -3110,7 +3110,7 @@
                 </div>
                 <div style="font-size:0.75em;color:#8391a7;margin-top:-6px;">Pour les tractions, entre la charge ajoutée (0 si poids du corps seul).</div>
 
-                <button onclick="computeForceReelle()" style="width:100%;padding:14px;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;border:none;border-radius:14px;font-weight:800;cursor:pointer;font-size:1em;letter-spacing:0.5px;">
+                <button onclick="computeForceReelle()" style="width:100%;padding:14px;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;border:none;border-radius:14px;font-weight:800;cursor:pointer;font-size:1em;letter-spacing:0.5px;">
                     Analyser ma force
                 </button>
             </div>
@@ -3231,7 +3231,7 @@
         </div>
         <div id="awakCalcSrc_rpe" style="">
         <div class="card">
-            <h2 data-ico="eclair" data-col="#22d3ee" data-sous="Note de 1 à 10 de la difficulté d'une série" style="color: #93c5fd; margin-bottom: 20px;">Ton effort ressenti (RPE)</h2>
+            <h2 data-ico="eclair" data-col="#60a8f0" data-sous="Note de 1 à 10 de la difficulté d'une série" style="color: #93c5fd; margin-bottom: 20px;">Ton effort ressenti (RPE)</h2>
 
             <div style="font-size:0.84em;color:#94a3b8;line-height:1.5;margin-bottom:12px;">
                 Touche la note qui correspond à ta dernière série.
@@ -3338,7 +3338,7 @@
                     </div>
                 </div>
 
-                <div id="rpeFeedback" style="display: none; margin-top: 20px; padding: 20px; border-radius: 14px; background: linear-gradient(135deg, #22d3ee15 0%, #0891b205 100%); border-left: 4px solid #22d3ee;">
+                <div id="rpeFeedback" style="display: none; margin-top: 20px; padding: 20px; border-radius: 14px; background: linear-gradient(135deg, #60a8f015 0%, #1d5fa805 100%); border-left: 4px solid #60a8f0;">
                     <!-- Feedback will be shown here -->
                 </div>
             </div>
@@ -3359,7 +3359,7 @@
                 <button onclick="switchTab('workouts')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Libre</button>
                 <button onclick="switchTab('routines')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Routines</button>
                 <button onclick="switchTab('program')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Programme</button>
-                <button onclick="switchTab('course')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;">Course</button>
+                <button onclick="switchTab('course')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:#26334a;color:#ffffff;">Course</button>
                 <button onclick="switchTab('challenges')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Défis</button>
                 <button onclick="switchTab('etirements')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Étirer</button>
             </div>
@@ -3376,7 +3376,7 @@
                 <button onclick="switchTab('program')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Programme</button>
                 <button onclick="switchTab('course')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Course</button>
                 <button onclick="switchTab('challenges')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Défis</button>
-                <button onclick="switchTab('etirements')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;">Étirer</button>
+                <button onclick="switchTab('etirements')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:#26334a;color:#ffffff;">Étirer</button>
             </div>
             <div style="font-size:0.8em;color:#b4c0cf;margin:0 0 14px;padding:0 4px;line-height:1.4;">Étire-toi selon ton besoin : après l'entraînement, ou en douceur pour une douleur.</div>
             <div id="awakEtirContenu"></div>
@@ -3389,7 +3389,7 @@
                 <button onclick="switchTab('routines')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Routines</button>
                 <button onclick="switchTab('program')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Programme</button>
                 <button onclick="switchTab('course')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Course</button>
-                <button onclick="switchTab('challenges')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;">Défis</button>
+                <button onclick="switchTab('challenges')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:#26334a;color:#ffffff;">Défis</button>
                 <button onclick="switchTab('etirements')" style="flex:1 1 auto;min-width:0;border:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:0.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;cursor:pointer;background:transparent;color:#94a3b8;">Étirer</button>
             </div>
             <div style="font-size:0.8em;color:#b4c0cf;margin:0 0 14px;padding:0 4px;line-height:1.4;">Choisis un défi, fais-le chaque jour et coche ta case. Chaque défi réussi te rapporte une étoile.</div>
@@ -3423,7 +3423,7 @@
             <div id="profileSelectionList" style="display: grid; gap: 12px; margin: 20px 0;">
                 <!-- Profiles will be rendered here -->
             </div>
-            <button id="awakBtnCreerProfil" onclick="showCreateProfileModal()" class="btn" style="width: 100%; background: linear-gradient(135deg,#22d3ee,#0891b2); margin-bottom: 10px;">
+            <button id="awakBtnCreerProfil" onclick="showCreateProfileModal()" class="btn" style="width: 100%; background: linear-gradient(135deg,#1d5fa8,#60a8f0); margin-bottom: 10px;">
                 ➕ Créer un nouveau profil
             </button>
             <button onclick="closeProfileSelectionModal()" class="btn btn-secondary" style="width: 100%;">
@@ -3484,7 +3484,7 @@
                 </div>
 
                 <div style="display: flex; gap: 10px; margin-top: 30px;">
-                    <button onclick="saveProfileData()" class="btn" style="flex: 1; background: linear-gradient(135deg,#22d3ee,#0891b2);">
+                    <button onclick="saveProfileData()" class="btn" style="flex: 1; background: linear-gradient(135deg,#1d5fa8,#60a8f0);">
                         Sauvegarder
                     </button>
                     <button onclick="closeProfileEditor()" class="btn btn-secondary" style="flex: 1;">
@@ -3648,12 +3648,12 @@
             <div class="modal-body">
                 <p style="color: #94a3b8; margin-bottom: 20px;">Enchaîne 2 ou 3 exercices sans repos entre eux. Parfait pour intensifier l'entraînement !</p>
 
-                <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #67e8f9;">Nom du superset</span>
+                <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #93c5fd;">Nom du superset</span>
                 <input type="text" id="supersetName" placeholder="Ex: Pecs + Dos" style="width: 100%; padding: 12px; border: 2px solid rgba(255,255,255,0.12); border-radius: 10px; margin-bottom: 15px;">
 
                 <!-- Filtres exercices superset -->
                 <div class="wkt-filter-box" style="background: #fff8f6; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px; margin-bottom: 15px;">
-                    <div style="font-size: 0.8em; font-weight: 700; color: #67e8f9; margin-bottom: 8px;">Filtrer les exercices dans les listes</div>
+                    <div style="font-size: 0.8em; font-weight: 700; color: #93c5fd; margin-bottom: 8px;">Filtrer les exercices dans les listes</div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px;">
                         <input type="text" id="supersetSearchFilter" placeholder="Rechercher..." oninput="updateSupersetOptions()"
                                style="padding: 8px; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; font-size: 0.85em;">
@@ -3709,7 +3709,7 @@
                 </button>
 
                 <div style="background: #FFF3E0; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
-                    <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #67e8f9;">Configuration</span>
+                    <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #93c5fd;">Configuration</span>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div>
                             <span style="display: block; margin-bottom: 5px; color: #94a3b8; font-size: 0.9em;">Sets par exercice</span>
@@ -3739,17 +3739,17 @@
             <div class="modal-body">
                 <p style="color: #94a3b8; margin-bottom: 20px;">Crée un circuit de 4 à 6 exercices à répéter plusieurs fois. Excellent pour le cardio et la force !</p>
 
-                <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #67e8f9;">Nom du circuit</span>
-                <input type="text" id="circuitName" placeholder="Ex: Full Body Blast" style="width: 100%; padding: 12px; border: 2px solid rgba(34,211,238,0.3); border-radius: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #93c5fd;">Nom du circuit</span>
+                <input type="text" id="circuitName" placeholder="Ex: Full Body Blast" style="width: 100%; padding: 12px; border: 2px solid rgba(96,168,240,0.3); border-radius: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.03); color: #e2e8f0;">
 
                 <!-- Filtres exercices circuit -->
-                <div class="wkt-filter-box" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(34,211,238,0.2); border-radius: 10px; padding: 12px; margin-bottom: 15px;">
-                    <div style="font-size: 0.8em; font-weight: 700; color: #67e8f9; margin-bottom: 8px;">Filtrer les exercices dans les listes</div>
+                <div class="wkt-filter-box" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(96,168,240,0.2); border-radius: 10px; padding: 12px; margin-bottom: 15px;">
+                    <div style="font-size: 0.8em; font-weight: 700; color: #93c5fd; margin-bottom: 8px;">Filtrer les exercices dans les listes</div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px;">
                         <input type="text" id="circuitSearchFilter" placeholder="Rechercher..." oninput="updateCircuitOptions()"
-                               style="padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                               style="padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
                         <select id="circuitMuscleFilter" onchange="updateCircuitOptions()"
-                                style="padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                                style="padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
                             <option value="">Tous muscles</option>
                             <option value="Pectoraux">Pectoraux</option>
                             <option value="Dos">Dos</option>
@@ -3767,7 +3767,7 @@
                             <option value="Trapèzes">Trapèzes</option>
                         </select>
                         <select id="circuitEquipFilter" onchange="updateCircuitOptions()"
-                                style="padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                                style="padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
                             <option value="__mine">Mon matériel</option>
                             <option value="">Tous équip.</option>
                             <option value="Poids du corps">Poids du corps</option>
@@ -3782,7 +3782,7 @@
                             <option value="Banc">Banc</option>
                         </select>
                         <select id="circuitDiffFilter" onchange="updateCircuitOptions()"
-                                style="padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                                style="padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
                             <option value="">Tous niveaux</option>
                             <option value="Débutant">Débutant</option>
                             <option value="Intermédiaire">Intermédiaire</option>
@@ -3800,7 +3800,7 @@
                 </button>
 
                 <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
-                    <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #67e8f9;">Configuration</span>
+                    <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #93c5fd;">Configuration</span>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div>
                             <span style="display: block; margin-bottom: 5px; color: #94a3b8; font-size: 0.9em;">Nombre de rounds</span>
@@ -3813,7 +3813,7 @@
                     </div>
                 </div>
 
-                <button onclick="startCircuit()" class="btn" style="width: 100%; background: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%);">
+                <button onclick="startCircuit()" class="btn" style="width: 100%; background: linear-gradient(135deg, #1d5fa8 0%, #60a8f0 100%);">
                     Démarrer le circuit
                 </button>
             </div>
@@ -3830,11 +3830,11 @@
             <div class="modal-body">
                 <p style="color: #94a3b8; margin-bottom: 20px;"><strong>As Many Rounds As Possible</strong> - Fais le maximum de tours en temps limité !</p>
 
-                <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #67e8f9;">Nom de l'AMRAP</span>
-                <input type="text" id="amrapName" placeholder="Ex: 20min Challenge" style="width: 100%; padding: 12px; border: 2px solid rgba(34,211,238,0.3); border-radius: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #93c5fd;">Nom de l'AMRAP</span>
+                <input type="text" id="amrapName" placeholder="Ex: 20min Challenge" style="width: 100%; padding: 12px; border: 2px solid rgba(96,168,240,0.3); border-radius: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.03); color: #e2e8f0;">
 
                 <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
-                    <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #67e8f9;">Durée totale</span>
+                    <span style="display: block; margin-bottom: 10px; font-weight: bold; color: #93c5fd;">Durée totale</span>
                     <select id="amrapDuration" style="width: 100%; padding: 12px; border: 2px solid rgba(255,255,255,0.12); border-radius: 10px;">
                         <option value="600">10 minutes</option>
                         <option value="900">15 minutes</option>
@@ -3844,13 +3844,13 @@
                 </div>
 
                 <!-- Filtres exercices AMRAP -->
-                <div class="wkt-filter-box" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(34,211,238,0.2); border-radius: 10px; padding: 12px; margin-bottom: 15px;">
-                    <div style="font-size: 0.8em; font-weight: 700; color: #67e8f9; margin-bottom: 8px;">Filtrer les exercices dans les listes</div>
+                <div class="wkt-filter-box" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(96,168,240,0.2); border-radius: 10px; padding: 12px; margin-bottom: 15px;">
+                    <div style="font-size: 0.8em; font-weight: 700; color: #93c5fd; margin-bottom: 8px;">Filtrer les exercices dans les listes</div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px;">
                         <input type="text" id="amrapSearchFilter" placeholder="Rechercher..." oninput="updateAMRAPOptions()"
-                               style="padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                               style="padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
                         <select id="amrapMuscleFilter" onchange="updateAMRAPOptions()"
-                                style="padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                                style="padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
                             <option value="">Tous muscles</option>
                             <option value="Pectoraux">Pectoraux</option>
                             <option value="Dos">Dos</option>
@@ -3868,7 +3868,7 @@
                             <option value="Trapèzes">Trapèzes</option>
                         </select>
                         <select id="amrapEquipFilter" onchange="updateAMRAPOptions()"
-                                style="padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                                style="padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
                             <option value="__mine">Mon matériel</option>
                             <option value="">Tous équip.</option>
                             <option value="Poids du corps">Poids du corps</option>
@@ -3883,7 +3883,7 @@
                             <option value="Banc">Banc</option>
                         </select>
                         <select id="amrapDiffFilter" onchange="updateAMRAPOptions()"
-                                style="padding: 8px; border: 1px solid rgba(34,211,238,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
+                                style="padding: 8px; border: 1px solid rgba(96,168,240,0.3); border-radius: 6px; font-size: 0.85em; background: rgba(255,255,255,0.03); color: #e2e8f0;">
                             <option value="">Tous niveaux</option>
                             <option value="Débutant">Débutant</option>
                             <option value="Intermédiaire">Intermédiaire</option>
@@ -3899,7 +3899,7 @@
                     + Ajouter un exercice (max 5)
                 </button>
 
-                <button onclick="startAMRAP()" class="btn" style="width: 100%; background: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%);">
+                <button onclick="startAMRAP()" class="btn" style="width: 100%; background: linear-gradient(135deg, #1d5fa8 0%, #60a8f0 100%);">
                     Démarrer AMRAP
                 </button>
             </div>
@@ -4004,7 +4004,7 @@
                 </div>
 
                 <div style="margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <button onclick="showExercisePicker()" class="btn" style="background: linear-gradient(135deg,#22d3ee,#0891b2);">
+                    <button onclick="showExercisePicker()" class="btn" style="background: linear-gradient(135deg,#1d5fa8,#60a8f0);">
                         ➕ Ajouter des exercices
                     </button>
                     <button onclick="addRestToProgram()" class="btn" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
@@ -4013,7 +4013,7 @@
                 </div>
 
                 <div style="display: flex; gap: 10px;">
-                    <button class="btn" onclick="saveProgram()" style="flex: 1; background: linear-gradient(135deg,#22d3ee,#0891b2);">
+                    <button class="btn" onclick="saveProgram()" style="flex: 1; background: linear-gradient(135deg,#1d5fa8,#60a8f0);">
                         ✅ Sauvegarder
                     </button>
                     <button class="btn btn-secondary" onclick="closeProgramEditor()" style="flex: 1;">
@@ -4096,7 +4096,7 @@
 
                 <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
                     <span id="pickerSelectedCount" style="color: #16a34a; font-weight: bold;">0 exercice(s) sélectionné(s)</span>
-                    <button class="btn" onclick="confirmExerciseSelection()" style="background: linear-gradient(135deg,#22d3ee,#0891b2);">
+                    <button class="btn" onclick="confirmExerciseSelection()" style="background: linear-gradient(135deg,#1d5fa8,#60a8f0);">
                         ✅ Confirmer la sélection
                     </button>
                 </div>
@@ -4110,39 +4110,39 @@
     <!-- v1327 : Chart.js chargé à la demande (awakChargerChart dans app.js) -->
 
     <!-- App scripts — order matters -->
-    <script src="js/native.js?v=1968"></script>
-    <script src="js/essai.js?v=1968"></script>
-    <script src="js/exercises.js?v=1968"></script>
-    <script src="js/exercise-names.js?v=1968"></script>
-    <script src="data/items.js?v=1968"></script>
-    <script src="js/item-icons.js?v=1968"></script>
-    <script src="js/skill-tree.js?v=1968"></script>
-    <script src="js/nav-icons.js?v=1968"></script>
-    <script src="js/adventure.js?v=1968"></script>
-    <script src="js/economy.js?v=1968"></script>
-    <script src="js/challenges.js?v=1968"></script>
-    <script src="js/family-boss.js?v=1968"></script>
-    <script src="js/family-network.js?v=1968"></script>
-    <script src="js/family-challenge.js?v=1968"></script>
-    <script src="js/family-goal.js?v=1968"></script>
-    <script src="js/family-feed.js?v=1968"></script>
-    <script src="js/pre-workout-mood.js?v=1968"></script>
-    <script src="js/group-workout.js?v=1968"></script>
-    <script src="js/duo.js?v=1968"></script>
-    <script src="js/youth-safety.js?v=1968"></script>
-    <script src="js/kids-programs.js?v=1968"></script>
-    <script src="js/senior-programs.js?v=1968"></script>
-    <script src="js/adaptive.js?v=1968"></script>
-    <script src="js/pain-mode.js?v=1968"></script>
-    <script src="js/recovery-mode.js?v=1968"></script>
-    <script src="js/exercise-visuals.js?v=1968"></script>
-    <script src="js/strength-standards.js?v=1968"></script>
-    <script src="js/system-cards.js?v=1968"></script>
-    <script src="js/share-card.js?v=1968"></script>
-    <script src="js/story-events.js?v=1968"></script>
-    <script src="js/final-boss.js?v=1968"></script>
-    <script src="js/disciplines.js?v=1968"></script>
-    <script src="js/eveil.js?v=1968"></script>
+    <script src="js/native.js?v=1969"></script>
+    <script src="js/essai.js?v=1969"></script>
+    <script src="js/exercises.js?v=1969"></script>
+    <script src="js/exercise-names.js?v=1969"></script>
+    <script src="data/items.js?v=1969"></script>
+    <script src="js/item-icons.js?v=1969"></script>
+    <script src="js/skill-tree.js?v=1969"></script>
+    <script src="js/nav-icons.js?v=1969"></script>
+    <script src="js/adventure.js?v=1969"></script>
+    <script src="js/economy.js?v=1969"></script>
+    <script src="js/challenges.js?v=1969"></script>
+    <script src="js/family-boss.js?v=1969"></script>
+    <script src="js/family-network.js?v=1969"></script>
+    <script src="js/family-challenge.js?v=1969"></script>
+    <script src="js/family-goal.js?v=1969"></script>
+    <script src="js/family-feed.js?v=1969"></script>
+    <script src="js/pre-workout-mood.js?v=1969"></script>
+    <script src="js/group-workout.js?v=1969"></script>
+    <script src="js/duo.js?v=1969"></script>
+    <script src="js/youth-safety.js?v=1969"></script>
+    <script src="js/kids-programs.js?v=1969"></script>
+    <script src="js/senior-programs.js?v=1969"></script>
+    <script src="js/adaptive.js?v=1969"></script>
+    <script src="js/pain-mode.js?v=1969"></script>
+    <script src="js/recovery-mode.js?v=1969"></script>
+    <script src="js/exercise-visuals.js?v=1969"></script>
+    <script src="js/strength-standards.js?v=1969"></script>
+    <script src="js/system-cards.js?v=1969"></script>
+    <script src="js/share-card.js?v=1969"></script>
+    <script src="js/story-events.js?v=1969"></script>
+    <script src="js/final-boss.js?v=1969"></script>
+    <script src="js/disciplines.js?v=1969"></script>
+    <script src="js/eveil.js?v=1969"></script>
     <script>
     /* 🔄 DÉVERROUILLAGE DE L'ORIENTATION
        Sur Android, l'orientation d'une PWA installée est figée à l'installation
@@ -4164,66 +4164,66 @@
       });
     })();
     </script>
-    <script src="js/app.js?v=1968"></script>
-    <script src="js/failles.js?v=1968"></script>
-    <script src="js/calendar-tab.js?v=1968"></script>
-    <script src="js/routine-blocks.js?v=1968"></script>
-    <script src="js/routine-builder.js?v=1968"></script>
-    <script src="js/etirements.js?v=1968"></script>
-    <script src="js/etoiles-enfants.js?v=1968"></script>
-    <script src="js/enfant-simple.js?v=1968"></script>
-    <script src="js/recompenses-adultes.js?v=1968"></script>
-    <script src="js/routine-print.js?v=1968"></script>
-    <script src="js/icons.js?v=1968"></script>
-    <script src="js/no-emoji.js?v=1968"></script>
-    <script src="js/fermer.js?v=1968"></script>
-    <script src="js/stat-noms.js?v=1968"></script>
-    <script src="js/fenetres.js?v=1968"></script>
-    <script src="js/seuil.js?v=1968"></script>
-    <script src="js/qrcode.js?v=1968"></script>
-    <script src="js/partage-seance.js?v=1968"></script>
-    <script src="js/salle.js?v=1968"></script>
-    <script src="js/sports.js?v=1968"></script>
-    <script src="js/strength-balance.js?v=1968"></script>
-    <script src="js/analyse.js?v=1968"></script>
-    <script src="js/limitations.js?v=1968"></script>
-    <script src="js/custom-exercises.js?v=1968"></script>
-    <script src="js/awakening-tree.js?v=1968"></script>
-    <script src="js/ui-kit.js?v=1968"></script>
-    <script src="js/feature-map.js?v=1968"></script>
-    <script src="js/visite.js?v=1968"></script>
-    <script src="js/weekly-recap.js?v=1968"></script>
-    <script src="js/workout-games.js?v=1968"></script>
-    <script src="js/kids-games.js?v=1968"></script>
-    <script src="js/bilan-4sem.js?v=1968"></script>
-    <script src="js/home-pro.js?v=1968"></script>
-    <script src="js/echelle.js?v=1968"></script>
-    <script src="js/seance-ecran.js?v=1968"></script>
-    <script src="js/regle-mesures.js?v=1968"></script>
-    <script src="js/photos-mesures.js?v=1968"></script>
-    <script src="js/back-button.js?v=1968"></script>
-    <script src="js/gestures.js?v=1968"></script>
-    <script src="js/rift-visuals.js?v=1968"></script>
-    <script src="js/musique.js?v=1968"></script>
-    <script src="js/family-sky.js?v=1968"></script>
-    <script src="js/family-week.js?v=1968"></script>
-    <script src="js/famille-page.js?v=1968"></script>
-    <script src="js/session-ux.js?v=1968"></script>
-    <script src="js/progress-tab.js?v=1968"></script>
-    <script src="js/progres-onglets.js?v=1968"></script>
-    <script src="js/dev-outils.js?v=1968"></script>
-    <script src="js/ressenti.js?v=1968"></script>
-    <script src="js/mission-semaine.js?v=1968"></script>
-    <script src="js/xp-fin.js?v=1968"></script>
-    <script src="js/fin-seance.js?v=1968"></script>
-    <script src="js/import-csv.js?v=1968"></script>
-    <script src="js/reglage-machine.js?v=1968"></script>
-    <script src="js/mon-defi.js?v=1968"></script>
-    <script src="js/health-sync.js?v=1968"></script>
-    <script src="js/regle.js?v=1968"></script>
-    <script src="js/run-gps.js?v=1968"></script>
-    <script src="js/run-coach.js?v=1968"></script>
-    <script src="js/backup.js?v=1968"></script>
+    <script src="js/app.js?v=1969"></script>
+    <script src="js/failles.js?v=1969"></script>
+    <script src="js/calendar-tab.js?v=1969"></script>
+    <script src="js/routine-blocks.js?v=1969"></script>
+    <script src="js/routine-builder.js?v=1969"></script>
+    <script src="js/etirements.js?v=1969"></script>
+    <script src="js/etoiles-enfants.js?v=1969"></script>
+    <script src="js/enfant-simple.js?v=1969"></script>
+    <script src="js/recompenses-adultes.js?v=1969"></script>
+    <script src="js/routine-print.js?v=1969"></script>
+    <script src="js/icons.js?v=1969"></script>
+    <script src="js/no-emoji.js?v=1969"></script>
+    <script src="js/fermer.js?v=1969"></script>
+    <script src="js/stat-noms.js?v=1969"></script>
+    <script src="js/fenetres.js?v=1969"></script>
+    <script src="js/seuil.js?v=1969"></script>
+    <script src="js/qrcode.js?v=1969"></script>
+    <script src="js/partage-seance.js?v=1969"></script>
+    <script src="js/salle.js?v=1969"></script>
+    <script src="js/sports.js?v=1969"></script>
+    <script src="js/strength-balance.js?v=1969"></script>
+    <script src="js/analyse.js?v=1969"></script>
+    <script src="js/limitations.js?v=1969"></script>
+    <script src="js/custom-exercises.js?v=1969"></script>
+    <script src="js/awakening-tree.js?v=1969"></script>
+    <script src="js/ui-kit.js?v=1969"></script>
+    <script src="js/feature-map.js?v=1969"></script>
+    <script src="js/visite.js?v=1969"></script>
+    <script src="js/weekly-recap.js?v=1969"></script>
+    <script src="js/workout-games.js?v=1969"></script>
+    <script src="js/kids-games.js?v=1969"></script>
+    <script src="js/bilan-4sem.js?v=1969"></script>
+    <script src="js/home-pro.js?v=1969"></script>
+    <script src="js/echelle.js?v=1969"></script>
+    <script src="js/seance-ecran.js?v=1969"></script>
+    <script src="js/regle-mesures.js?v=1969"></script>
+    <script src="js/photos-mesures.js?v=1969"></script>
+    <script src="js/back-button.js?v=1969"></script>
+    <script src="js/gestures.js?v=1969"></script>
+    <script src="js/rift-visuals.js?v=1969"></script>
+    <script src="js/musique.js?v=1969"></script>
+    <script src="js/family-sky.js?v=1969"></script>
+    <script src="js/family-week.js?v=1969"></script>
+    <script src="js/famille-page.js?v=1969"></script>
+    <script src="js/session-ux.js?v=1969"></script>
+    <script src="js/progress-tab.js?v=1969"></script>
+    <script src="js/progres-onglets.js?v=1969"></script>
+    <script src="js/dev-outils.js?v=1969"></script>
+    <script src="js/ressenti.js?v=1969"></script>
+    <script src="js/mission-semaine.js?v=1969"></script>
+    <script src="js/xp-fin.js?v=1969"></script>
+    <script src="js/fin-seance.js?v=1969"></script>
+    <script src="js/import-csv.js?v=1969"></script>
+    <script src="js/reglage-machine.js?v=1969"></script>
+    <script src="js/mon-defi.js?v=1969"></script>
+    <script src="js/health-sync.js?v=1969"></script>
+    <script src="js/regle.js?v=1969"></script>
+    <script src="js/run-gps.js?v=1969"></script>
+    <script src="js/run-coach.js?v=1969"></script>
+    <script src="js/backup.js?v=1969"></script>
 
     <!-- Adventure + Challenge hook -->
     <script>

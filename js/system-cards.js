@@ -34,16 +34,16 @@ const SYSTEM_CARDS = [
     { cat: 'Force', color: '#ef4444', icon: '⚔️', title: 'Sans Pitié', text: "Sois impitoyable envers ta faiblesse, pas envers toi-même. La différence : l'une te détruit, l'autre te bâtit." },
 
     // ── FOCUS ────────────────────────────────────────────────────
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Une Seule Cible', text: "Le Chasseur qui poursuit deux proies n'en attrape aucune. Aujourd'hui, une intention. Un objectif. Frappe-le jusqu'à ce qu'il tombe." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Présence Totale', text: "Ton esprit vagabonde pendant la série ? Tu perds. Sois entièrement dans le mouvement. Le Système récompense la présence, pas la présence physique." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Le Bruit du Monde', text: "Coupe les notifications. Coupe les doutes. Coupe les voix. Dans le silence, le Joueur entend enfin le Système — et lui-même." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Intention Claire', text: "Avant de soulever, sache pourquoi. Un mouvement sans intention est un mouvement gaspillé. Le focus précède la force." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Maintenant', text: "Le passé est verrouillé. Le futur n'existe pas encore. La seule Faille que tu peux affronter est celle qui s'ouvre maintenant. Entre." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Connexion Esprit-Muscle', text: "Sens le muscle travailler. Dirige ta conscience dans la fibre. C'est là que naît la vraie croissance — dans l'attention, pas la quantité." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Élaguer', text: "Retire tout ce qui ne te rend pas plus fort. Distractions, plaintes, comparaisons. Le Chasseur affûté ne garde que l'essentiel." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Le Prochain Pas', text: "Ne regarde pas le sommet, il t'écrasera de son ombre. Regarde la prochaine répétition. Puis la suivante. C'est ainsi qu'on gravit." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Discipline du Regard', text: "Là où va ton attention va ton énergie. Aujourd'hui, fixe ton objectif et refuse de détourner les yeux." },
-    { cat: 'Focus', color: '#06b6d4', icon: '🎯', title: 'Le Calme du Prédateur', text: "Avant l'effort explosif, le calme absolu. Respire. Concentre. Puis libère tout. La maîtrise précède la puissance." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Une Seule Cible', text: "Le Chasseur qui poursuit deux proies n'en attrape aucune. Aujourd'hui, une intention. Un objectif. Frappe-le jusqu'à ce qu'il tombe." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Présence Totale', text: "Ton esprit vagabonde pendant la série ? Tu perds. Sois entièrement dans le mouvement. Le Système récompense la présence, pas la présence physique." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Le Bruit du Monde', text: "Coupe les notifications. Coupe les doutes. Coupe les voix. Dans le silence, le Joueur entend enfin le Système — et lui-même." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Intention Claire', text: "Avant de soulever, sache pourquoi. Un mouvement sans intention est un mouvement gaspillé. Le focus précède la force." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Maintenant', text: "Le passé est verrouillé. Le futur n'existe pas encore. La seule Faille que tu peux affronter est celle qui s'ouvre maintenant. Entre." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Connexion Esprit-Muscle', text: "Sens le muscle travailler. Dirige ta conscience dans la fibre. C'est là que naît la vraie croissance — dans l'attention, pas la quantité." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Élaguer', text: "Retire tout ce qui ne te rend pas plus fort. Distractions, plaintes, comparaisons. Le Chasseur affûté ne garde que l'essentiel." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Le Prochain Pas', text: "Ne regarde pas le sommet, il t'écrasera de son ombre. Regarde la prochaine répétition. Puis la suivante. C'est ainsi qu'on gravit." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Discipline du Regard', text: "Là où va ton attention va ton énergie. Aujourd'hui, fixe ton objectif et refuse de détourner les yeux." },
+    { cat: 'Focus', color: '#3b82d6', icon: '🎯', title: 'Le Calme du Prédateur', text: "Avant l'effort explosif, le calme absolu. Respire. Concentre. Puis libère tout. La maîtrise précède la puissance." },
 
     // ── SAGESSE ──────────────────────────────────────────────────
     { cat: 'Sagesse', color: '#4ade80', icon: '📜', title: 'Le Repos est une Arme', text: "Même une Ancre se repose. Le muscle ne grandit pas pendant l'effort, mais pendant la récupération. Respecte le repos comme tu respectes l'effort." },

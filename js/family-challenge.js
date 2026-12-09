@@ -679,11 +679,11 @@
     // Défi en cours
     var d = st.def;
     var barre = '<div style="height:9px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;margin:9px 0 7px;">'
-      + '<div style="height:100%;width:' + st.pct + '%;background:linear-gradient(90deg,#22d3ee,#60a8f0);border-radius:99px;"></div></div>';
+      + '<div style="height:100%;width:' + st.pct + '%;background:linear-gradient(90deg,#60a8f0,#60a8f0);border-radius:99px;"></div></div>';
     var membres = st.perMember.map(function (m) {
       return '<div style="display:flex;align-items:center;gap:7px;font-size:0.74em;color:#cbd5e1;padding:3px 0;">'
         + '<span>' + _av(m.avatar, 22) + '</span><span style="flex:1;">' + esc(m.name) + '</span>'
-        + '<span style="color:#22d3ee;font-weight:800;">' + m.value + ' ' + esc(d.unit) + '</span></div>';
+        + '<span style="color:#60a8f0;font-weight:800;">' + m.value + ' ' + esc(d.unit) + '</span></div>';
     }).join('') || '<div style="font-size:0.72em;color:#8391a7;">Aucune contribution pour l\'instant.</div>';
 
     var entete = st.atteint
@@ -709,12 +709,12 @@
         +   'Vous y êtes arrivés ensemble. ' + st.total + ' / ' + st.cible + '.</div>'
         + '<button onclick="AwakCoopClore()" '
         +   'style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:none;'
-        +   'cursor:pointer;background:linear-gradient(160deg,#a5f3fc,#22d3ee 45%,#0e7490);'
+        +   'cursor:pointer;background:linear-gradient(160deg,#bfdbfe,#60a8f0 45%,#174d8a);'
         +   'color:#04162b;font-weight:900;font-size:0.78em;letter-spacing:0.5px;">'
         +   'CLORE ET EN LANCER UN AUTRE</button>'
         + '</div>';
     }
-    return annonce + '<div style="background:linear-gradient(160deg,#0a1620,#0d0d12);border:1px solid rgba(34,211,238,' + (st.atteint ? '0.45' : '0.22') + ');border-radius:18px;padding:15px;margin-bottom:14px;">'
+    return annonce + '<div style="background:linear-gradient(160deg,#0a1620,#0d0d12);border:1px solid rgba(96,168,240,' + (st.atteint ? '0.45' : '0.22') + ');border-radius:18px;padding:15px;margin-bottom:14px;">'
       + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">'
       +   '<span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(96,168,240,0.16);">' + _ic(COOP_ICO[st.type] || 'groupe', 19, '#93c5fd') + '</span>'
       +   '<div style="flex:1;min-width:0;"><div style="font-size:0.62em;font-weight:800;letter-spacing:0.5px;color:#60a8f0;">DÉFI D\'ÉQUIPE</div>' + entete + '</div>'

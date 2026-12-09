@@ -20,7 +20,7 @@
 (function () {
   'use strict';
   var ID = 'awakSeuilOverlay';
-  var CYAN = '34,211,238', CYAN_C = '103,232,249';
+  var CYAN = '96,168,240', CYAN_C = '147,197,253';
   var SERIF = "'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif";
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }

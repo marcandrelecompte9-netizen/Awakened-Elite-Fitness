@@ -295,7 +295,7 @@
       + '<h3 style="margin:10px 0 8px;color:#fff;font-size:1.15em;">Le Parcours de l\'Éveil</h3>'
       + '<p style="margin:0 0 6px;color:#cbd5e1;font-size:0.85em;line-height:1.5;">Nouveau dans l\'entraînement ? Pendant <strong>4 semaines</strong>, je t\'accompagne de A à Z : séances toutes simples qui progressent, sommeil, repas, rythme de vie.</p>'
       + '<p style="margin:0 0 18px;color:#94a3b8;font-size:0.75em;line-height:1.45;">Quelques questions sur ton quotidien, et tout est construit pour TOI. Fondé sur des principes documentés, jamais imposé.</p>'
-      + '<button onclick="awakEveilStartQuestionnaire()" style="width:100%;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;border-radius:12px;padding:13px;font-size:0.92em;font-weight:800;cursor:pointer;margin-bottom:9px;">✨ Je commence l\'Éveil</button>'
+      + '<button onclick="awakEveilStartQuestionnaire()" style="width:100%;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;border-radius:12px;padding:13px;font-size:0.92em;font-weight:800;cursor:pointer;margin-bottom:9px;">✨ Je commence l\'Éveil</button>'
       + '<button onclick="document.getElementById(\'eveilOfferModal\').remove()" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.13);color:#94a3b8;border-radius:12px;padding:11px;font-size:0.82em;font-weight:700;cursor:pointer;">Je connais déjà, non merci</button>'
       + '</div>';
     document.body.appendChild(ov);
@@ -647,7 +647,7 @@
       mode: 'timer', restBetweenSets: repos,
       type: 'eveil', _eveil: true,
       badgeHTML: '🌅 Éveil — Semaine ' + wk, badgeColor: '#a855f7',
-      badgeStyle: 'linear-gradient(135deg,#22d3ee,#0891b2)'
+      badgeStyle: 'linear-gradient(135deg,#1d5fa8,#60a8f0)'
     };
   }
   // ── SÉANCE EN FAMILLE (bonus jour de repos — ne valide PAS le jour) ────
@@ -756,7 +756,7 @@
         + '<div style="font-weight:900;color:#fff;margin:6px 0 4px;">Le lancement est réussi</div>'
         + '<div style="font-size:0.78em;color:#cbd5e1;line-height:1.5;margin-bottom:14px;">4 semaines de constance — le plus dur est derrière toi. Une habitude s\'ancre vraiment vers ~66 jours : tu es à mi-chemin, et l\'app continue de t\'accompagner. Le plan hebdomadaire prend le relais avec la surcharge progressive.</div>'
         + '<div style="font-size:0.72em;color:#a855f7;font-weight:700;margin-bottom:10px;">Tu te sens prêt·e à voler de tes propres ailes ?</div>'
-        + '<button onclick="awakEveilStop()" style="background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;border-radius:11px;padding:11px 18px;font-size:0.85em;font-weight:800;cursor:pointer;width:100%;margin-bottom:8px;">✨ Je suis prêt·e — passer au plan hebdo</button>'
+        + '<button onclick="awakEveilStop()" style="background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;border-radius:11px;padding:11px 18px;font-size:0.85em;font-weight:800;cursor:pointer;width:100%;margin-bottom:8px;">✨ Je suis prêt·e — passer au plan hebdo</button>'
         + '<button onclick="awakEveilExtend()" style="background:rgba(255,255,255,0.04);border:1px solid rgba(168,85,247,0.4);color:#e2e8f0;border-radius:11px;padding:10px 18px;font-size:0.8em;font-weight:700;cursor:pointer;width:100%;">🌱 Pas encore — 2 semaines de plus, à mon rythme</button>'
         + '<div style="font-size:0.66em;color:#8391a7;line-height:1.45;margin-top:9px;">Aucune pression : prolonger est tout aussi valable. Certains ont besoin de plus de temps, et c\'est parfaitement normal.</div>'
         + '</div>';
@@ -786,17 +786,17 @@
     // 📌 Intention d'implémentation : rappel du plan « après X, je fais ma séance »
     var anchorTxt = ANCHOR_LABELS[j.answers.anchor] || '';
     if (doneToday) {
-      sessionHTML = '<div style="padding:11px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.3);border-radius:11px;text-align:center;font-size:0.8em;color:#67e8f9;font-weight:700;">✓ Séance du jour accomplie — bravo !</div>';
+      sessionHTML = '<div style="padding:11px;background:rgba(96,168,240,0.08);border:1px solid rgba(96,168,240,0.3);border-radius:11px;text-align:center;font-size:0.8em;color:#93c5fd;font-weight:700;">✓ Séance du jour accomplie — bravo !</div>';
     } else if (isWork && !_buildTodayWorkout(j).exercises.length) {
-      sessionHTML = '<div style="padding:11px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:11px;font-size:0.78em;color:#cbd5e1;line-height:1.5;">Aucun exercice de la séance du jour ne convient à tes limitations. Fais une marche douce, ou <span onclick="if(window.AwakLimitations)AwakLimitations.ouvrir()" style="color:#67e8f9;font-weight:800;cursor:pointer;text-decoration:underline;">revois tes limitations</span>.</div>';
+      sessionHTML = '<div style="padding:11px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:11px;font-size:0.78em;color:#cbd5e1;line-height:1.5;">Aucun exercice de la séance du jour ne convient à tes limitations. Fais une marche douce, ou <span onclick="if(window.AwakLimitations)AwakLimitations.ouvrir()" style="color:#93c5fd;font-weight:800;cursor:pointer;text-decoration:underline;">revois tes limitations</span>.</div>';
     } else if (isWork) {
       var _wJour = _buildTodayWorkout(j), _note = _noteAdaptation(_wJour);
       if (_wJour._eveilAdapteA && _wJour._eveilAdapteA.length) _note = 'Adaptée à ' + _wJour._eveilAdapteA.join(', ') + (_note ? ' · ' + _note : '');
       var btnLabel = mood === 'tired'
         ? '▶ Séance douce du jour · ' + SESSIONS[wk].title + ' (version allégée)'
         : '▶ Séance du jour · ' + SESSIONS[wk].title + ' (~' + _dureeSeance(j) + ' min)';
-      sessionHTML = (_note ? '<div style="font-size:0.7em;color:#67e8f9;font-weight:700;margin-bottom:7px;">' + _note + '</div>' : '')
-        + '<button onclick="awakEveilLaunchToday()" style="width:100%;background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;border-radius:12px;padding:12px;font-size:0.88em;font-weight:800;cursor:pointer;">' + btnLabel + '</button>'
+      sessionHTML = (_note ? '<div style="font-size:0.7em;color:#93c5fd;font-weight:700;margin-bottom:7px;">' + _note + '</div>' : '')
+        + '<button onclick="awakEveilLaunchToday()" style="width:100%;background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;border-radius:12px;padding:12px;font-size:0.88em;font-weight:800;cursor:pointer;">' + btnLabel + '</button>'
         + (_quietAuto(j)
             ? (_quietMode(j)
                 ? '<div style="text-align:center;font-size:0.66em;color:#94a3b8;margin-top:5px;">🤫 Séance silencieuse — sans sauts ni impacts · <span onclick="awakEveilToggleQuiet()" style="color:#a855f7;font-weight:800;cursor:pointer;text-decoration:underline;">pas besoin ?</span></div>'
@@ -811,7 +811,7 @@
       } else if (j.answers.kids === 'bebe') {
         kidsRest = '<div style="margin-top:8px;font-size:0.7em;color:#94a3b8;text-align:center;">👶 Une marche en poussette, c\'est de l\'activité qui compte.</div>';
       }
-      sessionHTML = '<div style="padding:11px;background:rgba(6,182,212,0.07);border:1px solid rgba(6,182,212,0.25);border-radius:11px;text-align:center;font-size:0.78em;color:#67e8f9;font-weight:600;">🌿 Jour de récupération — la marche et tes habitudes suffisent aujourd\'hui.</div>' + kidsRest;
+      sessionHTML = '<div style="padding:11px;background:rgba(59,130,214,0.07);border:1px solid rgba(59,130,214,0.25);border-radius:11px;text-align:center;font-size:0.78em;color:#93c5fd;font-weight:600;">🌿 Jour de récupération — la marche et tes habitudes suffisent aujourd\'hui.</div>' + kidsRest;
     }
 
     return '<div id="eveilCardInner" style="background:linear-gradient(160deg,rgba(168,85,247,0.1),rgba(15,16,20,0.4));border:1px solid rgba(168,85,247,0.35);border-radius:16px;padding:16px;margin-bottom:15px;">'
@@ -840,8 +840,8 @@
       + (j.answers.kids && j.answers.kids !== 'non'
           ? (function () {
               var adv = _timingAdvice(j.answers);
-              return '<div onclick="awakEveilToggleTiming()" style="margin-top:9px;padding:10px 12px;background:rgba(6,182,212,0.05);border:1px solid rgba(6,182,212,0.22);border-radius:11px;cursor:pointer;">'
-                + '<div style="display:flex;align-items:center;gap:8px;"><span style="font-size:0.85em;font-weight:800;color:#67e8f9;flex:1;">🕐 Matin ou soir avec des enfants ?</span><span style="color:#67e8f9;font-size:0.75em;">▾</span></div>'
+              return '<div onclick="awakEveilToggleTiming()" style="margin-top:9px;padding:10px 12px;background:rgba(59,130,214,0.05);border:1px solid rgba(59,130,214,0.22);border-radius:11px;cursor:pointer;">'
+                + '<div style="display:flex;align-items:center;gap:8px;"><span style="font-size:0.85em;font-weight:800;color:#93c5fd;flex:1;">🕐 Matin ou soir avec des enfants ?</span><span style="color:#93c5fd;font-size:0.75em;">▾</span></div>'
                 + '<div id="eveilTimingBody" style="display:none;font-size:0.75em;color:#cbd5e1;line-height:1.55;margin-top:8px;">'
                 + '<div style="font-weight:700;color:#e2e8f0;margin-bottom:7px;">' + adv.verdict + '</div>'
                 + adv.points.map(function (p) { return '<div style="margin-bottom:6px;">' + p + '</div>'; }).join('')
@@ -912,7 +912,7 @@
     try { kid = !!(global.AwakYouth && global.AwakYouth.isChild && global.AwakYouth.isChild()); } catch (e) { _awkE(e); }
     var btn = function (action, txt, principal) {
       return '<button onclick="' + action + '" style="width:100%;min-height:auto;padding:12px;border-radius:12px;cursor:pointer;font-size:0.86em;font-weight:800;margin-top:8px;'
-        + (principal ? 'background:linear-gradient(135deg,#22d3ee,#0891b2);border:none;color:#04121f;'
+        + (principal ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);border:none;color:#ffffff;'
                      : 'background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.13);color:#cbd5e1;') + '">' + txt + '</button>';
     };
     var html;

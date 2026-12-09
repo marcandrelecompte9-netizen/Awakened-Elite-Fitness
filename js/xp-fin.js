@@ -31,11 +31,11 @@
     var pc = Math.max(3, Math.min(100, Math.round(dans / pas * 100)));
     var c = document.createElement('div');
     c.id = 'awakXpFin';
-    c.style.cssText = 'margin:0 0 14px;padding:13px 15px;border-radius:14px;background:linear-gradient(160deg,rgba(34,211,238,0.10),rgba(34,211,238,0.02));border:1px solid rgba(34,211,238,0.35);text-align:left;';
+    c.style.cssText = 'margin:0 0 14px;padding:13px 15px;border-radius:14px;background:linear-gradient(160deg,rgba(96,168,240,0.10),rgba(96,168,240,0.02));border:1px solid rgba(96,168,240,0.35);text-align:left;';
     c.innerHTML = '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">'
-      + '<span style="font-size:1.35em;font-weight:900;color:#67e8f9;">+' + gain + ' XP</span>'
+      + '<span style="font-size:1.35em;font-weight:900;color:#93c5fd;">+' + gain + ' XP</span>'
       + '<span style="font-size:0.74em;font-weight:800;color:#cbd5e1;">Niveau ' + n + '</span></div>'
-      + '<div style="height:7px;border-radius:99px;background:rgba(255,255,255,0.08);margin:8px 0 6px;overflow:hidden;"><div style="height:100%;width:' + pc + '%;background:linear-gradient(90deg,#22d3ee,#0891b2);border-radius:99px;"></div></div>'
+      + '<div style="height:7px;border-radius:99px;background:rgba(255,255,255,0.08);margin:8px 0 6px;overflow:hidden;"><div style="height:100%;width:' + pc + '%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);border-radius:99px;"></div></div>'
       + '<div style="font-size:0.74em;color:#a3b1c2;">Encore ' + reste + ' XP pour le niveau ' + (n + 1) + '</div>'
       + (function () { try { return window.AwakMission ? AwakMission.ligneFin() : ''; } catch (e) { return ''; } })();
     // v1413 : juste sous les chiffres, avant le butin / les records (les autres blocs sont dans « Détails »)

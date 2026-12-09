@@ -76,7 +76,7 @@
                 id: 'frozen_city',
                 name: 'Ville Figée',
                 emoji: '🏙️',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: 'Une ville où le temps s\'est arrêté. Les habitants sont devenus des statues qui s\'animent au passage.',
                 briefing: 'Mouvement lent. Force pure. Le temps t\'aidera ici.',
                 primaryStat: 'STR',
@@ -168,7 +168,7 @@
                 id: 'glass_cathedral',
                 name: 'Cathédrale de Verre',
                 emoji: '⛪',
-                color: '#22d3ee',
+                color: '#60a8f0',
                 description: 'Un lieu sacré entièrement en verre. Le moindre faux mouvement résonne dans l\'éternité.',
                 briefing: 'Maîtrise totale. Contrôle chaque répétition. Le silence te juge.',
                 primaryStat: 'SEN',
@@ -230,7 +230,7 @@
                 id: 'storm_peak',
                 name: 'Pic de la Tempête',
                 emoji: '⛰️',
-                color: '#0891b2',
+                color: '#1d5fa8',
                 description: 'Un sommet où la foudre ne s\'arrête jamais. L\'air est rare. Chaque pas est une victoire.',
                 briefing: 'Explosivité. Frappe entre les éclairs. Sois rapide.',
                 primaryStat: 'AGI',
@@ -462,7 +462,7 @@
             { id:'frenzy',    name:'Frénésie',    emoji:'🔥', color:'#ef4444', weight:10,
               desc:'La Faille s\'effondre vite. Durée de vie réduite, mais récompense majorée.',
               hpMult:0.85, xpMult:1.5, hideHp:false, lifetimeCut:0.5 },
-            { id:'echo',      name:'Écho',        emoji:'🪞', color:'#06b6d4', weight:6,
+            { id:'echo',      name:'Écho',        emoji:'🪞', color:'#3b82d6', weight:6,
               desc:'Tout est dédoublé. Plus de monstres, plus d\'XP. Le combat sera long.',
               hpMult:0.7, xpMult:1.8, hideHp:false, extraWave:true },
             { id:'lode',      name:'Filon',       emoji:'💎', color:'#10b981', weight:8,
@@ -3965,8 +3965,8 @@
                     })() : ''}
 
                     <!-- Message Système -->
-                    <div style="margin-top:14px;padding:12px 14px;background:rgba(34,211,238,0.08);border-left:3px solid #22d3ee;border-radius:10px;">
-                        <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:4px;">SYSTÈME</div>
+                    <div style="margin-top:14px;padding:12px 14px;background:rgba(96,168,240,0.08);border-left:3px solid #60a8f0;border-radius:10px;">
+                        <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:4px;">SYSTÈME</div>
                         <div style="color:#cbd5e1;font-size:0.85em;font-style:italic;line-height:1.5;">${getSystemMessageForGrade(grade)}</div>
                     </div>
                 </div>
@@ -4134,7 +4134,7 @@
                 id: 'spectre',
                 name: 'Spectre Médical',
                 emoji: '👻',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: 'Il flotte dans tes mouvements. Tu perds tes repères.',
                 handicap: { type: 'reduce_xp', label: 'XP réduite de 20% par séance' },
                 huntDuration: 16,
@@ -4869,8 +4869,8 @@
                     </div>
 
                     <!-- Message Système -->
-                    <div style="padding:12px 14px;background:rgba(34,211,238,0.08);border-left:3px solid #22d3ee;border-radius:10px;">
-                        <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:4px;">SYSTÈME</div>
+                    <div style="padding:12px 14px;background:rgba(96,168,240,0.08);border-left:3px solid #60a8f0;border-radius:10px;">
+                        <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:4px;">SYSTÈME</div>
                         <div style="color:#cbd5e1;font-size:0.85em;font-style:italic;line-height:1.5;">${monster.isAlpha ? 'Il était devenu fort. Trop fort. Bien joué.' : 'Une menace de moins. Continue.'}</div>
                     </div>
 
@@ -5046,8 +5046,8 @@
                     </div>
 
                     <!-- Lore court -->
-                    <div style="background:rgba(34,211,238,0.06);border-left:3px solid #22d3ee;border-radius:10px;padding:10px 12px;margin-bottom:14px;">
-                        <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:3px;">SYSTÈME</div>
+                    <div style="background:rgba(96,168,240,0.06);border-left:3px solid #60a8f0;border-radius:10px;padding:10px 12px;margin-bottom:14px;">
+                        <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:3px;">SYSTÈME</div>
                         <div style="color:#cbd5e1;font-size:0.78em;font-style:italic;line-height:1.5;">
                             ${monster.isAlpha
                                 ? 'Il s\'est stabilisé. Plus difficile maintenant. Mais le récompenser sera plus généreux.'
@@ -5133,7 +5133,7 @@
                 name: 'Maître Chen',
                 title: 'Le Sage',
                 emoji: '🧘',
-                color: '#06b6d4',
+                color: '#3b82d6',
                 description: 'Maître d\'arts martiaux ancien. Il voit ce que les autres ne voient pas.',
                 lore: 'Il étudie les Failles depuis le début. Il pense que le Système n\'est pas notre ami.',
                 bonus: { stat: 'PER', mult: 0.15, label: '+15% PER · +10% de temps pour finir les Failles' },
@@ -5468,8 +5468,8 @@
                         <div style="color:${companion.color};font-weight:800;font-size:0.85em;">${companion.bonus.label}</div>
                     </div>
 
-                    <div style="margin-top:14px;padding:11px 12px;background:rgba(34,211,238,0.08);border-left:3px solid #22d3ee;border-radius:10px;">
-                        <div style="font-size:0.6em;color:#22d3ee;font-weight:900;letter-spacing:2px;margin-bottom:3px;">SYSTÈME</div>
+                    <div style="margin-top:14px;padding:11px 12px;background:rgba(96,168,240,0.08);border-left:3px solid #60a8f0;border-radius:10px;">
+                        <div style="font-size:0.6em;color:#60a8f0;font-weight:900;letter-spacing:2px;margin-bottom:3px;">SYSTÈME</div>
                         <div style="color:#cbd5e1;font-size:0.78em;font-style:italic;line-height:1.5;text-align:left;">${companion.lore}</div>
                     </div>
 
@@ -5539,7 +5539,7 @@
                 ]
             },
             chen: {
-                color: '#06b6d4', emoji: '🧘', image: 'images/story/rencontre_chen.webp',
+                color: '#3b82d6', emoji: '🧘', image: 'images/story/rencontre_chen.webp',
                 pages: [
                     "Au sommet, le silence est total. « Même moi je me tais ici », chuchote {partenaire}, impressionné{pe}. Tu t'inclines légèrement devant le vieil homme assis en méditation.",
                     "Le maître ouvre les yeux. « Beaucoup montent vite, et redescendent plus vite encore. Vous, vous êtes revenus. Encore. Et encore. »",
@@ -5632,7 +5632,7 @@
             {
                 id: 'rift_chen', companionId: 'chen', companionMech: 'posture_parfaite',
                 name: 'Le Sommet du Sage',
-                emoji: '🧘', color: '#06b6d4',
+                emoji: '🧘', color: '#3b82d6',
                 description: 'Au plus haut d\'une Faille interminable, un vieux maître observe ceux qui montent jusqu\'à lui.',
                 briefing: 'Peu arrivent jusqu\'ici. Il ne parle qu\'à ceux qui ont prouvé leur constance.',
                 levelRequired: 50,

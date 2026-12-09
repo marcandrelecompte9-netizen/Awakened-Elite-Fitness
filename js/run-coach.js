@@ -25,7 +25,7 @@
 (function () {
   'use strict';
 
-  var ACC = '#22d3ee', OR = '#fbbf24', VIO = '#a78bfa', ROSE = '#f472b6', ROUGE = '#f87171';
+  var ACC = '#60a8f0', OR = '#fbbf24', VIO = '#a78bfa', ROSE = '#f472b6', ROUGE = '#f87171';
   var JOUR = 864e5;
 
   // ── outils ─────────────────────────────────────────────────────────
@@ -76,7 +76,7 @@
   function bouton(onclick, txt, principal, coul) {
     coul = coul || ACC;
     return '<button onclick="' + onclick + '" style="min-height:auto;padding:11px 12px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.8em;'
-      + (principal ? 'background:linear-gradient(135deg,' + coul + ',' + (coul === OR ? '#d97706' : '#0891b2') + ');border:none;color:#04121f;'
+      + (principal ? 'background:linear-gradient(135deg,' + coul + ',' + (coul === OR ? '#d97706' : '#1d5fa8') + ');border:none;color:#ffffff;'
                    : 'background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;') + '">' + txt + '</button>';
   }
 
@@ -147,7 +147,7 @@
           + (p.longue < 10000 ? 'Le demi s\'estime après une sortie de 10 km, le marathon après 18 km.' : 'Le marathon s\'estime après une sortie de 18 km.') + '</div>';
       }
       var v = vma();
-      html += '<div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.22);">'
+      html += '<div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.22);">'
         + '<div style="flex-shrink:0;text-align:center;"><div style="font-size:1.2em;font-weight:900;color:' + ACC + ';">' + v.toFixed(1).replace('.', ',') + '</div>'
         + '<div style="font-size:0.56em;color:#8391a7;font-weight:800;">km/h</div></div>'
         + '<div style="flex:1;min-width:0;font-size:0.7em;color:#cbd5e1;line-height:1.55;">'
@@ -164,7 +164,7 @@
           var cour = i === w.length - 1;
           return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;">'
             + '<span style="font-size:0.55em;color:' + (cour ? '#e2e8f0' : '#8391a7') + ';font-weight:800;">' + (x.km ? Math.round(x.km) : '') + '</span>'
-            + '<span style="width:100%;height:' + h + 'px;border-radius:4px;background:' + (cour ? ACC : 'rgba(34,211,238,0.35)') + ';"></span></div>';
+            + '<span style="width:100%;height:' + h + 'px;border-radius:4px;background:' + (cour ? ACC : 'rgba(96,168,240,0.35)') + ';"></span></div>';
         }).join('') + '</div>'
       + '<div style="display:flex;justify-content:space-between;font-size:0.56em;color:#7c8aa0;font-weight:800;margin-top:3px;"><span>il y a 8 sem.</span><span>km par semaine</span><span>cette sem.</span></div>';
     var cur = w[7].km, prec = w[6].km;
@@ -250,7 +250,7 @@
       + '<div style="display:flex;gap:6px;">' + modes.map(function (m) {
           var on = sel.mode === m;
           return '<button data-mode="' + m + '" style="flex:1;min-width:0;min-height:auto;padding:9px 4px;border-radius:11px;cursor:pointer;font-family:inherit;font-weight:800;font-size:0.74em;'
-            + (on ? 'background:rgba(34,211,238,0.14);border:1.5px solid ' + ACC + ';color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#94a3b8;') + '">' + NOMS[m] + '</button>';
+            + (on ? 'background:rgba(96,168,240,0.14);border:1.5px solid ' + ACC + ';color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#94a3b8;') + '">' + NOMS[m] + '</button>';
         }).join('') + '</div>'
       + '<div id="awkCoachCfg" style="margin-top:10px;"></div>'
       + '<button onclick="AwakCoachRun.reglagesUI()" style="display:flex;align-items:center;gap:7px;margin-top:10px;min-height:auto;padding:6px 0;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:0.72em;font-weight:800;color:#94a3b8;">'
@@ -271,7 +271,7 @@
       var seg = function (k, t) {
         var on = sel.kind === k;
         return '<button data-kind="' + k + '" style="flex:1;min-height:auto;padding:7px;border-radius:8px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.74em;'
-          + (on ? 'background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;' : 'background:transparent;color:#94a3b8;') + '">' + t + '</button>';
+          + (on ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;' : 'background:transparent;color:#94a3b8;') + '">' + t + '</button>';
       };
       var html = '<div style="display:flex;gap:3px;padding:3px;border-radius:11px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);margin-bottom:12px;">'
         + seg('distance', 'Distance') + seg('duree', 'Durée') + '</div>';
@@ -280,7 +280,7 @@
           + '<div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;">'
           +   '<span style="font-size:0.72em;color:#94a3b8;font-weight:800;">Temps visé</span>'
           +   '<button id="awkObjTempsBtn" style="min-height:auto;padding:5px 11px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:0.7em;font-weight:800;'
-          +     (sel.min ? 'background:rgba(34,211,238,0.14);border:1px solid ' + ACC + ';color:#fff;">Activé' : 'background:transparent;border:1px solid rgba(255,255,255,0.15);color:#94a3b8;">Sans temps') + '</button></div>'
+          +     (sel.min ? 'background:rgba(96,168,240,0.14);border:1px solid ' + ACC + ';color:#fff;">Activé' : 'background:transparent;border:1px solid rgba(255,255,255,0.15);color:#94a3b8;">Sans temps') + '</button></div>'
           + (sel.min ? R.html('awkObjMin', { min: 5, max: 300, pas: 1, val: sel.min, unite: 'min' }) + '<div id="awkObjAllure" style="text-align:center;font-size:0.74em;color:' + ACC + ';font-weight:800;margin-top:6px;"></div>' : '');
       } else {
         html += R.html('awkObjDur', { min: 10, max: 180, pas: 5, val: sel.dur, unite: 'min' });
@@ -321,7 +321,7 @@
           + '<span style="display:block;font-size:0.68em;color:#94a3b8;margin-top:2px;line-height:1.4;">' + T.desc + '</span></button>';
       }).join('')
         + '<label style="display:flex;align-items:center;gap:9px;font-size:0.74em;color:#cbd5e1;margin-top:6px;cursor:pointer;">'
-        + '<input type="checkbox" id="awkEchauf" ' + (sel.echauf ? 'checked' : '') + ' style="width:18px;height:18px;accent-color:#22d3ee;"> Échauffement 10 min et retour au calme 5 min</label>'
+        + '<input type="checkbox" id="awkEchauf" ' + (sel.echauf ? 'checked' : '') + ' style="width:18px;height:18px;accent-color:#60a8f0;"> Échauffement 10 min et retour au calme 5 min</label>'
         + (v ? '' : '<div style="font-size:0.66em;color:#8391a7;margin-top:8px;">Fais une sortie de 3 km ou plus : l\'app calculera ta VMA et tes allures cibles.</div>');
       h.querySelectorAll('[data-tpl]').forEach(function (b) { b.onclick = function () { sel.tpl = b.getAttribute('data-tpl'); rendreCfg(); }; });
       var ec = document.getElementById('awkEchauf'); if (ec) ec.onchange = function () { sel.echauf = ec.checked; };
@@ -981,13 +981,13 @@
     var P = prefs();
     var chip = function (attr, val, txt, on) {
       return '<button data-' + attr + '="' + val + '" style="min-height:auto;padding:9px 4px;border-radius:11px;cursor:pointer;font-family:inherit;font-weight:800;font-size:0.76em;'
-        + (on ? 'background:rgba(34,211,238,0.14);border:1.5px solid ' + ACC + ';color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#94a3b8;') + '">' + txt + '</button>';
+        + (on ? 'background:rgba(96,168,240,0.14);border:1.5px solid ' + ACC + ';color:#fff;' : 'background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.1);color:#94a3b8;') + '">' + txt + '</button>';
     };
     var bascule = function (id, txt, on, aide) {
       return '<label style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,0.05);cursor:pointer;">'
         + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:0.8em;color:#e2e8f0;font-weight:700;">' + txt + '</span>'
         + (aide ? '<span style="display:block;font-size:0.66em;color:#8391a7;margin-top:1px;">' + aide + '</span>' : '') + '</span>'
-        + '<input type="checkbox" data-c="' + id + '" ' + (on ? 'checked' : '') + ' style="width:20px;height:20px;accent-color:#22d3ee;"></label>';
+        + '<input type="checkbox" data-c="' + id + '" ' + (on ? 'checked' : '') + ' style="width:20px;height:20px;accent-color:#60a8f0;"></label>';
     };
     var ov = feuille('awkRunPrefs',
       '<div style="font-size:1.1em;font-weight:900;color:#fff;margin-bottom:2px;">Voix et pause auto</div>'
@@ -1001,7 +1001,7 @@
       + bascule('reste', 'Distance restante', P.c.reste, 'quand un objectif de distance est fixé')
       + titre('PAUSE AUTOMATIQUE')
       + bascule('autoPause', 'Arrêter le chrono quand je m\'arrête', P.autoPause, 'Feu rouge, lacet : le chrono reprend tout seul quand tu repars.')
-      + '<button id="awkPrefsOk" style="width:100%;margin-top:14px;min-height:auto;padding:13px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.88em;background:linear-gradient(135deg,#22d3ee,#0891b2);color:#04121f;">OK</button>');
+      + '<button id="awkPrefsOk" style="width:100%;margin-top:14px;min-height:auto;padding:13px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:0.88em;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#ffffff;">OK</button>');
     ov.querySelectorAll('[data-f]').forEach(function (b) {
       b.onclick = function () { var x = prefs(); x.freq = b.getAttribute('data-f'); ecrire('awakRunPrefs', x); reglagesUI(); };
     });
@@ -1106,7 +1106,7 @@
     var moy = allureMoy(s);
     return titre('ALLURE PENDANT LA SORTIE')
       + '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:' + H + 'px;display:block;">'
-      + '<path d="' + path + ' L' + x(D).toFixed(1) + ' ' + (H - 14) + ' L4 ' + (H - 14) + ' Z" fill="rgba(34,211,238,0.12)"/>'
+      + '<path d="' + path + ' L' + x(D).toFixed(1) + ' ' + (H - 14) + ' L4 ' + (H - 14) + ' Z" fill="rgba(96,168,240,0.12)"/>'
       + '<path d="' + path + '" fill="none" stroke="' + ACC + '" stroke-width="2.2" stroke-linejoin="round"/>'
       + (moy ? '<line x1="4" x2="' + (W - 4) + '" y1="' + y(moy).toFixed(1) + '" y2="' + y(moy).toFixed(1) + '" stroke="' + OR + '" stroke-width="1" stroke-dasharray="4 4"/>'
              + '<text x="' + (W - 6) + '" y="' + (y(moy) - 4).toFixed(1) + '" fill="' + OR + '" font-size="10" text-anchor="end" font-weight="800">moy. ' + allure(moy) + '</text>' : '')

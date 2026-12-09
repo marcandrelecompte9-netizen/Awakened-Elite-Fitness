@@ -50,7 +50,7 @@
 
   function showFeatureMap() {
     try {
-      var B = '#60a8f0', C = '#22d3ee', V = '#a78bfa', O = '#f59e0b', R = '#f87171', G = '#94a3b8';
+      var B = '#60a8f0', C = '#60a8f0', V = '#a78bfa', O = '#f59e0b', R = '#f87171', G = '#94a3b8';
       var html = '';
 
       html += _section("S'entraîner", [
