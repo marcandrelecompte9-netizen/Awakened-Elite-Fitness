@@ -5779,7 +5779,10 @@
                     const allRifts = awakRiftsLoad();
                     const narrativeDone = (defId) => allRifts.some(r => r.narrativeId === defId && r.completed)
                         || localStorage.getItem('awakNarrativeDone_' + defId) === '1';   // v1422 : trace durable
-                    const allNarrativeComplete = NARRATIVE_RIFTS.every(n => n.arc === 'ss' || narrativeDone(n.id));
+                    // v1984 : une Faille d'histoire PERDUE (boulangerie effacée…) compte comme passée :
+                    // avant, elle bloquait les Quatre Épreuves pour toujours.
+                    const perdue = (defId) => { try { return typeof awakNarrativeRiftFailed === 'function' && awakNarrativeRiftFailed(defId); } catch (e) { return false; } };
+                    const allNarrativeComplete = NARRATIVE_RIFTS.every(n => n.arc === 'ss' || narrativeDone(n.id) || perdue(n.id));
                     if (!allNarrativeComplete) return null; // histoire pas terminée → pas de sous-boss
                 }
 
@@ -5959,6 +5962,91 @@
             } catch(e) { _awkE(e); }
         }
         window.awakOnSubBossDefeated = awakOnSubBossDefeated;
+
+        // ═══ v1984 : LES QUATRE ÉPREUVES VISIBLES ═══════════════════════════
+        // Avant : l'histoire annonçait 4 épreuves, mais rien ne disait lesquelles,
+        // ni pourquoi elles n'apparaissaient pas (rang A + toutes les Failles de
+        // l'histoire terminées), ni où les lancer.
+        function awakEpreuvesEtat() {
+            const order = ['E','D','C','B','A','S','SS','SSS'];
+            let pRank = 'E'; try { pRank = awakGetRank().id; } catch (e) { _awkE(e); }
+            const progress = awakSubBossProgress();
+            const rankOk = order.indexOf(pRank) >= order.indexOf('A');
+            const manquantes = [];
+            try {
+                if (typeof NARRATIVE_RIFTS !== 'undefined') {
+                    const all = awakRiftsLoad();
+                    NARRATIVE_RIFTS.forEach(n => {
+                        if (n.arc === 'ss') return;
+                        const fait = all.some(r => r.narrativeId === n.id && r.completed) || localStorage.getItem('awakNarrativeDone_' + n.id) === '1'
+                            || (typeof awakNarrativeRiftFailed === 'function' && awakNarrativeRiftFailed(n.id));
+                        if (!fait) manquantes.push({ id: n.id, name: n.name, ouverte: all.some(r => r.narrativeId === n.id && !r.completed) });
+                    });
+                }
+            } catch (e) { _awkE(e); }
+            let present = null;
+            try { const sb = SUB_BOSSES[progress]; if (sb) present = awakRiftsLoad().find(r => r.isSubBoss && r.subBossId === sb.id && !r.completed) || null; } catch (e) { _awkE(e); }
+            return { progress, total: SUB_BOSSES.length, rankOk, pRank, manquantes, present, prochain: SUB_BOSSES[progress] ? SUB_BOSSES[progress].name : '' };
+        }
+        window.awakEpreuvesEtat = awakEpreuvesEtat;
+
+        function awakShowEpreuves() {
+            document.getElementById('awakEpreuvesModal')?.remove();
+            try { awakCheckSubBosses(); } catch (e) { _awkE(e); }   // si les conditions viennent d'être remplies
+            const E = awakEpreuvesEtat();
+            const EFFORT = { cardio: 'Cardio', force: 'Force', explosif: 'Explosivité', endurance: 'Endurance' };
+            const lignes = SUB_BOSSES.map((sb, i) => {
+                const fait = i < E.progress, courant = i === E.progress, dispo = courant && !!E.present;
+                const statut = fait ? 'Vaincue' : dispo ? 'Disponible' : courant ? 'Pas encore ouverte' : 'Verrouillée';
+                const coulStatut = fait ? '#93c5fd' : dispo ? '#fff' : '#7c8797';
+                return '<div style="display:flex;gap:12px;padding:13px 14px;' + (i ? 'border-top:1px solid rgba(255,255,255,0.06);' : '') + (dispo ? 'background:rgba(96,168,240,0.06);' : '') + '">'
+                    + '<div style="width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;'
+                    +   (fait ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#fff;' : 'background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:' + (courant ? '#e2e8f0' : '#5b6676') + ';') + '">'
+                    +   (fait ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : (i + 1)) + '</div>'
+                    + '<div style="flex:1;min-width:0;">'
+                    +   '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;"><span style="font-size:14.5px;font-weight:800;color:' + (fait || courant ? '#f1f5f9' : '#8d9cb1') + ';">' + sb.name + '</span>'
+                    +   '<span style="font-size:11.5px;font-weight:800;color:' + coulStatut + ';white-space:nowrap;">' + statut + '</span></div>'
+                    +   '<div style="font-size:12px;color:#8d9cb1;margin-top:3px;line-height:1.4;">' + EFFORT[sb.effort] + ' · ' + sb.briefing.toLowerCase().replace(/(^|[.!?]\s+)(\S)/g, (m, a, c) => a + c.toUpperCase()) + '</div>'
+                    +   (dispo ? '<button type="button" data-epr-go style="margin-top:10px;min-height:42px;padding:0 18px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1d5fa8,#60a8f0);box-shadow:none;">Affronter</button>' : '')
+                    + '</div></div>';
+            }).join('');
+            let bloc = '';
+            if (E.progress < E.total && !E.present) {
+                const conds = [];
+                conds.push('<div style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;"><span style="width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:1px;' + (E.rankOk ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);' : 'border:1.5px solid #5b6676;') + '"></span>'
+                    + '<span style="font-size:13px;color:#e2e8f0;line-height:1.4;">Atteindre le rang A <span style="color:#8d9cb1;">(tu es rang ' + E.pRank + ')</span></span></div>');
+                const nb = E.manquantes.length;
+                conds.push('<div style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;"><span style="width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:1px;' + (!nb ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);' : 'border:1.5px solid #5b6676;') + '"></span>'
+                    + '<span style="font-size:13px;color:#e2e8f0;line-height:1.4;">Terminer les Failles de l\'histoire'
+                    + (nb ? ' <span style="color:#8d9cb1;">(encore ' + nb + ')</span>' + '<span style="display:block;margin-top:4px;font-size:12px;color:#93c5fd;">' + E.manquantes.map(m => m.name + (m.ouverte ? ' · ouverte dans tes Failles' : ' · pas encore apparue')).join('<br>') + '</span>' : '') + '</span></div>');
+                bloc = '<div style="margin:12px 0 0;padding:12px 14px;background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:16px;">'
+                    + '<div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#93c5fd;font-weight:800;margin-bottom:4px;">Pour ouvrir l\'épreuve ' + (E.progress + 1) + '</div>' + conds.join('') + '</div>';
+            }
+            const intro = E.progress >= E.total
+                ? 'Les quatre questions ont eu leurs réponses. L’Effaceur t’attend dans l\'onglet Jeu.'
+                : 'Quatre gardiens à vaincre dans l\'ordre, chacun dans sa propre Faille. Une fois ouverte, l\'épreuve apparaît dans tes Failles et ne disparaît pas.';
+            const ov = document.createElement('div');
+            ov.id = 'awakEpreuvesModal';
+            ov.style.cssText = 'position:fixed;inset:0;z-index:11000;background:rgba(3,5,8,0.86);display:flex;align-items:flex-end;justify-content:center;';
+            ov.innerHTML = '<div style="width:100%;max-width:480px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#0b0d11;border:1px solid rgba(255,255,255,0.08);border-bottom:none;border-radius:20px 20px 0 0;">'
+                + '<div style="flex-shrink:0;padding:16px 16px 12px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:12px;">'
+                +   '<div style="flex:1;min-width:0;"><div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#93c5fd;font-weight:800;">Avant l’Effaceur</div>'
+                +   '<div style="font-size:20px;font-weight:800;color:#fff;">Les Quatre Épreuves</div></div>'
+                +   '<div style="font-size:15px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;">' + E.progress + ' / ' + E.total + '</div>'
+                +   '<button type="button" data-epr-x aria-label="Fermer" style="width:38px;height:38px;min-height:0;padding:0;border-radius:50%;flex-shrink:0;cursor:pointer;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:#cbd5e1;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+                + '</div>'
+                + '<div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));">'
+                +   '<div style="font-size:13px;color:#a3b1c2;line-height:1.5;margin-bottom:12px;">' + intro + '</div>'
+                +   '<div style="background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:16px;">' + lignes + '</div>'
+                +   bloc
+                + '</div></div>';
+            ov.addEventListener('click', e => {
+                if (e.target === ov || e.target.closest('[data-epr-x]')) { ov.remove(); return; }
+                if (e.target.closest('[data-epr-go]') && E.present) { ov.remove(); try { awakOpenRiftBriefing(E.present.id); } catch (x) { _awkE(x); } }
+            });
+            document.body.appendChild(ov);
+        }
+        window.awakShowEpreuves = awakShowEpreuves;
 
         // v1779 : scène courte quand un sous-boss des Quatre Épreuves tombe.
         // Passe par la file AwakCine (attend la fin de l'écran de fin de séance).

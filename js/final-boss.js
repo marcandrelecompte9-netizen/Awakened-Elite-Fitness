@@ -322,6 +322,8 @@
     var essai = !!(opts && opts.essai);
     window._awakFbEssaiTous = essai;
     if (!essai && !isFinalUnlocked()) {
+      // v1984 : montrer les 4 épreuves (statut, conditions, bouton Affronter) plutôt qu'un simple message
+      if (typeof window.awakShowEpreuves === 'function') { window.awakShowEpreuves(); return; }
       if (typeof showAlert === 'function') {
         showAlert('L’Effaceur attend', 'Quatre gardiens se dressent encore entre toi et lui. Il ne te parlera qu\'une fois leurs quatre questions résolues.');
       }
