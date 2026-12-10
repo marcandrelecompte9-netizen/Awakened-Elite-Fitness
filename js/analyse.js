@@ -121,13 +121,21 @@
   }
 
   // ── Rendu : onglet Système ──────────────────────────────────────────
+  // v1986 : rendu sobre (piste choisie dans S). 'avant' = ancien rendu coloré.
+  function STY() { return window._awkAnaStyle || 'b'; }
+  function NV() { return STY() !== 'avant'; }
   function titre(t, coul, icone) {
+    if (NV()) return '<div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:#8d9cb1;font-weight:800;letter-spacing:1.2px;margin:0 0 8px;text-transform:uppercase;">' + ic(icone, 13, '#60a8f0') + t + '</div>';
     return '<div style="display:flex;align-items:center;gap:6px;font-size:0.62em;color:' + coul + ';font-weight:900;letter-spacing:1.5px;margin-bottom:8px;text-transform:uppercase;">' + ic(icone, 13, coul) + t + '</div>';
   }
-  var CARTE = 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:13px 14px;margin-bottom:14px;';
+  var CARTE_AV = 'background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:13px 14px;margin-bottom:14px;';
+  var CARTE_NV = 'background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:14px;margin-bottom:14px;';
+  var CARTE = CARTE_AV;
   var BTN = 'border:none;border-radius:11px;padding:11px 12px;font-weight:800;font-size:0.8em;cursor:pointer;';
 
   function systemeHTML() {
+    CARTE = NV() ? CARTE_NV : CARTE_AV;
+    if (NV()) return systemeNV();
     var a = analyser(), c = a.conseil;
     var col = { start: C.cyan, inactive: C.ambre, force: C.ambre, reprendre: C.ambre, frequence: C.cyan, bien: C.bleu }[c.type] || C.cyan;
     var h = '';
@@ -194,12 +202,73 @@
     return h;
   }
 
+  function systemeNV() {
+    var a = analyser(), c = a.conseil, h = '';
+    var BTNB = 'border:none;border-radius:12px;min-height:48px;padding:0 14px;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:none;';
+    var BTNN = 'border-radius:11px;min-height:38px;padding:0 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;box-shadow:none;';
+    // 1. Conseil du jour
+    h += '<div style="' + CARTE_NV + 'border-left:3px solid #60a8f0;margin-bottom:12px;">'
+      + '<div style="font-size:11.5px;color:#93c5fd;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:7px;">Conseil du jour</div>'
+      + '<div style="font-size:15px;color:#f1f5f9;line-height:1.5;">' + c.texte + '</div>'
+      + '<button id="awakAnaLancer" onclick="AwakAnalyse.lancer()" style="' + BTNB + 'margin-top:12px;width:100%;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;">' + ic('eclair', 16, '#fff') + esc(c.bouton) + '</button></div>';
+    var eq = a.eq;
+    // 2. Chiffres
+    if (a.aHist) {
+      var tuile = function (v, l) { return '<div style="flex:1;min-width:0;background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:12px 8px;text-align:center;"><div style="font-size:22px;font-weight:900;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums;">' + v + '</div><div style="font-size:11px;color:#8d9cb1;font-weight:700;margin-top:4px;">' + l + '</div></div>'; };
+      h += '<div style="display:flex;gap:8px;margin-bottom:18px;">' + tuile(a.sem, 'cette semaine') + tuile(virg(a.moy), 'moy. / semaine')
+        + (eq && eq.suffisant ? tuile(eq.indice + '<span style="font-size:12px;color:#8d9cb1;">/100</span>', 'équilibre') : '') + '</div>';
+    }
+    // 3. À reprendre
+    if (a.reprendre.length) {
+      var etat = function (r) { return r.niveau === 'declin' ? { c: '#f59e0b', t: 'à reprendre' } : { c: '#f87171', t: r.niveau === 'jamais' ? 'jamais fait' : 'négligé' }; };
+      h += '<div style="margin-bottom:18px;">' + titre('À reprendre', '', 'chrono');
+      h += '<div style="' + CARTE_NV + 'padding:4px 14px;margin-bottom:0;">' + a.reprendre.slice(0, 6).map(function (r, i) {
+        var e = etat(r);
+        return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;' + (i ? 'border-top:1px solid rgba(255,255,255,0.06);' : '') + (r.pret ? '' : 'opacity:0.5;') + '">'
+          + '<span style="width:8px;height:8px;border-radius:50%;flex-shrink:0;background:' + e.c + ';"></span>'
+          + '<span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#f1f5f9;">' + esc(r.muscle) + '</span>'
+          + '<span style="font-size:12.5px;color:#8d9cb1;white-space:nowrap;">' + (r.jours === null ? e.t : r.jours + ' jours · ' + e.t) + '</span></div>';
+      }).join('') + '</div>';
+      h += '<div style="font-size:12px;color:#7c8797;margin-top:7px;line-height:1.45;">Orange : 5 à 9 jours. Rouge : 10 jours et plus. Estompé : encore en récupération.</div></div>';
+    }
+    // 4. Équilibre de force
+    h += '<div style="margin-bottom:18px;">' + titre('Équilibre de force', '', 'stats');
+    if (eq && eq.suffisant) {
+      var ret = eq.retards.slice(0, 2).map(function (g) { return esc(g.muscle) + ' ' + g.pct + ' %'; }).join(' · ');
+      h += '<div style="' + CARTE_NV + 'display:flex;align-items:center;gap:14px;margin-bottom:0;">'
+        + '<div style="min-width:58px;"><div style="font-size:26px;font-weight:900;color:#fff;line-height:1;">' + eq.indice + '<span style="font-size:12px;color:#8d9cb1;font-weight:700;">/100</span></div>'
+        + '<div style="height:4px;border-radius:99px;background:rgba(255,255,255,0.08);margin-top:7px;overflow:hidden;"><div style="height:100%;width:' + eq.indice + '%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);"></div></div></div>'
+        + '<div style="flex:1;min-width:0;font-size:13px;color:#cbd5e1;line-height:1.4;">' + (ret ? 'En retard : ' + ret : 'Aucun muscle en retard.') + '</div>'
+        + '<button onclick="AwakAnalyse.voirEquilibre()" style="' + BTNN + '">Voir</button></div>';
+    } else {
+      var n = eq && eq.trouves ? eq.trouves.length : 0, req = eq && eq.requis ? eq.requis : 3;
+      h += '<div style="' + CARTE_NV + 'display:flex;align-items:center;gap:12px;margin-bottom:0;"><div style="flex:1;min-width:0;font-size:13px;color:#cbd5e1;line-height:1.4;">Note tes charges sur ' + req + ' mouvements de base (' + n + '/' + req + ') pour comparer la force de tes muscles.</div>'
+        + '<button onclick="AwakAnalyse.voirEquilibre()" style="' + BTNN + '">Voir</button></div>';
+    }
+    h += '</div>';
+    // 5. Volume travaillé
+    var vol = MUSCLES.filter(function (k) { return a.muscles[k].lvl > 0; }).sort(function (x, y) { return a.muscles[y].lvl - a.muscles[x].lvl; });
+    if (vol.length) {
+      var max = a.muscles[vol[0]].lvl || 1;
+      h += '<div style="margin-bottom:8px;">' + titre('Volume travaillé', '', 'halter') + '<div style="' + CARTE_NV + '">' + vol.slice(0, 5).map(function (k) {
+        var l = a.muscles[k].lvl;
+        return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="width:96px;flex-shrink:0;font-size:13px;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(k) + '</span>'
+          + '<span style="flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;"><span style="display:block;height:100%;width:' + Math.max(6, Math.round(l / max * 100)) + '%;background:linear-gradient(90deg,#1d5fa8,#60a8f0);"></span></span>'
+          + '<span style="width:46px;text-align:right;font-size:12px;color:#8d9cb1;font-weight:700;">niv ' + l + '</span></div>';
+      }).join('') + '<div style="font-size:12px;color:#7c8797;margin-top:4px;line-height:1.4;">Niveau gagné par les séries faites. Mesure le travail, pas la force.</div></div></div>';
+    }
+    return h;
+  }
+
   // ── Coach : progression des charges ─────────────────────────────────
   // Score d'une série : 1RM estimé (Epley) si chargée, sinon répétitions.
   function scoreSerie(s, charge) {
     var w = parseFloat(s.weight) || 0, r = parseInt(s.reps, 10) || 0;
     if (r <= 0) return 0;
     if (charge) return (w > 0 && r <= 15) ? w * (1 + r / 30) : 0;
+    // v1986 : une série de plus de 150 répétitions est une faute de frappe (ex. 8000 au lieu de 8) :
+    // elle affichait « +99900 % » en progression et en record.
+    if (r > 150) return 0;
     return r;
   }
   function tendances() {
@@ -257,6 +326,9 @@
 
   // ── Rendu : onglet Coach ────────────────────────────────────────────
   function coachHTML() {
+    CARTE = NV() ? CARTE_NV : CARTE_AV;
+    if (NV()) C = { bleu: '#60a8f0', cyan: '#60a8f0', violet: '#93c5fd', ambre: '#f59e0b', rouge: '#f87171', gris: '#94a3b8' };
+    else C = { bleu: '#60a8f0', cyan: '#60a8f0', violet: '#a855f7', ambre: '#f59e0b', rouge: '#f87171', gris: '#94a3b8' };
     var h = '';
     try {
       var b = (typeof awakAnalyzeBehavior === 'function') ? awakAnalyzeBehavior() : null;
@@ -268,10 +340,10 @@
       if (b && b.type) {
         h += '<div style="' + CARTE + '">'
           + '<div style="display:flex;align-items:center;gap:12px;margin-bottom:11px;">'
-          + '<span style="width:42px;height:42px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3);">' + ic(TYPE_IC[b.type.key] || 'personne', 22, '#c084fc') + '</span>'
+          + '<span style="width:42px;height:42px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;' + (NV() ? 'background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);' : 'background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3);') + '">' + ic(TYPE_IC[b.type.key] || 'personne', 22, NV() ? '#60a8f0' : '#c084fc') + '</span>'
           + '<div style="min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.98em;">' + esc(b.type.label) + '</div><div style="font-size:0.7em;color:' + C.gris + ';margin-top:1px;">' + esc(b.type.desc) + '</div></div></div>'
           + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><span style="font-size:0.66em;color:' + C.gris + ';font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Assiduité</span><span style="font-weight:900;color:' + ck + ';font-size:0.84em;">' + cons.score + '/100 · ' + esc(cons.label) + '</span></div>'
-          + '<div style="height:7px;background:rgba(255,255,255,0.07);border-radius:5px;overflow:hidden;"><div style="height:100%;width:' + cons.score + '%;background:' + ck + ';border-radius:5px;"></div></div>'
+          + '<div style="height:7px;background:rgba(255,255,255,0.07);border-radius:5px;overflow:hidden;"><div style="height:100%;width:' + cons.score + '%;background:' + (NV() && cons.score >= 60 ? 'linear-gradient(90deg,#1d5fa8,#60a8f0)' : ck) + ';border-radius:5px;"></div></div>'
           + '</div>';
       }
 
@@ -315,7 +387,7 @@
             var perf = t.charge ? (virg(Math.round(_wAff * 10) / 10) + ' ' + u + ' × ' + t.record.r) : (t.record.r + ' répétitions');
             return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;">'
               + '<span style="font-size:0.76em;color:#e2e8f0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(nom(t.nom)) + '</span>'
-              + '<span style="font-size:0.72em;font-weight:800;color:#c084fc;white-space:nowrap;">' + perf + ' · +' + t.record.pct + ' %</span></div>';
+              + '<span style="font-size:0.72em;font-weight:800;color:' + (NV() ? '#fff' : '#c084fc') + ';white-space:nowrap;">' + perf + ' · +' + t.record.pct + ' %</span></div>';
           }).join('') + '</div></div>';
       }
 
@@ -323,7 +395,7 @@
       var hb = habitudes();
       var vt = b && typeof b.volTrend === 'number' ? Math.round(b.volTrend * 100) : null;
       if (hb || vt !== null) {
-        var cell = function (lab, val) { return '<div style="flex:1;min-width:0;text-align:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 4px;"><div style="font-size:0.86em;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + val + '</div><div style="font-size:0.54em;color:' + C.gris + ';text-transform:uppercase;letter-spacing:0.5px;margin-top:3px;line-height:1.2;">' + lab + '</div></div>'; };
+        var cell = function (lab, val) { return '<div style="flex:1;min-width:0;text-align:center;background:' + (NV() ? '#12161c' : 'rgba(255,255,255,0.03)') + ';border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 4px;"><div style="font-size:0.86em;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + val + '</div><div style="font-size:0.54em;color:' + C.gris + ';text-transform:uppercase;letter-spacing:0.5px;margin-top:3px;line-height:1.2;">' + lab + '</div></div>'; };
         h += '<div style="margin-bottom:14px;">' + titre('Tes habitudes', C.bleu, 'calendrier') + '<div style="display:flex;gap:8px;">'
           + (hb ? cell('Jour favori', hb.jour) + cell('Moment', hb.moment) + (hb.duree ? cell('Durée moy.', hb.duree + ' min') : '') : '')
           + (vt !== null ? cell('Volume 2 sem.', (vt > 0 ? '+' : '') + vt + ' %') : '')
@@ -352,7 +424,7 @@
     ov.style.cssText = 'position:fixed;inset:0;z-index:10700;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center;';
     ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
     var sh = document.createElement('div');
-    sh.style.cssText = 'background:#0D0D0D;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;height:88vh;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;';
+    sh.style.cssText = 'background:' + (NV() ? '#0b0d11' : '#0D0D0D') + ';border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;height:88vh;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;';
     var bt = 'flex:1;border:none;border-radius:9px;padding:9px 6px;font-weight:800;font-size:0.78em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;';
     sh.innerHTML = '<div style="width:36px;height:4px;background:rgba(255,255,255,0.2);border-radius:99px;margin:0 auto 16px;"></div>'
       // v1861 : bandeau illustré (image de la tuile Analyse)
@@ -369,8 +441,8 @@
       + '<button id="awakTabSysteme" style="' + bt + '">' + ic('cible', 14) + 'Aujourd\'hui</button>'
       + '<button id="awakTabCoach" style="' + bt + '">' + ic('stats', 14) + 'Tendances</button></div>'
       + '<div id="awakPanelSysteme">' + systemeHTML() + '</div>'
-      + '<div id="awakPanelCoach" style="display:none;">' + coachHTML() + '</div>'
-      + '<button onclick="document.getElementById(\'systemAnalysisOverlay\').remove()" style="margin-top:8px;width:100%;padding:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:rgba(255,255,255,0.6);font-weight:700;cursor:pointer;">Fermer</button>';
+      + '<div id="awakPanelCoach" style="display:none;' + (NV() ? 'font-size:18px;' : '') + '">' + coachHTML() + '</div>'
+      + '<button onclick="document.getElementById(\'systemAnalysisOverlay\').remove()" style="margin-top:8px;width:100%;padding:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;color:' + (NV() ? '#cbd5e1' : 'rgba(255,255,255,0.6)') + ';font-weight:700;font-size:15px;cursor:pointer;">Fermer</button>';
     ov.appendChild(sh);
     document.body.appendChild(ov);
     var bS = document.getElementById('awakTabSysteme'), bC = document.getElementById('awakTabCoach');
