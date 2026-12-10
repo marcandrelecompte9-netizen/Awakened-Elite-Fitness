@@ -75,6 +75,12 @@
       '@keyframes slCur{50%{opacity:0}}' +
       '@keyframes slSortie{0%{opacity:1}100%{opacity:0}}' +
       '@keyframes slArrive{0%{transform:scale(1.07);filter:brightness(1.8) blur(3px)}100%{transform:none;filter:none}}' +
+      // v1985 : transitions d'entrée sobres (fondu, traversée, volet)
+      '@keyframes slArriveDoux{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}' +
+      '@keyframes slArriveZoom{0%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}' +
+      '#' + ID + ' .sl-voile{position:absolute;inset:0;background:#0b0d11;opacity:0;pointer-events:none;z-index:20}' +
+      '#' + ID + ' .sl-zoom{position:absolute;inset:0;transform-origin:50% 42%}' +
+      '#' + ID + ' .sl-volet{position:absolute;top:0;bottom:0;left:50%;width:0;transform:translateX(-50%);background:#0b0d11;pointer-events:none;z-index:20}' +
       '@media (prefers-reduced-motion: reduce){#' + ID + ' .sl-chev{animation:none;opacity:.5}}' +
       // v1983 : refonte (typo de l'app, anneau d'appui, panneau d'infos). Classes s-a / s-b / s-c.
       '#' + ID + '.s-n .sl-t h2{font-family:Outfit,system-ui,sans-serif !important;font-weight:800 !important;font-size:clamp(24px,7vw,32px);letter-spacing:-.3px;color:#fff;line-height:1.15}' +
@@ -386,6 +392,9 @@
     function finir(entrer) {
       if (st.fini) return; st.fini = true;
       window.removeEventListener('resize', taille);
+      // v1985 : piste B « Traversée » (choix de Marc-André) ; 'avant' = ancien flash blanc.
+      var ENT = window._awkEntreeStyle || 'b';
+      if (entrer && ENT !== 'avant') { entreeSobre(ENT); return; }
       if (entrer) {
         vib([60, 40, 120]);
         st.cible = 1.2; onde(1.5);
@@ -409,6 +418,54 @@
         el.classList.remove('on');
         setTimeout(function () { el.remove(); try { if (o.onReculer) o.onReculer(); } catch (e) { _awkE(e); } }, 450);
       }
+    }
+    // v1985 : entrée sans flash blanc ni onde de choc.
+    //  a : la faille s'élargit, fondu au noir, l'écran suivant monte doucement
+    //  b : traversée — on avance dans la faille (zoom), elle remplit l'écran, puis fondu
+    //  c : volet — une bande sombre s'ouvre depuis la faille et couvre l'écran, puis s'écarte
+    function entreeSobre(ENT) {
+      vib([40, 30, 60]);
+      var cov = function (anim, ms) {
+        var f = document.createElement('div');
+        f.setAttribute('aria-hidden', 'true');
+        f.style.cssText = 'position:fixed;inset:0;z-index:100004;pointer-events:none;background:#0b0d11;clip-path:inset(0 0 0 0);';
+        document.body.appendChild(f);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { anim(f); }); });
+        setTimeout(function () { f.remove(); }, ms + 80);
+      };
+      var arrivee = function (nom, ms) { setTimeout(function () { var m = document.getElementById('awakRiftCombatModal'); var c = m && m.firstElementChild; if (c) c.style.animation = nom + ' ' + ms + 'ms cubic-bezier(.2,.7,.2,1) both'; }, 40); };
+      var dur = ENT === 'b' ? 700 : 460;
+      if (ENT === 'a') {
+        st.cible = 1.0;
+        var v = document.createElement('div'); v.className = 'sl-voile'; el.appendChild(v);
+        v.style.transition = 'opacity 420ms ease-in'; requestAnimationFrame(function () { v.style.opacity = '1'; });
+      } else if (ENT === 'b') {
+        st.cible = 3.2;
+        var z = [el.querySelector('.sl-bg'), cv, el.querySelector('.sl-mon')];
+        z.forEach(function (n) { if (n) { n.style.transition = 'transform 700ms cubic-bezier(.55,0,.75,.2)'; n.style.transformOrigin = '50% 42%'; } });
+        el.querySelectorAll('.sl-t,.sl-hold,.sl-glis,.sl-recul,.sl-go,.sl-et,.sl-x').forEach(function (n) { n.style.transition = 'opacity 250ms'; n.style.opacity = '0'; });
+        requestAnimationFrame(function () { z.forEach(function (n) { if (n) n.style.transform = 'scale(1.9)'; }); });
+        var v2 = document.createElement('div'); v2.className = 'sl-voile'; el.appendChild(v2);
+        v2.style.background = 'radial-gradient(ellipse at 50% 42%,rgba(' + COL + ',.55),#0b0d11 70%)';
+        v2.style.transition = 'opacity 300ms ease-in 400ms'; requestAnimationFrame(function () { v2.style.opacity = '1'; });
+      } else {
+        st.cible = 0.9;
+        var vo = document.createElement('div'); vo.className = 'sl-volet'; el.appendChild(vo);
+        vo.style.boxShadow = '-1px 0 0 rgba(' + COLC + ',.7),1px 0 0 rgba(' + COLC + ',.7)';
+        vo.style.transition = 'width 460ms cubic-bezier(.7,0,.3,1)'; requestAnimationFrame(function () { vo.style.width = '100%'; });
+      }
+      setTimeout(function () {
+        el.remove();
+        try { if (o.onEntrer) o.onEntrer(); } catch (e) { _awkE(e); }
+        if (calme) return;
+        if (ENT === 'c') {
+          cov(function (f) { f.style.transition = 'clip-path 480ms cubic-bezier(.7,0,.3,1)'; f.style.clipPath = 'inset(0 50% 0 50%)'; }, 480);
+          arrivee('slArriveZoom', 520);
+        } else {
+          cov(function (f) { f.style.transition = 'opacity 420ms ease-out'; f.style.opacity = '0'; }, 420);
+          arrivee(ENT === 'b' ? 'slArriveZoom' : 'slArriveDoux', 480);
+        }
+      }, dur);
     }
     function passer2() {
       st.appuiDebut = 0;
