@@ -393,7 +393,7 @@
       if (st.fini) return; st.fini = true;
       window.removeEventListener('resize', taille);
       // v1985 : piste B « Traversée » (choix de Marc-André) ; 'avant' = ancien flash blanc.
-      var ENT = window._awkEntreeStyle || 'b';
+      var ENT = window._awkEntreeStyle || 'portes';
       if (entrer && ENT !== 'avant') { entreeSobre(ENT); return; }
       if (entrer) {
         vib([60, 40, 120]);
@@ -425,6 +425,7 @@
     //  c : volet — une bande sombre s'ouvre depuis la faille et couvre l'écran, puis s'écarte
     function entreeSobre(ENT) {
       vib([40, 30, 60]);
+      if (ENT === 'portes') { entreeRiche(ENT); return; }
       var cov = function (anim, ms) {
         var f = document.createElement('div');
         f.setAttribute('aria-hidden', 'true');
@@ -466,6 +467,46 @@
           arrivee(ENT === 'b' ? 'slArriveZoom' : 'slArriveDoux', 480);
         }
       }, dur);
+    }
+    // v1987 : « Portes » (choix de Marc-André). Le combat s'ouvre SOUS le Seuil, la faille déchire l'écran
+    // le long de son tracé et les deux moitiés s'écartent. _awkEntreeStyle='b' = Traversée (v1985), 'avant' = flash.
+    function entreeRiche(ENT) {
+      var tex = el.querySelectorAll('.sl-t,.sl-hold,.sl-glis,.sl-recul,.sl-go,.sl-et,.sl-x');
+      tex.forEach(function (n) { n.style.transition = 'opacity 200ms'; n.style.opacity = '0'; });
+      var cx = W / 2, top = H * (0.13 + 0.02 * st.p2), bas = H * (0.6 + 0.04 * st.p2), hh = bas - top, cy = top + hh / 2;
+      var combat = function (from) {
+        try { if (o.onEntrer) o.onEntrer(); } catch (e) { _awkE(e); }
+        var m = document.getElementById('awakRiftCombatModal') || document.querySelector('.modal.active:last-of-type');
+        var c = m && m.firstElementChild;
+        if (c && !calme) { c.style.transformOrigin = '50% ' + Math.round(cy) + 'px'; c.style.transform = from; }
+        return c;
+      };
+      var poser = function (c, ms) { if (!c) return; c.style.transition = 'transform ' + ms + 'ms cubic-bezier(.2,.7,.2,1)'; requestAnimationFrame(function () { c.style.transform = 'none'; }); setTimeout(function () { c.style.transition = ''; c.style.transform = ''; c.style.transformOrigin = ''; }, ms + 60); };
+      if (calme) { el.remove(); combat(''); return; }
+      if (ENT === 'portes') {
+        st.cible = 0.9;
+        setTimeout(function () {
+          // ligne de déchirure = le tracé de la faille, prolongé jusqu'en haut et en bas
+          var pts = T.pts.map(function (q) { return [cx + q.x * (0.6 + st.ouv), top + q.y * hh]; });
+          var g = ['0 0', pts[0][0].toFixed(1) + 'px 0'].concat(pts.map(function (q) { return q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px'; }), [pts[pts.length - 1][0].toFixed(1) + 'px 100%', '0 100%']);
+          var d = ['100% 0', pts[0][0].toFixed(1) + 'px 0'].concat(pts.map(function (q) { return q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px'; }), [pts[pts.length - 1][0].toFixed(1) + 'px 100%', '100% 100%']);
+          var cl = el.cloneNode(true);
+          try { var c2 = cl.querySelector('canvas'); c2.getContext('2d').drawImage(cv, 0, 0); } catch (e) { _awkE(e); }
+          el.parentNode.appendChild(cl);
+          el.style.clipPath = 'polygon(' + g.join(',') + ')';
+          cl.style.clipPath = 'polygon(' + d.join(',') + ')';
+          var c = combat('scale(1.08)');
+          [el, cl].forEach(function (n) { n.style.transition = 'transform 720ms cubic-bezier(.65,0,.25,1), filter 720ms'; });
+          vib([30, 20, 70]);
+          requestAnimationFrame(function () { requestAnimationFrame(function () {
+            el.style.transform = 'translateX(-102%)';
+            cl.style.transform = 'translateX(102%)';
+            el.style.filter = cl.style.filter = 'brightness(.55)';
+          }); });
+          poser(c, 760);
+          setTimeout(function () { el.remove(); cl.remove(); }, 760);
+        }, 260);
+      }
     }
     function passer2() {
       st.appuiDebut = 0;
