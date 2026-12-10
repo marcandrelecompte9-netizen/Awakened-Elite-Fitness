@@ -75,7 +75,38 @@
       '@keyframes slCur{50%{opacity:0}}' +
       '@keyframes slSortie{0%{opacity:1}100%{opacity:0}}' +
       '@keyframes slArrive{0%{transform:scale(1.07);filter:brightness(1.8) blur(3px)}100%{transform:none;filter:none}}' +
-      '@media (prefers-reduced-motion: reduce){#' + ID + ' .sl-chev{animation:none;opacity:.5}}';
+      '@media (prefers-reduced-motion: reduce){#' + ID + ' .sl-chev{animation:none;opacity:.5}}' +
+      // v1983 : refonte (typo de l'app, anneau d'appui, panneau d'infos). Classes s-a / s-b / s-c.
+      '#' + ID + '.s-n .sl-t h2{font-family:Outfit,system-ui,sans-serif !important;font-weight:800 !important;font-size:clamp(24px,7vw,32px);letter-spacing:-.3px;color:#fff;line-height:1.15}' +
+      '#' + ID + '.s-n .sl-t p{font-family:Outfit,system-ui,sans-serif !important;font-size:14px;color:#a3b1c2;margin-top:8px}' +
+      '#' + ID + '.s-n .sl-t p.sl-sys{font-family:Outfit,system-ui,sans-serif !important;font-size:12px !important;letter-spacing:1.5px;font-weight:700;color:rgba(' + CYAN_C + ',.95) !important}' +
+      '#' + ID + '.s-n .sl-t2 h2{font-size:clamp(20px,5.6vw,26px);color:#fff}' +
+      '#' + ID + '.s-n .sl-et{font-weight:700;letter-spacing:3px;color:#93c5fd}' +
+      '#' + ID + '.s-n .sl-et i{background:#60a8f0;width:28px;height:2px}' +
+      '#' + ID + '.s-n .sl-x{font-weight:700;letter-spacing:1px;font-size:13px;color:#cbd5e1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:8px 14px;min-height:0;top:max(14px,env(safe-area-inset-top))}' +
+      '#' + ID + '.s-n .sl-hold{width:260px;bottom:max(7%,calc(env(safe-area-inset-bottom) + 34px))}' +
+      '#' + ID + '.s-n .sl-hold i{display:none}' +
+      '#' + ID + '.s-n .sl-hold b{margin-top:10px;font-size:12px;letter-spacing:1.5px;font-weight:700;color:#cbd5e1;text-transform:uppercase}' +
+      '#' + ID + ' .sl-ring{display:none;position:relative;width:76px;height:76px;margin:0 auto;border-radius:50%;background:rgba(10,12,18,.72);border:1px solid rgba(255,255,255,.14)}' +
+      '#' + ID + '.s-n .sl-ring{display:block}' +
+      '#' + ID + ' .sl-ring > svg{position:absolute;inset:-1px;width:78px;height:78px;transform:rotate(-90deg)}' +
+      '#' + ID + ' .sl-ring .sl-ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff}' +
+      '#' + ID + '.s-n .sl-t1{bottom:calc(max(7%,env(safe-area-inset-bottom) + 34px) + 130px)}' +
+      '#' + ID + '.s-b .sl-t1{left:16px;right:16px;text-align:left;padding:16px 18px;background:rgba(11,13,17,.86);border:1px solid rgba(255,255,255,.1);border-radius:18px}' +
+      '#' + ID + '.s-b .sl-t1 .sl-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}' +
+      '#' + ID + '.s-b .sl-t1 .sl-chips span{font-size:12px;font-weight:700;color:#e2e8f0;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}' +
+      '#' + ID + '.s-b .sl-t1 > p:not(.sl-sys){display:none}' +
+      '#' + ID + '.s-b .sl-t1 p.sl-sys{margin:10px 0 0;text-align:left}' +
+      '#' + ID + '.s-c .sl-et i{display:none}' +
+      '#' + ID + '.s-n .sl-t2{top:auto;transform:none;left:24px;right:24px;width:auto;text-align:center;bottom:calc(max(5%,env(safe-area-inset-bottom)) + 120px)}' +
+      '#' + ID + '.s-n .sl-t2 .sl-trait{margin:12px auto 10px;width:28px;height:2px;background:#60a8f0}' +
+      '#' + ID + '.s-n .sl-t2 p{text-align:center;font-family:Outfit,system-ui,sans-serif !important;font-size:14px;color:#a3b1c2}' +
+      '#' + ID + '.s-b .sl-t2{left:16px;right:16px;text-align:left;padding:16px 18px;background:rgba(11,13,17,.86);border:1px solid rgba(255,255,255,.1);border-radius:18px}' +
+      '#' + ID + '.s-b .sl-t2 .sl-trait{margin:10px 0 8px}#' + ID + '.s-b .sl-t2 p{text-align:left}' +
+      '#' + ID + '.s-n .sl-go{border-radius:99px;font-weight:700;letter-spacing:1px;border-color:rgba(255,255,255,.2);color:#e2e8f0}' +
+      '#' + ID + '.s-n .sl-glis b{display:none}' +
+      '#' + ID + '.s-n .sl-recul{font-size:0 !important;letter-spacing:0}' +
+      '#' + ID + '.s-n .sl-recul::after{content:"Glisser vers le haut pour entrer";font-size:12px;font-weight:700;letter-spacing:1.5px;color:#cbd5e1;text-transform:uppercase}';
     document.head.appendChild(st);
   }
 
@@ -114,6 +145,9 @@
     var complet = !!o.complet;
     var el = document.createElement('div');
     el.id = ID;
+    // v1983 : piste B « Panneau d'infos » (choix de Marc-André). 'avant' = ancien rendu.
+    var STY = window._awkSeuilStyle === 'avant' ? 'avant' : 'b';
+    el.className = STY === 'avant' ? '' : 's-n s-' + STY;
     el.setAttribute('data-emoji-keep', '');
     var chev = '';
     for (var c = 0; c < 9; c++) chev += '<span class="sl-chev" style="top:' + (6 + c * 8.5) + '%;animation-delay:' + (-(c * 0.16)).toFixed(2) + 's"></span>';
@@ -123,13 +157,14 @@
       (o.monstre ? '<div class="sl-mon">' + o.monstre + '</div>' : '') +
       '<div class="sl-et">' + esc(o.etiquette || 'SYSTÈME') + '<i></i></div>' +
       '<button type="button" class="sl-x" aria-label="Fermer" onclick="AwakSeuil.reculer()">RECULER</button>' +
-      '<div class="sl-t sl-t1"><h2>' + esc(o.titre || 'Une Faille s\'est ouverte.') + '</h2>' + (o.sous ? '<p>' + esc(o.sous) + '</p>' : '') + (o.systeme ? '<p class="sl-sys"><span></span><i></i></p>' : '') + '</div>' +
+      '<div class="sl-t sl-t1"><h2>' + esc(o.titre || 'Une Faille s\'est ouverte.') + '</h2>' + (o.sous ? '<p>' + esc(o.sous) + '</p>' : '') + (o.sous ? '<div class="sl-chips" style="display:none">' + String(o.sous).split(' · ').map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') + (o.systeme ? '<p class="sl-sys"><span></span><i></i></p>' : '') + '</div>' +
       (complet ? '<div class="sl-t sl-t2"><h2>' + esc(o.titre2 || 'Au-delà, le silence est plus lourd.') + '</h2><div class="sl-trait"></div>' + (o.sous2 ? '<p>' + esc(o.sous2) + '</p>' : '') + '</div>' : '') +
-      '<div class="sl-hold"><b>MAINTENIR POUR APPROCHER</b><i><u></u></i></div>' +
+      '<div class="sl-hold"><div class="sl-ring"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="36" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle class="sl-arc" cx="39" cy="39" r="36" fill="none" stroke="#60a8f0" stroke-width="3" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><span class="sl-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14l5-5 5 5"/><path d="M7 19l5-5 5 5" opacity=".45"/></svg></span></div><b>' + (STY === 'avant' ? 'MAINTENIR POUR APPROCHER' : 'Maintenir pour approcher') + '</b><i><u></u></i></div>' +
       (complet ? '<div class="sl-glis"><span class="sl-rail"></span>' + chev + '<b>GLISSER<br>POUR ENTRER</b></div><div class="sl-recul">RELÂCHER POUR RECULER</div>'
         + '<button type="button" class="sl-go">ENTRER</button>' : '') +
       '<div class="sl-flash"></div>';
     document.body.appendChild(el);
+    if (STY === 'b') { var chp = el.querySelector('.sl-chips'); if (chp) chp.style.display = ''; }
     requestAnimationFrame(function () { el.classList.add('on'); });
     vib([30]);
     // v1813 : la voix du Système s'écrit lettre par lettre
@@ -159,6 +194,8 @@
     function nouveauDebris(init) { return { a: Math.random() * Math.PI * 2, r: init ? 0.2 + Math.random() * 0.9 : 0.85 + Math.random() * 0.3, s: 2 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.08, v: 0.0012 + Math.random() * 0.002, al: 0.3 + Math.random() * 0.5 }; }
     var st = { ouv: 0.08, cible: 0.08, phase: 1, appui: 0, appuiDebut: 0, glisse: 0, fini: false, t0: performance.now(), p2: 0, prochainEclair: 0, choc: 0 };
     var calme = reduit();
+    var sobre = STY === 'c';                 // piste C : ni éclairs, ni débris, ni ondes
+    if (STY === 'a' || STY === 'b') { st.ouv = st.cible = 0.2; }   // la faille est déjà entrouverte
     function onde(force) { ondes.push({ t: performance.now(), f: force || 1 }); st.choc = Math.max(st.choc, 0.6 * (force || 1)); }
     api._onde = onde;
 
@@ -177,7 +214,7 @@
       st.p2 += ((st.phase === 2 ? 1 : 0) - st.p2) * 0.06;
       st.choc *= 0.9;
       var o2 = st.ouv, puls = calme ? 1 : 0.85 + Math.sin(t * 2.1) * 0.15;
-      var cx = W * (0.5 - 0.09 * st.p2), top = H * (0.13 + 0.02 * st.p2), bas = H * (0.6 + 0.24 * st.p2), hh = bas - top, cy = top + hh / 2;
+      var _nv = STY !== 'avant', cx = W * (0.5 - (_nv ? 0 : 0.09) * st.p2), top = H * (0.13 + 0.02 * st.p2), bas = H * (0.6 + (_nv ? 0.04 : 0.24) * st.p2), hh = bas - top, cy = top + hh / 2;
       var larg = Math.max(0, o2 - 0.12) * Math.min(110, W * 0.26);
       // tremblement (appui, onde de choc)
       var tr = calme ? 0 : (st.appui * 1.6 + st.choc * 7);
@@ -224,7 +261,7 @@
 
       // 3. ondes de choc
       ondes = ondes.filter(function (w) { return now - w.t < 1400; });
-      ondes.forEach(function (w) {
+      if (!sobre) ondes.forEach(function (w) {
         var k = (now - w.t) / 1400, R = 20 + k * Math.max(W, H) * 0.8 * w.f;
         ctx.strokeStyle = 'rgba(' + COLC + ',' + (0.5 * (1 - k)) + ')'; ctx.lineWidth = 2 + 10 * (1 - k);
         ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 0.92, 0, 0, Math.PI * 2); ctx.stroke();
@@ -260,7 +297,7 @@
         ctx.stroke();
       }
       [-1, 1].forEach(function (sg) {
-        levre(sg, 10 + o2 * 14, 0.10 * puls, 40 + o2 * 30, COL);
+        if (!sobre) levre(sg, 10 + o2 * 14, 0.10 * puls, 40 + o2 * 30, COL);
         levre(sg, 3 + o2 * 3, 0.55 * puls, 18 + o2 * 20, COLC);
         levre(sg, 1.2, 0.95, 6, '240,253,255');
       });
@@ -276,7 +313,7 @@
         ctx.stroke();
       });
       // 6. éclairs qui crépitent depuis les bords (plus fréquents quand on approche)
-      if (!calme && now > st.prochainEclair) {
+      if (!calme && !sobre && now > st.prochainEclair) {
         st.prochainEclair = now + 260 + Math.random() * (900 - (st.appui + o2) * 500);
         var qk = T.pts[3 + Math.floor(Math.random() * (T.pts.length - 6))], dir = Math.random() < 0.5 ? -1 : 1, pts2 = [], ex = 0, ey2 = 0;
         for (var z = 0; z < 7; z++) { ex += dir * (10 + Math.random() * 22) * (0.6 + o2); ey2 += (Math.random() - 0.5) * 26; pts2.push([ex, ey2]); }
@@ -292,7 +329,7 @@
 
       // 7. débris aspirés vers la faille + particules qui montent
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      debris.forEach(function (db, i) {
+      if (!sobre) debris.forEach(function (db, i) {
         if (!calme) { db.r -= db.v * (1 + o2 * 2 + st.appui * 2); db.rot += db.vr; db.a += 0.004; }
         if (db.r < 0.04) { debris[i] = nouveauDebris(false); return; }
         var R = db.r * Math.max(W, H) * 0.6, x = cx + Math.cos(db.a) * R, y = cy + Math.sin(db.a) * R * 0.8;
@@ -337,8 +374,9 @@
       // jauge d'appui
       if (st.phase === 1 && st.appuiDebut) {
         st.appui = Math.min(1, (now - st.appuiDebut) / 1700);
-        st.cible = 0.08 + st.appui * 0.45;
+        st.cible = ((STY === 'a' || STY === 'b') ? 0.2 : 0.08) + st.appui * ((STY === 'a' || STY === 'b') ? 0.4 : 0.45);
         var u = el.querySelector('.sl-hold u'); if (u) u.style.width = (st.appui * 100) + '%';
+        var arc = el.querySelector('.sl-arc'); if (arc) arc.setAttribute('stroke-dashoffset', (226.2 * (1 - st.appui)).toFixed(1));
         if (st.appui >= 1) passer2();
       } else st.appui *= 0.85;
       if (el.isConnected) requestAnimationFrame(dessin);
@@ -387,8 +425,9 @@
     });
     function lacher() {
       if (st.phase === 1 && st.appuiDebut) {
-        st.appuiDebut = 0; st.cible = 0.08;
+        st.appuiDebut = 0; st.cible = (STY === 'a' || STY === 'b') ? 0.2 : 0.08;
         var u = el.querySelector('.sl-hold u'); if (u) u.style.width = '0';
+        var arc = el.querySelector('.sl-arc'); if (arc) arc.setAttribute('stroke-dashoffset', '226.2');
       }
       if (st.phase === 2 && y0 !== null) { y0 = null; if (!st.fini) st.cible = 0.62; }
     }
