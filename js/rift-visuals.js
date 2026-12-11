@@ -299,6 +299,10 @@
       if (bar && bar.parentNode === view) view.insertBefore(el, bar.nextSibling); else view.insertBefore(el, view.firstChild);
     }
     var cle = d.nom + '|' + d.vague;
+    // v1999 : bandeau de combat sobre (pistes a/b/c) ; window._awkCombatStyle='avant' = ancien rendu
+    var CST = window._awkCombatStyle || 'b';
+    try { ['a', 'b', 'c'].forEach(function (k) { document.body.classList.toggle('awk-cbs-' + k, CST === k); }); } catch (e) { _awkE(e); }
+    if (CST !== 'avant') { hudNV(d, el, col, cle, CST); return; }
 
     var pPct = d.joueurMax > 0 ? Math.max(0, Math.min(100, Math.round(d.joueur / d.joueurMax * 100))) : 0;
     var pCol = pPct <= 25 ? '#f87171' : pPct <= 50 ? '#fbbf24' : '#60a8f0';
@@ -352,6 +356,86 @@
       + (d.mecanique ? '<div style="margin-top:5px;font-size:0.58em;font-weight:800;color:#e2e8f0;letter-spacing:0.3px;line-height:1.3;opacity:0.9;">' + d.mecanique + '</div>' : '');
 
     // Coup reçu : tremblement + dégâts flottants (une seule fois par coup)
+    var c = d.coup;
+    if (c && c.t && String(c.t) !== el.getAttribute('data-coup') && Date.now() - c.t < 3000 && c.dmg > 0) {
+      el.setAttribute('data-coup', String(c.t));
+      var svg = mon.querySelector('.awk-mon-img') || mon.querySelector('svg');
+      if (svg) { svg.classList.remove('awk-mon-touche'); void svg.getBoundingClientRect(); svg.classList.add('awk-mon-touche'); }
+      var dg = document.createElement('span');
+      dg.className = 'awk-dgt';
+      dg.style.cssText = 'font-size:' + (c.crit ? '1.05em' : '0.9em') + ';color:' + (c.crit ? '#fbbf24' : '#fff') + ';';
+      dg.textContent = (c.crit ? 'CRIT ' : '') + '-' + c.dmg;
+      mon.appendChild(dg);
+      setTimeout(function () { try { dg.remove(); } catch (e) { _awkE(e); } }, 1400);
+    }
+  }
+
+  // ── v1999 : bandeau de combat sobre ──
+  //  a : carte unie, barres plates, décor flouté gardé en fond d'écran
+  //  b : affiche — le décor de la Faille NET dans le bandeau, monstre en grand, fond d'écran uni
+  //  c : compact — une ligne : monstre, nom, barre ennemi ; tes PV en chiffres
+  function _barreNV(label, val, pct, fond, haut) {
+    return '<div style="min-width:0;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;letter-spacing:1px;font-weight:800;color:#a3b1c2;margin-bottom:4px;text-transform:uppercase;">'
+      +   '<span>' + label + '</span><span style="color:#fff;font-variant-numeric:tabular-nums;letter-spacing:0;font-size:12px;">' + val + '</span></div>'
+      + '<div style="position:relative;height:' + (haut || 7) + 'px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,0.10);">'
+      +   '<div class="awk-hud-jauge" style="position:absolute;inset:0;width:' + pct + '%;background:' + fond + ';transition:width .5s cubic-bezier(.16,1,.3,1);border-radius:99px;"></div>'
+      + '</div></div>';
+  }
+  function hudNV(d, el, col, cle, CST) {
+    var pPct = d.joueurMax > 0 ? Math.max(0, Math.min(100, Math.round(d.joueur / d.joueurMax * 100))) : 0;
+    var pFond = pPct <= 25 ? '#f87171' : pPct <= 50 ? '#fbbf24' : 'linear-gradient(90deg,#1d5fa8,#60a8f0)';
+    var mPct = d.pvMax > 0 ? Math.max(0, Math.min(100, Math.round(d.pv / d.pvMax * 100))) : 0;
+    var cache = !!d.cache;
+    var mFond = cache ? '#64748b' : '#e05252';
+    var taille = CST === 'b' ? 84 : CST === 'c' ? 46 : 60;
+    var dec = '';
+    if (CST === 'b') {
+      try { if (typeof awakActiveRiftSession !== 'undefined' && awakActiveRiftSession && awakActiveRiftSession.rift && window.awakDecorFaille) dec = window.awakDecorFaille(awakActiveRiftSession.rift) || ''; } catch (e) { dec = ''; }
+      if (!dec) dec = 'images/faille_ouverte.webp';
+    }
+    el.style.cssText = 'margin:8px 12px 6px;padding:' + (CST === 'c' ? '8px 12px' : '12px 14px') + ';border-radius:16px;position:relative;overflow:hidden;box-shadow:none;'
+      + 'border:1px solid rgba(255,255,255,0.08);'
+      + (CST === 'b'
+        ? 'background-color:#0b0d11;background-image:linear-gradient(90deg,rgba(11,13,17,0.15) 0%,rgba(11,13,17,0.82) 34%,rgba(11,13,17,0.94) 100%),url("' + dec + '");background-size:cover;background-position:center 35%;'
+        : 'background:#12161c;');
+    if (!el.querySelector('.awk-hud-c') || el.getAttribute('data-nv') !== CST) {
+      el.setAttribute('data-nv', CST); el.removeAttribute('data-cle');
+      el.innerHTML = '<div style="display:flex;align-items:center;gap:' + (CST === 'c' ? 10 : 12) + 'px;">'
+        + '<div class="awk-hud-mon" style="position:relative;flex-shrink:0;width:' + taille + 'px;height:' + taille + 'px;"></div>'
+        + '<div class="awk-hud-c" style="flex:1;min-width:0;"></div></div>'
+        + '<div class="awk-hud-pied" style="display:none;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;font-weight:700;color:#cbd5e1;cursor:pointer;"></div>'
+        + '<div class="awk-hud-j" style="display:none;max-height:170px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:4px;"></div>';
+      el.addEventListener('click', function (e) {
+        if (!el.querySelector('.awk-hud-pied') || el.querySelector('.awk-hud-pied').style.display === 'none') return;
+        if (e.target.closest && e.target.closest('.awk-hud-j')) return;
+        el.setAttribute('data-ouvert', el.getAttribute('data-ouvert') === '1' ? '0' : '1');
+        _majJournal(el);
+      });
+    }
+    var mon = el.querySelector('.awk-hud-mon');
+    if (el.getAttribute('data-cle') !== cle) { mon.innerHTML = monstre(d.nom, col, taille, d.boss); el.setAttribute('data-cle', cle); }
+    var vague = d.vagues > 1 ? '<span style="margin-left:auto;flex-shrink:0;font-size:11px;font-weight:700;color:#a3b1c2;font-variant-numeric:tabular-nums;">Vague ' + d.vague + '/' + d.vagues + '</span>' : '';
+    var tete = '<div style="display:flex;align-items:center;gap:7px;margin-bottom:' + (CST === 'c' ? 6 : 8) + 'px;min-width:0;">'
+      +   '<span style="font-size:' + (CST === 'b' ? 16 : 14.5) + 'px;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;">' + d.nom + '</span>'
+      +   (d.boss ? '<span style="flex-shrink:0;font-size:10px;font-weight:800;letter-spacing:1px;color:#fbbf24;border:1px solid rgba(251,191,36,0.45);border-radius:5px;padding:1px 5px;">BOSS</span>' : '')
+      +   vague + '</div>';
+    var fb = faiblesse(d.nom), fbInfo = fb ? effortInfo(fb) : null;
+    var faible = fbInfo ? '<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fbbf24;">' + (window.AwakIcon ? AwakIcon.get(fbInfo.icone, 12, '#fbbf24') : '') + 'Point faible : ' + fbInfo.nom + '</span>' : '';
+    var corps;
+    if (CST === 'c') {
+      corps = tete + _barreNV('Ennemi', cache ? '???' : d.pv + ' / ' + d.pvMax, cache ? 100 : mPct, mFond, 6)
+        + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;">' + faible
+        +   (d.joueurMax != null ? '<span style="margin-left:auto;font-size:11.5px;font-weight:700;color:#a3b1c2;white-space:nowrap;">Toi <b style="color:' + (pPct <= 25 ? '#f87171' : pPct <= 50 ? '#fbbf24' : '#fff') + ';font-variant-numeric:tabular-nums;">' + Math.round(d.joueur) + ' / ' + Math.round(d.joueurMax) + '</b></span>' : '') + '</div>';
+    } else {
+      corps = tete + '<div style="display:flex;flex-direction:column;gap:7px;">'
+        + _barreNV('Ennemi', cache ? '???' : d.pv + ' / ' + d.pvMax, cache ? 100 : mPct, mFond, CST === 'b' ? 8 : 7)
+        + (d.joueurMax != null ? _barreNV('Toi', Math.round(d.joueur) + ' / ' + Math.round(d.joueurMax), pPct, pFond, CST === 'b' ? 8 : 7) : '')
+        + '</div>' + (faible ? '<div style="margin-top:8px;">' + faible + '</div>' : '');
+    }
+    corps += (d.ouverture ? '<div style="margin-top:8px;padding:6px 9px;border-radius:9px;background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.4);font-size:11.5px;font-weight:800;color:#fbbf24;line-height:1.35;">Le boss se découvre : ' + d.ouverture + ' reps ou plus = dégâts ×2,5</div>' : '')
+      + (d.mecanique ? '<div style="margin-top:6px;font-size:11.5px;font-weight:600;color:#cbd5e1;line-height:1.35;">' + d.mecanique + '</div>' : '');
+    el.querySelector('.awk-hud-c').innerHTML = corps;
     var c = d.coup;
     if (c && c.t && String(c.t) !== el.getAttribute('data-coup') && Date.now() - c.t < 3000 && c.dmg > 0) {
       el.setAttribute('data-coup', String(c.t));

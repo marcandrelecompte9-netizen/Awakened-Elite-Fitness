@@ -9263,3 +9263,13 @@ body .nav-tab.active::after { display: none !important; }
 #awakBarreActions { background: #0b0d11 !important; border-top: 1px solid rgba(255,255,255,.07) !important; }
 #awakBarreActions #awakSuivantBtn { box-shadow: none !important; }
 #awakBarreActions > button { font-size: 13.5px !important; white-space: nowrap !important; }
+
+/* v1999 : écran d'exercice en combat — pistes b/c : fond uni (le décor vit dans le bandeau en b), pas de flou */
+body.dark-mode.in-session.awk-en-faille.awk-cbs-b #exerciseView,
+body.dark-mode.in-session.awk-en-faille.awk-cbs-c #exerciseView { background: #0b0d11 !important; }
+body.dark-mode.in-session.awk-en-faille.awk-cbs-b #exerciseView::before,
+body.dark-mode.in-session.awk-en-faille.awk-cbs-c #exerciseView::before { display: none !important; }
+body.dark-mode.in-session.awk-en-faille.awk-cbs-b #exerciseView .workout-main-card,
+body.dark-mode.in-session.awk-en-faille.awk-cbs-c #exerciseView .workout-main-card { background: #12161c !important; border-color: rgba(255,255,255,0.07) !important; box-shadow: none !important; }
+body.dark-mode.in-session.awk-en-faille.awk-cbs-a #exerciseView::before { filter: blur(10px) brightness(0.42) saturate(0.9); }
+body.dark-mode.in-session.awk-en-faille.awk-cbs-a #exerciseView .workout-main-card { background: rgba(14,17,23,0.86) !important; box-shadow: none !important; }
