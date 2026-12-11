@@ -1487,17 +1487,37 @@
       host.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:100000;display:flex;align-items:stretch;justify-content:center;padding:0;';   // v1897 : plein écran
       document.body.appendChild(host);
     }
+    if (jxStyle() !== 'avant') { host.style.background = '#05060a'; host.style.backdropFilter = 'none'; host.style.webkitBackdropFilter = 'none'; }
     return host;
   }
   function panneau(contenu, large) {
     // v1897 : le jeu occupe tout l'écran (le contenu reste centré, largeur max sur ordinateur)
-    return '<div class="awak-jeu-panneau" style="background:linear-gradient(160deg,#171922,#0d0d12);width:100%;max-width:' + Math.max(large || 0, 640) + 'px;min-height:100%;box-sizing:border-box;text-align:center;overflow-y:auto;'
+    var _so = jxStyle() !== 'avant';
+    return '<div class="awak-jeu-panneau" style="background:' + (_so ? '#0F1014' : 'linear-gradient(160deg,#171922,#0d0d12)') + ';width:100%;max-width:' + Math.max(large || 0, 640) + 'px;min-height:100%;box-sizing:border-box;text-align:center;overflow-y:auto;'
       + 'padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;">' + contenu + '</div>';
   }
 
   function afficher() {
     var g = partie.jeu, m = partie.meca;
     var total = m.total(partie), pct = total ? Math.round((partie.pas / total) * 100) : 0;
+    if (jxStyle() !== 'avant') {
+      jxCss();
+      var _ech = m.idx && m.idx(partie) >= 0 && !partie.aChoisir;
+      var _host = overlay();
+      _host.innerHTML = panneau(
+        '<div class="awk-jx-top">' + illu(partie.id, 34) + '<div class="n">' + esc(g.name) + '</div>'
+        +   '<div class="awk-jx-pill">' + Math.min(partie.pas, total) + ' / ' + total + '</div></div>'
+        + '<div class="awk-jx-bar"><i style="width:' + pct + '%;"></i></div>'
+        + '<div style="margin:auto 0;padding:18px 0 4px;">' + m.corps(partie) + '</div>'
+        + '<div class="awk-jx-sec2">'
+        +   (_ech ? '<button onclick="AwakGamesEchanger()">Changer d\'exercice</button>' : '')
+        +   '<button onclick="AwakGamesAbandonner()">' + (partie.journal.length ? 'Arrêter ici' : 'Annuler') + '</button>'
+        + '</div>');
+      var _pn = _host.querySelector('.awak-jeu-panneau'); if (_pn) _pn.style.justifyContent = 'flex-start';
+      if (m.chrono) lancerChrono(m.chrono, partie.debut + ':' + partie.pas, m.continu ? finMinute : null);
+      else arreterChrono();
+      return;
+    }
     overlay().innerHTML = panneau(
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">'
       +   '<div style="font-size:0.8em;font-weight:900;color:#fff;display:flex;align-items:center;gap:7px;">' + icJeu(partie.id, 17, '#93c5fd') + esc(g.name) + '</div>'
@@ -1780,6 +1800,8 @@
     if (!g) return;
     if (g.mecanique === 'grille') return ouvrirBingo();
     jeuOuvert = gameId;
+    var _st = jxStyle();
+    if (_st !== 'avant') { jxCss(); overlay().innerHTML = panneau(ouvrirSobre(gameId, _st)); return; }
     var opts = g.options.map(function (o) {
       return '<button onclick="AwakGamesDemarrer(\'' + gameId + '\',' + o + ')" style="flex:1;padding:14px 6px;border-radius:12px;cursor:pointer;border:1px solid rgba(96,168,240,0.3);background:rgba(96,168,240,0.08);color:#60a8f0;font-weight:900;font-size:0.95em;">' + o + '</button>';
     }).join('');
@@ -1796,6 +1818,170 @@
   };
 
   window.AwakGamesDemarrer = function (gameId, reglage) { demarrer(gameId, reglage); };
+
+  // ── v1997 : rendu « pro » des jeux d'entraînement ──────────────────
+  // Pistes : 'b' (défaut) vignettes illustrées, 'a' liste, 'c' affiche ;
+  // window._awkJeuxStyle = 'avant' rend l'ancien affichage.
+  function jxStyle() { var s = window._awkJeuxStyle; return (s === 'avant' || s === 'a' || s === 'c') ? s : 'b'; }
+  function jxCss() {
+    if (document.getElementById('awkJeuxCss')) return;
+    var s = document.createElement('style');
+    s.id = 'awkJeuxCss';
+    s.textContent = [
+      '.awk-jx-mc{background:#0F1014 !important;border:1px solid rgba(255,255,255,0.08) !important;}',
+      '.awk-jx-h{margin:18px 2px 9px;font-size:0.64em;font-weight:800;letter-spacing:1.4px;color:#8391a7;text-align:left;}',
+      '.awk-jx-h b{color:#cbd5e1;font-weight:800;}',
+      '.awk-jx-badge{position:absolute;top:9px;right:9px;padding:2px 7px;border-radius:7px;font-size:0.58em;font-weight:800;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;}',
+      '.awk-jx-info{margin-top:6px;font-size:0.62em;font-weight:800;color:#93c5fd;}',
+      '.awk-jx-info.or{color:#fbbf24;}',
+      /* B : vignettes */
+      '.awk-jx-gb{display:grid;grid-template-columns:1fr 1fr;gap:10px;}',
+      '.awk-jx-tb{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding:12px 12px 13px !important;min-height:0 !important;border-radius:16px;cursor:pointer;font-family:inherit;background:#171a22 !important;border:1px solid rgba(255,255,255,0.08);}',
+      '.awk-jx-tb .w{width:64px;height:64px;border-radius:14px;background:#0F1014;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}',
+      '.awk-jx-tb .n{font-size:0.88em;font-weight:800;color:#f1f5f9;margin-bottom:3px;}',
+      '.awk-jx-tb .d{font-size:0.68em;color:#94a3b8;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}',
+      /* A : liste */
+      '.awk-jx-la{background:#171a22;border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;}',
+      '.awk-jx-ra{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px !important;min-height:0 !important;cursor:pointer;font-family:inherit;background:none !important;border:none;border-radius:0;color:inherit;}',
+      '.awk-jx-ra+.awk-jx-ra{border-top:1px solid rgba(255,255,255,0.06);}',
+      '.awk-jx-ra .w{width:48px;height:48px;border-radius:12px;background:#0F1014;display:flex;align-items:center;justify-content:center;flex-shrink:0;}',
+      '.awk-jx-ra .t{flex:1;min-width:0;}',
+      '.awk-jx-ra .n{font-size:0.9em;font-weight:800;color:#f1f5f9;}',
+      '.awk-jx-ra .d{font-size:0.7em;color:#94a3b8;line-height:1.35;margin-top:2px;}',
+      '.awk-jx-ra .tag{font-size:0.58em;font-weight:800;color:#cbd5e1;background:rgba(255,255,255,0.06);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;}',
+      /* C : grille compacte */
+      '.awk-jx-gc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}',
+      '.awk-jx-tc{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:12px 6px 11px !important;min-height:0 !important;border-radius:14px;cursor:pointer;font-family:inherit;background:#171a22 !important;border:1px solid rgba(255,255,255,0.08);}',
+      '.awk-jx-tc .n{font-size:0.74em;font-weight:800;color:#f1f5f9;margin-top:7px;line-height:1.25;text-align:center;}',
+      '.awk-jx-tc .awk-jx-badge{top:6px;right:6px;}',
+      /* Écran du jeu */
+      '.awk-jx-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;text-align:left;}',
+      '.awk-jx-top .n{flex:1;min-width:0;font-size:0.95em;font-weight:800;color:#f1f5f9;}',
+      '.awk-jx-pill{font-size:0.7em;font-weight:800;color:#cbd5e1;background:#171a22;border:1px solid rgba(255,255,255,0.08);border-radius:99px;padding:5px 10px;white-space:nowrap;}',
+      '.awk-jx-bar{height:5px;background:rgba(255,255,255,0.07);border-radius:4px;overflow:hidden;}',
+      '.awk-jx-bar i{display:block;height:100%;background:#60a8f0;border-radius:4px;transition:width .35s;}',
+      '.awk-jx-sec2{display:flex;gap:8px;margin-top:10px;}',
+      '.awk-jx-sec2 button{flex:1;padding:12px 8px !important;min-height:0 !important;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;font-size:0.8em;background:#171a22 !important;border:1px solid rgba(255,255,255,0.10);color:#cbd5e1;}',
+      /* Écran d'ouverture */
+      '.awk-jx-opt{display:flex;gap:8px;margin-bottom:12px;}',
+      '.awk-jx-opt button{flex:1;padding:14px 6px !important;min-height:0 !important;border-radius:13px;cursor:pointer;font-family:inherit;font-weight:900;font-size:1.05em;background:#171a22 !important;border:1px solid rgba(255,255,255,0.12);color:#f1f5f9;}',
+      '.awk-jx-opt button.on{background:linear-gradient(135deg,#1d5fa8,#60a8f0) !important;border-color:transparent;color:#fff;}',
+      '.awk-jx-opt button small{display:block;font-size:0.62em;font-weight:700;opacity:0.8;margin-top:2px;}',
+      '.awk-jx-lbl{font-size:0.64em;color:#8391a7;font-weight:800;letter-spacing:1.2px;margin:16px 0 8px;}',
+      '.awk-jx-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:0.7em;font-weight:800;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;}',
+      '.awk-jx-annul{width:100%;padding:11px !important;min-height:0 !important;border:none;border-radius:11px;cursor:pointer;background:none !important;color:#94a3b8;font-weight:700;font-size:0.82em;font-family:inherit;}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+  function illu(id, t) {
+    return '<img src="images/jeux/jeu_' + id + '.webp" alt="" aria-hidden="true" loading="lazy" onerror="this.style.visibility=\'hidden\'" style="width:' + t + 'px;height:' + t + 'px;object-fit:contain;display:block;flex-shrink:0;">';
+  }
+  function groupesJeux() {
+    var ids = Object.keys(GAMES);
+    return [
+      { titre: 'EN SOLO', ids: ids.filter(function (k) { return !GAMES[k].duo && !GAMES[k].hebdo; }) },
+      { titre: 'À DEUX', ids: ids.filter(function (k) { return GAMES[k].duo; }) },
+      { titre: 'TOUTE LA SEMAINE', ids: ids.filter(function (k) { return GAMES[k].hebdo; }) }
+    ].filter(function (g) { return g.ids.length; });
+  }
+  function infoJeu(id) {
+    var rec = records();
+    if (rec[id] && id === 'deathby') return '<div class="awk-jx-info or">Record : ' + rec[id] + ' min</div>';
+    var r = resumeCarnet(id);
+    return r ? '<div class="awk-jx-info">' + esc(r) + '</div>' : '';
+  }
+  function badgeJeu(g) {
+    return g.duo ? '<span class="awk-jx-badge">À 2</span>' : (g.hebdo ? '<span class="awk-jx-badge">7 j</span>' : '');
+  }
+  function tuilesJeux(st, onclickFn) {
+    return groupesJeux().map(function (gr) {
+      var corps = gr.ids.map(function (id) {
+        var g = GAMES[id], clic = 'onclick="' + onclickFn + '(\'' + id + '\')"';
+        if (st === 'a') {
+          return '<button class="awk-jx-ra" ' + clic + '><span class="w">' + illu(id, 40) + '</span>'
+            + '<span class="t"><span class="n">' + esc(g.name) + '</span><span class="d" style="display:block;">' + esc(g.desc) + '</span>' + infoJeu(id) + '</span>'
+            + '<span style="flex-shrink:0;color:#64748b;display:inline-flex;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>';
+        }
+        if (st === 'c') {
+          return '<button class="awk-jx-tc" ' + clic + '>' + badgeJeu(g) + illu(id, 52) + '<span class="n">' + esc(g.name) + '</span></button>';
+        }
+        return '<button class="awk-jx-tb" ' + clic + '>' + badgeJeu(g) + '<span class="w">' + illu(id, 54) + '</span>'
+          + '<span class="n">' + esc(g.name) + '</span><span class="d">' + esc(g.desc) + '</span>' + infoJeu(id) + '</button>';
+      }).join('');
+      var cont = st === 'a' ? 'awk-jx-la' : (st === 'c' ? 'awk-jx-gc' : 'awk-jx-gb');
+      return '<div class="awk-jx-h">' + gr.titre + ' <b>· ' + gr.ids.length + '</b></div><div class="' + cont + '">' + corps + '</div>';
+    }).join('');
+  }
+  // Bandeau parties / étoiles en version neutre
+  function bandeauSobre() {
+    var tot = partiesTotal(), et = 0;
+    try { et = typeof window.awakDefiEtoiles === 'function' ? window.awakDefiEtoiles() : 0; } catch (e) { _awkE(e); }
+    var prochain = [10, 25, 50, 100].filter(function (x) { return x > tot; })[0];
+    var cell = function (v, l) { return '<div style="flex:1;min-width:0;"><div style="font-size:1.25em;font-weight:900;color:#f1f5f9;line-height:1.1;">' + v + '</div><div style="font-size:0.62em;color:#8391a7;font-weight:800;letter-spacing:1px;margin-top:2px;">' + l + '</div></div>'; };
+    return '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#171a22;border:1px solid rgba(255,255,255,0.08);text-align:left;">'
+      + cell(tot, 'PARTIES') + '<div style="width:1px;align-self:stretch;background:rgba(255,255,255,0.08);"></div>'
+      + '<div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;font-size:1.25em;font-weight:900;color:#f1f5f9;line-height:1.1;">' + et + ic('etoile', 16, '#fbbf24') + '</div><div style="font-size:0.62em;color:#8391a7;font-weight:800;letter-spacing:1px;margin-top:2px;">ÉTOILES</div></div>'
+      + (prochain ? '<div style="flex:1.4;min-width:0;font-size:0.68em;color:#94a3b8;line-height:1.35;">Prochaine étoile à ' + prochain + ' parties</div>' : '')
+      + '</div>';
+  }
+  function pickerSobre(st) {
+    var nb = Object.keys(GAMES).length;
+    return '<div class="modal-content awk-jx-mc" style="max-width:560px;">'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;">'
+      +   '<h2 style="margin:0;color:#f1f5f9 !important;font-size:1.25em;">Jeux d\'entraînement</h2>'
+      +   '<button onclick="var p=document.getElementById(\'awakGamesPicker\');if(p)p.remove();" aria-label="Fermer" style="flex-shrink:0;background:#171a22;border:1px solid rgba(255,255,255,0.08);border-radius:10px;width:40px;height:40px;min-height:0;padding:0;color:#94a3b8;font-size:1.3em;cursor:pointer;line-height:1;">×</button>'
+      + '</div>'
+      + '<p style="margin:0 0 14px;color:#94a3b8;font-size:0.84em;">' + nb + ' formats pour casser la routine, adaptés à ton matériel et à ta forme.</p>'
+      + bandeauSobre()
+      + tuilesJeux(st, 'AwakGamesPick')
+      + noteNiveau()
+      + '</div>';
+  }
+  // Écran d'ouverture (réglage) d'un jeu
+  function uniteReglage(g) {
+    var r = (g.reglage || '').toLowerCase();
+    if (/cartes/.test(r)) return 'cartes';
+    if (/lancers/.test(r)) return 'lancers';
+    if (/minute|durée/.test(r)) return 'min';
+    if (/exercices/.test(r)) return 'exercices';
+    if (/sommet/.test(r)) return 'reps max';
+    if (/répétitions/.test(r)) return 'reps';
+    return 'tours';
+  }
+  function ouvrirSobre(gameId, st) {
+    var g = GAMES[gameId], u = uniteReglage(g);
+    var opts = '<div class="awk-jx-opt">' + g.options.map(function (o) {
+      return '<button class="' + (o === g.defaut ? 'on' : '') + '" onclick="AwakGamesDemarrer(\'' + gameId + '\',' + o + ')">' + o + '<small>' + u + '</small></button>';
+    }).join('') + '</div>';
+    var chip = g.duo ? '<span class="awk-jx-chip">' + ic('personne', 14, '#cbd5e1') + 'À deux</span>' : '';
+    var tete;
+    if (st === 'a') {
+      tete = '<div style="display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:6px;">'
+        + '<div style="width:84px;height:84px;border-radius:18px;background:#171a22;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + illu(gameId, 66) + '</div>'
+        + '<div style="flex:1;min-width:0;"><div style="font-size:1.3em;font-weight:900;color:#f1f5f9;margin-bottom:4px;">' + esc(g.name) + '</div>'
+        + '<div style="font-size:0.8em;color:#94a3b8;line-height:1.45;">' + esc(g.desc) + '</div>' + (chip ? '<div style="margin-top:8px;">' + chip + '</div>' : '') + '</div></div>';
+    } else if (st === 'c') {
+      tete = '<div style="border-radius:20px;background:radial-gradient(circle at 50% 42%,rgba(96,168,240,0.16),rgba(96,168,240,0) 62%),#171a22;border:1px solid rgba(255,255,255,0.08);padding:22px 16px 18px;margin-bottom:6px;">'
+        + '<div style="display:flex;justify-content:center;margin-bottom:12px;">' + illu(gameId, 170) + '</div>'
+        + '<div style="text-align:left;"><div style="font-size:1.45em;font-weight:900;color:#f1f5f9;margin-bottom:4px;">' + esc(g.name) + '</div>'
+        + '<div style="font-size:0.82em;color:#94a3b8;line-height:1.45;">' + esc(g.desc) + '</div>' + (chip ? '<div style="margin-top:9px;">' + chip + '</div>' : '') + '</div></div>';
+    } else {
+      tete = '<div style="width:132px;height:132px;margin:0 auto 14px;border-radius:30px;background:#171a22;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;">' + illu(gameId, 104) + '</div>'
+        + '<div style="font-size:1.4em;font-weight:900;color:#f1f5f9;margin-bottom:6px;">' + esc(g.name) + '</div>'
+        + '<div style="font-size:0.84em;color:#94a3b8;line-height:1.5;margin:0 auto 10px;max-width:320px;">' + esc(g.desc) + '</div>'
+        + chip;
+    }
+    var gauche = st !== 'b';
+    return '<div style="text-align:' + (gauche ? 'left' : 'center') + ';">'
+      + tete
+      + carnetHTML(gameId)
+      + (g.duo ? (gauche ? blocAvecQui().replace(/justify-content:center/g, 'justify-content:flex-start') : blocAvecQui()) : '')
+      + '<div class="awk-jx-lbl">' + esc(g.reglage).toUpperCase() + '</div>'
+      + opts
+      + '<div style="font-size:0.7em;color:#8391a7;margin:-4px 0 10px;text-align:center;">Touche un choix pour commencer</div>'
+      + '<button class="awk-jx-annul" onclick="AwakGamesFermer()">Annuler</button>'
+      + '</div>';
+  }
 
   // ── SECTION DE L'ONGLET ENTRAÎNER ──────────────────────────────────
   // Construit les tuiles de jeux (réutilisé par le pop-up).
@@ -1822,6 +2008,20 @@
     var host = document.getElementById('workoutGamesSection');
     if (!host) return;
     var nb = Object.keys(GAMES).filter(function (k) { return GAMES[k].mecanique !== 'grille'; }).length;   // v1568 : sans le Bingo
+    if (jxStyle() !== 'avant') {
+      host.innerHTML =
+        '<div class="card" style="background:#0F1014;border:1px solid rgba(255,255,255,0.08);">'
+        + '<h3 style="margin:0 0 3px;color:#f1f5f9;font-size:1.02em;font-weight:900;">Jeux d\'entraînement</h3>'
+        + '<p style="margin:0 0 12px;color:#94a3b8;font-size:0.8em;">' + nb + ' formats ludiques, seul ou à deux.</p>'
+        + '<div style="display:flex;gap:8px;margin-bottom:14px;">'
+        + ['cartes', 'des', 'deathby', 'duel', 'roi'].map(function (id) {
+            return '<div style="flex:1;aspect-ratio:1;border-radius:12px;background:#171a22;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;">' + illu(id, 40) + '</div>';
+          }).join('')
+        + '</div>'
+        + '<button onclick="AwakGamesOpenPicker()" style="width:100%;padding:14px;background:linear-gradient(135deg,#1d5fa8 0%,#60a8f0 100%);border:none;border-radius:14px;color:#ffffff;font-weight:900;font-size:0.95em;cursor:pointer;">Choisir un jeu</button>'
+        + '</div>';
+      return;
+    }
     host.innerHTML =
       '<div class="card" style="background:linear-gradient(135deg,rgba(96,168,240,0.06) 0%,rgba(96,168,240,0.02) 100%);border:1px solid rgba(96,168,240,0.22);">'
       + '<div style="display:flex;align-items:center;gap:14px;">'
@@ -1850,6 +2050,14 @@
       + 'align-items:center;justify-content:center;padding:16px;overflow-y:auto;'
       + 'background:rgba(0,0,0,0.86);backdrop-filter:blur(8px);';
     m.onclick = function (e) { if (e.target === m) m.remove(); };
+    var _st = jxStyle();
+    if (_st !== 'avant') {
+      jxCss();
+      m.style.background = 'rgba(5,6,9,0.9)'; m.style.backdropFilter = 'none';
+      m.innerHTML = pickerSobre(_st);
+      document.body.appendChild(m);
+      return;
+    }
     m.innerHTML =
       '<div class="modal-content" style="max-width:560px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid rgba(96,168,240,0.25);">'
       + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;">'
