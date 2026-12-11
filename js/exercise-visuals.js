@@ -1867,7 +1867,22 @@ var EXERCISE_IMAGES_V3 = {
   "Drapeau — appui vertical": "Drapeau___appui_vertical.webp",
   "Élévations frontales": "Élévations_frontales.webp",
   "Élévations frontales câble": "Élévations_frontales_câble.webp",
-  "Élévations latérales": "Élévations_latérales.webp"
+  "Élévations latérales": "Élévations_latérales.webp",
+  "Extensions couché barre": "Extensions_couché_barre.webp",
+  "Farmer Walk on Toes": "Farmer_Walk_on_Toes.webp",
+  "Farmer's Walk": "Farmer_s_Walk.webp",
+  "Fente basse (ouverture hanches)": "Fente_basse_ouverture_hanches.webp",
+  "Fentes arrière": "Fentes_arrière.webp",
+  "Fentes KB overhead": "Fentes_KB_overhead.webp",
+  "Fentes marchées barre": "Fentes_marchées_barre.webp",
+  "Fentes marchées": "Fentes_marchées.webp",
+  "Finisher — gainage actif": "Finisher_gainage_actif.webp",
+  "Finisher — planche": "Finisher_planche.webp",
+  "Finisher — planche maximale": "Finisher_planche_maximale.webp",
+  "Finisher — pompes lentes": "Finisher_pompes_lentes.webp",
+  "Fire hydrant": "Fire_hydrant.webp",
+  "Flexions de poignets": "Flexions_de_poignets.webp",
+  "Flexions extensions bras": "Flexions_extensions_bras.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
