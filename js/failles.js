@@ -2927,14 +2927,15 @@
             // Mélanger
             const shuffled = finalPool.sort(() => Math.random() - 0.5).slice(0, count);
 
-            // 🎯 Point faible du monstre : toujours au moins UN exercice qui l'exploite,
-            // même hors du thème — c'est ce qui pousse à sortir de ses habitudes.
+            // 🎯 Point faible du monstre : 75 % de chance d'avoir au moins UN exercice qui l'exploite,
+            // même hors du thème. v2000 : plus garanti à chaque vague (demande de Marc-André) ;
+            // le tirage normal peut aussi en sortir un.
             const _wave = rift.waves ? rift.waves[rift.currentWaveIdx || 0] : null;
             const _faible = (_wave && window.AwakRiftVis) ? AwakRiftVis.faiblesse(_wave.name) : null;
             // ⚠️ Classer avec mode 'reps' : en Faille, l'exercice est TOUJOURS joué en
             // répétitions (awakPickRiftExercise) — c'est ce mode qui compte aux dégâts.
             const _cls = e => awakClassifyEffort({ ...e, mode: 'reps' });
-            if (_faible && shuffled.length && !shuffled.some(e => _cls(e) === _faible)) {
+            if (_faible && shuffled.length && Math.random() < 0.75 && !shuffled.some(e => _cls(e) === _faible)) {
                 const _pris = new Set(shuffled.map(e => e.name));
                 let cand = finalPool.filter(e => !_pris.has(e.name) && _cls(e) === _faible);
                 if (!cand.length) {
