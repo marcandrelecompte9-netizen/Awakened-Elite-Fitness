@@ -182,7 +182,7 @@
           +   '<div style="font-size:0.72em;color:#94a3b8;margin-top:2px;">' + (r.hebdo ? '<b style="color:#93c5fd;">Chaque semaine</b> · ' : '') + (r.offreur ? 'Offerte par ' + esc(nomDe(r.offreur)) : 'Je me l\'offre') + (r.hebdo && r.fois ? ' · obtenue ' + r.fois + ' fois' : '') + '</div></div>'
           +   '<button onclick="AwakRecomp.editer(\'' + r.id + '\')" style="' + BTN + 'padding:6px 9px;font-size:0.72em;background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,0.12);">Modifier</button>'
           + '</div>'
-          + '<div style="margin-top:10px;">' + barre(n, r.cible) + '</div>'
+          + '<div style="margin-top:10px;">' + barre(prise ? 0 : n, r.cible) + '</div>'   // v2001 : hebdo prise → barre vide jusqu'à lundi
           + '<div style="font-size:0.74em;color:#cbd5e1;margin-top:6px;">' + (prise ? '<b style="color:#fde68a;">Obtenue cette semaine.</b> Ça repart lundi.'
               : fini ? '<b style="color:#fde68a;">Objectif atteint !</b> ' + (r.offreur ? esc(nomDe(r.offreur)) + ' a été prévenu.' : '')
               : Math.min(n, r.cible) + ' / ' + unite(r, r.cible) + (r.hebdo ? ' cette semaine' : '') + ' · encore ' + unite(r, r.cible - n)) + '</div>'
@@ -263,6 +263,8 @@
   function prendre(id) {
     var d = lire(), r = mes(d, pidActif()).filter(function (x) { return x.id === id; })[0]; if (!r) return;
     r.etat = 'obtenue'; r.obtenueLe = Date.now(); r.vuObtenue = true; if (r.hebdo) r.fois = (r.fois || 0) + 1; nouvelleSemaine(r); ecrire(d);
+    // v2001 : la feuille se redessine (avant, la récompense restait affichée « atteinte », barre pleine)
+    if (document.getElementById('awakRecompSheet')) ouvrir();
     bravo('Bravo !', 'Tu t\'es mérité', r.nom, 'Profites-en, tu l\'as gagné séance après séance.');
     rafraichir();
   }
