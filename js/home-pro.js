@@ -342,7 +342,9 @@
       // v1320 : portrait choisi par le membre → plein cadre
       portrait = '<img src="' + srcPortrait + '" alt="" data-fb="' + esc(portrait) + '" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;" ' +
         'onerror="this.parentNode.innerHTML=this.getAttribute(\'data-fb\')">';
-    } else if (niv) {
+    } else if (niv && (!p.avatar || p.avatar === '\u{1F464}' || p.avatar === '\u{1F642}')) {
+      // v1990 : le chasseur (Esen/Nyra) seulement si AUCUN avatar n'a été choisi.
+      // Avant : une icône choisie comme photo de profil était remplacée par Nyra/Esen.
       var g = localStorage.getItem('fitproAvatarGender') === 'femme' ? 'femme' : 'homme';
       // Image absente : on revient à l'avatar du profil
       portrait = '<img src="images/avatars/avatar_' + g + '.png" alt="" data-fb="' + esc(portrait) + '" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;" ' +
