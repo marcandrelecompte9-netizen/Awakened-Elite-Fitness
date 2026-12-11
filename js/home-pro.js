@@ -140,7 +140,25 @@
       '.ahp-cta-s{background:rgba(255,255,255,0.06);color:#e2e8f0;border:1px solid rgba(255,255,255,0.1);}' +
       '.ahp-tile{display:block;width:100%;min-width:0;min-height:auto;text-align:left;cursor:pointer;font-family:inherit;color:inherit;' +
         'background:#12161c;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:13px 13px 12px;box-sizing:border-box;}' +
-      '.ahp-quest{display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:inherit;box-sizing:border-box;}';
+      '.ahp-quest{display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:inherit;box-sizing:border-box;}' +
+      // v1991 : rendus de l'Accueil (a compacte, b bonjour sur la photo, c carte unique)
+      '.ahp-kpis{display:grid;grid-template-columns:repeat(3,1fr);}' +
+      '.ahp-kpi{display:block;min-width:0;min-height:auto;text-align:left;cursor:pointer;font-family:inherit;color:inherit;background:none;border:none;' +
+        'border-left:1px solid rgba(255,255,255,0.07);padding:13px 12px 12px;box-sizing:border-box;}' +
+      '.ahp-kpi:first-child{border-left:none;}' +
+      '.ahp-kpi-v{display:block;font-family:var(--font-display);font-size:1.45em;font-weight:800;color:#f8fafc;line-height:1.05;margin-top:5px;white-space:nowrap;}' +
+      '.ahp-kpi-u{font-size:0.62em;color:#94a3b8;font-weight:700;}' +
+      '.ahp-kpi-s{display:block;font-size:0.66em;color:#94a3b8;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '.ahp-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:0.66em;font-weight:800;letter-spacing:0.3px;}' +
+      'body.awk-acc-a #appHeader picture img,body.awk-acc-c #appHeader picture img{height:178px!important;object-fit:cover!important;object-position:50% 22%!important;}' +
+      'body.awk-acc-b #appHeader picture img{height:228px!important;object-fit:cover!important;object-position:50% 18%!important;}' +
+      'body.awk-acc-b #appHeader > div.awk-ban-fondu{height:72%!important;background:linear-gradient(180deg,transparent,rgba(5,7,11,0.78) 50%,rgba(5,7,11,0.96))!important;}' +
+      'body.awk-acc-b #appHeader > div.awk-ban-titre{top:13px!important;bottom:auto!important;left:14px!important;right:auto!important;justify-content:flex-start!important;gap:7px!important;' +
+        'padding:5px 10px 5px 8px;border-radius:99px;background:rgba(5,7,11,0.55);}' +
+      'body.awk-acc-b #appHeader .awk-ban-titre img{height:15px!important;}' +
+      'body.awk-acc-b #appHeader .awk-ban-titre span{font-size:11px!important;letter-spacing:3.5px!important;margin-right:-3.5px!important;}' +
+      '#appHeader > div.awk-ban-salut{display:flex!important;position:absolute;left:16px;right:14px;bottom:14px;align-items:flex-end;gap:12px;}' +
+      'body:not(.awk-acc-b) #appHeader > div.awk-ban-salut{display:none!important;}';
     document.head.appendChild(st);
   }
 
@@ -475,6 +493,63 @@
       if (!ev && !runP && (_aimeC.indexOf('course') >= 0 || ((typeof getUserProfile === 'function' ? getUserProfile() : {}) || {}).goal === 'hybride') && window.AwakCoachRun && AwakCoachRun.creerPlanUI && !(AwakCoachRun.lePlan && AwakCoachRun.lePlan()))
         bouton += '<button onclick="switchTab(\'course\');setTimeout(function(){AwakCoachRun.creerPlanUI()},200)" style="display:block;width:100%;margin-top:8px;min-height:auto;padding:9px;border-radius:11px;cursor:pointer;font-family:inherit;font-weight:800;font-size:0.8em;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.4);color:#fde68a;">Créer mon plan de course (5 km au marathon)</button>';
     } catch (e) { _awkE(e); }
+    // v1991 : rendus a / b / c de l'Accueil
+    var _st = estEnfant() ? 'avant' : accStyle();
+    var _salut = faiteAuj ? 'Bien joué aujourd\'hui' : (window.awakFem && awakFem() ? 'Prête' : 'Prêt') + ' pour aujourd\'hui ?';
+    var _etatJ = faiteAuj || (auj && auj.faite) || (ev && ev.faite) ? 'faite' : _bandC ? 'course' : (/repos/i.test(titre || '') || /Mobilit|Yoga doux/.test(bouton || '')) ? 'repos' : 'seance';
+    var _profilBtn = function (taille, rond) {
+      return '<button onclick="if(typeof showProfileSelectionModal===\'function\')showProfileSelectionModal()" aria-label="Changer de profil" data-emoji-keep="1" ' +
+        'style="flex-shrink:0;width:' + taille + 'px;height:' + taille + 'px;min-height:auto;padding:0 !important;border-radius:' + (rond ? '50%' : '14px') + ';overflow:hidden;cursor:pointer;pointer-events:auto;' +
+        'background:#0b0e13;border:' + (rond ? '2px solid rgba(255,255,255,0.85)' : '1px solid rgba(255,255,255,0.12)') + ';display:flex;align-items:center;justify-content:center;">' + portrait + '</button>';
+    };
+    if (_st !== 'avant') {
+      var _accompli = /ACCOMPLI/.test(etiq);
+      var _etiq2 = etiq.replace(/\s*·\s*ACCOMPLI/, '').replace('TON OBJECTIF DU JOUR', 'OBJECTIF DU JOUR');
+      var _pill = _accompli ? '<span class="ahp-pill" style="background:rgba(96,168,240,0.14);color:#93c5fd;border:1px solid rgba(96,168,240,0.35);">' + ico('valide', 12, '#93c5fd') + 'Accompli</span>'
+        : (_enc ? '<span class="ahp-pill" style="background:rgba(251,191,36,0.12);color:#fde68a;border:1px solid rgba(251,191,36,0.35);">En cours</span>' : '');
+      var _obj =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+          '<div class="ahp-kick" style="color:' + (auj && !auj.faite ? ACCENT : '#94a3b8') + ';">' + esc(_etiq2) + '</div>' + _pill + '</div>' +
+        '<div style="font-family:var(--font-display);font-size:1.3em;font-weight:800;color:#f8fafc;margin-top:6px;line-height:1.15;">' + esc(titre) + '</div>' +
+        (meta ? '<div class="ahp-meta">' + meta + '</div>' : '') +
+        mentorHTML() +
+        '<div style="margin-top:14px;">' + bouton + '</div>' +
+        lienAutre() + rituelsHTML(info, hist);
+      try { setTimeout(function () { banniereDiapo(_etatJ); }, 0); } catch (e) { _awkE(e); }
+      if (_st === 'b') {
+        salutBanniere(
+          '<div style="flex:1;min-width:0;">' +
+            '<div class="ahp-kick" style="color:#cbd5e1;text-shadow:0 1px 4px #000;">' + esc(date) + '</div>' +
+            '<div style="font-family:var(--font-display);font-size:1.5em;font-weight:800;color:#fff;line-height:1.1;margin-top:3px;text-shadow:0 2px 10px rgba(0,0,0,0.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _salut + '</div>' +
+            (sousTitre ? '<div style="font-size:0.8em;color:#e2e8f0;margin-top:3px;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') +
+          '</div>' + _profilBtn(54, true));
+        return '<div class="ahp-card" style="padding:16px 16px 12px;">' + _obj + '</div>';
+      }
+      if (_st === 'c') {
+        var _tete = '<div style="display:flex;align-items:center;gap:12px;">' + _profilBtn(48, true) +
+            '<div style="flex:1;min-width:0;">' +
+              '<div class="ahp-kick">' + esc(date) + '</div>' +
+              '<div style="font-family:var(--font-display);font-size:1.12em;font-weight:800;color:#f8fafc;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _salut + '</div>' +
+              (sousTitre ? '<div style="font-size:0.76em;color:#94a3b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') +
+            '</div></div>';
+        var _ch = ''; try { tuilesHTML(info, pl, hist); _ch = bandeChiffres(info, pl, hist); } catch (e) { _awkE(e); }
+        return '<div class="ahp-card" style="padding:16px 16px 0;">' + _tete +
+            '<div style="height:1px;background:rgba(255,255,255,0.06);margin:14px -16px 14px;"></div>' + _obj +
+            (_ch ? '<div style="border-top:1px solid rgba(255,255,255,0.06);margin:14px -16px 0;">' + _ch + '</div>' : '<div style="height:12px;"></div>') +
+          '</div>';
+      }
+      // a : compacte — même contenu, en-tête resserré
+      return '<div class="ahp-card" style="padding:16px 16px 12px;">' +
+          '<div style="display:flex;align-items:center;gap:12px;">' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div class="ahp-kick">' + esc(date) + '</div>' +
+              '<div style="font-family:var(--font-display);font-size:1.22em;font-weight:800;color:#f8fafc;line-height:1.15;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _salut + '</div>' +
+              (sousTitre ? '<div style="font-size:0.78em;color:#94a3b8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') +
+            '</div>' + _profilBtn(60, false) +
+          '</div>' +
+          '<div style="height:1px;background:rgba(255,255,255,0.06);margin:14px -16px 14px;"></div>' + _obj +
+        '</div>';
+    }
     return '<div class="ahp-card" style="padding:16px 16px 12px;">' +
         '<div style="display:flex;align-items:flex-start;gap:12px;">' +
           '<div style="flex:1;min-width:0;padding-top:2px;">' +
@@ -585,7 +660,11 @@
       t1 = tuile('stats', ACCENT, 'CE MOIS-CI', mois + ' séance' + (mois > 1 ? 's' : ''), barreHTML(mois / visee),
         sr > 0 ? sr + ' jour' + (sr > 1 ? 's' : '') + ' de suite' : 'Objectif : ' + visee + ' ce mois', 'switchTab(\'history\')');
     }
-    return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">' + t1 + tuileSemaine() + '</div>';
+    var _tS = tuileSemaine();
+    var _st = accStyle();
+    if (_st === 'c') return '';   // c : chiffres dans la carte du jour
+    if (_st === 'b') return '<div class="ahp-card" style="padding:0;">' + bandeChiffres(info, pl, hist) + '</div>';
+    return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">' + t1 + _tS + '</div>';
    function tuileSemaine() {
     // Semaine : séances faites / objectif (séances prévues, sinon objectif du profil)
     var prevues = 0, prevuesFaites = 0, faites = {}, total = 0, points = '';
@@ -606,16 +685,48 @@
     // v1409 : semaine hybride → toutes les séances prévues (courses + muscu), pas seulement les sorties
     var _hybS = false; try { var _plS = planning((typeof getCurrentProfileId === 'function') ? getCurrentProfileId() : null); _hybS = Object.keys(_plS.plan || {}).some(function (k) { return _plS.plan[k] && _plS.plan[k].hybride; }); } catch (e) { _awkE(e); }
     var visee2 = evS ? evS.parSemaine : ((runS && !_hybS) ? runS.total : Math.max(prevues, objectifHebdo())), fait2 = total, reste = visee2 - fait2;
-    _semaine = { fait: fait2, visee: visee2 };   // v1410 : lu par la mission de la semaine
     var sous = reste <= 0 ? 'Objectif atteint' : (reste === 1 ? 'Plus qu\'une pour l\'objectif' : 'Encore ' + reste + ' pour l\'objectif');
+    _semaine = { fait: fait2, visee: visee2, points: points, sous: sous };   // v1410 : lu par la mission de la semaine
     var _pts = '<div style="display:flex;justify-content:space-between;margin:9px 0 2px;">' + points + '</div>';
     if (_recup) {   // v1543 : mode récupération → pas d'objectif (ni mission)
-      _semaine = { fait: fait2, visee: 0 };
+      _semaine = { fait: fait2, visee: 0, points: points, sous: 'Mode récupération', pause: true };
       return tuile('calendrier', '#60a8f0', 'CETTE SEMAINE', 'En pause', _pts, 'Mode récupération', 'switchTab(\'calendar\')');
     }
     return tuile('calendrier', '#60a8f0', 'CETTE SEMAINE', Math.min(fait2, 99) + ' / ' + visee2 + ' séance' + (visee2 > 1 ? 's' : ''),
       _pts, sous, 'switchTab(\'calendar\')');
    }
+  }
+  // v1991 : rendu de l'Accueil — window._awkAccStyle = 'avant' | 'a' | 'b' | 'c'
+  function accStyle() { var v = window._awkAccStyle; return (v === 'a' || v === 'b' || v === 'c') ? v : 'avant'; }
+  // Trois chiffres côte à côte (niveau ou mois · semaine · série), séparés par un trait fin
+  function bandeChiffres(info, pl, hist) {
+    var niv = niveauJeu(), sem = _semaine || {}, sr = serie(hist), today = new Date();
+    function col(lbl, val, milieu, sous, action) {
+      return '<button class="ahp-kpi" onclick="' + action + '">' +
+          '<span class="ahp-kick" style="display:block;font-size:0.62em;">' + lbl + '</span>' +
+          '<span class="ahp-kpi-v">' + val + '</span>' + (milieu || '') +
+          '<span class="ahp-kpi-s">' + esc(sous) + '</span>' +
+        '</button>';
+    }
+    var c1;
+    if (niv) c1 = col('NIVEAU', String(niv.n), barreHTML(niv.dans / niv.pas).replace('margin:9px 0 2px', 'margin:7px 0 0'), niv.dans + ' / ' + niv.pas + ' XP', 'switchTab(\'game\')');
+    else {
+      var d1 = new Date(today.getFullYear(), today.getMonth(), 1), mois = 0;
+      hist.forEach(function (w) { if (dateSeance(w) >= d1) mois++; });
+      c1 = col('CE MOIS-CI', String(mois), barreHTML(mois / Math.max(1, (sem.visee || objectifHebdo()) * 4)).replace('margin:9px 0 2px', 'margin:7px 0 0'), 'séance' + (mois > 1 ? 's' : ''), 'switchTab(\'history\')');
+    }
+    var pts = '<span style="display:flex;justify-content:space-between;margin:9px 0 0;">' + (sem.points || '').replace(/width:9px;height:9px/g, 'width:7px;height:7px') + '</span>';
+    var c2 = col('SEMAINE', sem.pause ? 'Pause' : (Math.min(sem.fait || 0, 99) + '<span class="ahp-kpi-u"> / ' + (sem.visee || 0) + '</span>'), pts, sem.pause ? 'Récupération' : ((sem.visee && sem.fait >= sem.visee) ? 'Objectif atteint' : 'séances'), 'switchTab(\'calendar\')');
+    var c3 = col('SÉRIE', String(sr), '<span style="display:block;height:6px;margin:7px 0 0;"></span>', sr > 1 ? 'jours de suite' : 'jour de suite', 'switchTab(\'history\')');
+    return '<div class="ahp-kpis">' + c1 + c2 + c3 + '</div>';
+  }
+  // b : le bonjour s'écrit sur la photo du haut (date, titre, nom · niveau, portrait)
+  function salutBanniere(html) {
+    var hd = document.getElementById('appHeader'); if (!hd) return;
+    var el = hd.querySelector('.awk-ban-salut');
+    if (!html) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.className = 'awk-ban-salut'; hd.appendChild(el); }
+    el.innerHTML = html;
   }
   function barreHTML(r) {
     var pct = Math.max(0, Math.min(100, Math.round((r || 0) * 100)));
@@ -773,6 +884,7 @@
           document.head.appendChild(st);
         }
       } catch (e) { _awkE(e); }
+      try { ['a', 'b', 'c'].forEach(function (k) { document.body.classList.toggle('awk-acc-' + k, accStyle() === k && !estEnfant()); }); if (accStyle() !== 'b' || estEnfant()) salutBanniere(''); } catch (e) { _awkE(e); }
       var info = profilActif();
       var pl = planning(info.id);
       var hist = historique(info.id);
