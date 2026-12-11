@@ -526,7 +526,7 @@
     if (r.fond === false) return 'interrupteur désactivé';
     if (window.AwakMusique && AwakMusique.joue && AwakMusique.joue()) return 'musique de séance en cours';
     var wt = document.getElementById('workoutTopBar'); if (wt && wt.offsetParent) return 'séance en cours';
-    if (document.getElementById('awakKidsPlay') || document.getElementById('awakKidsAnnonce') || document.getElementById('awkKidFin')) return 'jeu ou Bravo en cours';
+    if (document.getElementById('awakKidsPlay') || document.getElementById('awkDansePlay') || document.getElementById('awakKidsAnnonce') || document.getElementById('awkKidFin')) return 'jeu ou Bravo en cours';
     return '';
   }
   var _fondErreur = '';
@@ -596,7 +596,18 @@
       +     '<span style="font-size:14px;font-weight:800;opacity:0.92;">15 minutes de jeux</span>'
       +   '</button>'
       + '</div>'
-      + '<div class="awk-kid-tuiles">' + tuileMissions() + tuileAventure() + tuileAlbum() + tuileEtoiles() + '</div>';
+      + '<div class="awk-kid-tuiles">' + tuileDanse() + tuileMissions() + tuileAventure() + tuileAlbum() + tuileEtoiles() + '</div>';
+  }
+  // v2002 : Mode danse (js/danse.js) — tuile pleine largeur au-dessus des 4 autres
+  function tuileDanse() {
+    if (!window.AwakDanse) return '';
+    return '<button onclick="AwakDanse.ouvrir()" style="grid-column:1/-1;display:flex;align-items:center;gap:14px;min-height:0;padding:12px 14px;border-radius:20px;cursor:pointer;font-family:inherit;text-align:left;'
+      + 'background:linear-gradient(120deg,#f472b633,#a78bfa22);border:2px solid #f472b688;">'
+      + '<img src="images/kid/ex/ex_pas_chasses.webp" alt="" style="width:64px;height:64px;object-fit:contain;flex-shrink:0;">'
+      + '<span style="flex:1;min-width:0;"><span style="display:block;font-size:20px;font-weight:900;color:#fff;line-height:1.1;">Mode danse</span>'
+      + '<span style="display:block;font-size:14px;font-weight:800;color:#f9a8d4;margin-top:4px;line-height:1.25;">Danse avec le renard en musique</span></span>'
+      + '<span style="flex-shrink:0;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fb923c,#f472b6);color:#fff;font-size:24px;font-weight:900;">&rsaquo;</span>'
+      + '</button>';
   }
   // v1756 : les 4 cartes de l'accueil en tuiles, deux par rangée
   function tuile(onclick, coul, visuel, titre, sous, bas) {
@@ -939,6 +950,7 @@
   // ── Tutoriel enfant (création du profil) : le renard fait visiter, puis 5 étoiles ──
   var TUTO = [
     { sel: '#awakKidHome button[onclick="AwakKid.bouger()"]', pose: 'pouce', t: 'Touche « Bouger ! » pour faire une séance. Je choisis des jeux pour toi !' },
+    { sel: '.awk-kid-tuiles button[onclick="AwakDanse.ouvrir()"]', pose: 'saut', t: 'Le mode danse : on met la musique et tu danses avec moi !' },
     { sel: '.awk-kid-tuiles button[onclick="AwakKid.missions()"]', pose: 'salut', t: 'Mes missions : super-héros, ninja, pirates… et le yoga des animaux !' },
     { sel: '.awk-kid-tuiles button[onclick="AwakKid.carte()"]', pose: 'saut', t: 'À chaque séance, j\'avance d\'une pierre sur la carte de l\'aventure.' },
     { sel: '.awk-kid-tuiles button[onclick="AwakKid.album()"]', pose: 'bravo', t: 'Après chaque séance, tu gagnes un autocollant pour ton album !' },
