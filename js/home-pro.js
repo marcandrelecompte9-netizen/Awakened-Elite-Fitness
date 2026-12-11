@@ -522,8 +522,21 @@
             '<div class="ahp-kick" style="color:#cbd5e1;text-shadow:0 1px 4px #000;">' + esc(date) + '</div>' +
             '<div style="font-family:var(--font-display);font-size:1.5em;font-weight:800;color:#fff;line-height:1.1;margin-top:3px;text-shadow:0 2px 10px rgba(0,0,0,0.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _salut + '</div>' +
             (sousTitre ? '<div style="font-size:0.8em;color:#e2e8f0;margin-top:3px;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') +
-          '</div>' + _profilBtn(54, true));
-        return '<div class="ahp-card" style="padding:16px 16px 12px;">' + _obj + '</div>';
+          '</div>');
+        // v1993 : la photo de profil passe dans la carte de l'objectif du jour (avant : sur la photo du haut)
+        var _objB =
+          '<div style="display:flex;align-items:flex-start;gap:12px;">' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;">' +
+                '<div class="ahp-kick" style="color:' + (auj && !auj.faite ? ACCENT : '#94a3b8') + ';">' + esc(_etiq2) + '</div>' + _pill + '</div>' +
+              '<div style="font-family:var(--font-display);font-size:1.3em;font-weight:800;color:#f8fafc;margin-top:6px;line-height:1.15;">' + esc(titre) + '</div>' +
+              (meta ? '<div class="ahp-meta">' + meta + '</div>' : '') +
+            '</div>' + _profilBtn(64, false) +
+          '</div>' +
+          mentorHTML() +
+          '<div style="margin-top:14px;">' + bouton + '</div>' +
+          lienAutre() + rituelsHTML(info, hist);
+        return '<div class="ahp-card" style="padding:16px 16px 12px;">' + _objB + '</div>';
       }
       if (_st === 'c') {
         var _tete = '<div style="display:flex;align-items:center;gap:12px;">' + _profilBtn(48, true) +
