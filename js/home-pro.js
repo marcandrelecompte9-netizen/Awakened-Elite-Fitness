@@ -696,8 +696,8 @@
       _pts, sous, 'switchTab(\'calendar\')');
    }
   }
-  // v1991 : rendu de l'Accueil — window._awkAccStyle = 'avant' | 'a' | 'b' | 'c'
-  function accStyle() { var v = window._awkAccStyle; return (v === 'a' || v === 'b' || v === 'c') ? v : 'avant'; }
+  // v1991 : Accueil « bonjour sur la photo » (b, choix de Marc-André) ; window._awkAccStyle = 'avant' | 'a' | 'c' pour les autres rendus
+  function accStyle() { var v = window._awkAccStyle; return (v === 'a' || v === 'avant' || v === 'c') ? v : 'b'; }
   // Trois chiffres côte à côte (niveau ou mois · semaine · série), séparés par un trait fin
   function bandeChiffres(info, pl, hist) {
     var niv = niveauJeu(), sem = _semaine || {}, sr = serie(hist), today = new Date();
