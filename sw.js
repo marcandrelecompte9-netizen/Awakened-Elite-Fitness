@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v1993';
+const CACHE_NAME = 'awakened-v1994';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -108,11 +108,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=1993',
-  './icons/icon-192.png?v=1993',
-  './icons/icon-512.png?v=1993',
-  './icons/icon-192-maskable.png?v=1993',
-  './icons/icon-512-maskable.png?v=1993',
+  './manifest.json?v=1994',
+  './icons/icon-192.png?v=1994',
+  './icons/icon-512.png?v=1994',
+  './icons/icon-192-maskable.png?v=1994',
+  './icons/icon-512-maskable.png?v=1994',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -297,14 +297,16 @@ const UI_IMAGES = [
   './images/tree_bg.webp',
 ];
 // Clé de cache d'une image : sans « ?v=NNNN ». Avant, chaque build changeait l'URL
-// (salle_bg_v5.webp?v=1621 → ?v=1993) et ajoutait une copie de plus dans le cache
+// (salle_bg_v5.webp?v=1621 → ?v=1994) et ajoutait une copie de plus dans le cache
 // durable, sans jamais la retirer.
 function cleImage(url) { return url.split('?')[0]; }
 // v1654 : images REMPLACÉES sous le même nom → retirées une fois du cache durable,
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 1989, fichiers: [
+const IMAGES_REMPLACEES = { rev: 1994, fichiers: [
+  // v1994 : images d'exercices 251-260 refaites
+  './images/exercises/Front_lever_groupé.webp', './images/exercises/Glute_Ham_Raise.webp', './images/exercises/Glute_machine_abduction.webp', './images/exercises/Kettlebell_Goblet_Squat.webp', './images/exercises/Good_Morning.webp', './images/exercises/Good_morning_léger.webp', './images/exercises/Hack_Squat.webp', './images/exercises/Hack_squat_barre.webp',
   // v1989 : images d'exercices 232-250 refaites
   './images/exercises/Extensions_couché_barre.webp', './images/exercises/Farmer_Walk_on_Toes.webp', './images/exercises/Farmer_s_Walk.webp', './images/exercises/Fente_basse_ouverture_hanches.webp', './images/exercises/Fentes_arrière.webp', './images/exercises/Fentes_KB_overhead.webp', './images/exercises/Fentes_marchées_barre.webp', './images/exercises/Fentes_marchées.webp', './images/exercises/Finisher_gainage_actif.webp', './images/exercises/Finisher_planche.webp', './images/exercises/Finisher_planche_maximale.webp', './images/exercises/Finisher_pompes_lentes.webp', './images/exercises/Fire_hydrant.webp', './images/exercises/Flexions_de_poignets.webp', './images/exercises/Flexions_extensions_bras.webp',
   './images/story/rencontre_kira.webp', './images/story/rencontre_elise.webp', './images/story/rencontre_yuna.webp', './images/story/rencontre_chen.webp', './images/story/intro_duo_separes.webp', './images/story/intro_duo_entrainement.webp', './images/story/repos.webp', './images/story/victoire_duo.webp', './images/story/marchand.webp',

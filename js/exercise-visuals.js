@@ -1882,7 +1882,15 @@ var EXERCISE_IMAGES_V3 = {
   "Finisher — pompes lentes": "Finisher_pompes_lentes.webp",
   "Fire hydrant": "Fire_hydrant.webp",
   "Flexions de poignets": "Flexions_de_poignets.webp",
-  "Flexions extensions bras": "Flexions_extensions_bras.webp"
+  "Flexions extensions bras": "Flexions_extensions_bras.webp",
+  "Front lever groupé": "Front_lever_groupé.webp",
+  "Glute Ham Raise": "Glute_Ham_Raise.webp",
+  "Glute machine abduction": "Glute_machine_abduction.webp",
+  "Goblet Squat": "Kettlebell_Goblet_Squat.webp",
+  "Good Morning": "Good_Morning.webp",
+  "Good morning léger": "Good_morning_léger.webp",
+  "Hack Squat": "Hack_Squat.webp",
+  "Hack squat barre": "Hack_squat_barre.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
