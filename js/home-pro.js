@@ -495,6 +495,8 @@
     } catch (e) { _awkE(e); }
     // v1991 : rendus a / b / c de l'Accueil
     var _st = estEnfant() ? 'avant' : accStyle();
+    // v2005 : bouton principal de l'objectif du jour (pistes a / b / c ; _awkCtaStyle='avant' = ancien)
+    try { if (_st !== 'avant') bouton = ctaRiche(bouton, titre, meta); } catch (e) { _awkE(e); }
     var _salut = faiteAuj ? 'Bien joué aujourd\'hui' : (window.awakFem && awakFem() ? 'Prête' : 'Prêt') + ' pour aujourd\'hui ?';
     var _etatJ = faiteAuj || (auj && auj.faite) || (ev && ev.faite) ? 'faite' : _bandC ? 'course' : (/repos/i.test(titre || '') || /Mobilit|Yoga doux/.test(bouton || '')) ? 'repos' : 'seance';
     var _profilBtn = function (taille, rond) {
@@ -710,6 +712,57 @@
    }
   }
   // v1991 : Accueil « bonjour sur la photo » (b, choix de Marc-André) ; window._awkAccStyle = 'avant' | 'a' | 'c' pour les autres rendus
+  // v2005 : bouton « Commencer ma séance » de l'Accueil, plus net et plus engageant
+  function ctaStyle() { var v = window._awkCtaStyle; return (v === 'a' || v === 'avant' || v === 'c') ? v : 'b'; }
+  function ctaCss() {
+    if (document.getElementById('ahpCtaCss')) return;
+    var st = document.createElement('style'); st.id = 'ahpCtaCss';
+    st.textContent =
+      '.ahp-cta.ahp-cx{display:flex!important;align-items:center;gap:12px;text-align:left;position:relative;transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent;}' +
+      '.ahp-cta.ahp-cx:active{transform:scale(0.98);filter:brightness(0.95);}' +
+      '.ahp-cx-t{flex:1;min-width:0;display:block;}' +
+      '.ahp-cx-l{display:block;font-size:1.02em;font-weight:800;color:#fff;line-height:1.15;}' +
+      '.ahp-cx-s{display:block;margin-top:3px;font-size:0.74em;font-weight:600;color:rgba(255,255,255,0.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '.ahp-cx-ico{flex-shrink:0;display:flex;align-items:center;justify-content:center;}' +
+      // a : disque translucide + texte + chevron
+      '.ahp-cx-a{padding:12px 16px 12px 12px!important;min-height:58px!important;box-shadow:0 6px 18px rgba(29,95,168,0.32)!important;}' +
+      '.ahp-cx-a .ahp-cx-ico.p{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);}' +
+      // b : pastille blanche, deux lignes, flèche
+      '.ahp-cx-b{padding:12px 16px 12px 12px!important;min-height:64px!important;border-radius:16px!important;' +
+        'box-shadow:0 8px 22px rgba(29,95,168,0.38),inset 0 1px 0 rgba(255,255,255,0.22)!important;}' +
+      '.ahp-cx-b .ahp-cx-ico.p{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(9,30,60,0.25);}' +
+      '.ahp-cx-b .ahp-cx-ico.f{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.16);}' +
+      // c : barre pleine, flèche dans un bloc plus foncé à droite
+      '.ahp-cx-c{padding:0 0 0 18px!important;min-height:58px!important;overflow:hidden;border-radius:14px!important;}' +
+      '.ahp-cx-c .ahp-cx-ico.f{align-self:stretch;width:58px;background:rgba(9,30,60,0.28);border-left:1px solid rgba(255,255,255,0.14);}';
+    document.head.appendChild(st);
+  }
+  function ctaRiche(bouton, titre, meta) {
+    var k = ctaStyle();
+    if (k === 'avant') return bouton;
+    var m = /^<button class="ahp-cta" onclick="([^"]*)">([^<]+)<\/button>/.exec(bouton);
+    if (!m) return bouton;
+    ctaCss();
+    var lbl = m[2];
+    var play = function (c, t) { return '<svg width="' + t + '" height="' + t + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z" fill="' + c + '"/></svg>'; };
+    var fleche = function (t) { return '<svg width="' + t + '" height="' + t + '" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'; };
+    var chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    var dans;
+    if (k === 'a') {
+      dans = '<span class="ahp-cx-ico p">' + play('#fff', 18) + '</span><span class="ahp-cx-t"><span class="ahp-cx-l">' + lbl + '</span></span><span class="ahp-cx-ico">' + chev + '</span>';
+    } else if (k === 'c') {
+      dans = '<span class="ahp-cx-t"><span class="ahp-cx-l">' + lbl + '</span></span><span class="ahp-cx-ico f">' + fleche(22) + '</span>';
+    } else {
+      // sous-ligne : la séance + sa durée (ou l'avancement si on reprend)
+      var txt = String(meta || '').replace(/<[^>]+>/g, '|').split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+      var dur = txt.filter(function (x) { return /\d\s*min\b|\d+ exercices?|% fait/.test(x); })[0] || '';
+      var sous = [/Reprendre/.test(titre || '') ? '' : (titre || ''), dur].filter(Boolean).join(' · ');
+      dans = '<span class="ahp-cx-ico p">' + play('#1d5fa8', 20) + '</span>' +
+        '<span class="ahp-cx-t"><span class="ahp-cx-l">' + lbl + '</span>' + (sous ? '<span class="ahp-cx-s">' + esc(sous) + '</span>' : '') + '</span>' +
+        '<span class="ahp-cx-ico f">' + fleche(16) + '</span>';
+    }
+    return '<button class="ahp-cta ahp-cx ahp-cx-' + k + '" onclick="' + m[1] + '" aria-label="' + lbl + '">' + dans + '</button>' + bouton.slice(m[0].length);
+  }
   function accStyle() { var v = window._awkAccStyle; return (v === 'a' || v === 'avant' || v === 'c') ? v : 'b'; }
   // Trois chiffres côte à côte (niveau ou mois · semaine · série), séparés par un trait fin
   function bandeChiffres(info, pl, hist) {
