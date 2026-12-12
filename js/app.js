@@ -23410,7 +23410,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=2006" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=2007" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25278,7 +25278,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=2006" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=2007" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26069,7 +26069,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2006)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2007)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31226,7 +31226,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // Informer que la séance est conservée et reprenable
             try {
                 if (_keptForResume && typeof showToast === 'function') {
-                    showToast('💾 Séance mise en pause — reprends-la quand tu veux depuis l\'accueil', 'info', 3500);
+                    showToast((window.AwakYouth && AwakYouth.isChild && AwakYouth.isChild()) ? 'Séance en pause : touche le gros bouton de l\'accueil pour la continuer' : '💾 Séance mise en pause — reprends-la quand tu veux depuis l\'accueil', 'info', 3500);
                 }
             } catch(e) { _awkE(e); }
             if (_wasEngaged) {
@@ -31608,7 +31608,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
             // v1971 : voile allégé et image en cover (on voit le dos entier, plus seulement l'épaule)
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2006");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2007");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -39607,7 +39607,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=2006';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=2007';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -45978,7 +45978,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.2006';
+                    let ver = 'v0.95.2007';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46156,7 +46156,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=2006" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=2007" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46247,7 +46247,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=2006);'
+                       +   'background-image:url(images/miroir_vide.webp?v=2007);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46314,7 +46314,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2006);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2007);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -47860,9 +47860,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     const _l = (ico, c, t, d) => '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">' + _icoBox(ico, c) + '<span style="color:#cbd5e1;font-size:0.84em;line-height:1.45;"><strong style="color:#fff;">' + t + '</strong> ' + d + '</span></div>';
                     inner = _sur('C\'EST PRÊT')
                         + '<h2 style="color:#fff;font-size:1.5em;font-weight:900;margin:0 0 20px;">Bienvenue ' + (draft.name || '').replace(/</g, '&lt;') + ' !</h2>'
-                        + _l('etoile', '#fbbf24', 'Des aventures', ': super-héros, zoo, ninja… des missions de 5 minutes.')
-                        + _l('trophee', '#a78bfa', 'Des étoiles', 'à chaque exercice terminé.')
-                        + _l('calendrier', '#60a8f0', 'Des défis', 'de 30 jours, à cocher chaque jour.')
+                        + _l('etoile', '#fbbf24', 'Des missions', ': super-héros, zoo, ninja… environ 10 minutes.')
+                        + _l('trophee', '#a78bfa', 'Des étoiles', 'quand tu bouges, à échanger contre des cadeaux.')
+                        + _l('calendrier', '#60a8f0', 'Un album', ': un autocollant après chaque séance.')
                         + '<p style="color:#94a3b8;font-size:0.76em;line-height:1.5;margin:6px 0 22px;">Demande à un adulte de rester près de toi pendant tes séances.</p>'
                         + btnPrimary('C\'est parti !', 'window._premOnbFinish()');
                 } else {
@@ -48093,6 +48093,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // v1967 : enfant ajouté depuis un appareil déjà utilisé → l'interface restait en mode adulte
                 // jusqu'au prochain lancement. On bascule tout de suite en mode enfant (barre du bas, accueil).
                 try { if (_kid && window.AwakEtoiles && AwakEtoiles.majNav) setTimeout(() => { try { AwakEtoiles.majNav(); } catch (e) { _awkE(e); } }, 450); } catch (e) { _awkE(e); }
+                // v2007 : âge saisi PENDANT l'inscription (1er profil de l'appareil) → la visite du renard
+                // et les 5 étoiles de bienvenue n'arrivaient jamais (seul le profil créé avec un âge connu les avait)
+                try { if (_kid && !window._awkKidInscription && window.AwakKid && AwakKid.tutoriel && localStorage.getItem(_cleProfil('awkKidTutoFait')) !== '1') setTimeout(() => { try { AwakKid.tutoriel(userProfile.name || '', null); } catch (e) { _awkE(e); } }, 500); } catch (e) { _awkE(e); }
                 try { generateWeeklyPlan(); } catch(e) { _awkE(e); }
                 try { haptic.medium(); } catch(e) { _awkE(e); }
                 ov.style.transition = 'opacity 0.4s ease';
@@ -48671,7 +48674,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2006");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2007");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.

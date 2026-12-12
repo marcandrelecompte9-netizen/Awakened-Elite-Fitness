@@ -736,7 +736,7 @@
     var tous = []; try { tous = window.getAllProfiles ? getAllProfiles() : JSON.parse(localStorage.getItem('allProfiles') || '[]'); } catch (e) { _e(e); }
     return tous.filter(function (p) {
       if (!p || p.id === moi) return false;
-      try { var u = JSON.parse(localStorage.getItem('profile_' + p.id + '_userProfile') || 'null'); var a = u ? parseInt(u.age, 10) : 0; return a >= 3 && a < 13; } catch (e) { return false; }
+      try { var a = window.AwakYouth && AwakYouth._ageOf ? AwakYouth._ageOf(p.id) : null; return a !== null && a >= 3 && a < 13; } catch (e) { return false; }
     });
   }
   function changerEnfant(id) {
@@ -986,7 +986,9 @@
   function etapeTuto() {
     var o = document.getElementById('awkKidTuto'); if (!o || !_tuto) return;
     // étape suivante dont la cible existe
-    while (_tuto.i < TUTO.length && !document.querySelector(TUTO[_tuto.i].sel)) _tuto.i++;
+    // v2007 : cible absente OU cachée (ex. onglet Famille avec un seul profil) → étape sautée
+    var vue = function (q) { var x = document.querySelector(q); if (!x) return false; var b = x.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+    while (_tuto.i < TUTO.length && !vue(TUTO[_tuto.i].sel)) _tuto.i++;
     if (_tuto.i >= TUTO.length) return finTuto();
     var st = TUTO[_tuto.i], el = document.querySelector(st.sel);
     try { el.scrollIntoView({ block: 'center' }); } catch (e) { _e(e); }

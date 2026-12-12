@@ -380,6 +380,9 @@
     try {
       if (enfant || !global.AwakEtoiles || !AwakEtoiles.enfants) return '';
       var ens = AwakEtoiles.enfants(); if (!ens.length) return '';
+      // v2007 : moins que le minimum (5 min) → aucune étoile possible ; avant : « +1 étoile chacun », puis « déjà compté »
+      var mini = (AwakEtoiles.regles ? AwakEtoiles.regles().minMinutes : 5) || 5;
+      if (minutes < mini) return '<div style="margin:0 0 14px;padding:12px;border-radius:14px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.35);font-size:0.8em;color:#fde68a;font-weight:800;line-height:1.4;">Jouez au moins ' + mini + ' minutes pour que les enfants gagnent des étoiles.</div>';
       _jeuFini = { minutes: minutes, debut: debut, nom: nom };
       var n = AwakEtoiles.pourMinutes(minutes);
       return '<div style="text-align:left;margin:0 0 14px;padding:12px;border-radius:14px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.35);">'
