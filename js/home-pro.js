@@ -277,6 +277,22 @@
   function enRecup() { try { return !!(window.AwakRecovery && AwakRecovery.isActive && AwakRecovery.isActive()); } catch (e) { return false; } }
   function estEnfant() { try { return !!(window.AwakYouth && AwakYouth.isChild && AwakYouth.isChild()); } catch (e) { return false; } }
   function jeuActif() { try { return typeof window.rpgEnabled === 'function' && window.rpgEnabled(); } catch (e) { return false; } }
+  // v2003 : la classe choisie (évoluée si le rang le permet), écrite sous le nom
+  function classeJeu() {
+    try {
+      if (!jeuActif() || typeof window.rpgGetEvolvedClass !== 'function') return null;
+      var c = window.rpgGetEvolvedClass();
+      if (!c || !c.name) return null;
+      var col = c.color || '#a78bfa';
+      if (/^#22c55e$/i.test(col)) col = '#60a8f0';   // pas de vert (Mage Arcane)
+      return { nom: c.name, c: col };
+    } catch (e) { return null; }
+  }
+  function ligneClasse(ombre) {
+    var k = classeJeu();
+    if (!k) return '';
+    return '<div style="font-size:0.74em;font-weight:800;letter-spacing:0.4px;color:' + k.c + ';margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + (ombre ? 'text-shadow:0 1px 4px #000;' : '') + '">' + esc(k.nom) + '</div>';
+  }
   function niveauJeu() {
     try {
       if (!jeuActif() || typeof window.rpgLoad !== 'function') return null;
@@ -521,7 +537,7 @@
           '<div style="flex:1;min-width:0;">' +
             '<div class="ahp-kick" style="color:#cbd5e1;text-shadow:0 1px 4px #000;">' + esc(date) + '</div>' +
             '<div style="font-family:var(--font-display);font-size:1.5em;font-weight:800;color:#fff;line-height:1.1;margin-top:3px;text-shadow:0 2px 10px rgba(0,0,0,0.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _salut + '</div>' +
-            (sousTitre ? '<div style="font-size:0.8em;color:#e2e8f0;margin-top:3px;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') +
+            (sousTitre ? '<div style="font-size:0.8em;color:#e2e8f0;margin-top:3px;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') + ligneClasse(true) +
           '</div>');
         // v1993 : la photo de profil passe dans la carte de l'objectif du jour (avant : sur la photo du haut)
         var _objB =
@@ -543,7 +559,7 @@
             '<div style="flex:1;min-width:0;">' +
               '<div class="ahp-kick">' + esc(date) + '</div>' +
               '<div style="font-family:var(--font-display);font-size:1.12em;font-weight:800;color:#f8fafc;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _salut + '</div>' +
-              (sousTitre ? '<div style="font-size:0.76em;color:#94a3b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') +
+              (sousTitre ? '<div style="font-size:0.76em;color:#94a3b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') + ligneClasse(false) +
             '</div></div>';
         var _ch = ''; try { tuilesHTML(info, pl, hist); _ch = bandeChiffres(info, pl, hist); } catch (e) { _awkE(e); }
         return '<div class="ahp-card" style="padding:16px 16px 0;">' + _tete +
@@ -557,7 +573,7 @@
             '<div style="flex:1;min-width:0;">' +
               '<div class="ahp-kick">' + esc(date) + '</div>' +
               '<div style="font-family:var(--font-display);font-size:1.22em;font-weight:800;color:#f8fafc;line-height:1.15;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + _salut + '</div>' +
-              (sousTitre ? '<div style="font-size:0.78em;color:#94a3b8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') +
+              (sousTitre ? '<div style="font-size:0.78em;color:#94a3b8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') + ligneClasse(false) +
             '</div>' + _profilBtn(60, false) +
           '</div>' +
           '<div style="height:1px;background:rgba(255,255,255,0.06);margin:14px -16px 14px;"></div>' + _obj +
@@ -569,7 +585,7 @@
             '<div class="ahp-kick">' + esc(date) + '</div>' +
             '<div style="font-family:var(--font-display);font-size:clamp(0.98em,4.4vw,1.38em);font-weight:800;color:#f8fafc;line-height:1.15;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
               (faiteAuj ? 'Bien joué aujourd\'hui' : (window.awakFem && awakFem() ? 'Prête' : 'Prêt') + ' pour aujourd\'hui\u00a0?') + '</div>' +
-            (sousTitre ? '<div style="font-size:0.8em;color:#cbd5e1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') +
+            (sousTitre ? '<div style="font-size:0.8em;color:#cbd5e1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sousTitre) + '</div>' : '') + ligneClasse(false) +
           '</div>' +
           '<button onclick="if(typeof showProfileSelectionModal===\'function\')showProfileSelectionModal()" aria-label="Changer de profil" data-emoji-keep="1" ' +
             'style="flex-shrink:0;width:86px;height:86px;min-height:auto;padding:0 !important;border-radius:16px;overflow:hidden;cursor:pointer;' +
