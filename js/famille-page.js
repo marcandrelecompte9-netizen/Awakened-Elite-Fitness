@@ -67,7 +67,7 @@
   function rond(p) {
     var m = moi(), soi = p.id === m, s = semaine(p.id), kid = estEnfant(p.id), et = kid ? etoiles(p.id) : null, auj = !!s.jours[iAuj()];
     var nb = s.jours.filter(Boolean).length, ok = nb >= CIBLE;
-    return '<button type="button" data-fam-membre=""' + esc(p.id) + '" onclick="AwakFamPage.membre(\'' + esc(p.id) + '\')" aria-label="' + esc(soi ? 'Toi' : (p.name || 'Membre')) + ', ' + nb + ' jour' + (nb > 1 ? 's' : '') + ' sur 7' + (auj ? ', a bougé aujourd\'hui' : '') + '" style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;min-height:0;padding:0;background:none;border:none;cursor:pointer;font-family:inherit;overflow:visible !important;">'
+    return '<button type="button" data-fam-membre="' + esc(p.id) + '" onclick="AwakFamPage.membre(\'' + esc(p.id) + '\')" aria-label="' + esc(soi ? 'Toi' : (p.name || 'Membre')) + ', ' + nb + ' jour' + (nb > 1 ? 's' : '') + ' sur 7' + (auj ? ', a bougé aujourd\'hui' : '') + '" style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;min-height:0;padding:0;background:none;border:none;cursor:pointer;font-family:inherit;overflow:visible !important;">'
       + '<span style="position:relative;display:block;width:78px;height:78px;">' + anneau(s.jours, 78, 5)
       +   '<span style="position:absolute;left:9px;top:9px;width:60px;height:60px;border-radius:50%;overflow:hidden;' + (auj ? 'animation:awkFamPouls 2.2s ease-out infinite;' : 'filter:saturate(0.55) brightness(0.8);') + '">' + avatar(p.avatar, 60) + '</span>'
       +   (et && et.attente ? '<span style="position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:' + AMBRE + ';color:#1c1607;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #0d1016;">' + et.attente + '</span>' : '')
@@ -197,7 +197,7 @@
         +   '<span style="display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;">' + avatar(it.avatar, 44) + '</span>'
         +   '<span style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0d1016;border:1px solid ' + it.c + '80;">' + ic(it.icone, 12, it.c) + '</span></span>'
         + '<div style="flex:1;min-width:0;">'
-        +   '<div style="font-size:0.9em;color:#cbd5e1;line-height:1.35;"><b style="color:#fff;">' + esc(soi ? 'Toi' : (it.nom || 'Membre')) + '</b> ' + (soi ? it.texte.replace(/^a /, 'as ') : it.texte) + '</div>'
+        +   '<div style="font-size:0.9em;color:#cbd5e1;line-height:1.35;"><b style="color:#fff;">' + esc(soi ? 'Tu' : (it.nom || 'Membre')) + '</b> ' + (soi ? it.texte.replace(/^a /, 'as ') : it.texte) + '</div>'
         +   '<div style="font-size:0.72em;color:#7c8aa0;font-weight:700;margin-top:2px;">' + (it.detail ? esc(it.detail) + ' · ' : '') + ilYA(it.ts) + '</div>'
         +   (btns ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' + btns + '</div>' : '')
         + '</div></div>';

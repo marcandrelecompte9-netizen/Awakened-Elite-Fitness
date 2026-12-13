@@ -184,7 +184,7 @@
           + '</div>'
           + '<div style="margin-top:10px;">' + barre(prise ? 0 : n, r.cible) + '</div>'   // v2001 : hebdo prise → barre vide jusqu'à lundi
           + '<div style="font-size:0.74em;color:#cbd5e1;margin-top:6px;">' + (prise ? '<b style="color:#fde68a;">Obtenue cette semaine.</b> Ça repart lundi.'
-              : fini ? '<b style="color:#fde68a;">Objectif atteint !</b> ' + (r.offreur ? esc(nomDe(r.offreur)) + ' a été prévenu.' : '')
+              : fini ? '<b style="color:#fde68a;">Objectif atteint !</b> ' + (r.offreur ? esc(nomDe(r.offreur)) + ' est au courant.' : '')
               : Math.min(n, r.cible) + ' / ' + unite(r, r.cible) + (r.hebdo ? ' cette semaine' : '') + ' · encore ' + unite(r, r.cible - n)) + '</div>'
           + (fini && !r.offreur ? '<button onclick="AwakRecomp.prendre(\'' + r.id + '\')" style="' + PLEIN + 'padding:10px;margin-top:10px;">Je me l\'offre</button>' : '')
           // v1701 : le conjoint tarde (ou n'utilise plus l'app) → on peut se l'offrir soi-même
@@ -236,7 +236,7 @@
       + '<div style="font-size:0.78em;color:#8b95a5;font-weight:700;margin-bottom:8px;">Qui te l\'offre ?</div>'
       + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' + pastille(!e.offreur, 'Moi-même', 'AwakRecomp._off(\'\')')
       +   autres.map(function (p) { return pastille(e.offreur === p.id, esc(p.name || 'Profil'), 'AwakRecomp._off(\'' + p.id + '\')'); }).join('') + '</div>'
-      + (autres.length ? '<div style="font-size:0.72em;color:#94a3b8;line-height:1.4;margin-bottom:12px;">' + (e.offreur ? esc(nomDe(e.offreur)) + ' sera prévenu à l\'objectif atteint et pourra te l\'offrir.' : 'Choisis ton conjoint pour qu\'il te l\'offre quand tu y arrives.') + '</div>'
+      + (autres.length ? '<div style="font-size:0.72em;color:#94a3b8;line-height:1.4;margin-bottom:12px;">' + (e.offreur ? esc(nomDe(e.offreur)) + ' le saura à l\'objectif atteint et pourra te l\'offrir.' : 'Choisis ton conjoint pour qu\'il te l\'offre quand tu y arrives.') + '</div>'
           : '<div style="font-size:0.72em;color:#94a3b8;line-height:1.4;margin-bottom:12px;">Pour qu\'un conjoint te l\'offre, ajoute son profil sur ce téléphone.</div>')
       + '<button onclick="AwakRecomp._sauver()" style="' + PLEIN + '">Enregistrer</button>'
       + (e.id ? '<button onclick="AwakRecomp._suppr()" style="' + VIDE + 'margin-top:8px;color:#fca5a5;border-color:rgba(248,113,113,0.35);">Supprimer</button>' : '')
@@ -313,7 +313,7 @@
       if (r) {
         r.vuAtteinte = true; ecrire(d);
         return bravo(r.hebdo ? 'Objectif de la semaine atteint !' : 'Objectif atteint !', r.offreur ? 'Tu as mérité' : 'Tu t\'es mérité', r.nom,
-          r.offreur ? nomDe(r.offreur) + ' est prévenu et va te l\'offrir.' : 'Va dans Plus › Récompenses pour te l\'offrir.', annoncer);
+          r.offreur ? nomDe(r.offreur) + ' le sait et va te l\'offrir.' : 'Va dans Plus › Récompenses pour te l\'offrir.', annoncer);
       }
       // 2) Offerte par le conjoint
       r = l.filter(function (x) { return x.etat === 'obtenue' && x.offreur && !x.vuObtenue; })[0];

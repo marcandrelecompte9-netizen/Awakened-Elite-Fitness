@@ -1345,7 +1345,7 @@
       + '<div style="font-size:0.62em;color:#a78bfa;font-weight:800;letter-spacing:0.5px;margin-bottom:4px;">MESSAGE POUR ' + esc(m.name).toUpperCase() + '</div>'
       + '<div style="font-size:1.05em;font-weight:700;color:#fff;line-height:1.5;margin-bottom:14px;">« ' + esc(msg) + ' »</div>'
       + (delivered
-          ? '<div style="font-size:0.74em;color:#4ade80;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:9px;padding:8px 10px;margin-bottom:16px;line-height:1.4;">📬 Envoyé ! ' + esc(m.name) + ' le verra en ouvrant son profil.</div>'
+          ? '<div style="font-size:0.74em;color:#93c5fd;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.3);border-radius:9px;padding:8px 10px;margin-bottom:16px;line-height:1.4;">📬 Envoyé ! ' + esc(m.name) + ' le verra en ouvrant son profil.</div>'
           : '<div style="font-size:0.72em;color:#8391a7;margin-bottom:16px;">Transmets-lui ce message.</div>')
       + '<button onclick="document.getElementById(\'awakNudgeModal\').remove()" style="width:100%;padding:12px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:800;font-size:0.9em;">Compris 💪</button>'
       + '</div>';

@@ -509,7 +509,7 @@
       var statusLine, statusColor;
       if (c.ended) {
         if (!c.leader) { statusLine = 'Égalité !'; statusColor = '#94a3b8'; }
-        else if (c.isMeLeading) { statusLine = '🏆 Tu as gagné !'; statusColor = '#4ade80'; }
+        else if (c.isMeLeading) { statusLine = '🏆 Tu as gagné !'; statusColor = '#60a8f0'; }
         else { statusLine = c.opponent.name + ' a gagné'; statusColor = '#f87171'; }
       } else {
         statusLine = c.daysLeft + ' j restant' + (c.daysLeft > 1 ? 's' : '');
@@ -588,7 +588,8 @@
     var typeBtns = offered.map(function (key) {
       var t = CH_TYPES[key];
       return '<button onclick="AwakChallengeStart(\'' + memberId + '\',\'' + key + '\')" style="display:flex;align-items:center;gap:10px;width:100%;padding:13px;margin-bottom:8px;border:1.5px solid rgba(139,92,246,0.25);border-radius:12px;cursor:pointer;background:rgba(139,92,246,0.06);color:#fff;text-align:left;">'
-        + '<span style="font-size:1.4em;flex-shrink:0;">' + t.emoji + '</span>'
+        // v2010 : icône SVG (le grand emoji passait le filtre no-emoji : 📅 📈 visibles)
+        + '<span style="flex-shrink:0;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(139,92,246,0.14);">' + _ic(CH_ICO[key] || 'trophee', 19, '#c4b5fd') + '</span>'
         + '<span style="flex:1;"><span style="font-size:0.9em;font-weight:800;display:block;">' + t.label + '</span>'
         + '<span style="font-size:0.72em;color:#94a3b8;">' + t.desc + '</span></span></button>';
     }).join('');
@@ -645,6 +646,7 @@
 
   // v1219 : icônes SVG à la place des emojis (seule la 2e tuile en avait une visible)
   function _ic(n, t, c) { return (window.AwakIcon && window.AwakIcon.get(n, t || 16, c || 'currentColor')) || ''; }
+  var CH_ICO = { sessions: 'flamme', volume: 'halter', duration: 'chrono', exercises: 'cible', calories: 'eclair', regular: 'calendrier', streak: 'stats' };
   var COOP_ICO = { coop_sessions: 'groupe', coop_minutes: 'chrono', coop_chacun: 'etoile' };
 
   // ── Carte « Défi d'équipe » (coopératif) ──────────────────────────
