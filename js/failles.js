@@ -2077,7 +2077,8 @@
             const ART = { 'Ville Figée': 'de la', 'Train Dimensionnel': 'du', 'Bibliothèque Infinie': 'de la', 'Forge Céleste': 'de la',
                 'Jardin Carnivore': 'du', 'Cathédrale de Verre': 'de la', 'Terres de Cendre': 'des', 'Néant Mécanique': 'du',
                 'Palais Englouti': 'du', 'Labyrinthe de Miroirs': 'du', 'Cimetière de Titans': 'du', 'Pic de la Tempête': 'du',
-                'Marais des Murmures': 'du', 'Mégapole Néon': 'de la', 'Colisée d\'Os': 'du', 'Machine à Rêves': 'de la', 'Soleil Creux': 'du' };
+                'Marais des Murmures': 'du', 'Mégapole Néon': 'de la', 'Colisée d\'Os': 'du', 'Machine à Rêves': 'de la', 'Soleil Creux': 'du',
+                'Désert Organique': 'du', 'Réalité Inversée': 'de la' };   // v2008 : les deux manquaient (« de Désert Organique »)
             const m = s.match(/^(la Faille|la Brèche|la Déchirure|l'Ouverture|l'Antre|la Cicatrice|le Couloir|le Seuil) de (.+)$/);
             if (m) {
                 const art = ART[m[2]] || (/^[AEIOUÉÈÊÂÎÔH]/.test(m[2]) ? "de l'" : 'de');
@@ -3935,7 +3936,7 @@
                     <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,${theme.color},transparent);animation:awakBlink 1.5s ease-in-out infinite;"></div>
                     <div style="font-size:0.65em;color:${theme.color};font-weight:900;letter-spacing:3px;margin-bottom:8px;">◇ FAILLE FERMÉE ◇</div>
                     <div style="font-size:3.5em;line-height:1;margin-bottom:8px;filter:drop-shadow(0 0 18px ${theme.color}b0);">${theme.emoji}</div>
-                    <h2 style="margin:0 0 8px 0;color:#fff !important;font-size:1.15em;font-weight:900;">${rift.name}</h2>
+                    <h2 style="margin:0 0 8px 0;color:#fff !important;font-size:1.15em;font-weight:900;">${(typeof awakNomFailleAffiche === 'function') ? awakNomFailleAffiche(rift.name) : rift.name}</h2>
                     <div style="font-size:0.8em;color:#94a3b8;">${minutes < 1 ? '< 1' : Math.round(minutes)} min · ${session.totalDamageDealt} dégâts totaux</div>
                 </div>
 

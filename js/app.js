@@ -23410,7 +23410,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=2007" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=2008" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25278,7 +25278,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=2007" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=2008" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26069,7 +26069,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2007)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2008)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -26655,13 +26655,14 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const restantes = Math.max(1, waves.length - wi);
                 const pvTxt = waves.length > 1 ? 'Vague ' + (wi + 1) + '/' + waves.length + ' · ' + (wv && wv.isBoss ? 'Boss' : 'PV') + ' ' + pct + ' %' : 'PV ' + pct + ' %';
                 const restTxt = waves.length > 1 ? (restantes === 1 ? 'dernière vague' : restantes + ' vagues restantes') : '';
-                const jours = r.expiresAt ? Math.max(0, Math.ceil((r.expiresAt - Date.now()) / 86400000)) : null;
+                // v2008 : une Épreuve ne disparaît pas → pas de « rupture dans 365 j »
+                const jours = (r.expiresAt && !(r.isSubBoss || r.subBossId)) ? Math.max(0, Math.ceil((r.expiresAt - Date.now()) / 86400000)) : null;
                 const rc = rangCol(r.rank);
                 const etat = r.state === 'breach' ? { t: 'RUPTURE', c: '#ef4444' } : (r.state === 'unstable' ? { t: 'INSTABLE', c: '#fbbf24' } : null);
                 let mon = '';
                 try { mon = (boss && window.AwakRiftVis && AwakRiftVis.monstre) ? AwakRiftVis.monstre(String(boss.name || '').replace(/ \(Boss\)$/, ''), col, 100, false) : ''; } catch (e) { _awkE(e); }
                 let nom = r.name || (r.narrativeData && r.narrativeData.name) || (th && th.name) || 'Faille';
-                nom = nom.charAt(0).toUpperCase() + nom.slice(1);
+                nom = (typeof awakNomFailleAffiche === 'function') ? awakNomFailleAffiche(nom) : nom.charAt(0).toUpperCase() + nom.slice(1);   // v2008 : « de la Machine à Rêves » comme au briefing
                 const rid = String(r.id || '').replace(/'/g, "\\'");
                 const puce = (t, c) => '<span style="font-size:0.6em;font-weight:900;letter-spacing:1px;padding:2px 7px;border-radius:99px;color:' + c + ';border:1px solid ' + c + '66;background:' + c + '14;white-space:nowrap;">' + t + '</span>';
                 // v1825 : bandeau comme Alliés / Objets — monstre en grand à gauche, fondu vers la droite
@@ -26673,7 +26674,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     +   '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;">' + puce('RANG ' + esc(r.rank || '?'), rc)
                     +     (r.isAssaut ? puce('ASSAUT', '#f59e0b') : '') + (etat ? puce(etat.t, etat.c) : '') + '</div>'
                     +   '<div style="font-weight:900;font-size:0.98em;line-height:1.2;color:#f8fafc;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(nom) + '</div>'
-                    +   (boss ? '<div style="font-size:0.7em;color:#94a3b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(String(boss.name || '').replace(/ \(Boss\)$/, '')) + (boss.isBoss ? ' · boss' : '') + (jours != null ? ' · <span style="color:' + (jours <= 1 ? '#fca5a5' : '#94a3b8') + ';">' + (jours <= 0 ? 'rupture imminente' : 'rupture dans ' + jours + ' j') + '</span>' : '') + '</div>' : '')
+                    +   (boss ? '<div style="font-size:0.7em;color:#94a3b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + ((() => { const _bn = String(boss.name || '').replace(/ \(Boss\)$/, ''); return (_bn.toLowerCase() === String(nom).toLowerCase()) ? ((r.isSubBoss || r.subBossId) ? 'Épreuve' : 'Boss') : esc(_bn) + (boss.isBoss ? ' · boss' : ''); })()) + (jours != null ? ' · <span style="color:' + (jours <= 1 ? '#fca5a5' : '#94a3b8') + ';">' + (jours <= 0 ? 'rupture imminente' : 'rupture dans ' + jours + ' j') + '</span>' : '') + '</div>' : '')
                     +   '<div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;margin-top:7px;"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,' + col + 'aa,' + col + ');border-radius:99px;"></div></div>'
                     +   '<div style="display:flex;justify-content:space-between;font-size:0.62em;color:#7c8aa0;margin-top:4px;font-weight:700;"><span style="white-space:nowrap;">' + pvTxt + '</span>'
                     +     (restTxt ? '<span style="white-space:nowrap;margin-left:6px;">' + restTxt + '</span>' : (!boss && jours != null ? '<span style="white-space:nowrap;margin-left:6px;">rupture dans ' + jours + ' j</span>' : '')) + '</div>'
@@ -31608,7 +31609,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
             // v1971 : voile allégé et image en cover (on voit le dos entier, plus seulement l'épaule)
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2007");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2008");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -39607,7 +39608,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=2007';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=2008';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -45978,7 +45979,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.2007';
+                    let ver = 'v0.95.2008';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46156,7 +46157,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=2007" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=2008" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46247,7 +46248,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=2007);'
+                       +   'background-image:url(images/miroir_vide.webp?v=2008);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46314,7 +46315,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2007);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2008);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48674,7 +48675,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2007");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2008");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
@@ -49119,7 +49120,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const txt = hrs >= 1 ? `${hrs.toFixed(1)} h` : `${Math.round(hrs*60)} min`;
             const _noms = active.map(id => (awakGetCompanionById(id) || {}).name || id).map(n => n.split(' ')[0]).join(', ');
             if (typeof showToast === 'function') {
-                showToast(`${_noms} ${active.length > 1 ? 'partent' : 'part'} fermer « ${rift.name} » — retour dans ${txt}`, 'success', 4000);
+                showToast(`${_noms} ${active.length > 1 ? 'partent' : 'part'} fermer « ${window.awakNomFailleAffiche ? awakNomFailleAffiche(rift.name) : rift.name} » — retour dans ${txt}`, 'success', 4000);
             }
             if (typeof renderGameTab === 'function') renderGameTab();
         }

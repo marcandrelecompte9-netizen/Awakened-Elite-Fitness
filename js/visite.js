@@ -274,6 +274,8 @@
   }
   function ecranLibre() {
     if (document.body.classList.contains('in-session')) return false;
+    // v2008 : combat de Faille ou de Chasse entre deux exercices (in-session retiré) → pas de visite par-dessus
+    if (document.getElementById('awakRiftCombatModal') || document.getElementById('awakHuntCombatModal') || document.getElementById('awakVoileCombat')) return false;
     // v1404 : écran « Prépare-toi » d'une séance lancée (ex. depuis l'accueil) → pas de visite par-dessus
     // v1407 : test d'affichage réel (offsetParent vaut null pour un élément en position fixe :
     // l'écran de fin passait pour caché et la visite s'ouvrait par-dessus)
