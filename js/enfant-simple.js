@@ -858,6 +858,18 @@
         + '<div style="height:14px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + pc + '%;background:linear-gradient(90deg,#fb923c,#facc15);border-radius:99px;"></div></div>'
         + '</div>';
     }
+    // v2011 : défi lancé par un adulte contre l'enfant (avant : visible seulement chez l'adulte)
+    try {
+      var duels = (window.AwakFamilyChallenge && AwakFamilyChallenge.myChallenges ? AwakFamilyChallenge.myChallenges() : []) || [];
+      duels.filter(function (c) { return c && !c.ended; }).forEach(function (c) {
+        var nomA = (c.opponent && c.opponent.name) || 'ta famille', u = function (n) { return n + ' jour' + (n > 1 ? 's' : ''); };
+        h += '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;margin-bottom:14px;background:rgba(167,139,250,0.1);border:2px solid rgba(167,139,250,0.35);">'
+          + ico('epee', 26, '#c4b5fd')
+          + '<div style="flex:1;min-width:0;"><div style="font-size:16px;font-weight:900;color:#fff;">Défi avec ' + esc(nomA) + '</div>'
+          + '<div style="font-size:14px;font-weight:800;color:#ddd6fe;margin-top:2px;">Toi ' + u(c.myScore) + ' · ' + esc(nomA) + ' ' + u(c.oppScore) + '</div></div>'
+          + '<div style="font-size:13px;font-weight:800;color:#c4b5fd;text-align:right;">encore<br>' + u(c.daysLeft) + '</div></div>';
+      });
+    } catch (e) { _e(e); }
     el.innerHTML = h;
   }
   function feuilleKid(id, html) {
