@@ -1890,7 +1890,11 @@ var EXERCISE_IMAGES_V3 = {
   "Good Morning": "Good_Morning.webp",
   "Good morning léger": "Good_morning_léger.webp",
   "Hack Squat": "Hack_Squat.webp",
-  "Hack squat barre": "Hack_squat_barre.webp"
+  "Hack squat barre": "Hack_squat_barre.webp",
+  "Hip Abduction machine": "Hip_Abduction_machine.webp",
+  "Hip Adduction machine": "Hip_Adduction_machine.webp",
+  "Hip thrust machine": "Hip_thrust_machine.webp",
+  "Hollow hold": "Hollow_hold.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
