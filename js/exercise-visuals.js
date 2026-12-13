@@ -1894,7 +1894,17 @@ var EXERCISE_IMAGES_V3 = {
   "Hip Abduction machine": "Hip_Abduction_machine.webp",
   "Hip Adduction machine": "Hip_Adduction_machine.webp",
   "Hip thrust machine": "Hip_thrust_machine.webp",
-  "Hollow hold": "Hollow_hold.webp"
+  "Hollow hold": "Hollow_hold.webp",
+  "Hollow rocks": "Hollow_rocks.webp",
+  "Hyperextension machine": "Hyperextension_machine.webp",
+  "Inchworm avec pompe": "Inchworm_avec_pompe.webp",
+  "Incline Bench Press": "Incline_Bench_Press.webp",
+  "Incline Shrug (banc incliné)": "Incline_Shrug__banc_incliné_.webp",
+  "Jackknife (Canif)": "Jackknife_Canif.webp",
+  "Jump Rope Basic": "Jump_Rope_Calf_Focus.webp",
+  "Jump squat": "Jump_squat.webp",
+  "Kettlebell Clean": "Kettlebell_Clean.webp",
+  "Kettlebell High Pull": "Kettlebell_High_Pull.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {

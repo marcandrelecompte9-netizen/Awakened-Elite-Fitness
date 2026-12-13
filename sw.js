@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2017';
+const CACHE_NAME = 'awakened-v2018';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -110,11 +110,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2017',
-  './icons/icon-192.png?v=2017',
-  './icons/icon-512.png?v=2017',
-  './icons/icon-192-maskable.png?v=2017',
-  './icons/icon-512-maskable.png?v=2017',
+  './manifest.json?v=2018',
+  './icons/icon-192.png?v=2018',
+  './icons/icon-512.png?v=2018',
+  './icons/icon-192-maskable.png?v=2018',
+  './icons/icon-512-maskable.png?v=2018',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -306,7 +306,9 @@ function cleImage(url) { return url.split('?')[0]; }
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 2016, fichiers: [
+const IMAGES_REMPLACEES = { rev: 2018, fichiers: [
+  // v2018 : images d'exercices 271-280 refaites (274 Incline_Bench_Press, déjà listée plus bas, refaite encore)
+  './images/exercises/Hollow_rocks.webp', './images/exercises/Hyperextension_machine.webp', './images/exercises/Inchworm_avec_pompe.webp', './images/exercises/Incline_Shrug__banc_incliné_.webp', './images/exercises/Jackknife_Canif.webp', './images/exercises/Jump_Rope_Calf_Focus.webp', './images/exercises/Jump_squat.webp', './images/exercises/Kettlebell_Clean.webp', './images/exercises/Kettlebell_High_Pull.webp',
   // v2016 : images d'exercices 265-270 refaites + 3 refaites avec Esen (curl biceps, développé épaules assis, développé incliné haltères)
   './images/exercises/Hip_Abduction_machine.webp', './images/exercises/Hip_Adduction_machine.webp', './images/exercises/Hip_thrust_machine.webp', './images/exercises/Hollow_hold.webp', './images/exercises/Curl_biceps_haltères.webp', './images/exercises/Développé_militaire_haltères.webp', './images/exercises/Incline_Bench_Press.webp',
   // v1994 : images d'exercices 251-260 refaites
