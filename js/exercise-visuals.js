@@ -1904,7 +1904,17 @@ var EXERCISE_IMAGES_V3 = {
   "Jump Rope Basic": "Jump_Rope_Calf_Focus.webp",
   "Jump squat": "Jump_squat.webp",
   "Kettlebell Clean": "Kettlebell_Clean.webp",
-  "Kettlebell High Pull": "Kettlebell_High_Pull.webp"
+  "Kettlebell High Pull": "Kettlebell_High_Pull.webp",
+  "Kettlebell Snatch": "Kettlebell_Snatch.webp",
+  "Kettlebell swing": "Kettlebell_swing.webp",
+  "Kettlebell Windmill": "Kettlebell_Windmill.webp",
+  "Kickback haltère": "Kickback_haltère.webp",
+  "Kickback triceps câble": "Kickback_triceps_câble.webp",
+  "L-sit groupé (tenue)": "L_sit_groupé__tenue_.webp",
+  "L-sit groupé → tendu": "L_sit_groupé___tendu.webp",
+  "L-Sit Hold": "L-Sit_Hold.webp",
+  "Leg raises": "Leg_raises.webp",
+  "Man maker": "Man_maker.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
