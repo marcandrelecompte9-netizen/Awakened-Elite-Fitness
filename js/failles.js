@@ -1058,7 +1058,8 @@
         // (5 séries par vague, 10 par boss) et les ripostes l'achevaient : 70 à 85 % de
         // défaites au rang égal en D et C. Les boss restaient au plancher à tous les rangs
         // (l'équipement ne changeait rien contre eux). Cible : ~3 séries par vague, ~6 par boss.
-        const AWAK_HP_SCALE      = { E: 2, D: 2, C: 3, B: 5, A: 12, S: 14, SS: 15, SSS: 15 };
+        // v2013 : C/B/A un peu baissés, car la courbe d'XP plus rapide laisse moins de temps pour s'équiper par rang.
+        const AWAK_HP_SCALE      = { E: 2, D: 2, C: 2.6, B: 4.6, A: 11, S: 14, SS: 15, SSS: 15 };
         const AWAK_HP_SCALE_BOSS = { E: 1, D: 0.9, C: 0.9, B: 0.85, A: 1, S: 1, SS: 1.05, SSS: 1 };
         function awakRiftHpScale(rank, isBoss) {
             const n = AWAK_HP_SCALE[rank] || 15;
