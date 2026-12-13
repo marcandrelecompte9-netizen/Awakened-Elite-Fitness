@@ -680,6 +680,219 @@
     return c;
   }
 
+  // ═══ v2017 : RENDU « TABLEAU DE BORD » ══════════════════════════════
+  // window._awkBalStyle : 'b' (défaut) tableau de bord · 'a' liste sobre ·
+  // 'c' priorités d'abord · 'avant' = ancien rendu (vueComplete).
+  function STY() { return window._awkBalStyle || 'b'; }
+  var CNV = 'background:#12161c;border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:14px;margin-bottom:14px;';
+  function titreNV(t, aide) {
+    return '<div style="display:flex;align-items:baseline;gap:8px;margin:20px 0 8px;">'
+      + '<span style="flex:1;font-size:13.5px;color:#cbd5e1;font-weight:800;letter-spacing:0.2px;">' + t + '</span>'
+      + (aide ? '<span style="font-size:11.5px;color:#7c8797;">' + aide + '</span>' : '') + '</div>';
+  }
+  function liste(lignes, extra) {
+    return '<div style="' + CNV + 'padding:2px 14px;' + (extra || '') + '">' + lignes.map(function (l, i) {
+      return '<div style="padding:12px 0;' + (i ? 'border-top:1px solid rgba(255,255,255,0.06);' : '') + '">' + l + '</div>';
+    }).join('') + '</div>';
+  }
+  function objectifTxt(g, a, u) {
+    var o = g.objectif; if (!o) return '';
+    var de, vers;
+    if (o.outil === 'p' && a.bw > 0) { de = 'lest ' + nb(Math.max(0, o.actuel - a.bw)); vers = nb(Math.max(0, o.attendu - a.bw)) + ' ' + u; }
+    else { de = charge(o.outil, o.actuel, u); vers = charge(o.outil, o.attendu, u); }
+    return { nom: o.lift.nom + ' (' + OUTILS[o.outil] + ')', de: de, vers: vers };
+  }
+  // Barre centrée sur 100 % : bande 85-115 = zone équilibrée
+  function barreEcart(pct, col) {
+    var pos = function (v) { return Math.max(0, Math.min(100, (v - 40) / 120 * 100)); };
+    var p = pos(pct), g = Math.min(p, 50), w = Math.abs(p - 50);
+    return '<div style="position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,0.05);">'
+      + '<div style="position:absolute;top:0;bottom:0;left:' + pos(85) + '%;width:' + (pos(115) - pos(85)) + '%;background:rgba(96,168,240,0.12);"></div>'
+      + '<div style="position:absolute;top:0;bottom:0;left:' + g + '%;width:' + Math.max(1.5, w) + '%;background:' + col + ';border-radius:99px;"></div>'
+      + '<div style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:rgba(255,255,255,0.55);border-radius:2px;"></div></div>';
+  }
+  function barreSimple(pct, col) {
+    var w = Math.max(4, Math.min(100, pct / 1.5));
+    return '<div style="position:relative;height:6px;background:rgba(255,255,255,0.06);border-radius:99px;">'
+      + '<div style="position:absolute;left:0;top:0;bottom:0;width:' + w + '%;background:' + col + ';border-radius:99px;"></div>'
+      + '<div style="position:absolute;left:66.6%;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,0.45);"></div></div>';
+  }
+  var STATUT_LIB = { retard: 'En retard', ok: 'Équilibré', fort: 'Point fort' };
+
+  function vueNV(a) {
+    var S = STY(), u = unite(), h = memoriser(a), c = '';
+    var prec = h.length > 1 ? h[h.length - 2] : null;
+    var BTNB = 'width:100%;border:none;border-radius:12px;min-height:48px;padding:0 14px;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:none;background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#fff;';
+    var BTNN = 'width:100%;border-radius:11px;min-height:40px;padding:0 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;box-shadow:none;';
+    var ic = a.indice >= 85 ? '#60a8f0' : (a.indice >= 70 ? '#fbbf24' : '#f87171');
+    var delta = prec ? a.indice - prec.indice : null;
+    var nOk = a.groupes.filter(function (g) { return g.statut === 'ok'; }).length;
+
+    // 1. Indice
+    var anneau = '<div style="width:68px;height:68px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;'
+      + 'background:conic-gradient(' + ic + ' ' + (a.indice * 3.6) + 'deg,rgba(255,255,255,0.07) 0);">'
+      + '<div style="width:56px;height:56px;border-radius:50%;background:#12161c;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;">'
+      + '<span style="font-size:21px;font-weight:900;color:#fff;">' + a.indice + '</span><span style="font-size:10px;color:#7c8797;font-weight:700;margin-top:2px;">/100</span></div></div>';
+    var info = '<div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:800;color:#f1f5f9;">Indice d\'équilibre</div>'
+      + '<div style="font-size:12.5px;color:#8d9cb1;margin-top:3px;line-height:1.4;">' + a.groupes.length + ' muscles comparés · ' + (a.ancien ? 'tout l\'historique' : '90 derniers jours') + '</div>'
+      + (delta !== null ? '<div style="font-size:12.5px;font-weight:800;margin-top:4px;color:' + (delta >= 0 ? '#60a8f0' : '#fbbf24') + ';">' + (delta >= 0 ? '+' : '') + delta + ' depuis ' + moisLib(prec.m) + '</div>' : '')
+      + '</div>';
+    if (S === 'b') {
+      var tuile = function (v, l, col) {
+        return '<div style="flex:1;min-width:0;background:rgba(255,255,255,0.03);border-radius:11px;padding:9px 6px;text-align:center;">'
+          + '<div style="font-size:19px;font-weight:900;color:' + col + ';line-height:1.1;">' + v + '</div>'
+          + '<div style="font-size:11px;color:#8d9cb1;margin-top:3px;font-weight:700;">' + l + '</div></div>';
+      };
+      c += '<div style="' + CNV + '"><div style="display:flex;align-items:center;gap:14px;">' + anneau + info + '</div>'
+        + '<div style="display:flex;gap:7px;margin-top:12px;">' + tuile(a.retards.length, 'en retard', COUL.retard) + tuile(nOk, 'équilibrés', COUL.ok) + tuile(a.forts.length, 'points forts', COUL.fort) + '</div></div>';
+    } else {
+      c += '<div style="' + CNV + 'display:flex;align-items:center;gap:14px;">' + anneau + info + '</div>';
+    }
+
+    // Rattrapage / bouton
+    var f = focus(), action = '';
+    if (f) {
+      action = '<div style="' + CNV + 'border-left:3px solid #60a8f0;">'
+        + '<div style="font-size:14px;font-weight:800;color:#f1f5f9;">Rattrapage actif</div>'
+        + '<div style="font-size:12.5px;color:#8d9cb1;margin:4px 0 11px;line-height:1.45;">' + esc(f.muscles.join(', '))
+        + ' · jusqu\'au ' + new Date(f.jusqu).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' })
+        + '. Tes séances intelligentes ajoutent un exercice ciblé quand ces muscles sont au programme.</div>'
+        + '<button onclick="AwakBalance.arreter()" style="' + BTNN + '">Arrêter le rattrapage</button></div>';
+    } else if (a.retards.length) {
+      action = '<button onclick="AwakBalance.corriger()" style="' + BTNB + '">Corriger mes retards</button>'
+        + '<div style="font-size:12px;color:#7c8797;text-align:center;margin:7px 0 2px;line-height:1.4;">Pendant 4 semaines, la séance intelligente donne la priorité à '
+        + esc(a.retards.slice(0, 3).map(function (g) { return g.muscle; }).join(', ')) + '.</div>';
+    }
+
+    // Piste C : priorités d'abord
+    if (S === 'c' && a.retards.length) {
+      c += titreNV('À corriger', a.retards.length + ' muscle' + (a.retards.length > 1 ? 's' : ''));
+      a.retards.forEach(function (g) {
+        var o = objectifTxt(g, a, u);
+        c += '<div style="' + CNV + 'border-left:3px solid ' + COUL.retard + ';">'
+          + '<div style="display:flex;align-items:baseline;gap:8px;"><span style="flex:1;font-size:16px;font-weight:800;color:#f1f5f9;">' + esc(g.muscle) + '</span>'
+          + '<span style="font-size:15px;font-weight:900;color:' + COUL.retard + ';">' + g.pct + ' %</span></div>'
+          + '<div style="font-size:12.5px;color:#8d9cb1;margin-top:2px;">de ton niveau moyen</div>'
+          + (o ? '<div style="display:flex;align-items:center;gap:10px;margin-top:11px;background:rgba(255,255,255,0.03);border-radius:11px;padding:10px 12px;">'
+            + '<div style="flex:1;min-width:0;"><div style="font-size:11px;color:#7c8797;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Objectif</div>'
+            + '<div style="font-size:13.5px;color:#e2e8f0;font-weight:700;margin-top:2px;">' + esc(o.nom) + '</div></div>'
+            + '<div style="text-align:right;white-space:nowrap;"><div style="font-size:12px;color:#8d9cb1;">' + o.de + '</div>'
+            + '<div style="font-size:15px;font-weight:900;color:#fff;">' + o.vers + '</div></div></div>' : '')
+          + '</div>';
+      });
+      c += action; action = '';
+    }
+
+    // 2. Silhouette
+    c += (S === 'b' ? titreNV('Carte du corps') : '<div style="height:6px;"></div>') + '<div style="' + CNV + 'padding:14px 10px 12px;">' + silhouette(a) + '</div>';
+    c += action;
+
+    // 3. Par muscle
+    if (S === 'b') {
+      c += titreNV('Par muscle', 'trait = ton niveau moyen');
+      c += liste(a.groupes.map(function (g) {
+        var col = COUL[g.statut];
+        var avant = prec && prec.g && prec.g[g.muscle] != null ? g.pct - prec.g[g.muscle] : null;
+        var o = g.statut === 'retard' ? objectifTxt(g, a, u) : null;
+        return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">'
+          + '<span style="width:8px;height:8px;border-radius:50%;background:' + col + ';flex-shrink:0;"></span>'
+          + '<span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#f1f5f9;">' + esc(g.muscle) + '</span>'
+          + (avant ? '<span style="font-size:12px;font-weight:800;color:' + (avant > 0 ? '#60a8f0' : '#fbbf24') + ';">' + (avant > 0 ? '+' : '') + avant + '</span>' : '')
+          + '<span style="font-size:14px;font-weight:900;color:#fff;min-width:46px;text-align:right;">' + g.pct + ' %</span></div>'
+          + barreEcart(g.pct, col)
+          + (o ? '<div style="margin-top:10px;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.18);border-radius:10px;padding:9px 11px;font-size:12.5px;color:#cbd5e1;line-height:1.45;">'
+            + '<div><span style="color:#fbbf24;font-weight:800;">Objectif</span> · ' + esc(o.nom) + '</div>'
+            + '<div style="color:#8d9cb1;">' + o.de + ' → <strong style="color:#fff;">' + o.vers + '</strong> <span style="color:#7c8797;">(1RM estimé)</span></div></div>'
+            : '<div style="font-size:12px;color:#7c8797;margin-top:7px;">' + esc(g.lifts.map(function (t) { return t.lift.nom; }).filter(function (x, i, arr) { return arr.indexOf(x) === i; }).join(' · ')) + '</div>');
+      }));
+      c += '<div style="font-size:12px;color:#7c8797;line-height:1.45;margin-top:-6px;">Zone bleutée : équilibré (85 à 115 %). À gauche : en retard. À droite : point fort.</div>';
+    } else {
+      var reste = S === 'c' ? a.groupes.filter(function (g) { return g.statut !== 'retard'; }) : a.groupes;
+      if (reste.length) {
+        c += titreNV(S === 'c' ? 'Les autres muscles' : 'Par muscle');
+        c += liste(reste.map(function (g) {
+          var col = COUL[g.statut];
+          var o = S === 'a' && g.statut === 'retard' ? objectifTxt(g, a, u) : null;
+          return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">'
+            + '<span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#f1f5f9;">' + esc(g.muscle) + '</span>'
+            + '<span style="font-size:12px;color:' + col + ';font-weight:800;">' + STATUT_LIB[g.statut] + '</span>'
+            + '<span style="font-size:14px;font-weight:900;color:#fff;min-width:46px;text-align:right;">' + g.pct + ' %</span></div>'
+            + barreSimple(g.pct, col)
+            + (o ? '<div style="font-size:12.5px;color:#cbd5e1;margin-top:8px;">Objectif · ' + esc(o.nom) + ' ' + o.de + ' → <strong style="color:#fff;">' + o.vers + '</strong></div>' : '');
+        }));
+        c += '<div style="font-size:12px;color:#7c8797;line-height:1.45;margin-top:-6px;">100 % = ton niveau moyen (trait blanc). Sous 85 % : en retard. Au-dessus de 115 % : point fort.</div>';
+      }
+    }
+
+    // 4. Paires
+    if (a.paires.length) {
+      c += titreNV('Paires opposées');
+      c += liste(a.paires.map(function (p) {
+        var ok = p.statut === 'ok';
+        var faible = p.statut === 'b-faible' ? p.b : (p.statut === 'a-faible' ? p.a : '');
+        var pa = Math.round(p.va / (p.va + p.vb) * 100);
+        return '<div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#f1f5f9;">'
+          + '<span>' + esc(p.a) + ' <span style="color:#8d9cb1;font-weight:800;">' + pa + ' %</span></span>'
+          + '<span><span style="color:#8d9cb1;font-weight:800;">' + (100 - pa) + ' %</span> ' + esc(p.b) + '</span></div>'
+          + '<div style="display:flex;height:8px;border-radius:99px;overflow:hidden;margin:8px 0 7px;background:rgba(255,255,255,0.05);">'
+          + '<div style="width:' + pa + '%;background:' + (p.statut === 'a-faible' ? COUL.retard : '#3b82d6') + ';"></div>'
+          + '<div style="width:2px;background:#12161c;"></div>'
+          + '<div style="flex:1;background:' + (p.statut === 'b-faible' ? COUL.retard : '#93c5fd') + ';"></div></div>'
+          + '<div style="font-size:12.5px;color:' + (ok ? '#8d9cb1' : '#fbbf24') + ';font-weight:700;">'
+          + (ok ? 'Équilibré' : esc(faible) + ' en retard · ' + esc(p.statut === 'b-faible' ? p.conseil : p.conseilA)) + '</div>';
+      }));
+    }
+
+    // 5. Niveau
+    c += titreNV('Ton niveau', 'selon ton poids');
+    if (!(a.bw > 0)) {
+      c += '<div style="' + CNV + 'font-size:13px;color:#8d9cb1;line-height:1.45;">Ajoute ton poids dans ton profil pour voir ton niveau sur les grands mouvements et compter les tractions et les dips.</div>';
+    } else if (!a.niveaux.length) {
+      c += '<div style="' + CNV + 'font-size:13px;color:#8d9cb1;line-height:1.45;">Fais un développé couché, un squat, un soulevé de terre, un développé militaire ou un rowing à la barre (ou des tractions) pour situer ton niveau.</div>';
+    } else {
+      c += liste(a.niveaux.map(function (n) {
+        var crans = '';
+        for (var i = 0; i < 5; i++) crans += '<span style="flex:1;height:5px;border-radius:99px;background:' + (i <= n.niveau ? (i === 4 ? '#fbbf24' : '#60a8f0') : 'rgba(255,255,255,0.08)') + ';"></span>';
+        return '<div style="display:flex;align-items:baseline;gap:8px;">'
+          + '<span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#f1f5f9;">' + esc(n.lift.nom) + '</span>'
+          + '<span style="font-size:13px;font-weight:800;color:' + (n.niveau === 4 ? '#fbbf24' : '#93c5fd') + ';">' + NIV[n.niveau] + '</span></div>'
+          + '<div style="display:flex;gap:4px;margin:8px 0 6px;">' + crans + '</div>'
+          + '<div style="font-size:12px;color:#8d9cb1;">' + String(n.ratio.toFixed(2)).replace('.', ',') + ' × ton poids'
+          + (n.prochain ? ' · ' + NIV[n.niveau + 1] + ' à ' + (n.pdc ? 'lest ' + nb(Math.max(0, n.prochain - a.bw)) : nb(n.prochain)) + ' ' + u : '') + '</div>';
+      }));
+    }
+
+    // 6. Pas encore évalués
+    if (a.absents.length) {
+      c += titreNV('Pas encore évalués');
+      c += liste(a.absents.map(function (m) {
+        var L = lift(SUGG[m]);
+        return '<div style="display:flex;gap:8px;align-items:baseline;"><span style="flex:1;font-size:13.5px;font-weight:700;color:#cbd5e1;">' + esc(m) + '</span>'
+          + (L ? '<span style="font-size:12px;color:#7c8797;">' + esc(L.nom) + '</span>' : '') + '</div>';
+      }), 'padding:0 14px;');
+    }
+
+    // 7. Évolution
+    if (h.length > 1) {
+      c += titreNV('Évolution', 'indice par mois');
+      var pts = h.slice(-6);
+      c += '<div style="' + CNV + '"><div style="display:flex;align-items:flex-end;gap:8px;height:84px;">' + pts.map(function (x) {
+        var der = x === pts[pts.length - 1];
+        return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;">'
+          + '<span style="font-size:12px;color:' + (der ? '#fff' : '#8d9cb1') + ';font-weight:800;">' + x.indice + '</span>'
+          + '<div style="width:100%;max-width:30px;height:' + Math.max(4, x.indice * 0.5) + 'px;background:' + (der ? 'linear-gradient(180deg,#60a8f0,#1d5fa8)' : 'rgba(96,168,240,0.35)') + ';border-radius:5px 5px 0 0;"></div>'
+          + '<span style="font-size:11px;color:#7c8797;">' + moisLib(x.m, true) + '</span></div>';
+      }).join('') + '</div></div>';
+    }
+
+    // 8. Limites
+    c += '<div style="margin-top:18px;font-size:12px;color:#7c8797;line-height:1.55;">'
+      + 'Basé sur ' + a.trouves.length + ' mouvements. Chaque charge est ramenée à un 1RM estimé selon l\'outil '
+      + '(barre, haltères notés par haltère, machine, poids du corps + lest). '
+      + 'À prendre comme un repère : les ratios varient selon la morphologie, et les machines d\'une marque à l\'autre.</div>';
+    return c;
+  }
+
   function moisLib(m, court) {
     var M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
     var i = parseInt(String(m).split('-')[1], 10) - 1;
@@ -689,7 +902,8 @@
 
   function ouvrir() {
     var a = analyser();
-    var corps = a.suffisant ? vueComplete(a) : vueInsuffisante(a);
+    var nv = STY() !== 'avant';
+    var corps = a.suffisant ? (nv ? vueNV(a) : vueComplete(a)) : vueInsuffisante(a);
     var old = document.getElementById('awakBalanceModal');
     var scroll = 0;
     if (old) { try { scroll = old.querySelector('.awak-bal-corps').scrollTop; } catch (e) { _awkE(e); } old.remove(); }
@@ -700,7 +914,7 @@
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.92);backdrop-filter:blur(9px);'
       + 'z-index:10200;display:flex;align-items:center;justify-content:center;padding:16px;';
     ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
-    ov.innerHTML = '<div style="background:#0F1014;border:1px solid rgba(167,139,250,0.32);'
+    ov.innerHTML = '<div style="background:#0F1014;border:1px solid ' + (nv ? 'rgba(255,255,255,0.09)' : 'rgba(167,139,250,0.32)') + ';'
       + 'border-radius:18px;max-width:480px;width:100%;max-height:90vh;display:flex;flex-direction:column;'
       + 'box-shadow:0 24px 60px rgba(0,0,0,0.7);overflow:hidden;">'
       // v1861 : bandeau illustré (image de la tuile Équilibre)
