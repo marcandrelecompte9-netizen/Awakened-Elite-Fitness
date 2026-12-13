@@ -1052,8 +1052,14 @@
         // seulement → une série tuait une vague dès le 1er mois.
         // Cible au rang égal : ~3 séries par vague, ~6 par boss (à l'objectif de reps).
         // Les Assauts (dégâts au chrono) gardent leurs PV d'origine.
-        const AWAK_HP_SCALE      = { E: 2, D: 4.5, C: 10, B: 15, A: 13, S: 15, SS: 15, SSS: 15 };
-        const AWAK_HP_SCALE_BOSS = { E: 1, D: 1,   C: 1.3, B: 1.6, A: 2, S: 2.2, SS: 2.2, SSS: 2.2 };
+        // v2012 : recalibrée par simulation (3 profils, 3 ans). Les attributs automatiques
+        // ont été coupés après v1218 : de D à B, le joueur fait 60 à 330 dégâts par série,
+        // pas assez pour l'ancienne échelle (4,5 / 10 / 15). Tout passait par le plancher
+        // (5 séries par vague, 10 par boss) et les ripostes l'achevaient : 70 à 85 % de
+        // défaites au rang égal en D et C. Les boss restaient au plancher à tous les rangs
+        // (l'équipement ne changeait rien contre eux). Cible : ~3 séries par vague, ~6 par boss.
+        const AWAK_HP_SCALE      = { E: 2, D: 2, C: 3, B: 5, A: 12, S: 14, SS: 15, SSS: 15 };
+        const AWAK_HP_SCALE_BOSS = { E: 1, D: 0.9, C: 0.9, B: 0.85, A: 1, S: 1, SS: 1.05, SSS: 1 };
         function awakRiftHpScale(rank, isBoss) {
             const n = AWAK_HP_SCALE[rank] || 15;
             return isBoss ? n * (AWAK_HP_SCALE_BOSS[rank] || 2.2) : n;
@@ -4251,9 +4257,12 @@
                 const _libres = pool.filter(t => !_dejaSortis.includes(t.id));
                 const _pioche = _libres.length ? _libres : (ESCAPED_MONSTER_TYPES.filter(t => !_dejaSortis.includes(t.id)).length ? ESCAPED_MONSTER_TYPES.filter(t => !_dejaSortis.includes(t.id)) : pool);
                 const type = _pioche[Math.floor(Math.random() * _pioche.length)];
-                const hpBase = { E: 50, D: 90, C: 140, B: 200, A: 280, S: 380, SS: 500, SSS: 650 }[rift.rank] || 100;
+                // v2012 : PV à l'échelle des Failles (avant : 200 PV au rang B pour ~330 dégâts
+                // par série, la Chasse tombait en 1 série dès le rang B) → ~3 séries.
+                const hpBase = Math.round(({ E: 50, D: 90, C: 140, B: 200, A: 280, S: 380, SS: 500, SSS: 650 }[rift.rank] || 100) * awakRiftHpScale(rift.rank, false));
 
                 spawned.push({
+                    _pv2012: true,
                     id: 'monster_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
                     typeId: type.id,
                     spawnedAt: Date.now(),
@@ -4284,6 +4293,15 @@
 
             for (const m of monsters) {
                 if (m.defeated) continue;
+                // v2012 : monstres sortis avant la nouvelle échelle de PV → mis à l'échelle une fois
+                if (!m._pv2012) {
+                    const _f = awakRiftHpScale(m.fromRiftRank || 'E', false);
+                    const _ratio = m.hpMax > 0 ? Math.max(0, Math.min(1, (m.hpCurrent || 0) / m.hpMax)) : 1;
+                    m.hpMax = Math.round((m.hpMax || 100) * _f);
+                    m.hpCurrent = Math.round(m.hpMax * _ratio);
+                    m._pv2012 = true;
+                    changed = true;
+                }
                 const daysSinceSpawn = (now - m.spawnedAt) / (24 * 60 * 60 * 1000);
 
                 // Évolution en Alpha après 5 jours
@@ -4587,6 +4605,7 @@
         let awakActiveHuntSession = null;
 
         function awakStartHunt(monsterId) {
+            try { awakUpdateMonstersState(); } catch (e) { _awkE(e); }   // v2012 : PV mis à l'échelle avant la Chasse
             const monster = awakGetMonsterById(monsterId);
             if (!monster || monster.defeated) return;
             const type = ESCAPED_MONSTER_TYPES.find(t => t.id === monster.typeId);
