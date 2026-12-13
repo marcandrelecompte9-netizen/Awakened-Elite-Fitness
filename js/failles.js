@@ -1059,7 +1059,13 @@
         // défaites au rang égal en D et C. Les boss restaient au plancher à tous les rangs
         // (l'équipement ne changeait rien contre eux). Cible : ~3 séries par vague, ~6 par boss.
         // v2013 : C/B/A un peu baissés, car la courbe d'XP plus rapide laisse moins de temps pour s'équiper par rang.
-        const AWAK_HP_SCALE      = { E: 2, D: 2, C: 2.6, B: 4.6, A: 11, S: 14, SS: 15, SSS: 15 };
+        // v2014 : décidé par Marc-André — calibrée pour un joueur qui utilise l'Arbre, sa classe et
+        // ses compagnons (×3 de dégâts environ) : 2 à 3 séries par vague, ≤ 10 % de défaites au rang égal.
+        // Sans compétences, environ 1 défaite sur 2 en D et C (le plancher reste le filet).
+        const AWAK_HP_SCALE      = { E: 2, D: 3.2, C: 5, B: 9.5, A: 24, S: 28, SS: 30, SSS: 30 };
+        // Chasses : pas de compétences de dégâts ni de compagnons → échelle de la v2013.
+        const AWAK_HP_SCALE_CHASSE = { E: 2, D: 2, C: 2.6, B: 4.6, A: 11, S: 14, SS: 15, SSS: 15 };
+        window.awakChasseHpScale = function (rank) { return AWAK_HP_SCALE_CHASSE[rank] || 15; };
         const AWAK_HP_SCALE_BOSS = { E: 1, D: 0.9, C: 0.9, B: 0.85, A: 1, S: 1, SS: 1.05, SSS: 1 };
         function awakRiftHpScale(rank, isBoss) {
             const n = AWAK_HP_SCALE[rank] || 15;
@@ -3390,8 +3396,10 @@
             // ⏱ PLANCHER DE DÉGÂTS (v1218 : appliqué APRÈS tous les bonus, avant les
             // malédictions). Filet pour le joueur sous-équipé : à l'objectif de reps,
             // une vague tombe en 5 séries au plus, un boss en 10.
+            // v2014 : le plancher est appliqué APRÈS les coups des compétences (voir plus bas).
+            // Avant, les compétences multipliaient le plancher : avec l'Arbre, tout monstre
+            // tombait en ~2 séries, quels que soient ses PV.
             const _plancher = currentWave.hpMax / (currentWave.isBoss ? 10 : 5) * _eff.mult;
-            if (finalDamage < _plancher) finalDamage = _plancher;
 
             // v1714 : coups spéciaux des compétences — APRÈS le plancher (sinon, tant que
             // le plancher l'emporte, ils ne changeaient rien à l'écran)
@@ -3414,6 +3422,7 @@
                 finalDamage += _chaine;
                 effortToasts.push({ msg: '◆ ENCHAÎNEMENT — un coup de plus : +' + _chaine + ' PV', type: 'success' });
             }
+            if (finalDamage < _plancher) finalDamage = _plancher;   // v2014 : plancher en dernier
 
             // ☠️ MALÉDICTION : -dégâts contre les boss
             if (curse && currentWave.isBoss && curse.bossWeak > 0) {
@@ -4260,7 +4269,7 @@
                 const type = _pioche[Math.floor(Math.random() * _pioche.length)];
                 // v2012 : PV à l'échelle des Failles (avant : 200 PV au rang B pour ~330 dégâts
                 // par série, la Chasse tombait en 1 série dès le rang B) → ~3 séries.
-                const hpBase = Math.round(({ E: 50, D: 90, C: 140, B: 200, A: 280, S: 380, SS: 500, SSS: 650 }[rift.rank] || 100) * awakRiftHpScale(rift.rank, false));
+                const hpBase = Math.round(({ E: 50, D: 90, C: 140, B: 200, A: 280, S: 380, SS: 500, SSS: 650 }[rift.rank] || 100) * awakChasseHpScale(rift.rank));
 
                 spawned.push({
                     _pv2012: true,
@@ -4296,7 +4305,7 @@
                 if (m.defeated) continue;
                 // v2012 : monstres sortis avant la nouvelle échelle de PV → mis à l'échelle une fois
                 if (!m._pv2012) {
-                    const _f = awakRiftHpScale(m.fromRiftRank || 'E', false);
+                    const _f = awakChasseHpScale(m.fromRiftRank || 'E');
                     const _ratio = m.hpMax > 0 ? Math.max(0, Math.min(1, (m.hpCurrent || 0) / m.hpMax)) : 1;
                     m.hpMax = Math.round((m.hpMax || 100) * _f);
                     m.hpCurrent = Math.round(m.hpMax * _ratio);
