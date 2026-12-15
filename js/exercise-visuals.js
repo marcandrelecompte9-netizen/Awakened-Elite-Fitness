@@ -1914,7 +1914,15 @@ var EXERCISE_IMAGES_V3 = {
   "L-sit groupé → tendu": "L_sit_groupé___tendu.webp",
   "L-Sit Hold": "L-Sit_Hold.webp",
   "Leg raises": "Leg_raises.webp",
-  "Man maker": "Man_maker.webp"
+  "Man maker": "Man_maker.webp",
+  "Medicine Ball Slam rotatif": "Medicine_Ball_Slam_rotatif.webp",
+  "Medicine Ball V-Up": "Medicine_Ball_V-Up.webp",
+  "Mobilité hanches 90/90": "Mobilité_hanches_90_90.webp",
+  "Mollets debout machine": "Mollets_debout_machine.webp",
+  "Monster walk": "Monster_walk.webp",
+  "Mountain climbers": "Mountain_climbers.webp",
+  "Muscle-Up": "Muscle_Up.webp",
+  "Navette (Shuttle Run)": "Navette__Shuttle_Run_.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
