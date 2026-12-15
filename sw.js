@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2022';
+const CACHE_NAME = 'awakened-v2023';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -111,11 +111,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2022',
-  './icons/icon-192.png?v=2022',
-  './icons/icon-512.png?v=2022',
-  './icons/icon-192-maskable.png?v=2022',
-  './icons/icon-512-maskable.png?v=2022',
+  './manifest.json?v=2023',
+  './icons/icon-192.png?v=2023',
+  './icons/icon-512.png?v=2023',
+  './icons/icon-192-maskable.png?v=2023',
+  './icons/icon-512-maskable.png?v=2023',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -307,7 +307,9 @@ function cleImage(url) { return url.split('?')[0]; }
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 2022, fichiers: [
+const IMAGES_REMPLACEES = { rev: 2023, fichiers: [
+  // v2023 : images d'exercices 311-320 refaites
+  './images/exercises/Neck_Pull.webp', './images/exercises/Nordic_hamstring_curl.webp', './images/exercises/Oiseau_halteres.webp', './images/exercises/Oiseau_inversé.webp', './images/exercises/Overhead_Extension_barre.webp', './images/exercises/Overhead_Press_barre.webp', './images/exercises/Overhead_press_élastique.webp', './images/exercises/Overhead_Slam.webp', './images/exercises/Overhead_squat.webp', './images/exercises/Overhead_Tricep_câble.webp',
   // v2022 : images d'exercices 301-310 refaites (302 et 306 pas reçues)
   './images/exercises/Medicine_Ball_Slam_rotatif.webp', './images/exercises/Medicine_Ball_V-Up.webp', './images/exercises/Mobilité_hanches_90_90.webp', './images/exercises/Mollets_debout_machine.webp', './images/exercises/Monster_walk.webp', './images/exercises/Mountain_climbers.webp', './images/exercises/Muscle_Up.webp', './images/exercises/Navette__Shuttle_Run_.webp',
   // v2020 : images d'exercices 281-290 refaites

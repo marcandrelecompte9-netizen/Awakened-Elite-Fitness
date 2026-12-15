@@ -1922,7 +1922,17 @@ var EXERCISE_IMAGES_V3 = {
   "Monster walk": "Monster_walk.webp",
   "Mountain climbers": "Mountain_climbers.webp",
   "Muscle-Up": "Muscle_Up.webp",
-  "Navette (Shuttle Run)": "Navette__Shuttle_Run_.webp"
+  "Navette (Shuttle Run)": "Navette__Shuttle_Run_.webp",
+  "Neck Pull": "Neck_Pull.webp",
+  "Nordic hamstring curl": "Nordic_hamstring_curl.webp",
+  "Oiseau haltères": "Oiseau_halteres.webp",
+  "Oiseau inversé": "Oiseau_inversé.webp",
+  "Overhead Extension barre": "Overhead_Extension_barre.webp",
+  "Overhead Press barre": "Overhead_Press_barre.webp",
+  "Overhead press élastique": "Overhead_press_élastique.webp",
+  "Overhead Slam": "Overhead_Slam.webp",
+  "Overhead squat": "Overhead_squat.webp",
+  "Overhead Tricep câble": "Overhead_Tricep_câble.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
