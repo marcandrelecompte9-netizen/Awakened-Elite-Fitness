@@ -1942,7 +1942,18 @@ var EXERCISE_IMAGES_V3 = {
   "Planche courte": "Planche_courte.webp",
   "Planche latérale avec rotation": "Planche_latérale_avec_rotation.webp",
   "Planche latérale dynamique": "Planche_latérale_dynamique.webp",
-  "Planche latérale": "Planche_latérale.webp"
+  "Planche latérale": "Planche_latérale.webp",
+  "Planche": "Planche.webp",
+  "Plate Pinch": "Plate_Pinch.webp",
+  "Pliés pulsés": "Pliés_pulsés.webp",
+  "Pompes classiques": "Pompes_classiques.webp",
+  "Pompes déclinées": "Pompes_declinees.webp",
+  "Pompes diamant": "Pompes_diamant.webp",
+  "Diamond Push-ups": "Pompes_diamant.webp",
+  "Pompes": "Pompes_classiques.webp",
+  "Pompes équilibre (mur)": "Pompes_équilibre__mur_.webp",
+  "Pompes explosives": "Pompes_explosives.webp",
+  "Pompes genoux lentes": "Pompes_genoux_lentes.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
