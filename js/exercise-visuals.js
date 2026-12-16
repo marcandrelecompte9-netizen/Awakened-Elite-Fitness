@@ -1932,7 +1932,17 @@ var EXERCISE_IMAGES_V3 = {
   "Overhead press élastique": "Overhead_press_élastique.webp",
   "Overhead Slam": "Overhead_Slam.webp",
   "Overhead squat": "Overhead_squat.webp",
-  "Overhead Tricep câble": "Overhead_Tricep_câble.webp"
+  "Overhead Tricep câble": "Overhead_Tricep_câble.webp",
+  "Pallof Press": "Pallof_Press.webp",
+  "Parallel Bar Knee Raises": "Parallel_Bar_Knee_Raises.webp",
+  "Pec Deck (Butterfly)": "Pec_Deck_Butterfly.webp",
+  "Pigeon pose": "Pigeon_pose.webp",
+  "Pike push-ups": "Pike_push_up.webp",
+  "Pistol squat": "Pistol_squat.webp",
+  "Planche courte": "Planche_courte.webp",
+  "Planche latérale avec rotation": "Planche_latérale_avec_rotation.webp",
+  "Planche latérale dynamique": "Planche_latérale_dynamique.webp",
+  "Planche latérale": "Planche_latérale.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
