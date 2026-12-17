@@ -8934,6 +8934,12 @@ button[onclick^="awakAutreActivite("], button[onclick^="awakChoisirPlanning("], 
 #exercisePreviewModal .awak-anim.awak-anim-11 .awak-ph-a { background-position: 0% 50% !important; }
 #exerciseVisualContent .awak-anim.awak-anim-11 .awak-ph-b,
 #exercisePreviewModal .awak-anim.awak-anim-11 .awak-ph-b { background-position: 100% 50% !important; }
+/* v2028 : sur beaucoup d'images 2:1, un trait blanc de 1 à 3 px sépare les deux cases
+   (colonnes 797-800 sur 1600). À 200 % il restait collé au bord droit de la case de début
+   (et parfois au bord gauche de la case de fin) : ligne blanche pendant l'animation.
+   201,6 % montre 0–49,6 % puis 50,4–100 % de l'image : le trait n'est plus visible. */
+#exerciseVisualContent .awak-anim.awak-anim-11 .awak-ph,
+#exercisePreviewModal .awak-anim.awak-anim-11 .awak-ph { background-size: 201.6% 100.8% !important; }
 /* v1651 : personnage debout pleine hauteur — cadre 2:3, chaque case presque entière */
 #exerciseVisualContent .awak-anim.awak-anim-23,
 #exercisePreviewModal .awak-anim.awak-anim-23 { aspect-ratio: 2 / 3 !important; width: min(100%, 33vh) !important; max-height: none !important; margin: 0 auto !important; }
