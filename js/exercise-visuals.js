@@ -1961,7 +1961,15 @@ var EXERCISE_IMAGES_V3 = {
   "Pull-over haltère": "Pull-over_haltere.webp",
   "Pullover machine": "Pullover_machine.webp",
   "Push Press": "Push_Press.webp",
-  "Rack Pull (demi-soulevé)": "Rack_Pull_demi-soulevé.webp"
+  "Rack Pull (demi-soulevé)": "Rack_Pull_demi-soulevé.webp",
+  "Rear Delt machine": "Rear_Delt_machine.webp",
+  "Relevé de jambes machine": "Relevé_de_jambes_machine.webp",
+  "Reverse Curl barre": "Reverse_Curl_barre.webp",
+  "Reverse Wrist Curl": "Reverse_Wrist_Curl.webp",
+  "Romanian deadlift": "Romanian_deadlift.webp",
+  "Romanian Deadlift barre": "Romanian_Deadlift_barre.webp",
+  "Rotation obliques machine": "Rotation_obliques_machine.webp",
+  "Rowing élastique": "Rowing_élastique.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
