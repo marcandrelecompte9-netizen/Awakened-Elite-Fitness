@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2025';
+const CACHE_NAME = 'awakened-v2026';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -111,11 +111,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2025',
-  './icons/icon-192.png?v=2025',
-  './icons/icon-512.png?v=2025',
-  './icons/icon-192-maskable.png?v=2025',
-  './icons/icon-512-maskable.png?v=2025',
+  './manifest.json?v=2026',
+  './icons/icon-192.png?v=2026',
+  './icons/icon-512.png?v=2026',
+  './icons/icon-192-maskable.png?v=2026',
+  './icons/icon-512-maskable.png?v=2026',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -307,7 +307,9 @@ function cleImage(url) { return url.split('?')[0]; }
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 2025, fichiers: [
+const IMAGES_REMPLACEES = { rev: 2026, fichiers: [
+  // v2026 : images d'exercices 341-350 refaites (343 et 345 pas reçues)
+  './images/exercises/Pompes_larges.webp', './images/exercises/Power_Clean.webp', './images/exercises/Presse_épaules_unilatérale.webp', './images/exercises/Pseudo_planche_push_up.webp', './images/exercises/Pull-over_haltere.webp', './images/exercises/Pullover_machine.webp', './images/exercises/Push_Press.webp', './images/exercises/Rack_Pull_demi-soulevé.webp',
   // v2025 : images d'exercices 331-340 refaites (Pompes classiques et Pompes diamant : nouveaux fichiers)
   './images/exercises/Planche.webp', './images/exercises/Plate_Pinch.webp', './images/exercises/Pliés_pulsés.webp', './images/exercises/Pompes_declinees.webp', './images/exercises/Pompes_équilibre__mur_.webp', './images/exercises/Pompes_explosives.webp', './images/exercises/Pompes_genoux_lentes.webp',
   // v2024 : images d'exercices 321-330 refaites
