@@ -1978,7 +1978,17 @@ var EXERCISE_IMAGES_V3 = {
   "Sandbag Clean & Press": "Sandbag_Clean_Press.webp",
   "Sauts mollets": "Sauts_mollets.webp",
   "Seated Calf Raises": "Calf_raise_machine_assise.webp",
-  "Shoulder Press Smith machine": "Shoulder_Press_Smith_machine.webp"
+  "Shoulder Press Smith machine": "Shoulder_Press_Smith_machine.webp",
+  "Shrug machine trapèzes": "Shrug_machine_trapèzes.webp",
+  "Shrugs barre": "Shrugs_barre.webp",
+  "Shrugs en marche (Atlas Stones imitation)": "Shrugs_en_marche__Atlas_Stones_imitation_.webp",
+  "Shrugs haltères": "Shrugs_haltères.webp",
+  "Side Crunch au sol": "Side_Crunch_au_sol.webp",
+  "Single leg deadlift": "Single_leg_deadlift.webp",
+  "Single Leg Glute Bridge": "Single_Leg_Glute_Bridge.webp",
+  "Sirène (Mermaid)": "Sirène_Mermaid.webp",
+  "Sissy Squat": "Sissy_Squat.webp",
+  "Skater jumps": "Skater_jumps.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
@@ -2001,6 +2011,10 @@ var EXERCISE_IMAGES_V2_YOGA = ['Respiration.webp', 'Chien_tête_en_bas.webp', 'G
 window.EXERCISE_IMAGES_V2_YOGA = EXERCISE_IMAGES_V2_YOGA;
 var EXERCISE_IMAGES_PILATES_BAS = {"Boomerang.webp": [0.5, 1], "Cercles_de_jambe.webp": [0.47, 0.89], "Ciseaux_Scissors.webp": [0.5, 1], "Coléoptère_Dead_Bug.webp": [0.5, 1], "Coup_de_pied_latéral_en_série.webp": [0.5, 1], "Criss_Cross_v2.webp": [0.5, 1], "Double_Leg_Stretch.webp": [0.5, 1], "Double_coup_de_pied_Double_Leg_Kick.webp": [0.5, 1], "Glute_bridge_léger.webp": [0.47, 0.89], "Grand_contrôle_Control_Balance.webp": [0.5, 1], "Jackknife_Canif.webp": [0.5, 1], "La_Scie_Saw.webp": [0.5, 1], "Le_Cent.webp": [0.47, 0.89], "Le_Cygne_Swan.webp": [0.5, 1], "Neck_Pull.webp": [0.5, 1], "Planche.webp": [0.47, 0.89], "Pont_sur_une_jambe.webp": [0.5, 1], "Roll_up.webp": [0.47, 0.89], "Rotation_assise.webp": [0.5, 1], "Roule_en_boule.webp": [0.5, 1], "Side_Kick.webp": [0.47, 0.89], "Single_Leg_Stretch.webp": [0.47, 0.89], "Sirène_Mermaid.webp": [0.5, 1], "Swimming.webp": [0.47, 0.89], "Teaser.webp": [0.47, 0.87], "Teaser_complet.webp": [0.5, 1], "Tire-bouchon_Corkscrew.webp": [0.5, 1], "Étirement_de_la_colonne.webp": [0.47, 0.89]};
 window.EXERCISE_IMAGES_PILATES_BAS = EXERCISE_IMAGES_PILATES_BAS;
+// v2030 : une image refaite en 2:1 (V3, début|fin côte à côte) n'est plus une image pilates
+// en deux cases superposées : sinon on n'en montrait que la moitié du bas (Planche, Neck Pull,
+// Jackknife, Coup de pied latéral, Sirène).
+Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) { delete EXERCISE_IMAGES_PILATES_BAS[EXERCISE_IMAGES_V3[n]]; });
 EXERCISE_IMAGES_V2_YOGA.forEach(function (f) { if (EXERCISE_IMAGES_V2.indexOf(f) < 0) EXERCISE_IMAGES_V2.push(f); });
 window.EXERCISE_IMAGES_V2_34 = EXERCISE_IMAGES_V2_34;
 // Séance : la nouvelle image s'anime — on voit la position de DÉBUT en grand,
