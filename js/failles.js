@@ -4652,6 +4652,134 @@
         }
         window.awakStartHunt = awakStartHunt;
 
+        // v2034 : écran de Chasse refait dans le langage de l'écran de Faille (v1973) et du bandeau
+        // « Affiche » (v1999). window._awkChasseStyle = 'a' (carte Faille) | 'b' (affiche) | 'c' (fiche) | 'avant'.
+        function awakChasseCss() {
+            if (document.getElementById('awkChasseCss')) return;
+            const st = document.createElement('style');
+            st.id = 'awkChasseCss';
+            const M = '#awakHuntCombatModal ';
+            st.textContent = ''
+                + M + '.awk-ch{max-width:460px !important;width:100%;padding:0 !important;background:#111318 !important;border:1px solid rgba(255,255,255,0.08) !important;border-radius:22px !important;box-shadow:0 24px 60px rgba(0,0,0,0.6) !important;max-height:none !important;margin:auto !important;display:block}'
+                + M + '.awk-ch-haut{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px}'
+                + M + '.awk-ch-puce{font-size:12px;font-weight:700;color:#e2e8f0;background:rgba(10,12,18,0.6);border:1px solid rgba(255,255,255,0.14);border-radius:99px;padding:5px 11px;white-space:nowrap}'
+                + M + '.awk-ch-alpha{font-size:10px;font-weight:800;letter-spacing:1px;color:#fca5a5;border:1px solid rgba(248,113,113,0.5);border-radius:5px;padding:1px 5px;flex-shrink:0}'
+                + M + '.awk-ch-fuir{min-height:0 !important;padding:6px 13px !important;border-radius:99px !important;background:rgba(10,12,18,0.6) !important;border:1px solid rgba(248,113,113,0.45) !important;color:#fca5a5 !important;font-size:12px !important;font-weight:700 !important;box-shadow:none !important;cursor:pointer;font-family:inherit;letter-spacing:0 !important;text-transform:none !important}'
+                + M + '.awk-ch-hero{position:relative;border-radius:21px 21px 0 0;background-color:#08090d;background-size:cover;background-position:center 35%;padding:14px 18px 18px}'
+                + M + '.awk-ch-boss{position:relative;height:150px;display:flex;align-items:center;justify-content:center;margin-top:-4px}'
+                + M + '.awk-ch-nom{margin:0 !important;color:#fff !important;font-weight:800 !important;line-height:1.15 !important;letter-spacing:0 !important;font-family:var(--font-display),sans-serif}'
+                + M + '.awk-ch-desc{color:#aab4c3;font-size:12.5px;line-height:1.45;margin:6px 0 0}'
+                + M + '.awk-ch-bl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}'
+                + M + '.awk-ch-bl span{color:#a3b1c2;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:10.5px}'
+                + M + '.awk-ch-bl b{color:#fff;font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}'
+                + M + '.awk-ch-rail{height:10px;border-radius:99px;background:rgba(255,255,255,0.10);overflow:hidden}.awk-ch-rail>div{height:100%;border-radius:99px;background:#e05252}'
+                + M + '.awk-ch-enjeu{display:grid;grid-template-columns:1fr 1fr;gap:6px}'
+                + M + '.awk-ch-en{padding:9px 11px;border-radius:12px;background:rgba(20,23,29,0.9);border:1px solid rgba(255,255,255,0.08);min-width:0}'
+                + M + '.awk-ch-en small{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:#7c8799;margin-bottom:3px}'
+                + M + '.awk-ch-en span{display:block;color:#e2e8f0;font-size:12.5px;font-weight:600;line-height:1.35}'
+                + M + '.awk-ch-en.mal span{color:#fca5a5}.awk-ch-en.bien span{color:#93c5fd}'
+                + M + '.awk-ch-exos{padding:16px 18px 12px}'
+                + M + '.awk-ch-t{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#7c8799;margin-bottom:8px}'
+                + M + '.awk-ch-aide{margin:-2px 0 12px;color:#94a3b8;font-size:12.5px;line-height:1.5}'
+                + M + '.awk-ch-ex{display:flex !important;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px !important;padding:12px 12px 12px 14px !important;min-height:64px !important;border-radius:14px !important;background:#171a20 !important;border:1px solid rgba(255,255,255,0.07) !important;box-shadow:none !important;color:#fff !important;cursor:pointer;font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'
+                + M + '.awk-ch-ex *{pointer-events:none}' + M + '.awk-ch-ex:active{background:#1d2129 !important}'
+                + M + '.awk-ch-ex-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}'
+                + M + '.awk-ch-ex-txt>b{font-size:15px;font-weight:800;color:#fff;letter-spacing:0;text-transform:none}.awk-ch-ex-txt>small{font-size:12.5px;color:#94a3b8;font-weight:600}'
+                + M + '.awk-ch-tag{display:inline-flex;align-self:flex-start;margin-top:5px;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;color:#93c5fd;background:rgba(96,168,240,0.1);border:1px solid rgba(96,168,240,0.4)}'
+                // b : affiche
+                + M + '.awk-ch-aff{border-radius:21px 21px 0 0;padding:14px 16px 16px;background-color:#0b0d11;background-size:cover;background-position:center 35%;border-bottom:1px solid rgba(255,255,255,0.07)}'
+                + M + '.awk-ch-aff-l{display:flex;align-items:center;gap:12px;margin-top:12px}'
+                // c : fiche
+                + M + '.awk-ch-fiche{padding:14px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.07)}'
+                + M + '.awk-ch-vig{position:relative;flex-shrink:0;width:84px;height:84px;border-radius:16px;background:#171a20;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center}'
+                + M + '.awk-ch-chif{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}'
+                + M + '.awk-ch-chif div{padding:9px 10px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}'
+                + M + '.awk-ch-chif b{display:block;color:#fff;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}.awk-ch-chif small{color:#94a3b8;font-size:11px;font-weight:600}';
+            document.head.appendChild(st);
+        }
+        // XP montrée = XP réellement donnée par awakCompleteHunt
+        function awakChasseXP(monster) {
+            const rankXP = { E: 100, D: 200, C: 350, B: 500, A: 750, S: 1000, SS: 1400, SSS: 1900 }[monster.fromRiftRank] || 200;
+            let xp = rankXP * (monster.isAlpha ? 2 : 1);
+            try { const b = (typeof awakComputeStatBonuses === 'function') ? awakComputeStatBonuses() : null; if (b) xp = Math.round(xp * b.xpMult); } catch (e) { _awkE(e); }
+            return Math.round(xp * (window.AWAK_RIFT_XP_FACTOR || 0.35));
+        }
+        function awakChasseDecor(monster, type) {
+            let th = null;
+            try { const r = monster.fromRiftId && typeof awakGetRiftById === 'function' ? awakGetRiftById(monster.fromRiftId) : null; if (r && r.themeId) th = r.themeId; } catch (e) { _awkE(e); }
+            if (!th && type.fromTheme && type.fromTheme.length) th = type.fromTheme[0];
+            return awakDecorFaille(th ? { themeId: th } : null);
+        }
+        function awakHuntScreenNV(session, huntExercises, CST) {
+            const { monster, type } = session;
+            awakChasseCss();
+            const pct = Math.max(0, Math.round((monster.hpCurrent / monster.hpMax) * 100));
+            const xp = awakChasseXP(monster);
+            const dec = awakChasseDecor(monster, type);
+            const handi = (type.handicap && type.handicap.label) || '';
+            const alpha = monster.isAlpha ? '<span class="awk-ch-alpha">ALPHA</span>' : '';
+            const fuir = '<button class="awk-ch-fuir" onclick="awakAbandonHunt()">Fuir</button>';
+            const barre = `<div><div class="awk-ch-bl"><span>Ennemi</span><b>${monster.hpCurrent} / ${monster.hpMax} PV</b></div><div class="awk-ch-rail"><div style="width:${pct}%;"></div></div></div>`;
+            const enjeu = `<div class="awk-ch-enjeu">
+                    <div class="awk-ch-en mal"><small>Tant qu'il est libre</small><span>${handi}</span></div>
+                    <div class="awk-ch-en bien"><small>Si tu le bats</small><span>Malus levé · +${xp} XP</span></div>
+                </div>`;
+            const best = Math.max(...huntExercises.map(e => e.estDmg || 0)), pire = Math.min(...huntExercises.map(e => e.estDmg || 0));
+            const exos = `<div class="awk-ch-exos">
+                    <div class="awk-ch-t">Choisis ton attaque</div>
+                    <p class="awk-ch-aide">2 séries, 30 s de repos. Chaque série le frappe. Si tu fuis, il reste en liberté.</p>
+                    ${huntExercises.map((ex, i) => `
+                    <button class="awk-ch-ex" onclick="awakPickHuntExercise(${i})">
+                        ${awakExoIconBox(ex.muscle, '#93c5fd')}
+                        <span class="awk-ch-ex-txt"><b>${ex.name}</b><small>${ex.muscle || 'Multi'} · ${ex.estDmg} dégâts par série</small>${pire < best && ex.estDmg === best ? '<span class="awk-ch-tag">Meilleur coup</span>' : ''}</span>
+                        <span style="flex-shrink:0;display:inline-flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+                    </button>`).join('')}
+                </div>`;
+            const img = (px) => window.awakEchappeImg ? awakEchappeImg(type, px, monster.isAlpha) : '';
+            let tete;
+            if (CST === 'a') {
+                tete = `<div class="awk-ch-hero" style="background-image:linear-gradient(180deg,rgba(8,9,13,0.45) 0%,rgba(8,9,13,0.35) 30%,rgba(8,9,13,0.85) 62%,rgba(8,9,13,0.98) 100%),url(${dec});">
+                    <div class="awk-ch-haut"><span class="awk-ch-puce">Chasse · ${session.duration} min</span>${fuir}</div>
+                    <div class="awk-ch-boss">${img(150)}</div>
+                    <h2 class="awk-ch-nom" style="text-align:center;font-size:24px !important;display:flex;align-items:center;justify-content:center;gap:8px;">${type.name}${alpha}</h2>
+                    <p class="awk-ch-desc" style="text-align:center;">${type.description}</p>
+                    <div style="margin-top:14px;">${barre}</div>
+                    <div style="margin-top:12px;">${enjeu}</div>
+                </div>`;
+            } else if (CST === 'c') {
+                tete = `<div class="awk-ch-fiche">
+                    <div class="awk-ch-haut"><span class="awk-ch-t" style="margin:0;">Chasse</span>${fuir}</div>
+                    <div style="display:flex;align-items:center;gap:14px;margin-top:10px;">
+                        <div class="awk-ch-vig">${img(72)}</div>
+                        <div style="flex:1;min-width:0;">
+                            <h2 class="awk-ch-nom" style="font-size:20px !important;display:flex;align-items:center;gap:8px;">${type.name}${alpha}</h2>
+                            <p class="awk-ch-desc">${type.description}</p>
+                        </div>
+                    </div>
+                    <div class="awk-ch-chif">
+                        <div><b>${monster.hpCurrent}</b><small>PV</small></div>
+                        <div><b>${session.duration} min</b><small>durée</small></div>
+                        <div><b>+${xp}</b><small>XP si victoire</small></div>
+                    </div>
+                    <div style="margin-top:12px;" class="awk-ch-en mal"><small>Tant qu'il est libre</small><span>${handi}</span></div>
+                </div>`;
+            } else {
+                tete = `<div class="awk-ch-aff" style="background-image:linear-gradient(90deg,rgba(11,13,17,0.10) 0%,rgba(11,13,17,0.80) 38%,rgba(11,13,17,0.95) 100%),url(${dec});">
+                    <div class="awk-ch-haut"><span class="awk-ch-puce">Chasse · ${session.duration} min</span>${fuir}</div>
+                    <div class="awk-ch-aff-l">
+                        <div style="flex-shrink:0;width:104px;height:104px;display:flex;align-items:center;justify-content:center;">${img(104)}</div>
+                        <div style="flex:1;min-width:0;">
+                            <h2 class="awk-ch-nom" style="font-size:19px !important;display:flex;align-items:center;gap:7px;margin-bottom:4px !important;">${type.name}${alpha}</h2>
+                            <p class="awk-ch-desc" style="margin:0 0 10px;">${type.description}</p>
+                            ${barre}
+                        </div>
+                    </div>
+                    <div style="margin-top:14px;">${enjeu}</div>
+                </div>`;
+            }
+            return `<div class="modal-content awk-ch">${tete}${exos}</div>`;
+        }
+
         function awakShowHuntScreen() {
             const session = awakActiveHuntSession;
             if (!session) { try { window.awakVoileCombatRetirer && awakVoileCombatRetirer(); } catch (e) { _awkE(e); } return; }
@@ -4670,6 +4798,15 @@
             modal.id = 'awakHuntCombatModal';
             modal.className = 'modal active';
             modal.style.cssText = 'background:rgba(0,0,0,0.95);backdrop-filter:blur(8px);';
+
+            const _chST = window._awkChasseStyle || 'b';
+            if (_chST !== 'avant') {
+                modal.style.cssText = 'background:rgba(0,0,0,0.95);align-items:flex-start;padding:12px 12px calc(40px + env(safe-area-inset-bottom,0px));touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;';
+                modal.innerHTML = awakHuntScreenNV(session, huntExercises, _chST);
+                document.body.appendChild(modal);
+                awakActiveHuntSession.currentExercises = huntExercises;
+                return;
+            }
 
             modal.innerHTML = `
             <div class="modal-content" style="max-width:520px;background:linear-gradient(160deg,#0a0e18,#0F1014);border:1px solid ${type.color}50;padding:0;overflow:hidden;border-radius:20px;max-height:92vh;display:flex;flex-direction:column;">
