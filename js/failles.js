@@ -6026,14 +6026,19 @@
             try { awakCheckSubBosses(); } catch (e) { _awkE(e); }   // si les conditions viennent d'être remplies
             const E = awakEpreuvesEtat();
             const EFFORT = { cardio: 'Cardio', force: 'Force', explosif: 'Explosivité', endurance: 'Endurance' };
+            const FIC_SB = { subboss_traque: 'sousboss_cavalier', subboss_colosse: 'sousboss_colosse', subboss_insaisissable: 'sousboss_ombre', subboss_siphon: 'sousboss_siphon' };
             const lignes = SUB_BOSSES.map((sb, i) => {
                 const fait = i < E.progress, courant = i === E.progress, dispo = courant && !!E.present;
                 const statut = fait ? 'Vaincue' : dispo ? 'Disponible' : courant ? 'Pas encore ouverte' : 'Verrouillée';
                 const coulStatut = fait ? '#93c5fd' : dispo ? '#fff' : '#7c8797';
-                return '<div style="display:flex;gap:12px;padding:13px 14px;' + (i ? 'border-top:1px solid rgba(255,255,255,0.06);' : '') + (dispo ? 'background:rgba(96,168,240,0.06);' : '') + '">'
-                    + '<div style="width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;'
-                    +   (fait ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#fff;' : 'background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:' + (courant ? '#e2e8f0' : '#5b6676') + ';') + '">'
-                    +   (fait ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : (i + 1)) + '</div>'
+                return '<div style="display:flex;gap:14px;align-items:flex-start;padding:14px 14px 14px 18px;' + (i ? 'border-top:1px solid rgba(255,255,255,0.06);' : '') + (dispo ? 'background:rgba(96,168,240,0.06);' : '') + '">'
+                    // v2032 : image du monstre (demandée par Marc-André), numéro / coche en pastille sur le coin
+                    + '<div style="position:relative;width:76px;height:76px;flex-shrink:0;border-radius:14px;background:radial-gradient(circle at 50% 45%,#1c2330,#0d1016 75%);border:1px solid rgba(255,255,255,' + (dispo ? '0.22' : '0.08') + ');">'
+                    +   '<img src="images/Monstres/' + (FIC_SB[sb.id] || '') + '.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" style="position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain;' + (fait || courant ? '' : 'filter:brightness(.55) saturate(.5);') + '">'
+                    +   '<div style="position:absolute;left:-6px;top:-6px;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;'
+                    +     (fait ? 'background:linear-gradient(135deg,#1d5fa8,#60a8f0);color:#fff;' : 'background:#1a2029;border:1px solid rgba(255,255,255,0.14);color:' + (courant ? '#e2e8f0' : '#7c8797') + ';') + '">'
+                    +     (fait ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : (i + 1)) + '</div>'
+                    + '</div>'
                     + '<div style="flex:1;min-width:0;">'
                     +   '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;"><span style="font-size:14.5px;font-weight:800;color:' + (fait || courant ? '#f1f5f9' : '#8d9cb1') + ';">' + sb.name + '</span>'
                     +   '<span style="font-size:11.5px;font-weight:800;color:' + coulStatut + ';white-space:nowrap;">' + statut + '</span></div>'
