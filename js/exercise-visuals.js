@@ -1969,7 +1969,16 @@ var EXERCISE_IMAGES_V3 = {
   "Romanian deadlift": "Romanian_deadlift.webp",
   "Romanian Deadlift barre": "Romanian_Deadlift_barre.webp",
   "Rotation obliques machine": "Rotation_obliques_machine.webp",
-  "Rowing élastique": "Rowing_élastique.webp"
+  "Rowing élastique": "Rowing_élastique.webp",
+  "Rowing haltère un bras": "Rowing_haltere_un_bras.webp",
+  "Rowing KB renegade": "Rowing_KB_renegade.webp",
+  "Rowing Sprint": "Rowing_sprint.webp",
+  "Rowing Steady State": "Rowing_Steady_State.webp",
+  "Sandbag Carry (portage sac de sable)": "Sandbag_Carry__portage_sac_de_sable_.webp",
+  "Sandbag Clean & Press": "Sandbag_Clean_Press.webp",
+  "Sauts mollets": "Sauts_mollets.webp",
+  "Seated Calf Raises": "Calf_raise_machine_assise.webp",
+  "Shoulder Press Smith machine": "Shoulder_Press_Smith_machine.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {

@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2028';
+const CACHE_NAME = 'awakened-v2029';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -111,11 +111,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2028',
-  './icons/icon-192.png?v=2028',
-  './icons/icon-512.png?v=2028',
-  './icons/icon-192-maskable.png?v=2028',
-  './icons/icon-512-maskable.png?v=2028',
+  './manifest.json?v=2029',
+  './icons/icon-192.png?v=2029',
+  './icons/icon-512.png?v=2029',
+  './icons/icon-192-maskable.png?v=2029',
+  './icons/icon-512-maskable.png?v=2029',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -307,7 +307,9 @@ function cleImage(url) { return url.split('?')[0]; }
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 2027, fichiers: [
+const IMAGES_REMPLACEES = { rev: 2029, fichiers: [
+  // v2029 : images d'exercices 361-370 refaites (369 Shoulder Press machine pas reçue)
+  './images/exercises/Rowing_haltere_un_bras.webp', './images/exercises/Rowing_KB_renegade.webp', './images/exercises/Rowing_sprint.webp', './images/exercises/Rowing_Steady_State.webp', './images/exercises/Sandbag_Carry__portage_sac_de_sable_.webp', './images/exercises/Sandbag_Clean_Press.webp', './images/exercises/Sauts_mollets.webp', './images/exercises/Calf_raise_machine_assise.webp', './images/exercises/Shoulder_Press_Smith_machine.webp',
   // v2027 : images d'exercices 351-360 refaites (351 et 359 pas reçues)
   './images/exercises/Rear_Delt_machine.webp', './images/exercises/Relevé_de_jambes_machine.webp', './images/exercises/Reverse_Curl_barre.webp', './images/exercises/Reverse_Wrist_Curl.webp', './images/exercises/Romanian_deadlift.webp', './images/exercises/Romanian_Deadlift_barre.webp', './images/exercises/Rotation_obliques_machine.webp', './images/exercises/Rowing_élastique.webp',
   // v2026 : images d'exercices 341-350 refaites (343 et 345 pas reçues)
