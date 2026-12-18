@@ -1988,7 +1988,15 @@ var EXERCISE_IMAGES_V3 = {
   "Single Leg Glute Bridge": "Single_Leg_Glute_Bridge.webp",
   "Sirène (Mermaid)": "Sirène_Mermaid.webp",
   "Sissy Squat": "Sissy_Squat.webp",
-  "Skater jumps": "Skater_jumps.webp"
+  "Skater jumps": "Skater_jumps.webp",
+  "Sled Pull (tirage traîneau)": "Sled_Pull__tirage_traîneau_.webp",
+  "Sled Push (poussée traîneau)": "Sled_Push__poussée_traîneau_.webp",
+  "Sledgehammer sur pneu": "Sledgehammer_sur_pneu.webp",
+  "Snatch Grip Shrug": "Snatch_Grip_Shrug.webp",
+  "Sprawl": "Sprawl.webp",
+  "Sprint Intervals (fractionné)": "Sprint_Intervals__fractionné_.webp",
+  "Squat bulgare": "Squat_bulgare.webp",
+  "Squat classique": "Squat_classique.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {

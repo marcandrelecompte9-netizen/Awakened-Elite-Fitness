@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2038';
+const CACHE_NAME = 'awakened-v2039';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -112,11 +112,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2038',
-  './icons/icon-192.png?v=2038',
-  './icons/icon-512.png?v=2038',
-  './icons/icon-192-maskable.png?v=2038',
-  './icons/icon-512-maskable.png?v=2038',
+  './manifest.json?v=2039',
+  './icons/icon-192.png?v=2039',
+  './icons/icon-512.png?v=2039',
+  './icons/icon-192-maskable.png?v=2039',
+  './icons/icon-512-maskable.png?v=2039',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -308,7 +308,9 @@ function cleImage(url) { return url.split('?')[0]; }
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 2030, fichiers: [
+const IMAGES_REMPLACEES = { rev: 2039, fichiers: [
+  // v2039 : images d'exercices 381-390 refaites (385 Soulevé de terre et 388 Squat avant barre pas reçues)
+  './images/exercises/Sled_Pull__tirage_traîneau_.webp', './images/exercises/Sled_Push__poussée_traîneau_.webp', './images/exercises/Sledgehammer_sur_pneu.webp', './images/exercises/Snatch_Grip_Shrug.webp', './images/exercises/Sprawl.webp', './images/exercises/Sprint_Intervals__fractionné_.webp', './images/exercises/Squat_bulgare.webp', './images/exercises/Squat_classique.webp',
   // v2030 : images d'exercices 371-380 refaites
   './images/exercises/Shrug_machine_trapèzes.webp', './images/exercises/Shrugs_barre.webp', './images/exercises/Shrugs_en_marche__Atlas_Stones_imitation_.webp', './images/exercises/Shrugs_haltères.webp', './images/exercises/Side_Crunch_au_sol.webp', './images/exercises/Single_leg_deadlift.webp', './images/exercises/Single_Leg_Glute_Bridge.webp', './images/exercises/Sirène_Mermaid.webp', './images/exercises/Sissy_Squat.webp', './images/exercises/Skater_jumps.webp',
   // v2029 : images d'exercices 361-370 refaites (369 Shoulder Press machine pas reçue)
