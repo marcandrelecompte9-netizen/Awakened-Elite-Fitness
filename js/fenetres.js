@@ -33,6 +33,7 @@
   // les éléments ajoutés directement dans <body> (peu coûteux).
   function verifierCalcule(el) {
     if (!el || el.nodeType !== 1 || el.parentNode !== document.body || el.classList.contains('awak-centre')) return;
+    if (el.classList.contains('tab-content')) return;   // v2031 : onglets (changement d'onglet = recalcul de style forcé inutile)
     if (el.hasAttribute('data-feuille-bas') || /^(SCRIPT|STYLE|LINK)$/.test(el.tagName)) return;
     var c = getComputedStyle(el);
     if (c.position !== 'fixed' || c.display !== 'flex' || c.alignItems !== 'flex-end') return;

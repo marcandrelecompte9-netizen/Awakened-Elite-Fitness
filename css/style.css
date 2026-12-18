@@ -5725,13 +5725,14 @@ input:active, select:active, textarea:active {
 /* ═══════════════════════════════════════════════════════════════════════ */
 
 .tab-content {
-    animation: tabFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    /* v2031 : changement d'onglet plus vif (0,35 s + cartes en cascade jusqu'à 0,9 s avant) */
+    animation: tabFadeIn 0.16s ease-out;
 }
 
 @keyframes tabFadeIn {
     0% {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(4px);
     }
     100% {
         opacity: 1;
@@ -5739,29 +5740,9 @@ input:active, select:active, textarea:active {
     }
 }
 
-/* Stagger animations pour les cartes — apparaissent en cascade */
-.tab-content .card:nth-child(1) { animation-delay: 0ms; }
-.tab-content .card:nth-child(2) { animation-delay: 60ms; }
-.tab-content .card:nth-child(3) { animation-delay: 120ms; }
-.tab-content .card:nth-child(4) { animation-delay: 180ms; }
-.tab-content .card:nth-child(5) { animation-delay: 240ms; }
-.tab-content .card:nth-child(6) { animation-delay: 300ms; }
-.tab-content .card:nth-child(7) { animation-delay: 360ms; }
-.tab-content .card:nth-child(8) { animation-delay: 420ms; }
-
+/* v2031 : plus de cascade des cartes à chaque onglet (la page apparaît d'un bloc) */
 .tab-content .card {
-    animation: cardSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-@keyframes cardSlideIn {
-    0% {
-        opacity: 0;
-        transform: translateY(20px) scale(0.98);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    animation: none;
 }
 
 /* Skip animation pour cartes pendant la séance — pas de re-animation */
