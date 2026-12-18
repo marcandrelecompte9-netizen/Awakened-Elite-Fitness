@@ -507,10 +507,48 @@
         }
         window.RIFT_MODIFIERS = RIFT_MODIFIERS;
 
+        // v2037 : l'Effaceur vaincu, le monde est fermé : plus aucune Faille ouverte ni
+        // nouvelle (histoire, compagnon, Assaut, aléatoire…), plus de monstre échappé.
+        // Seule l'Abysse (contenu d'après-fin) reste permise. Les Failles TERMINÉES
+        // restent dans la liste (historique, compteurs).
+        const AWAK_ABYSSE_APRES_FIN = true;
+        function awakFaillesFermees() {
+            try { return localStorage.getItem('awakFinalBossDefeated') === '1'; } catch (e) { return false; }
+        }
+        window.awakFaillesFermees = awakFaillesFermees;
+        function _awkRiftPermis(r) {
+            if (!r) return false;
+            if (r.completed) return true;
+            return AWAK_ABYSSE_APRES_FIN && !!r.isAbyss;
+        }
+        function _awkFiltrerFermees(l) {
+            if (!Array.isArray(l) || !awakFaillesFermees()) return l;
+            return l.filter(_awkRiftPermis);
+        }
+        // Retire tout ce qui est encore ouvert (appelé à la victoire finale et au chargement).
+        function awakFermerFailles() {
+            if (!awakFaillesFermees()) return false;
+            let ch = false;
+            try {
+                const profileId = typeof getCurrentProfileId === 'function' ? getCurrentProfileId() : null;
+                const kR = profileId ? `${RIFT_STORAGE_KEY}_${profileId}` : RIFT_STORAGE_KEY;
+                const l = JSON.parse(localStorage.getItem(kR) || '[]') || [];
+                const g = l.filter(_awkRiftPermis);
+                if (g.length !== l.length) { localStorage.setItem(kR, JSON.stringify(g)); ch = true; }
+                const kM = profileId ? `${MONSTERS_STORAGE_KEY}_${profileId}` : MONSTERS_STORAGE_KEY;
+                const m = JSON.parse(localStorage.getItem(kM) || '[]') || [];
+                const gm = m.filter(x => x && x.defeated);
+                if (gm.length !== m.length) { localStorage.setItem(kM, JSON.stringify(gm)); ch = true; }
+            } catch (e) { _awkE(e); }
+            return ch;
+        }
+        window.awakFermerFailles = awakFermerFailles;
+
         function awakRiftsLoad() {
             try {
                 const profileId = typeof getCurrentProfileId === 'function' ? getCurrentProfileId() : null;
                 const key = profileId ? `${RIFT_STORAGE_KEY}_${profileId}` : RIFT_STORAGE_KEY;
+                if (awakFaillesFermees()) awakFermerFailles();
                 const l = JSON.parse(localStorage.getItem(key) || '[]');
                 // v1800 : Failles de compagnon déjà ouvertes → PV ramenés au nouveau calcul
                 // (boss ×2.5 → ×1.3 ; Marcus hpMult 1.6 → 0.8). Proportionnel : la vie déjà enlevée reste enlevée.
@@ -538,6 +576,7 @@
                 const key = profileId ? `${RIFT_STORAGE_KEY}_${profileId}` : RIFT_STORAGE_KEY;
                 // v1616 : une Faille s'ouvre pendant qu'on regarde l'onglet Jeu → la carte suit
                 // (avant : toast « Une Faille s'est ouverte » + carte « Aucune brèche »)
+                rifts = _awkFiltrerFermees(rifts);   // v2037 : rien de neuf après la fin
                 let _avant = 0; try { _avant = (JSON.parse(localStorage.getItem(key) || '[]') || []).filter(r => r && !r.completed).length; } catch (e) { _awkE(e); }
                 localStorage.setItem(key, JSON.stringify(rifts));
                 const _apres = (rifts || []).filter(r => r && !r.completed).length;
@@ -1820,6 +1859,7 @@
             // doit jamais pouvoir en produire une pour un profil au jeu éteint,
             // quel que soit le chemin d'appel ajouté par la suite.
             try { if (typeof rpgEnabled === 'function' && !rpgEnabled()) return null; } catch (e) { _awkE(e); }
+            if (awakFaillesFermees()) return null;   // v2037 : l'Effaceur est vaincu, le monde est fermé
             // 🎓 v1404 : FAILLE D'INITIATION garantie après la 2e vraie séance (sans tirage
             // ni attente). Avant : niveau 3 + séance de 15 min + 35 % + 48 h → un débutant
             // qui suit l'Éveil (séances de 11-12 min) ne voyait aucune Faille avant la 3e semaine.
@@ -1881,6 +1921,7 @@
         // v1404 : ce qu'il faut faire pour qu'une Faille s'ouvre (carte vide de l'onglet Jeu)
         function awakProchaineFaille() {
             try {
+                if (awakFaillesFermees()) return 'L\'Effaceur est tombé : les Failles se sont refermées.' + (AWAK_ABYSSE_APRES_FIN ? ' Seule l\'Abysse reste ouverte.' : '');
                 const _pid = getCurrentProfileId();
                 const n = JSON.parse((_pid ? getProfileData(_pid, 'workoutHistory') : localStorage.getItem('workoutHistory')) || '[]').length;
                 if (localStorage.getItem(_cleProfil('awakFailleInit')) !== '1') {
@@ -4220,7 +4261,9 @@
             try {
                 const profileId = typeof getCurrentProfileId === 'function' ? getCurrentProfileId() : null;
                 const key = profileId ? `${MONSTERS_STORAGE_KEY}_${profileId}` : MONSTERS_STORAGE_KEY;
-                return JSON.parse(localStorage.getItem(key) || '[]');
+                const l = JSON.parse(localStorage.getItem(key) || '[]');
+                // v2037 : après la fin, plus de monstre échappé en liberté (ni malus)
+                return (Array.isArray(l) && awakFaillesFermees()) ? l.filter(m => m && m.defeated) : l;
             } catch(e) { return []; }
         }
 
@@ -4238,6 +4281,7 @@
          * @param {Boolean} isExplosion - Si la faille a explosé (multi-monstres)
          */
         function awakSpawnEscapedMonsters(rift, isExplosion) {
+            if (awakFaillesFermees()) return [];   // v2037
             const monsters = awakMonstersLoad();
             const active = monsters.filter(m => !m.defeated);
 

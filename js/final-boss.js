@@ -856,6 +856,8 @@
   // Marque le combat comme gagné (appelé à la complétion de la séance finalboss).
   function onFinalBossComplete() {
     localStorage.setItem(FINAL_DONE_KEY, '1');
+    // v2037 : le monde est fermé → toutes les Failles ouvertes et Chasses disparaissent
+    try { if (typeof window.awakFermerFailles === 'function') window.awakFermerFailles(); } catch (e) { _awkE(e); }
   }
   window.awakOnFinalBossComplete = onFinalBossComplete;
 
