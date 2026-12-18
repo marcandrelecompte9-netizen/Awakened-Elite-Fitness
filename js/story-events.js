@@ -1765,6 +1765,7 @@ const STORY_EVENTS = [
         trigger: { kind: 'subBosses', value: 4 },
         once: true,
         content: {
+            cine: 'finale',   // v2033 : jouée en cinématique (js/cine-finale.js) ; ce texte reste le repli
             image: 'images/story/nabdano.webp',
             speaker: 'systeme',
             title: 'Il n\'y a plus de Porte',
@@ -2122,6 +2123,13 @@ function storyShowEvent(evt) {
     if (!evt || !evt.content) return;
     if (typeof window.AwakCine !== 'undefined' && window.AwakCine.defer(function () { storyShowEvent(evt); })) return;
     if (_storyEnFaille()) { _storyAttendreFinFaille(function () { storyShowEvent(evt); }); return; }   // v1644
+    // v2033 : scène jouée en cinématique (plans animés) plutôt qu'en pages de texte
+    if (evt.content.cine === 'finale' && window.AwakCineFinale) {
+        try { delete _storyEnFile[evt.id]; } catch (e) { _awkE(e); }
+        storyEventMarkSeen(evt.id);
+        window.AwakCineFinale.jouer({ direct: true });
+        return;
+    }
     // v1723 : TRANSITION avant la scène, retravaillée — fondu au noir, lignes de
     // balayage, une FENÊTRE DU SYSTÈME s'ouvre (crochets lumineux, titre en
     // grésillement, texte tapé), se referme en un trait, puis la scène apparaît.

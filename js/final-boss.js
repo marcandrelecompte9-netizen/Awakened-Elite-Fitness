@@ -329,6 +329,11 @@
       }
       return;
     }
+    // v2033 : la cinématique « vers l'Effaceur » passe avant le premier combat si elle n'a pas été vue
+    if (!essai && !(opts && opts.apresCine) && !isFinalDefeated() && window.AwakCineFinale && !window.AwakCineFinale.vue()) {
+      window.AwakCineFinale.jouer({ direct: true });
+      return;
+    }
     const exercises = buildFinalWorkout();
     imagesCombat(true);   // v1506 : images du champ de bataille dès le 1er exercice
     try { document.body.classList.add('awk-fb'); } catch (e) { _awkE(e); }

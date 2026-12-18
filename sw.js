@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2032';
+const CACHE_NAME = 'awakened-v2033';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -53,6 +53,7 @@ const ASSETS = [
   './js/visite.js',
   './js/weekly-recap.js',
   './js/final-boss.js',
+  './js/cine-finale.js',
   './js/adventure.js',
   './js/economy.js',
   './js/challenges.js',
@@ -111,11 +112,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2032',
-  './icons/icon-192.png?v=2032',
-  './icons/icon-512.png?v=2032',
-  './icons/icon-192-maskable.png?v=2032',
-  './icons/icon-512-maskable.png?v=2032',
+  './manifest.json?v=2033',
+  './icons/icon-192.png?v=2033',
+  './icons/icon-512.png?v=2033',
+  './icons/icon-192-maskable.png?v=2033',
+  './icons/icon-512-maskable.png?v=2033',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
