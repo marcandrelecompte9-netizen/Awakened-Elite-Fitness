@@ -710,10 +710,39 @@
     fonduVers(Math.min(1, volCible() + 0.3), 2500);
   }
 
+  // v2035 : MUSIQUE DE FIN D'AVENTURE (« A new dawn ») pendant les scènes de fin après
+  // l'Effaceur et l'écran « Ton parcours ». Lecteur à part : la musique en cours s'efface,
+  // celle-ci monte en fondu et tourne en boucle jusqu'à la fermeture de la fin.
+  var finA = null, finFondu = null;
+  function finFonduVers(v, ms, apres) {
+    if (finFondu) clearInterval(finFondu);
+    var de = finA.volume, t0 = Date.now();
+    finFondu = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      try { finA.volume = Math.max(0, Math.min(1, de + (v - de) * k)); } catch (e) { _awkE(e); }
+      if (k >= 1) { clearInterval(finFondu); finFondu = null; if (apres) apres(); }
+    }, 50);
+  }
+  function finAventure(on) {
+    var r = reglages();
+    if (on) {
+      if (r.externe || !r.jeu || !(volCible() > 0)) return;
+      try { if (audio && !audio.paused) pause(); } catch (e) { _awkE(e); }
+      if (!finA) { finA = new Audio('audio/fin_aventure.mp3'); finA.loop = true; finA.preload = 'auto'; try { finA.setAttribute('playsinline', ''); } catch (e) { _awkE(e); } }
+      finA.volume = 0;
+      try { finA.currentTime = 0; } catch (e) { _awkE(e); }
+      var p = null; try { p = finA.play(); } catch (e) { _awkE(e); }
+      var ok = function () { finFonduVers(volCible(), 2500); };
+      if (p && p.then) p.then(ok).catch(function () {}); else ok();
+    } else if (finA && !finA.paused) {
+      finFonduVers(0, 1500, function () { try { finA.pause(); } catch (e) { _awkE(e); } });
+    }
+  }
+
   function zenLibre(on) {
     libreZen = !!on;
     if (on) { if (liste().length && reglages().auto) { preparerFile(); jouerIndex(0); } }
     else arreter();
   }
-  window.AwakMusique = { zenLibre: zenLibre, basculer: function () { if (libreZen && !courant()) { preparerFile(); jouerIndex(0); return; } basculer(); }, intensifier: intensifier, climaxFinal: climaxFinal, _audio: function () { return audio; }, ajouterPerso: ajouterPerso, retirerPerso: retirerPerso, perso: function () { return PERSO.slice(); }, liste: liste, tous: function () { return AWAK_MUSIQUES.slice(); }, lecture: lecture, pause: pause, suivante: suivante, precedente: precedente, arreter: arreter, reglages: reglages, rendreReglages: rendreReglages, joue: function () { return !!(audio && !audio.paused); }, courant: courant };
+  window.AwakMusique = { zenLibre: zenLibre, finAventure: finAventure, basculer: function () { if (libreZen && !courant()) { preparerFile(); jouerIndex(0); return; } basculer(); }, intensifier: intensifier, climaxFinal: climaxFinal, _audio: function () { return audio; }, ajouterPerso: ajouterPerso, retirerPerso: retirerPerso, perso: function () { return PERSO.slice(); }, liste: liste, tous: function () { return AWAK_MUSIQUES.slice(); }, lecture: lecture, pause: pause, suivante: suivante, precedente: precedente, arreter: arreter, reglages: reglages, rendreReglages: rendreReglages, joue: function () { return !!(audio && !audio.paused); }, courant: courant };
 })();

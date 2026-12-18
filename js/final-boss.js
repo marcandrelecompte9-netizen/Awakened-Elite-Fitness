@@ -89,7 +89,7 @@
     // ~16 400 (build optimisé). À 12 500 PV, un build travaillé le fait tomber
     // avant la fin, un build faible n'y arrive pas encore — le build reste
     // déterminant sans rendre le combat infaisable.
-    const BASE = 12500;
+    const BASE = 10000;   // v2035 : 12 500 → 10 000 (valeur provisoire avant calibration)
     let power = 0;
     try { if (typeof awakGetPowerScore === 'function') power = awakGetPowerScore(); } catch (e) { _awkE(e); }
     const ref = 12000;                       // Power Score « attendu » à ce stade
@@ -178,7 +178,8 @@
     if (coups.length < 4) return;
     var niv = niveauJoueur();
     // v1501 : DURETÉ — il faut dépasser ses objectifs (≈ +12 % en moyenne) pour le tomber
-    var DURETE = 1.25;
+    // v2035 : 1,25 → 1,0 (≈ −20 % de PV, demandé par Marc-André) : il tombe à ~90 % des coups si tu tiens tes objectifs
+    var DURETE = 1.0;
     var pvToi = Math.round(_pvPour(coups) * DURETE);
     var pvMin = Math.round(_pvPour(_coups(workout, statsReference(niv))) * DURETE);
     var _O = offensif(), _ex = (workout.exercises || []).filter(function (e) { return e && !e.isRest && e.type !== 'info'; });
@@ -686,7 +687,7 @@
     var n = Math.max(8, _coups(workout).length || 0);
     // Sur tout le combat, le chasseur de référence encaisse ≈ 2 × ses PV (avant
     // blocage, esquive et régénération) : il finit à la limite, un chasseur équipé tient.
-    workout._riposteBase = Math.max(4, Math.round(1.85 * refPV / (n * 1.2) * facteurRiposteEquipe(workout)));   // v1501 : 1,6 → 2,0 ; v1832 : 1,85 (les attaques spéciales compensent)
+    workout._riposteBase = Math.max(4, Math.round(2.2 * refPV / (n * 1.2) * facteurRiposteEquipe(workout)));   // v1501 : 1,6 → 2,0 ; v1832 : 1,85 (les attaques spéciales compensent) ; v2035 : 2,2 (frappe ~20 % plus fort)
     return workout._riposteBase;
   }
   function riposteEffaceur(workout, part) {
@@ -1050,12 +1051,14 @@
     function terminer() {
       if (fini) return; fini = true;
       try { if (!window._awakFinEssai) localStorage.setItem('awakFinaleVue', '1'); } catch (e) { _awkE(e); }
+      try { if (window.AwakMusique && AwakMusique.finAventure) AwakMusique.finAventure(false); } catch (e) { _awkE(e); }   // v2035
       ov.style.transition = 'opacity .7s'; ov.style.opacity = '0';
       setTimeout(function () { ov.remove(); if (typeof apres === 'function') apres(); }, 700);
     }
     var bp = ov.querySelector('.af-passer'); if (bp) bp.onclick = function () { parcoursFinal(); };
     poserImage(scenes[0].img);
     rendreTexte();
+    try { if (window.AwakMusique && AwakMusique.finAventure) AwakMusique.finAventure(true); } catch (e) { _awkE(e); }   // v2035
     try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) { _awkE(e); }
   }
   window.awakFinaleCinematique = finaleCinematique;
