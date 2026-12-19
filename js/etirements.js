@@ -285,7 +285,19 @@
     var src = (window.EXERCISE_IMAGES || {})[e.name] || '';
     if (!src) return '';
     var u = encodeURI(src).replace(/'/g, '%27');
-    return '<div style="width:100%;max-width:320px;aspect-ratio:1/1;margin:0 auto 14px;border-radius:16px;background:#141821 url(\'' + u + '\') center/contain no-repeat;"></div>';
+    // v2058 : nouvelles images 2:1 (début | fin) animées comme en séance (awakAnimHTML).
+    try {
+      if (window.awakImg21 && awakImg21(src) && window.awakAnimHTML) {
+        var an = window.awakAnimHTML(src, u);
+        if (!an && window.awakImageV2 && awakImageV2(src) && window.awakAnimBouton) {
+          // animation arrêtée (bouton ou Réglages) : image entière + bouton pour la relancer
+          an = '<div class="awak-vis-carre" onclick="window.awakZoomImage && awakZoomImage(this)" data-raw="' + esc(src) + '" data-src="' + u + '" style="position:relative;width:100%;overflow:hidden;cursor:zoom-in;">'
+            + '<img src="' + u + '" alt="" style="width:100%;height:100%;object-fit:contain;display:block;">' + window.awakAnimBouton(false) + '</div>';
+        }
+        if (an) return '<div class="awk-el-img" data-n="' + esc(e.name) + '">' + an + '</div>';
+      }
+    } catch (er) { /* image fixe */ }
+    return '<div class="awk-el-img" data-n="' + esc(e.name) + '" style="width:100%;max-width:320px;aspect-ratio:1/1;margin:0 auto 14px;border-radius:16px;background:#141821 url(\'' + u + '\') center/contain no-repeat;"></div>';
   }
   function dessinerLecteur() {
     var o = document.getElementById('awakEtirLibre'); if (!o || !L) return;
@@ -298,12 +310,17 @@
       return;
     }
     var mm = Math.floor(L.reste / 60), ss = L.reste % 60;
+    // v2058 : le lecteur se redessine chaque seconde ; on garde l'image du même étirement
+    // (sinon l'animation début / fin repartait de zéro à chaque seconde).
+    var vieille = o.querySelector('.awk-el-corps .awk-el-img');
+    if (vieille && vieille.getAttribute('data-n') !== String(e.name)) vieille = null;
     o.querySelector('.awk-el-corps').innerHTML =
         '<div style="font-size:0.76em;color:#8b95a5;font-weight:700;text-align:center;margin-bottom:4px;">' + (L.i + 1) + ' / ' + L.liste.length + (e.bilateral ? ' · ' + (L.cote === 1 ? 'côté droit' : 'côté gauche') : '') + '</div>'
       + '<div style="font-size:1.25em;font-weight:800;color:#fff;text-align:center;margin-bottom:12px;">' + esc(e.name) + '</div>'
       + imageDe(e)
       + '<div style="font-size:2.6em;font-weight:800;color:' + (L.pause ? '#64748b' : '#60a8f0') + ';text-align:center;font-variant-numeric:tabular-nums;">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</div>'
       + '<ul style="margin:12px 0 0;padding-left:18px;color:#cbd5e1;font-size:0.84em;line-height:1.55;">' + (e.instructions || []).slice(0, 6).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    if (vieille) { var neuve = o.querySelector('.awk-el-corps .awk-el-img'); if (neuve) neuve.replaceWith(vieille); }
     var bp = o.querySelector('.awk-el-pause'); if (bp) bp.textContent = L.pause ? 'Reprendre' : 'Pause';
   }
   function etapeSuivante() {
