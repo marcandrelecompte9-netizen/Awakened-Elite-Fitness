@@ -848,11 +848,23 @@
       + '<p style="color:#94a3b8;font-size:.85em;line-height:1.6;margin:0 0 20px;">' + (mort ? 'Le Système : « Tes PV n\'ont pas tenu. Monte ton END et ta VIT, équipe-toi, prends une Larme du Système, puis reviens. Il t\'attendra — entier. »' : plancher ? 'Le Système : « Tu es arrivé trop faible pour lui. Répartis tes points, équipe-toi, entraîne-toi, puis reviens. Il t\'attendra — entier. »' : 'Le Système : « Ce n\'est pas fini. Chaque série au bout, chaque rep comptée : c\'est comme ça qu\'il tombe. Il t\'attendra — entier. »') + '</p>'
       + '<button style="width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;font-family:var(--font-display),sans-serif;font-weight:700;font-size:1.05em;letter-spacing:1px;cursor:pointer;">Revenir plus fort</button>'
       + '</div>';
-    ov.querySelector('button').onclick = function () { ov.remove(); try { if (typeof switchTab === 'function') switchTab('game'); } catch (e) { _awkE(e); } };
+    ov.querySelector('button').onclick = function () { ov.remove(); finFermer(); };
     document.body.appendChild(ov);
     window._awakFinaleVerrou = 0;   // v2048 : l'écran de défaite (dans la file) prend le relais
   }
   window.awakFinalDefaite = defaiteFinale;
+
+  // v2052 : en quittant la victoire ou la défaite, on retrouve l'écran « Bravo » de la séance
+  // (resté dessous) ; il retient alors les scènes en attente comme après toute séance.
+  function finFermer() {
+    window._awakFinSansFile = false;
+    try {
+      var cv = document.getElementById('completionView');
+      if (cv && !cv.classList.contains('hidden') && cv.offsetHeight > 0) { cv.scrollTop = 0; window.scrollTo(0, 0); return; }
+      if (typeof switchTab === 'function') switchTab('game');
+    } catch (e) { _awkE(e); }
+  }
+  window.awakFinFermer = finFermer;
 
   // Marque le combat comme gagné (appelé à la complétion de la séance finalboss).
   function onFinalBossComplete() {
@@ -918,7 +930,7 @@
           </div>
         </div>
         <button onclick="if(window.AwakCineChemin)AwakCineChemin.jouer();" style="width:100%;padding:13px;margin-bottom:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.35);border-radius:14px;color:#fde68a;font-family:'Rajdhani',sans-serif;font-size:0.95em;font-weight:700;letter-spacing:1px;cursor:pointer;">Revoir mon chemin</button>
-        <button onclick="document.getElementById('awakFinalVictoryOverlay').remove();if(typeof switchTab==='function')switchTab('game');" style="width:100%;padding:16px;background:linear-gradient(135deg,#fbbf24,#dc2626);border:none;border-radius:14px;color:#1a0e0e;font-family:'Rajdhani',sans-serif;font-size:1em;font-weight:900;letter-spacing:2px;cursor:pointer;text-transform:uppercase;box-shadow:0 8px 30px rgba(251,191,36,0.3);">Retour</button>
+        <button onclick="document.getElementById('awakFinalVictoryOverlay').remove();awakFinFermer();" style="width:100%;padding:16px;background:linear-gradient(135deg,#fbbf24,#dc2626);border:none;border-radius:14px;color:#1a0e0e;font-family:'Rajdhani',sans-serif;font-size:1em;font-weight:900;letter-spacing:2px;cursor:pointer;text-transform:uppercase;box-shadow:0 8px 30px rgba(251,191,36,0.3);">Retour</button>
       </div>`;
     document.body.appendChild(ov);
     window._awakFinaleVerrou = 0;   // v2048 : l'écran de victoire (dans la file) prend le relais
