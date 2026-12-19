@@ -411,7 +411,7 @@
     + 'body.awk-enfant.in-session #exerciseView #exerciseName{font-size:28px!important;color:#fff!important;}'
     + 'body.awk-enfant.in-session #awkKidConsigne{display:block;}'
     + '#awkKidConsigne{display:none;margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(56,189,248,0.1);border:2px solid rgba(56,189,248,0.35);color:#e0f2fe;font-size:17px;font-weight:800;line-height:1.35;text-align:center;}'
-    + '#awkKidConsigne.avec-renard{display:none;align-items:center;gap:10px;text-align:left;}body.awk-enfant.in-session #awkKidConsigne.avec-renard{display:flex;}'
+    + '#awkKidConsigne.avec-renard{display:none;text-align:left;}body.awk-enfant.in-session #awkKidConsigne.avec-renard{display:block;}'
     + '@keyframes awkRenardSaut{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-22px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}'
     + '@keyframes awkRenardEntre{from{transform:scale(0.4) translateY(40px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}'
     + 'body:has(#awkKidFin) .toast-container{display:none!important;}'
@@ -1194,6 +1194,8 @@
       }, Math.round(ex.duration * 500));
     } catch (e) { _e(e); }
   }
+  var _consigneVoix = '';
+  function lireConsigne() { if (_consigneVoix) dire(_consigneVoix); }
   function consigne(ex) {
     try {
       finDepart();
@@ -1203,9 +1205,18 @@
       var nomEl = document.getElementById('exerciseName'); if (!nomEl) return;
       var c = document.getElementById('awkKidConsigne');
       if (!c) { c = document.createElement('div'); c.id = 'awkKidConsigne'; nomEl.parentNode.insertBefore(c, nomEl.nextSibling); }
-      var t = (ex && ex.instructions && ex.instructions[0]) || '';
+      // v2058 : consigne détaillée (étapes numérotées + astuce), plus une seule phrase
+      var fi = (window.AwakConsignesEnfant && AwakConsignesEnfant.pour(ex)) || { t: (ex && ex.instructions && ex.instructions[0]) || '', e: [], a: '' };
+      var t = fi.t || '';
+      var et = (fi.e || []).map(function (x, i) {
+        return '<li style="display:flex;gap:8px;align-items:flex-start;margin-top:6px;"><span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1d5fa8;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;">' + (i + 1) + '</span><span style="flex:1;">' + esc(x) + '</span></li>';
+      }).join('');
+      _consigneVoix = [t].concat(fi.e || []).concat(fi.a ? ['Astuce : ' + fi.a] : []).join(' ');
       c.className = 'avec-renard';
-      c.innerHTML = renard('pouce', 52) + '<span style="flex:1;min-width:0;">' + esc(t) + '</span>';
+      c.innerHTML = '<div style="display:flex;align-items:center;gap:10px;">' + renard('pouce', 52) + '<span style="flex:1;min-width:0;">' + esc(t) + '</span>'
+        + (et ? '<button type="button" onclick="AwakKid.lireConsigne()" aria-label="Écouter la consigne" style="flex-shrink:0;min-height:auto;padding:8px 10px;border-radius:12px;border:2px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);color:#e0f2fe;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;">Écouter</button>' : '') + '</div>'
+        + (et ? '<ol class="awk-kid-etapes" style="list-style:none;margin:6px 0 0;padding:8px 0 0;border-top:1px solid rgba(56,189,248,0.25);font-size:15px;font-weight:700;line-height:1.35;color:#e0f2fe;">' + et + '</ol>' : '')
+        + (fi.a ? '<div style="margin-top:8px;font-size:14px;font-weight:800;color:#fde68a;line-height:1.35;">Astuce : ' + esc(fi.a) + '</div>' : '');
       c.style.visibility = t ? '' : 'hidden';
     } catch (e) { _e(e); }
   }
@@ -1317,7 +1328,7 @@
     window.switchTab = w;
   }
 
-  window.AwakKid = { fondEtat: fondEtat, _fondEtat: function () { return _fond ? { joue: !_fond.paused, vol: Math.round(_fond.volume * 100) / 100 } : null; }, photo: photo, _choisirPhoto: choisirPhoto, maj: maj, bouger: bouger, parent: parent, apresPreparation: apresPreparation, consigne: consigne, enfant: enfant, accueil: accueil, fin: fin, finOk: finOk, carte: function () { carte(null); }, fermerCarte: fermerCarte, _chemin: chemin, album: function () { ouvrirAlbum(null); }, _albPage: function (i) { ouvrirAlbum(undefined, i); }, fermerAlbum: fermerAlbum, _album: album, famille: famille, changerEnfant: changerEnfant, etirements: etirements, annoncer: annoncer, sfx: sfx, genererSeance: genererSeance, tutoriel: tutoriel, _tutoSuite: tutoSuite, _tutoFermer: tutoFermer,
+  window.AwakKid = { fondEtat: fondEtat, _fondEtat: function () { return _fond ? { joue: !_fond.paused, vol: Math.round(_fond.volume * 100) / 100 } : null; }, photo: photo, _choisirPhoto: choisirPhoto, maj: maj, bouger: bouger, parent: parent, apresPreparation: apresPreparation, consigne: consigne, lireConsigne: lireConsigne, enfant: enfant, accueil: accueil, fin: fin, finOk: finOk, carte: function () { carte(null); }, fermerCarte: fermerCarte, _chemin: chemin, album: function () { ouvrirAlbum(null); }, _albPage: function (i) { ouvrirAlbum(undefined, i); }, fermerAlbum: fermerAlbum, _album: album, famille: famille, changerEnfant: changerEnfant, etirements: etirements, annoncer: annoncer, sfx: sfx, genererSeance: genererSeance, tutoriel: tutoriel, _tutoSuite: tutoSuite, _tutoFermer: tutoFermer,
     revoirTutoriel: function () { tutoriel(prenom(), null); }, dejaEnCours: dejaEnCours, continuer: continuer, recommencer: recommencer, plusTard: plusTard, missions: missions, mission: mission, lancerMission: lancerMission, bravo: bravo, envoyer: envoyer, lireMessages: lireMessages };
   function init() { injecterCSS(); brancher(); maj(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
