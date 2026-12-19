@@ -23459,7 +23459,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=2041" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=2042" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -24135,6 +24135,9 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             ov.id = 'awakNavPlusSheet';
             ov.style.cssText = 'position:fixed;inset:0;z-index:11990;background:rgba(0,0,0,0.6);display:flex;align-items:flex-end;justify-content:center;';
             ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+            // v2042 : feuille refaite (en-tête, fond plus sombre, pastilles d'icône) ; window._awkPlusStyle='avant' = ancien rendu
+            const _plusSt = window._awkPlusStyle || 'b';
+            if (_plusSt !== 'avant') { awakNavPlusRiche(ov, items, _plusSt, I); document.body.appendChild(ov); return; }
             ov.innerHTML = '<div style="width:100%;max-width:480px;background:#12161c;border:1px solid rgba(255,255,255,0.08);border-radius:18px 18px 0 0;'
                 + 'padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 16px);box-sizing:border-box;">'
                 + '<div style="width:40px;height:4px;background:rgba(255,255,255,0.12);border-radius:99px;margin:0 auto 12px;"></div>'
@@ -24147,6 +24150,75 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 + '</div></div>';
             document.body.appendChild(ov);
         };
+        // v2042 : rendus de la feuille « Plus » — 'a' liste, 'b' grille nette, 'c' tuiles photo
+        function awakNavPlusRiche(ov, items, st, I) {
+            if (!document.getElementById('awkPlusCss')) {
+                const css = document.createElement('style');
+                css.id = 'awkPlusCss';
+                css.textContent = ''
+                    + '#awakNavPlusSheet.awk-pl{background:rgba(4,6,10,0.78)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:awkPlFond .18s ease-out;}'
+                    + '@keyframes awkPlFond{from{opacity:0}to{opacity:1}}@keyframes awkPlMonte{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}'
+                    + '.awk-pl-f{width:100%;max-width:480px;background:#101318;border-top:1px solid rgba(255,255,255,0.10);border-radius:22px 22px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 18px);box-sizing:border-box;box-shadow:0 -18px 40px rgba(0,0,0,0.55);animation:awkPlMonte .22s cubic-bezier(.2,.8,.2,1);}'
+                    + '.awk-pl-poignee{width:38px;height:4px;background:rgba(255,255,255,0.16);border-radius:99px;margin:0 auto 12px;}'
+                    + '.awk-pl-tete{display:flex;align-items:center;justify-content:space-between;margin:0 2px 14px;}'
+                    + '.awk-pl-tete h3{margin:0;font-size:1.15em;font-weight:900;color:#f1f5f9;letter-spacing:.2px;}'
+                    + '.awk-pl-x{width:34px;height:34px;min-height:0;border-radius:50%;border:none;background:rgba(255,255,255,0.07);color:#cbd5e1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}'
+                    + '.awk-pl-pas{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}'
+                    + '.awk-pl-ici{font-size:0.62em;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;background:rgba(96,168,240,0.14);border-radius:99px;padding:3px 8px;}'
+                    /* A : liste */
+                    + '.awk-pl-liste{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;}'
+                    + '.awk-pl-l{display:flex;align-items:center;gap:13px;width:100%;min-height:0;padding:12px 14px;background:none;border:none;border-top:1px solid rgba(255,255,255,0.06);text-align:left;font-family:inherit;cursor:pointer;color:inherit;border-radius:0;}'
+                    + '.awk-pl-l:first-child{border-top:none;}.awk-pl-l.on{background:rgba(96,168,240,0.08);}'
+                    + '.awk-pl-l .t{font-size:0.95em;font-weight:800;color:#f1f5f9;display:block;}.awk-pl-l .d{font-size:0.75em;color:#94a3b8;line-height:1.35;display:block;margin-top:2px;}'
+                    /* B : grille */
+                    + '.awk-pl-grille{display:grid;grid-template-columns:1fr 1fr;gap:10px;}'
+                    + '.awk-pl-g{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:0;padding:14px;border-radius:16px;background:#171b22;border:1px solid rgba(255,255,255,0.07);text-align:left;font-family:inherit;cursor:pointer;color:inherit;}'
+                    + '.awk-pl-g.on{border-color:rgba(96,168,240,0.55);background:#16202c;}'
+                    + '.awk-pl-g .awk-pl-ici{position:absolute;top:12px;right:12px;}'
+                    + '.awk-pl-g .t{font-size:0.95em;font-weight:800;color:#f1f5f9;}.awk-pl-g .d{font-size:0.74em;color:#94a3b8;line-height:1.35;margin-top:-6px;}'
+                    + '.awk-pl-g.large{grid-column:1 / -1;flex-direction:row;align-items:center;gap:13px;}.awk-pl-g.large .d{margin-top:2px;}'
+                    /* C : photos */
+                    + '.awk-pl-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;}'
+                    + '.awk-pl-p{position:relative;height:112px;min-height:0;padding:0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);background:#171b22 center/cover no-repeat;text-align:left;font-family:inherit;cursor:pointer;color:inherit;}'
+                    + '.awk-pl-p::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,14,0.05) 20%,rgba(8,10,14,0.92) 100%);}'
+                    + '.awk-pl-p .b{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;}'
+                    + '.awk-pl-p .t{font-size:0.98em;font-weight:900;color:#fff;display:block;text-shadow:0 1px 6px rgba(0,0,0,0.6);}.awk-pl-p .d{font-size:0.7em;color:#cbd5e1;display:block;margin-top:2px;line-height:1.3;}'
+                    + '.awk-pl-p .awk-pl-pas{position:absolute;top:10px;left:10px;z-index:1;width:34px;height:34px;border-radius:10px;background:rgba(8,10,14,0.65)!important;}'
+                    + '.awk-pl-p.on{border-color:rgba(96,168,240,0.7);}.awk-pl-p .awk-pl-ici{position:absolute;top:12px;right:10px;z-index:1;background:rgba(8,10,14,0.7);}'
+                    + '.awk-pl-p.large{grid-column:1 / -1;height:84px;}';
+                document.head.appendChild(css);
+            }
+            const fermer = "document.getElementById('awakNavPlusSheet')?.remove();";
+            const act = x => x[5] || (fermer + "switchTab('" + x[0] + "');window.scrollTo(0,0)");
+            const ico = (x, t) => (window.awkNavIco ? awkNavIco(x[0], t, I(x[1], x[2]), x[2]) : I(x[1], x[2]));
+            const pas = (x, t) => '<span class="awk-pl-pas" style="background:' + x[2] + '1f;">' + ico(x, t || 22) + '</span>';
+            const ici = x => (currentTab === x[0] ? '<span class="awk-pl-ici">Ici</span>' : '');
+            const on = x => (currentTab === x[0] ? ' on' : '');
+            const PH = { calendar: 'images/calendar_banner.webp', exercises: 'images/kiosk_bg.webp', calculators: 'images/salle/machines.webp', recompenses: 'images/Coffres/coffre_epique.webp', settings: 'images/progres/analyse.webp' };
+            const impair = items.length % 2 === 1;
+            let corps = '';
+            if (st === 'a') {
+                const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9 6l6 6-6 6"/></svg>';
+                corps = '<div class="awk-pl-liste">' + items.map(x => '<button class="awk-pl-l' + on(x) + '" onclick="' + act(x) + '">' + pas(x)
+                    + '<span style="flex:1;min-width:0;"><span class="t">' + x[3] + '</span><span class="d">' + x[4] + '</span></span>' + ici(x) + chev + '</button>').join('') + '</div>';
+            } else if (st === 'c') {
+                corps = '<div class="awk-pl-photos">' + items.map((x, i) => '<button class="awk-pl-p' + on(x) + (impair && i === items.length - 1 ? ' large' : '') + '" onclick="' + act(x) + '" style="background-image:url(\'' + (PH[x[0]] || '') + '\')">'
+                    + pas(x, 18) + ici(x) + '<span class="b"><span class="t">' + x[3] + '</span><span class="d">' + x[4] + '</span></span></button>').join('') + '</div>';
+            } else {
+                corps = '<div class="awk-pl-grille">' + items.map((x, i) => {
+                    const lg = impair && i === items.length - 1;
+                    return '<button class="awk-pl-g' + on(x) + (lg ? ' large' : '') + '" onclick="' + act(x) + '">' + pas(x) + ici(x)
+                        + (lg ? '<span style="flex:1;min-width:0;"><span class="t" style="display:block">' + x[3] + '</span><span class="d" style="display:block">' + x[4] + '</span></span>'
+                              : '<span class="t">' + x[3] + '</span><span class="d">' + x[4] + '</span>') + '</button>';
+                }).join('') + '</div>';
+            }
+            ov.classList.add('awk-pl');
+            ov.setAttribute('data-feuille-bas', '');   // ouverte depuis la barre du bas : reste collée en bas (pas centrée par fenetres.js)
+            ov.innerHTML = '<div class="awk-pl-f" role="dialog" aria-label="Plus"><div class="awk-pl-poignee"></div>'
+                + '<div class="awk-pl-tete"><h3>Plus</h3><button class="awk-pl-x" aria-label="Fermer" onclick="' + fermer + '">'
+                + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+                + corps + '</div>';
+        }
         function switchTab(tabName) {
             // Mode jeu désactivé → ne pas ouvrir l'onglet jeu (Failles / histoire).
             if (tabName === 'game' && typeof rpgEnabled === 'function' && !rpgEnabled()) {
@@ -25328,7 +25400,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=2041" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=2042" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26123,7 +26195,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2041)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2042)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31690,7 +31762,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
             // v1971 : voile allégé et image en cover (on voit le dos entier, plus seulement l'épaule)
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2041");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2042");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -39697,7 +39769,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=2041';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=2042';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -46068,7 +46140,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.2041';
+                    let ver = 'v0.95.2042';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46246,7 +46318,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=2041" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=2042" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46337,7 +46409,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=2041);'
+                       +   'background-image:url(images/miroir_vide.webp?v=2042);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46404,7 +46476,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2041);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2042);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48765,7 +48837,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2041");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2042");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
