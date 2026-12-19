@@ -19,6 +19,9 @@
   var AUDIO = 'audio/fin_chemin.mp3';
   function _e(x) { try { if (typeof _awkE === 'function') _awkE(x); } catch (z) { } }
   function esc(t) { return String(t == null ? '' : t).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); }
+  // v2052 : pas d'emoji dans la cinématique (noms de séances comme « 🧠 Séance intelligente »)
+  var RX_EMO = null; try { RX_EMO = new RegExp('[\\p{Extended_Pictographic}\\u{FE0F}\\u{200D}\\u{20E3}\\u{1F1E6}-\\u{1F1FF}]', 'gu'); } catch (e) { RX_EMO = /[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F\u200D]/g; }
+  function sansEmoji(t) { return String(t == null ? '' : t).replace(RX_EMO, '').replace(/\s{2,}/g, ' ').replace(/^[\s\-–—·:|]+|[\s\-–—·:|]+$/g, ''); }
   function nb(n) { return Number(n || 0).toLocaleString('fr-FR'); }
 
   // ── Données réelles du joueur ──
@@ -34,7 +37,13 @@
     if (ok.length) {
       var p = ok[0], d0 = new Date(p.date);
       try { D.date = d0.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { D.date = ''; }
-      D.nom = p.name || '';
+      D.nom = sansEmoji(p.name || '');
+      // les deux premiers exercices de cette première séance, en français
+      try {
+        var ex = ((p.workoutData && p.workoutData.exercises) || []).filter(function (x) { return x && typeof x === 'object' && !x.isRest && !x.isInfo && (x._baseName || x.name); })
+          .slice(0, 2).map(function (x) { var n = x._baseName || x.name; try { if (typeof window.awakNom === 'function') n = window.awakNom(n) || n; } catch (e) { _e(e); } return sansEmoji(n); });
+        D.exos = ex.filter(Boolean).join(', ');
+      } catch (e) { _e(e); }
       D.min = Math.round(p.duration || 0);
       D.jours = Math.max(1, Math.round((Date.now() - d0.getTime()) / 86400000) + 1);
       var min = 0, kg = 0;
@@ -54,7 +63,7 @@
         .forEach(function (x) {
           if (vus[x.themeId]) return;
           vus[x.themeId] = 1; D.lieux.push(x.themeId);
-          try { D.nomsLieux[x.themeId] = typeof window.awakNomFailleAffiche === 'function' ? window.awakNomFailleAffiche(x.name || '') : (x.name || ''); } catch (e) { _e(e); }
+          try { D.nomsLieux[x.themeId] = typeof window.awakNomFailleAffiche === 'function' ? sansEmoji(window.awakNomFailleAffiche(x.name || '')) : sansEmoji(x.name || ''); } catch (e) { _e(e); }
         });
     } catch (e) { _e(e); }
     var DEF = ['frozen_city', 'neon_megacity', 'glass_cathedral', 'drowned_palace', 'celestial_forge', 'hollow_sun'];
@@ -73,7 +82,7 @@
       var pr = (typeof window.getPRs === 'function') ? (window.getPRs() || {}) : {};
       Object.keys(pr).forEach(function (ex) {
         var w = pr[ex] && pr[ex].weight, v = w && (+w.value || +w);
-        if (v > 0 && (!D.record || v > D.record.val)) D.record = { ex: ex, val: Math.round(v * 10) / 10 };
+        if (v > 0 && (!D.record || v > D.record.val)) D.record = { ex: sansEmoji(typeof window.awakNom === 'function' ? (window.awakNom(ex) || ex) : ex), val: Math.round(v * 10) / 10 };
       });
       if (D.record) D.record.unite = (typeof window.useKg !== 'undefined' && window.useKg === false) ? 'lb' : 'kg';
     } catch (e) { _e(e); }
@@ -95,7 +104,7 @@
     add(0, 6.6, S + 'intro_titre.webp', 'cc-monte', '<div class="cc-titre"><div class="cc-sur">AWAKENED</div><div class="cc-grand">Ton chemin</div></div>', { fondu: 0.4 });
     // Couplet 1 : le premier jour
     add(6.6, 11.3, S + 'intro_beat1.webp', 'cc-zoom', leg('JOUR 1', D.date ? esc(D.date) : 'Le premier jour', ''));
-    add(11.3, 15.9, S + 'lacets.webp', 'cc-lent', leg('PREMIÈRE SÉANCE', D.nom ? esc(D.nom) : 'Un premier pas', D.min ? D.min + ' minutes' : ''));
+    add(11.3, 15.9, S + 'lacets.webp', 'cc-lent', leg('PREMIÈRE SÉANCE', D.nom ? esc(D.nom) : 'Un premier pas', [D.min ? D.min + ' minutes' : '', D.exos ? esc(D.exos) : ''].filter(Boolean).join(' · ')));
     add(15.9, 20.6, S + 'inscription_a_deux.webp', 'cc-pan', '<div class="cc-rangE"><div class="cc-sur">RANG DE DÉPART</div><div class="cc-lettre">E</div></div>');
     add(20.6, 25.2, S + 'intro_beat4.webp', 'cc-zoom', leg('LE SYSTÈME', '« Lève-toi. »', '', 'cc-sys'));
     // Couplet 2 : les Failles
