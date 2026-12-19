@@ -481,6 +481,17 @@ window.getActiveRingEffects = getActiveRingEffects;
 
 
 
+// v2052 : table de rareté par rang sortie de tryEquipmentDrop (aussi utilisée par les coffres de butin)
+const _AWK_RANK_TABLES = [
+    [0.80,  0.16,  0.04,  0.00,  0.00,  0.00],  // E
+    [0.55,  0.28,  0.13,  0.04,  0.00,  0.00],  // D
+    [0.38,  0.28,  0.22,  0.10,  0.02,  0.00],  // C
+    [0.25,  0.24,  0.26,  0.16,  0.08,  0.01],  // B
+    [0.15,  0.18,  0.26,  0.22,  0.16,  0.03],  // A
+    [0.08,  0.13,  0.22,  0.25,  0.24,  0.08],  // S
+    [0.04,  0.08,  0.18,  0.25,  0.30,  0.15],  // SS
+    [0.02,  0.05,  0.13,  0.22,  0.33,  0.25],  // SSS
+];
 function tryEquipmentDrop(muscle, workoutQuality) {
     if (!getAdventureEnabled()) return null;
     const daily = getDailyDrops();
@@ -564,17 +575,7 @@ function tryEquipmentDrop(muscle, workoutQuality) {
 
     // ── Table de probabilités par rang ────────────────────────────────
     // [common(E), uncommon(D), rare(C), superior(B), epic(A), legendary(S)]
-    const rankTables = [
-    //  [E,     D,     C,     B,     A,     S    ]
-        [0.80,  0.16,  0.04,  0.00,  0.00,  0.00],  // E  (niv 1-9)
-        [0.55,  0.28,  0.13,  0.04,  0.00,  0.00],  // D  (niv 10-19)
-        [0.38,  0.28,  0.22,  0.10,  0.02,  0.00],  // C  (niv 20-34)
-        [0.25,  0.24,  0.26,  0.16,  0.08,  0.01],  // B  (niv 35-54)
-        [0.15,  0.18,  0.26,  0.22,  0.16,  0.03],  // A  (niv 55-79)
-        [0.08,  0.13,  0.22,  0.25,  0.24,  0.08],  // S  (niv 80-119)
-        [0.04,  0.08,  0.18,  0.25,  0.30,  0.15],  // SS (niv 120-199)
-        [0.02,  0.05,  0.13,  0.22,  0.33,  0.25],  // SSS(niv 200+)
-    ];
+    const rankTables = _AWK_RANK_TABLES;
 
     // La qualité d'entraînement pousse vers les raretés plus hautes
     // qualityScore > 0.7 : +1 rang effectif (jusqu'à S)
@@ -1983,6 +1984,35 @@ function grantGuaranteedLegendary(muscle) {
     } catch(e) { return null; }
 }
 window.grantGuaranteedLegendary = grantGuaranteedLegendary;
+
+// v2052 : équipement trouvé dans un COFFRE DE BUTIN (fin de séance). Rareté tirée sur la
+// table du rang du chasseur, décalée de 0 / 1 / 2 rangs selon le coffre (commun / rare / épique),
+// jamais au-dessus de ce qu'il peut porter (rang item <= rang chasseur + 2). Hors plafond du jour.
+function awakCoffreObjet(tierId) {
+    try {
+        if (!getAdventureEnabled()) return null;
+        const hr = getHunterRankIndex();
+        const bump = ({ common: 0, rare: 1, epic: 2 })[tierId] || 0;
+        const table = _AWK_RANK_TABLES[Math.min(7, hr + bump)];
+        const order = ['common', 'uncommon', 'rare', 'superior', 'epic', 'legendary'];
+        let idx = 0, cumul = 0;
+        const roll = Math.random();
+        for (let i = 0; i < table.length; i++) { cumul += table[i]; if (roll <= cumul) { idx = i; break; } }
+        idx = Math.min(idx, hr + 2, order.length - 1);
+        let pool = [];
+        for (let j = idx; j >= 0 && !pool.length; j--) {
+            pool = EQUIPMENT_DATABASE.filter(i => i.rarity === order[j] && !i.riftOnly && i.id !== 'tome_of_awakening');
+            if (pool.length) idx = j;
+        }
+        if (!pool.length) return null;
+        const item = pool[Math.floor(Math.random() * pool.length)];
+        const inv = getInventory();
+        inv.unshift({ itemId: item.id, obtainedAt: new Date().toISOString(), id: Date.now() + 7 });
+        saveInventory(inv);
+        return { item, rarity: RARITIES[order[idx]], qualityScore: 0.6 };
+    } catch (e) { _awkE(e); return null; }
+}
+window.awakCoffreObjet = awakCoffreObjet;
 
 window.tryEquipmentDrop      = tryEquipmentDrop;
 window.renderAdventureTab    = renderAdventureTab;

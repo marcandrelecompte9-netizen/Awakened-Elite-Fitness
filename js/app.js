@@ -38070,18 +38070,21 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             { tier:'common',  label:'Commun',   emoji:'📦', color:'#6b7280', weight:62,
               rewards:[ {type:'xp',amount:30,label:'+30 XP'}, {type:'xp',amount:50,label:'+50 XP'}, {type:'xp',amount:70,label:'+70 XP'},
                         {type:'voie_xp',amount:60,label:'+60 XP de Voie'},
-                        {type:'badge',id:'chest_common',label:'Insigne de bronze'} ] },
+                        {type:'badge',id:'chest_common',label:'Insigne de bronze'},
+                        {type:'mineraux',min:5,max:8}, {type:'equip'} ] },   // v2052 : minéraux et équipement
             { tier:'rare',    label:'Rare',     emoji:'💜', color:'#a855f7', weight:28,   // v1449 : améthyste (avant : vert #166534)
               rewards:[ {type:'xp',amount:120,label:'+120 XP'}, {type:'xp',amount:160,label:'+160 XP'}, {type:'xp',amount:200,label:'+200 XP'},
                         {type:'voie_xp',amount:120,label:'+120 XP de Voie'},
                         {type:'buff',mult:1.25,label:'Prochaine séance : +25% XP'},
-                        {type:'badge',id:'chest_rare',label:'Insigne d\'améthyste'} ] },
+                        {type:'badge',id:'chest_rare',label:'Insigne d\'améthyste'},
+                        {type:'mineraux',min:10,max:15}, {type:'equip'} ] },
             { tier:'epic',    label:'Épique',   emoji:'⭐', color:'#d97706', weight:10,
               rewards:[ {type:'xp',amount:400,label:'+400 XP'}, {type:'xp',amount:550,label:'+550 XP'},
                         {type:'xp',amount:1000,label:'🎉 JACKPOT +1000 XP'},
                         {type:'voie_xp',amount:250,label:'+250 XP de Voie'},
                         {type:'buff',mult:1.5,label:'Prochaine séance : +50% XP'},
-                        {type:'badge',id:'chest_epic',label:'Insigne d\'étoile'} ] },
+                        {type:'badge',id:'chest_epic',label:'Insigne d\'étoile'},
+                        {type:'mineraux',min:20,max:30}, {type:'equip'} ] },
         ];
 
         // ── Bonus temporaire (coffre) : booste l'XP de la PROCHAINE séance ──
@@ -38118,6 +38121,23 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     reward = { type: 'xp', amount: reward.amount, label: '+' + reward.amount + ' XP' };
                 }
             }
+            // v2052 : minéraux du rang du joueur (revendus au marchand) ; l'équipement est tiré à l'ouverture.
+            // Sans marchand ou sans mode Chasseur, retombe sur de l'XP.
+            if (reward.type === 'equip' && !(typeof getAdventureEnabled === 'function' && getAdventureEnabled() && typeof window.awakCoffreObjet === 'function')) reward = chosen.rewards.find(r => r.type === 'mineraux') || { type: 'mineraux', min: 5, max: 8 };
+            if (reward.type === 'mineraux') {
+                const E = window.AwakEconomy;
+                let rang = 'E';
+                try { rang = rpgGetRank(rpgXPForLevel(_awakGetCurrentLevel())).id || 'E'; } catch (e) { _awkE(e); }
+                const pool = E && E.MINERALS_BY_RANK ? (E.MINERALS_BY_RANK[rang] || E.MINERALS_BY_RANK.E) : null;
+                if (pool && pool.length) {
+                    const t = E.MINERAL_TYPES[pool[Math.floor(Math.random() * pool.length)]];
+                    const n = reward.min + Math.floor(Math.random() * (reward.max - reward.min + 1));
+                    reward = { type: 'mineraux', mineral: t.id, qty: n, label: '+' + n + ' ' + t.name, valeur: n * t.value };
+                } else {
+                    const xr = chosen.rewards.filter(r => r.type === 'xp')[0];
+                    reward = { type: 'xp', amount: xr.amount, label: xr.label };
+                }
+            }
             // Anti-coffre-vide : un badge déjà possédé est converti en XP (la meilleure du palier).
             if (reward.type === 'badge') {
                 const owned = JSON.parse(localStorage.getItem('fitproLootBadges') || '[]');
@@ -38152,6 +38172,21 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             } else if (loot.reward.type === 'voie_xp') {
                 if (typeof awardDisciplineProgress === 'function' && loot.reward.disciplineId) {
                     awardDisciplineProgress(loot.reward.disciplineId, loot.reward.amount, 0);
+                }
+            } else if (loot.reward.type === 'mineraux') {
+                try { window.AwakEconomy.addMineral(loot.reward.mineral, loot.reward.qty); } catch (e) { _awkE(e); }
+            } else if (loot.reward.type === 'equip') {
+                // v2052 : l'objet est tiré et rangé dans l'inventaire ; il sort du coffre à l'ouverture
+                let d = null;
+                try { d = window.awakCoffreObjet(loot.tier.tier); } catch (e) { _awkE(e); }
+                if (d && d.item) {
+                    loot.reward.item = d.item; loot.reward.rarity = d.rarity; loot.reward.q = d.qualityScore;
+                    loot.reward.label = 'Équipement trouvé';
+                } else {
+                    // aucun objet possible : de l'XP à la place
+                    const xr = loot.tier.rewards.filter(r => r.type === 'xp')[0];
+                    loot.reward = { type: 'xp', amount: xr.amount, label: xr.label };
+                    return rpgOpenLootChest(loot);
                 }
             } else if (loot.reward.type === 'buff') {
                 try { localStorage.setItem('fitproNextWorkoutBuff', JSON.stringify({ mult: loot.reward.mult, label: loot.reward.label })); } catch (e) { _awkE(e); }
@@ -38247,8 +38282,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div id="lootChestHint" style="font-size:0.88em;color:rgba(255,255,255,0.6);margin-bottom:16px;">Touche le coffre pour l'ouvrir</div>
                     <div id="lootReward" style="display:none;">
                         ${loot.reward.type === 'badge' ? window.awakInsigneImg(loot.reward.id, 92) : ''}
-                        <div style="font-size:1.6em;font-weight:900;color:${loot.tier.color};margin:8px 0;">${loot.reward.label}</div>
-                        <div style="font-size:0.8em;color:rgba(255,255,255,0.5);margin-bottom:16px;">${loot.reward._newBadge ? 'Nouvel insigne pour ta collection (1 par type de coffre). Les suivants deviendront de l\'XP.' : (loot.reward._fromDuplicate ? 'Insigne déjà obtenu — converti en XP !' : (loot.reward.type === 'voie_xp' ? 'XP de Voie ajoutée !' : (loot.reward.type === 'buff' ? '🎁 Bonus actif à ta prochaine séance !' : 'Récompense ajoutée !')))}</div>
+                        ${_awakCoffreContenu(loot.reward)}
+                        <div style="font-size:1.6em;font-weight:900;color:${loot.tier.color};margin:8px 0;">${loot.reward.type === 'equip' ? String(loot.reward.item.name || '').replace(/</g, '&lt;') : loot.reward.label}</div>
+                        <div style="font-size:0.8em;color:rgba(255,255,255,0.5);margin-bottom:16px;">${loot.reward._newBadge ? 'Nouvel insigne pour ta collection (1 par type de coffre). Les suivants deviendront de l\'XP.' : (loot.reward._fromDuplicate ? 'Insigne déjà obtenu — converti en XP !' : (loot.reward.type === 'voie_xp' ? 'XP de Voie ajoutée !' : (loot.reward.type === 'buff' ? '🎁 Bonus actif à ta prochaine séance !' : (loot.reward.type === 'mineraux' ? 'À revendre chez le marchand (' + loot.reward.valeur + ' or)' : (loot.reward.type === 'equip' ? 'Équipement · ' + ((loot.reward.rarity && loot.reward.rarity.labelFull) || '') + ' · rangé dans ton inventaire' : 'Récompense ajoutée !')))))}</div>
+                        ${loot.reward.type === 'equip' ? '<button type="button" data-voir-objet style="width:100%;padding:12px;border-radius:14px;border:none;cursor:pointer;font-weight:800;color:#ffffff;background:linear-gradient(135deg,#1d5fa8,#60a8f0);margin-bottom:4px;">Voir l\'objet</button>' : ''}
                     </div>
                     <button onclick="this.closest('[style*=fixed]').remove()" style="width:100%;padding:12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:14px;color:white;font-weight:700;cursor:pointer;margin-top:8px;">
                         Continuer
@@ -38256,7 +38293,17 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 </div>`;
             document.body.appendChild(overlay);
             overlay.onclick = e => { if(e.target===overlay) overlay.remove(); };
+            const _vo = overlay.querySelector('[data-voir-objet]');
+            if (_vo) _vo.onclick = () => { overlay.remove(); window._awakFinVoir = true; try { showDropModal(loot.reward.item, loot.reward.rarity, loot.reward.q); } finally { window._awakFinVoir = false; } };
         }
+        // v2052 : image du minéral trouvé dans un coffre (l'icône vaut 1,2 em : on grossit la police)
+        function _awakCoffreContenu(r) {
+            try {
+                if (r && r.type === 'mineraux') { const t = window.AwakEconomy.MINERAL_TYPES[r.mineral]; return '<div style="font-size:64px;line-height:1;margin:4px 0;">' + t.icon + '</div>'; }
+            } catch (e) { _awkE(e); }
+            return '';
+        }
+        window._awakCoffreContenu = _awakCoffreContenu;
 
         // ── QUÊTES QUOTIDIENNES ───────────────────────────────────────
         function rpgGetDailyQuests() {
