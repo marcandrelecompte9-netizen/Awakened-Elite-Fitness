@@ -1,6 +1,6 @@
 // v2002 — MODE DANSE (profil enfant)
-// Deux façons de danser, 6 minutes chacune, avec une musique jouée par l'app (synthétisée,
-// sans fichier) :
+// Deux façons de danser, 6 minutes chacune, avec les chansons pour enfants (audio/, v2057 ;
+// synthé Web Audio en secours seulement) :
 //  · « Suis les pas » : le renard montre un pas toutes les 30 s, l'enfant l'imite en rythme.
 //  · « Danse-statue » : la musique s'arrête au hasard, l'enfant se fige jusqu'à « On danse ! ».
 // Enregistré comme les jeux enfant (kids-games.js) : historique, étoiles (≥ 5 min),
@@ -98,9 +98,9 @@
       _prochain += BEAT / 2; _temps++;
     }
   }
-  function musique(on) {
+  function synthe(on) {
     if (on) {
-      if (_joue || muet()) return;
+      if (_joue) return;
       var c = ctx(); if (!c) return;
       _maitre = c.createGain(); _maitre.gain.value = 0.55; _maitre.connect(c.destination);
       _joue = true; _temps = 0; _prochain = c.currentTime + 0.08;
@@ -111,6 +111,57 @@
       _maitre = null;
     }
   }
+
+  // v2057 : vraies chansons pour enfants (audio/, comme les séances enfant) dans les DEUX danses.
+  // Avant : musique synthétisée en Web Audio seulement, muette sur iPhone (bouton silencieux,
+  // contexte audio bloqué) → « les musiques ne partent pas ». Un seul élément <audio>, lancé
+  // pendant le toucher de « Suis les pas » / « Danse-statue » ; ensuite pause()/play() reprend
+  // la chanson là où elle était (Statue, bouton Pause). Le synthé ne sert plus que de secours.
+  var CHANSONS = ['danser_sur_la_lune.mp3', 'groove_time.mp3', 'boing_workout.mp3', 'j_ai_des_superpouvoirs.mp3', 'je_monte_de_niveau.mp3', 'les_chats_sont_la.mp3'];
+  var _au = null, _file = [], _fi = -1, _secours = false, _veut = false;
+  function volume() {
+    try { var r = window.AwakMusique && AwakMusique.reglages ? AwakMusique.reglages() : {}; var v = r.volume == null ? 0.6 : +r.volume; return Math.max(0.35, Math.min(1, v)); } catch (e) { return 0.6; }
+  }
+  function chansonSuivante() {
+    if (!_file.length || _fi >= _file.length - 1) { _file = melange(CHANSONS); _fi = -1; }
+    _fi++;
+    _au.src = 'audio/' + _file[_fi];
+  }
+  function passerAuSecours() {
+    if (_secours) return;
+    _secours = true;
+    try { if (_au) _au.pause(); } catch (e) { _e(e); }
+    if (_veut) { _joue = false; synthe(true); }
+  }
+  function lecteur() {
+    if (_au) return _au;
+    _au = new Audio(); _au.preload = 'auto';
+    try { _au.setAttribute('playsinline', ''); } catch (e) { _e(e); }
+    _au.addEventListener('ended', function () { if (!_veut) return; chansonSuivante(); jouer(); });
+    _au.addEventListener('error', function () { if (_veut) passerAuSecours(); });
+    chansonSuivante();
+    return _au;
+  }
+  function jouer() {
+    try {
+      _au.volume = volume();
+      var p = _au.play();
+      if (p && p.catch) p.catch(function (er) { if (_veut && !(er && er.name === 'AbortError')) passerAuSecours(); });
+    } catch (e) { _e(e); passerAuSecours(); }
+  }
+  function musique(on) {
+    if (on) {
+      if (muet()) return;
+      _veut = true;
+      if (_secours) { synthe(true); return; }
+      lecteur(); _joue = true; jouer();
+    } else {
+      _veut = false; _joue = false;
+      try { if (_au) _au.pause(); } catch (e) { _e(e); }
+      if (_secours) synthe(false);
+    }
+  }
+  function nouvelleChanson() { _secours = false; if (_au) { try { _au.pause(); } catch (e) { _e(e); } chansonSuivante(); } }
 
   // ── Écrans ──
   var FOND = 'position:fixed;inset:0;z-index:11500;overflow-y:auto;background:radial-gradient(circle at 50% 12%,#3b1f5f,#0b1220 70%);'
@@ -177,6 +228,7 @@
       P.phase = 'danse'; P.resteEtape = hasard(10, 16); P.style = STYLES[hasard(0, STYLES.length - 1)]; P.statues = 0;
     }
     ecran();
+    nouvelleChanson();
     musique(true);
     if (mode === 'pas') dire('C\'est parti ! ' + P.liste[0][0] + '. ' + P.liste[0][1]);
     else dire('Danse ' + P.style + ' ! Quand la musique s\'arrête, tu te figes !');
@@ -311,7 +363,7 @@
 
   window.AwakDanse = {
     ouvrir: ouvrir, fermer: function () { fermer('awkDanse'); }, lancer: lancer, pause: pause, finir: finir, quitter: quitter,
-    _etat: function () { return P ? { mode: P.mode, reste: P.reste, actif: P.actif, i: P.i, phase: P.phase, pause: P.pause, musique: _joue } : null; },
+    _etat: function () { return P ? { mode: P.mode, reste: P.reste, actif: P.actif, i: P.i, phase: P.phase, pause: P.pause, musique: _joue, secours: _secours, chanson: _au ? String(_au.src).split('/').pop() : '', temps: _au ? Math.round(_au.currentTime * 10) / 10 : 0, enLecture: !!(_au && !_au.paused) } : null; },
     _avancer: function (s) { for (var k = 0; k < s; k++) tic(); }
   };
 })();
