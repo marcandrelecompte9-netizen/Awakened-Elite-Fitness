@@ -44,6 +44,9 @@
     if (!actif() || !loot || !loot.tier) return false;
     etat = etat || neuf();
     etat.coffres.push({ loot: loot, ouvert: false });
+    // v2052 : équipement tiré du coffre lui-même → il en sort à l'ouverture
+    var r = loot.reward;
+    if (r && r.type === 'equip' && r.item) etat.objets.push({ item: r.item, rarity: r.rarity || {}, q: r.q, coffre: etat.coffres.length - 1 });
     ranger(); rendre(); return true;
   }
   function objet(item, rarity, q) {
@@ -131,6 +134,7 @@
         + '<span style="display:block;font-size:0.86em;font-weight:800;color:#f8fafc;margin-top:2px;">' + (k.ouvert ? esc(k.equipSeul ? 'Équipement trouvé' : (nettoyer(r.label) || 'Récompense ajoutée')) : 'Touche pour l\'ouvrir') + '</span>'
         + (!k.ouvert && dedans.length ? '<span style="display:block;font-size:0.7em;color:#94a3b8;">Quelque chose brille à l\'intérieur…</span>' : '')
         + (k.ouvert && r._newBadge ? '<span style="display:flex;align-items:center;gap:6px;font-size:0.7em;color:#94a3b8;">' + (window.awakInsigneImg ? window.awakInsigneImg(r.id, 26).replace('display:block;margin:0 auto;', 'display:inline-block;') : '') + 'Nouvel insigne pour ta collection</span>' : '')
+        + (k.ouvert && r.type === 'mineraux' ? '<span style="display:flex;align-items:center;gap:6px;font-size:0.7em;color:#94a3b8;">' + (typeof window._awakCoffreContenu === 'function' ? window._awakCoffreContenu(r).replace('font-size:64px;line-height:1;margin:4px 0;', 'font-size:18px;line-height:1;') : '') + 'À revendre chez le marchand (' + r.valeur + ' or)</span>' : '')
         + (k.ouvert && r.type === 'buff' ? '<span style="display:block;font-size:0.7em;color:#94a3b8;">Bonus actif à ta prochaine séance</span>' : '')
         + '</span></button>';
       // objets sortis du coffre (visibles une fois ouvert)

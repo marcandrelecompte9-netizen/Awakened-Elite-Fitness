@@ -23473,7 +23473,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=2052" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=2053" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -25416,7 +25416,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=2052" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=2053" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26211,7 +26211,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2052)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2053)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31778,7 +31778,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
             // v1971 : voile allégé et image en cover (on voit le dos entier, plus seulement l'épaule)
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2052");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2053");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -38070,18 +38070,21 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             { tier:'common',  label:'Commun',   emoji:'📦', color:'#6b7280', weight:62,
               rewards:[ {type:'xp',amount:30,label:'+30 XP'}, {type:'xp',amount:50,label:'+50 XP'}, {type:'xp',amount:70,label:'+70 XP'},
                         {type:'voie_xp',amount:60,label:'+60 XP de Voie'},
-                        {type:'badge',id:'chest_common',label:'Insigne de bronze'} ] },
+                        {type:'badge',id:'chest_common',label:'Insigne de bronze'},
+                        {type:'mineraux',min:5,max:8}, {type:'equip'} ] },   // v2052 : minéraux et équipement
             { tier:'rare',    label:'Rare',     emoji:'💜', color:'#a855f7', weight:28,   // v1449 : améthyste (avant : vert #166534)
               rewards:[ {type:'xp',amount:120,label:'+120 XP'}, {type:'xp',amount:160,label:'+160 XP'}, {type:'xp',amount:200,label:'+200 XP'},
                         {type:'voie_xp',amount:120,label:'+120 XP de Voie'},
                         {type:'buff',mult:1.25,label:'Prochaine séance : +25% XP'},
-                        {type:'badge',id:'chest_rare',label:'Insigne d\'améthyste'} ] },
+                        {type:'badge',id:'chest_rare',label:'Insigne d\'améthyste'},
+                        {type:'mineraux',min:10,max:15}, {type:'equip'} ] },
             { tier:'epic',    label:'Épique',   emoji:'⭐', color:'#d97706', weight:10,
               rewards:[ {type:'xp',amount:400,label:'+400 XP'}, {type:'xp',amount:550,label:'+550 XP'},
                         {type:'xp',amount:1000,label:'🎉 JACKPOT +1000 XP'},
                         {type:'voie_xp',amount:250,label:'+250 XP de Voie'},
                         {type:'buff',mult:1.5,label:'Prochaine séance : +50% XP'},
-                        {type:'badge',id:'chest_epic',label:'Insigne d\'étoile'} ] },
+                        {type:'badge',id:'chest_epic',label:'Insigne d\'étoile'},
+                        {type:'mineraux',min:20,max:30}, {type:'equip'} ] },
         ];
 
         // ── Bonus temporaire (coffre) : booste l'XP de la PROCHAINE séance ──
@@ -38118,6 +38121,23 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     reward = { type: 'xp', amount: reward.amount, label: '+' + reward.amount + ' XP' };
                 }
             }
+            // v2052 : minéraux du rang du joueur (revendus au marchand) ; l'équipement est tiré à l'ouverture.
+            // Sans marchand ou sans mode Chasseur, retombe sur de l'XP.
+            if (reward.type === 'equip' && !(typeof getAdventureEnabled === 'function' && getAdventureEnabled() && typeof window.awakCoffreObjet === 'function')) reward = chosen.rewards.find(r => r.type === 'mineraux') || { type: 'mineraux', min: 5, max: 8 };
+            if (reward.type === 'mineraux') {
+                const E = window.AwakEconomy;
+                let rang = 'E';
+                try { rang = rpgGetRank(rpgXPForLevel(_awakGetCurrentLevel())).id || 'E'; } catch (e) { _awkE(e); }
+                const pool = E && E.MINERALS_BY_RANK ? (E.MINERALS_BY_RANK[rang] || E.MINERALS_BY_RANK.E) : null;
+                if (pool && pool.length) {
+                    const t = E.MINERAL_TYPES[pool[Math.floor(Math.random() * pool.length)]];
+                    const n = reward.min + Math.floor(Math.random() * (reward.max - reward.min + 1));
+                    reward = { type: 'mineraux', mineral: t.id, qty: n, label: '+' + n + ' ' + t.name, valeur: n * t.value };
+                } else {
+                    const xr = chosen.rewards.filter(r => r.type === 'xp')[0];
+                    reward = { type: 'xp', amount: xr.amount, label: xr.label };
+                }
+            }
             // Anti-coffre-vide : un badge déjà possédé est converti en XP (la meilleure du palier).
             if (reward.type === 'badge') {
                 const owned = JSON.parse(localStorage.getItem('fitproLootBadges') || '[]');
@@ -38152,6 +38172,21 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             } else if (loot.reward.type === 'voie_xp') {
                 if (typeof awardDisciplineProgress === 'function' && loot.reward.disciplineId) {
                     awardDisciplineProgress(loot.reward.disciplineId, loot.reward.amount, 0);
+                }
+            } else if (loot.reward.type === 'mineraux') {
+                try { window.AwakEconomy.addMineral(loot.reward.mineral, loot.reward.qty); } catch (e) { _awkE(e); }
+            } else if (loot.reward.type === 'equip') {
+                // v2052 : l'objet est tiré et rangé dans l'inventaire ; il sort du coffre à l'ouverture
+                let d = null;
+                try { d = window.awakCoffreObjet(loot.tier.tier); } catch (e) { _awkE(e); }
+                if (d && d.item) {
+                    loot.reward.item = d.item; loot.reward.rarity = d.rarity; loot.reward.q = d.qualityScore;
+                    loot.reward.label = 'Équipement trouvé';
+                } else {
+                    // aucun objet possible : de l'XP à la place
+                    const xr = loot.tier.rewards.filter(r => r.type === 'xp')[0];
+                    loot.reward = { type: 'xp', amount: xr.amount, label: xr.label };
+                    return rpgOpenLootChest(loot);
                 }
             } else if (loot.reward.type === 'buff') {
                 try { localStorage.setItem('fitproNextWorkoutBuff', JSON.stringify({ mult: loot.reward.mult, label: loot.reward.label })); } catch (e) { _awkE(e); }
@@ -38247,8 +38282,10 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     <div id="lootChestHint" style="font-size:0.88em;color:rgba(255,255,255,0.6);margin-bottom:16px;">Touche le coffre pour l'ouvrir</div>
                     <div id="lootReward" style="display:none;">
                         ${loot.reward.type === 'badge' ? window.awakInsigneImg(loot.reward.id, 92) : ''}
-                        <div style="font-size:1.6em;font-weight:900;color:${loot.tier.color};margin:8px 0;">${loot.reward.label}</div>
-                        <div style="font-size:0.8em;color:rgba(255,255,255,0.5);margin-bottom:16px;">${loot.reward._newBadge ? 'Nouvel insigne pour ta collection (1 par type de coffre). Les suivants deviendront de l\'XP.' : (loot.reward._fromDuplicate ? 'Insigne déjà obtenu — converti en XP !' : (loot.reward.type === 'voie_xp' ? 'XP de Voie ajoutée !' : (loot.reward.type === 'buff' ? '🎁 Bonus actif à ta prochaine séance !' : 'Récompense ajoutée !')))}</div>
+                        ${_awakCoffreContenu(loot.reward)}
+                        <div style="font-size:1.6em;font-weight:900;color:${loot.tier.color};margin:8px 0;">${loot.reward.type === 'equip' ? String(loot.reward.item.name || '').replace(/</g, '&lt;') : loot.reward.label}</div>
+                        <div style="font-size:0.8em;color:rgba(255,255,255,0.5);margin-bottom:16px;">${loot.reward._newBadge ? 'Nouvel insigne pour ta collection (1 par type de coffre). Les suivants deviendront de l\'XP.' : (loot.reward._fromDuplicate ? 'Insigne déjà obtenu — converti en XP !' : (loot.reward.type === 'voie_xp' ? 'XP de Voie ajoutée !' : (loot.reward.type === 'buff' ? '🎁 Bonus actif à ta prochaine séance !' : (loot.reward.type === 'mineraux' ? 'À revendre chez le marchand (' + loot.reward.valeur + ' or)' : (loot.reward.type === 'equip' ? 'Équipement · ' + ((loot.reward.rarity && loot.reward.rarity.labelFull) || '') + ' · rangé dans ton inventaire' : 'Récompense ajoutée !')))))}</div>
+                        ${loot.reward.type === 'equip' ? '<button type="button" data-voir-objet style="width:100%;padding:12px;border-radius:14px;border:none;cursor:pointer;font-weight:800;color:#ffffff;background:linear-gradient(135deg,#1d5fa8,#60a8f0);margin-bottom:4px;">Voir l\'objet</button>' : ''}
                     </div>
                     <button onclick="this.closest('[style*=fixed]').remove()" style="width:100%;padding:12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:14px;color:white;font-weight:700;cursor:pointer;margin-top:8px;">
                         Continuer
@@ -38256,7 +38293,17 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 </div>`;
             document.body.appendChild(overlay);
             overlay.onclick = e => { if(e.target===overlay) overlay.remove(); };
+            const _vo = overlay.querySelector('[data-voir-objet]');
+            if (_vo) _vo.onclick = () => { overlay.remove(); window._awakFinVoir = true; try { showDropModal(loot.reward.item, loot.reward.rarity, loot.reward.q); } finally { window._awakFinVoir = false; } };
         }
+        // v2052 : image du minéral trouvé dans un coffre (l'icône vaut 1,2 em : on grossit la police)
+        function _awakCoffreContenu(r) {
+            try {
+                if (r && r.type === 'mineraux') { const t = window.AwakEconomy.MINERAL_TYPES[r.mineral]; return '<div style="font-size:64px;line-height:1;margin:4px 0;">' + t.icon + '</div>'; }
+            } catch (e) { _awkE(e); }
+            return '';
+        }
+        window._awakCoffreContenu = _awakCoffreContenu;
 
         // ── QUÊTES QUOTIDIENNES ───────────────────────────────────────
         function rpgGetDailyQuests() {
@@ -39788,7 +39835,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=2052';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=2053';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -46159,7 +46206,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.2052';
+                    let ver = 'v0.95.2053';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46337,7 +46384,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=2052" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=2053" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46428,7 +46475,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=2052);'
+                       +   'background-image:url(images/miroir_vide.webp?v=2053);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46495,7 +46542,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2052);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2053);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48856,7 +48903,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2052");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2053");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
