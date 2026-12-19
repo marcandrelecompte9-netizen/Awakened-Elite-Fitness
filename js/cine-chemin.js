@@ -166,12 +166,12 @@
     + '@keyframes ccLent{from{transform:scale(1)}to{transform:scale(1.08)}}'
     + '@keyframes ccPan{from{background-position:15% 45%;transform:scale(1.08)}to{background-position:85% 45%;transform:scale(1.02)}}'
     + '@keyframes ccMonte{from{background-position:50% 100%;transform:scale(1.1)}to{background-position:50% 15%;transform:scale(1.02)}}'
-    + '#' + ID + ' .cc-vis .cc-zoom{animation:ccZoom 7s ease-out both}'
-    + '#' + ID + ' .cc-vis .cc-lent{animation:ccLent 22s ease-out both}'
+    + '#' + ID + ' .cc-anim .cc-zoom{animation:ccZoom 7s ease-out both}'
+    + '#' + ID + ' .cc-anim .cc-lent{animation:ccLent 22s ease-out both}'
     + '@keyframes ccDoux{from{transform:scale(1.03)}to{transform:scale(1.1)}}'
-    + '#' + ID + ' .cc-vis .cc-doux{animation:ccDoux 9s ease-out both}'
-    + '#' + ID + ' .cc-vis .cc-pan{animation:ccPan 10s ease-in-out both}'
-    + '#' + ID + ' .cc-vis .cc-monte{animation:ccMonte 9s ease-in-out both}'
+    + '#' + ID + ' .cc-anim .cc-doux{animation:ccDoux 9s ease-out both}'
+    + '#' + ID + ' .cc-anim .cc-pan{animation:ccPan 10s ease-in-out both}'
+    + '#' + ID + ' .cc-anim .cc-monte{animation:ccMonte 9s ease-in-out both}'
     // bandes noires
     + '#' + ID + ' .cc-bande{position:absolute;left:0;right:0;height:9%;background:#000;z-index:5;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}'
     + '#' + ID + ' .cc-haut{top:0;transform:translateY(-100%)}#' + ID + ' .cc-bas{bottom:0;transform:translateY(100%)}'
@@ -212,7 +212,7 @@
     // Failles
     + '#' + ID + ' .cc-boss{position:absolute;left:50%;bottom:calc(9% + 20px);width:min(64vw,300px);transform:translateX(-50%);z-index:3;filter:drop-shadow(0 0 22px rgba(0,0,0,.9))}'
     + '@keyframes ccBoss{0%{opacity:0;transform:translateX(-50%) scale(1.15)}22%{opacity:1;transform:translateX(-50%) scale(1)}72%{opacity:1;filter:brightness(1)}100%{opacity:.15;transform:translateX(-50%) scale(.94) translateY(10px);filter:grayscale(1) brightness(.4)}}'
-    + '#' + ID + ' .cc-vis .cc-boss{animation:ccBoss 2.9s ease-out both}'
+    + '#' + ID + ' .cc-anim .cc-boss{animation:ccBoss 2.9s ease-out both}'
     + '#' + ID + ' .cc-compteur{position:absolute;left:0;right:0;top:calc(9% + 18px);text-align:center;z-index:6;opacity:0;transition:opacity .5s}'
     + '#' + ID + ' .cc-compteur.cc-vis{opacity:1}'
     + '#' + ID + ' .cc-compteur b{display:block;font-family:var(--font-display),sans-serif;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px #000}'
@@ -248,7 +248,7 @@
     + '#' + ID + ' .cc-sb i{position:absolute;inset:15%;border-radius:50%;filter:blur(24px);opacity:.5}'
     + '@keyframes ccSbV{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}'
     + '@keyframes ccSbT{to{opacity:.35;filter:grayscale(1) brightness(.5);transform:scale(.94) translateY(8px)}}'
-    + '#' + ID + ' .cc-vis .cc-sb{animation:ccSbV .5s ease-out both,ccSbT 1.2s ease-in forwards}'
+    + '#' + ID + ' .cc-anim .cc-sb{animation:ccSbV .5s ease-out both,ccSbT 1.2s ease-in forwards}'
     // piste C : cadre (images larges entières sur fond flou), grain, poussière d'or, balayage de lumière
     + '#' + ID + ' .cc-flou{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.45) saturate(1.2)}'
     + '#' + ID + '.cc-sty-c .cc-large .cc-img{background-size:contain;background-position:50% 42%}'
@@ -360,6 +360,9 @@
       if (i !== cour && i >= 0) {
         cour = i;
         for (var j = 0; j < plansEl.length; j++) plansEl[j].classList.toggle('cc-vis', j === i);
+        // v2051 : le mouvement de l'image reste sur le plan qui s'efface (avant : retiré avec cc-vis,
+        // l'image reprenait d'un coup sa taille pendant le fondu = saccade) ; il repart sur le nouveau.
+        plansEl[i].classList.remove('cc-anim'); void plansEl[i].offsetWidth; plansEl[i].classList.add('cc-anim');
         var p = L[i];
         if (bal && !p.faille && i > 0) { bal.classList.remove('cc-go-bal'); void bal.offsetWidth; bal.classList.add('cc-go-bal'); }
         if (p.flash) { flash.style.transition = 'none'; flash.style.opacity = '.9'; void flash.offsetWidth; flash.style.transition = 'opacity 1.4s'; flash.style.opacity = '0'; }
