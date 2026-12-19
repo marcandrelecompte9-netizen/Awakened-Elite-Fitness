@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2039';
+const CACHE_NAME = 'awakened-v2040';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -112,11 +112,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2039',
-  './icons/icon-192.png?v=2039',
-  './icons/icon-512.png?v=2039',
-  './icons/icon-192-maskable.png?v=2039',
-  './icons/icon-512-maskable.png?v=2039',
+  './manifest.json?v=2040',
+  './icons/icon-192.png?v=2040',
+  './icons/icon-512.png?v=2040',
+  './icons/icon-192-maskable.png?v=2040',
+  './icons/icon-512-maskable.png?v=2040',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -308,7 +308,9 @@ function cleImage(url) { return url.split('?')[0]; }
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 2039, fichiers: [
+const IMAGES_REMPLACEES = { rev: 2040, fichiers: [
+  // v2040 : images d'exercices 391-400 refaites (396 Stair Climbing et 397 StairMaster pas reçues)
+  './images/exercises/Squat_élastique.webp', './images/exercises/Squat_KB_sumo.webp', './images/exercises/Squat_Smith_machine.webp', './images/exercises/Squat_sumo.webp', './images/exercises/Squats_au_poids_du_corps.webp', './images/exercises/Step-Up_sur_banc.webp', './images/exercises/Step-ups.webp', './images/exercises/Stiff_Leg_Deadlift.webp',
   // v2039 : images d'exercices 381-390 refaites (385 Soulevé de terre et 388 Squat avant barre pas reçues)
   './images/exercises/Sled_Pull__tirage_traîneau_.webp', './images/exercises/Sled_Push__poussée_traîneau_.webp', './images/exercises/Sledgehammer_sur_pneu.webp', './images/exercises/Snatch_Grip_Shrug.webp', './images/exercises/Sprawl.webp', './images/exercises/Sprint_Intervals__fractionné_.webp', './images/exercises/Squat_bulgare.webp', './images/exercises/Squat_classique.webp',
   // v2030 : images d'exercices 371-380 refaites

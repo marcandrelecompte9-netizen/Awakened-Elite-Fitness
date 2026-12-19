@@ -1996,7 +1996,15 @@ var EXERCISE_IMAGES_V3 = {
   "Sprawl": "Sprawl.webp",
   "Sprint Intervals (fractionné)": "Sprint_Intervals__fractionné_.webp",
   "Squat bulgare": "Squat_bulgare.webp",
-  "Squat classique": "Squat_classique.webp"
+  "Squat classique": "Squat_classique.webp",
+  "Squat élastique": "Squat_élastique.webp",
+  "Squat KB sumo": "Squat_KB_sumo.webp",
+  "Squat Smith machine": "Squat_Smith_machine.webp",
+  "Squat sumo": "Squat_sumo.webp",
+  "Squats au poids du corps": "Squats_au_poids_du_corps.webp",
+  "Step-Up sur banc": "Step-Up_sur_banc.webp",
+  "Step-ups": "Step-ups.webp",
+  "Stiff Leg Deadlift": "Stiff_Leg_Deadlift.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
