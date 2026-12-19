@@ -25,7 +25,7 @@
   var RANGS = ['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'];
   function rangIndex(niv) { return niv < 10 ? 0 : niv < 20 ? 1 : niv < 35 ? 2 : niv < 55 ? 3 : niv < 80 ? 4 : niv < 100 ? 5 : niv < 120 ? 6 : 7; }
   function donnees() {
-    var D = { date: '', nom: '', min: 0, seances: 0, jours: 0, serie: 0, heures: 0, tonnes: 0, failles: 0, lieux: [], niveau: 1, rang: 0, compagnons: [], part: 'Nyra' };
+    var D = { nomsLieux: {}, record: null, date: '', nom: '', min: 0, seances: 0, jours: 0, serie: 0, heures: 0, tonnes: 0, failles: 0, lieux: [], niveau: 1, rang: 0, compagnons: [], part: 'Nyra' };
     var st = {}, h = [];
     try { st = JSON.parse(localStorage.getItem('workoutStats') || '{}') || {}; } catch (e) { _e(e); }
     try { h = (typeof window.getWorkoutHistory === 'function' ? window.getWorkoutHistory() : null) || []; } catch (e) { _e(e); }
@@ -51,11 +51,15 @@
       var vus = {};
       r.filter(function (x) { return x && x.completed && !x.echec && x.themeId; })
         .sort(function (a, b) { return (a.completedAt || 0) - (b.completedAt || 0); })
-        .forEach(function (x) { if (!vus[x.themeId]) { vus[x.themeId] = 1; D.lieux.push(x.themeId); } });
+        .forEach(function (x) {
+          if (vus[x.themeId]) return;
+          vus[x.themeId] = 1; D.lieux.push(x.themeId);
+          try { D.nomsLieux[x.themeId] = typeof window.awakNomFailleAffiche === 'function' ? window.awakNomFailleAffiche(x.name || '') : (x.name || ''); } catch (e) { _e(e); }
+        });
     } catch (e) { _e(e); }
     var DEF = ['frozen_city', 'neon_megacity', 'glass_cathedral', 'drowned_palace', 'celestial_forge', 'hollow_sun'];
-    if (D.lieux.length > 6) { var L = D.lieux, n = L.length; D.lieux = [0, 1, 2, 3, 4, 5].map(function (k) { return L[Math.round(k * (n - 1) / 5)]; }); }
-    for (var k = 0; D.lieux.length < 6 && k < DEF.length; k++) if (D.lieux.indexOf(DEF[k]) < 0) D.lieux.push(DEF[k]);
+    if (D.lieux.length > 4) { var L = D.lieux, n = L.length; D.lieux = [0, 1, 2, 3].map(function (k) { return L[Math.round(k * (n - 1) / 3)]; }); }
+    for (var k = 0; D.lieux.length < 4 && k < DEF.length; k++) if (D.lieux.indexOf(DEF[k]) < 0) D.lieux.push(DEF[k]);
     try { D.niveau = (typeof window.rpgLevelFromXP === 'function' && typeof window.awakXPTotale === 'function') ? window.rpgLevelFromXP(window.awakXPTotale()) : 1; } catch (e) { _e(e); }
     D.rang = rangIndex(D.niveau);
     try {
@@ -64,15 +68,26 @@
       var ids = window._awakFbEssaiTous ? Object.keys(COURTS) : (c && Array.isArray(c.unlocked) ? c.unlocked : []);
       ids.forEach(function (id) { if (COURTS[id]) D.compagnons.push({ id: id, nom: COURTS[id] }); });
     } catch (e) { _e(e); }
+    // Meilleur record de charge (le plus lourd)
+    try {
+      var pr = (typeof window.getPRs === 'function') ? (window.getPRs() || {}) : {};
+      Object.keys(pr).forEach(function (ex) {
+        var w = pr[ex] && pr[ex].weight, v = w && (+w.value || +w);
+        if (v > 0 && (!D.record || v > D.record.val)) D.record = { ex: ex, val: Math.round(v * 10) / 10 };
+      });
+      if (D.record) D.record.unite = (typeof window.useKg !== 'undefined' && window.useKg === false) ? 'lb' : 'kg';
+    } catch (e) { _e(e); }
     try { D.part = (localStorage.getItem('fitproAvatarGender') || 'homme') === 'femme' ? 'Esen' : 'Nyra'; } catch (e) { _e(e); }
     return D;
   }
 
   // ── Les plans (t0, t1 en secondes de la chanson) ──
-  function plans(D) {
+  function plans(D, sty) {
     var S = 'images/story/';
     var P = [];
-    function add(t0, t1, img, kb, html, extra) { var p = { t0: t0, t1: t1, img: img, kb: kb || 'cc-zoom', html: html || '' }; for (var k in extra || {}) p[k] = extra[k]; P.push(p); }
+    // v2050 : coupes posées sur le temps (103,36 bpm, 1er temps à 0,23 s)
+    function surTemps(x) { if (x <= 0.5 || x > DUREE) return x; var b = 60 / 103.36; return Math.round(((x - 0.23) / b)) * b + 0.23; }
+    function add(t0, t1, img, kb, html, extra) { t0 = surTemps(t0); t1 = surTemps(t1); var p = { t0: t0, t1: t1, img: img, kb: kb || 'cc-zoom', html: html || '' }; for (var k in extra || {}) p[k] = extra[k]; P.push(p); }
     function leg(sur, gros, sous, cls) {
       return '<div class="cc-leg ' + (cls || '') + '">' + (sur ? '<div class="cc-sur">' + sur + '</div>' : '') + (gros ? '<div class="cc-gros">' + gros + '</div>' : '') + (sous ? '<div class="cc-sous">' + sous + '</div>' : '') + '</div>';
     }
@@ -80,45 +95,57 @@
     add(0, 6.6, S + 'intro_titre.webp', 'cc-monte', '<div class="cc-titre"><div class="cc-sur">AWAKENED</div><div class="cc-grand">Ton chemin</div></div>', { fondu: 0.4 });
     // Couplet 1 : le premier jour
     add(6.6, 11.3, S + 'intro_beat1.webp', 'cc-zoom', leg('JOUR 1', D.date ? esc(D.date) : 'Le premier jour', ''));
-    add(11.3, 15.9, S + 'intro_duo_entrainement.webp', 'cc-monte', leg('PREMIÈRE SÉANCE', D.nom ? esc(D.nom) : 'Un premier pas', D.min ? D.min + ' minutes' : ''));
+    add(11.3, 15.9, S + 'lacets.webp', 'cc-lent', leg('PREMIÈRE SÉANCE', D.nom ? esc(D.nom) : 'Un premier pas', D.min ? D.min + ' minutes' : ''));
     add(15.9, 20.6, S + 'inscription_a_deux.webp', 'cc-pan', '<div class="cc-rangE"><div class="cc-sur">RANG DE DÉPART</div><div class="cc-lettre">E</div></div>');
     add(20.6, 25.2, S + 'intro_beat4.webp', 'cc-zoom', leg('LE SYSTÈME', '« Lève-toi. »', '', 'cc-sys'));
     // Couplet 2 : les Failles
     add(25.2, 30, S + 'intro_faille2.webp', 'cc-monte', leg('', 'Les Failles s\'ouvrent', ''));
     var t = 30, pas = 11.8 / D.lieux.length;
     D.lieux.forEach(function (th, i) {
-      add(t, t + pas, 'images/failles/' + th + '.webp', i % 2 ? 'cc-pan' : 'cc-zoom', '<img class="cc-boss" src="images/Monstres/boss_' + th + '.webp" alt="" draggable="false" onerror="this.remove()">', { faille: true, fondu: 0.25 });
+      var nomL = sty === 'b' && D.nomsLieux[th] ? '<div class="cc-nomlieu">' + esc(D.nomsLieux[th]) + '</div>' : '';
+      add(t, t + pas, 'images/failles/' + th + '.webp', i % 2 ? 'cc-pan' : 'cc-zoom', '<img class="cc-boss" src="images/Monstres/boss_' + th + '.webp" alt="" draggable="false" onerror="this.remove()">' + nomL, { faille: true, fondu: 0.8 });
       t += pas;
     });
     add(41.8, 46.6, S + 'malgre_tout.webp', 'cc-pan', D.serie > 1 ? leg('AU PLUS LONG', D.serie + ' jours de suite', 'sans lâcher') : leg('', 'Malgré tout', 'tu es revenu' + (D.part === 'Esen' ? 'e' : '')));
     // Pré-refrain : rang après rang
     add(46.6, 55.9, S + 'rang_s_porte.webp', 'cc-pan', '<div class="cc-echelle"><div class="cc-sur">RANG APRÈS RANG</div><div class="cc-lettre cc-rlet">E</div><div class="cc-ligne-rangs">' + RANGS.map(function (r, i) { return '<span data-r="' + i + '">' + r + '</span>'; }).join('') + '</div></div>', { echelle: true, sombre: true });
     // Refrain : jusqu'à l'Effaceur
-    add(55.9, 60.6, S + 'quatre_epreuves.webp', 'cc-pan', leg('', 'Les Quatre Épreuves', 'toutes passées'));
+    if (sty === 'b') {
+      var SB = [['sousboss_cavalier', '#f59e0b'], ['sousboss_colosse', '#94a3b8'], ['sousboss_ombre', '#a855f7'], ['sousboss_siphon', '#dc2626']];
+      add(55.9, 60.6, S + 'quatre_epreuves.webp', 'cc-pan', '<div class="cc-quatre">' + SB.map(function (m, k) { return '<div class="cc-sb" style="animation-delay:' + (0.2 + k * 0.58).toFixed(2) + 's,' + (2.6 + k * 0.3).toFixed(2) + 's"><i style="background:' + m[1] + '"></i><img src="images/Monstres/' + m[0] + '.webp" alt="" draggable="false"></div>'; }).join('') + '</div>' + leg('', 'Les Quatre Épreuves', 'quatre questions, quatre réponses'), { sombre: true });
+    } else add(55.9, 60.6, S + 'quatre_epreuves.webp', 'cc-pan', leg('', 'Les Quatre Épreuves', 'toutes passées'));
     add(60.6, 65.2, S + 'fb_prologue.webp', 'cc-monte', leg('AU BOUT DE LA ROUTE', 'L\'Effaceur', '', 'cc-rouge'));
     add(65.2, 69.9, S + 'fb_climax.webp', 'cc-zoom', '', { flash: true });
     add(69.9, 74.5, S + 'fin_chute.webp', 'cc-zoom', leg('', 'Il est tombé', '', 'cc-or'));
     // Pont musical : le monde revient, ceux qui sont venus
-    add(74.5, 83.3, S + 'fin_monde.webp', 'cc-monte', leg('DEPUIS LE ' + (D.date ? esc(D.date).toUpperCase() : 'PREMIER JOUR'), '<span data-c="' + D.jours + '">0</span> jours', 'pour en arriver là'));
+    if (!(sty === 'b' && D.compagnons.length)) add(74.5, 83.3, S + 'fin_monde.webp', 'cc-monte', leg('DEPUIS LE ' + (D.date ? esc(D.date).toUpperCase() : 'PREMIER JOUR'), '<span data-c="' + D.jours + '">0</span> jours', 'pour en arriver là'));
+    if (sty === 'b' && D.compagnons.length) {
+      var pc0 = 17.9 / D.compagnons.length;
+      D.compagnons.forEach(function (c, k) {
+        add(74.5 + k * pc0, 74.5 + (k + 1) * pc0, S + 'rencontre_' + c.id + '.webp', 'cc-lent', leg(k ? '' : 'CEUX QUI SONT VENUS', esc(c.nom), ''), { fondu: 1.2 });
+      });
+    }
     var faces = '<div class="cc-faces">' + D.compagnons.map(function (c) { return '<div class="cc-face"><img src="images/companions/visage_' + c.id + '.webp" alt="" draggable="false"><span>' + esc(c.nom) + '</span></div>'; }).join('') + '</div>';
-    add(83.3, 92.4, S + (D.compagnons.length ? 'fin_compagnons.webp' : 'victoire_duo.webp'), D.compagnons.length ? 'cc-monte' : 'cc-pan',
+    if (!(sty === 'b' && D.compagnons.length)) add(83.3, 92.4, S + (D.compagnons.length ? 'fin_compagnons.webp' : 'victoire_duo.webp'), D.compagnons.length ? 'cc-monte' : 'cc-pan',
       leg('À TES CÔTÉS', esc(D.part), D.compagnons.length ? '' : 'du premier au dernier jour') + (D.compagnons.length ? faces : ''));
     // Pont chanté : calme
     add(92.4, 102.5, S + 'fin_main.webp', 'cc-lent', '', { fondu: 1.6 });
     // Refrain final : les chiffres
     var ch = [];
     if (D.seances) ch.push([D.seances, 'séances']);
+    if (sty === 'b' && D.jours) ch.push([D.jours, 'jours depuis le ' + (D.date ? esc(D.date) : 'premier')]);
     if (D.heures) ch.push([D.heures, 'heures d\'entraînement']);
     if (D.tonnes) ch.push([D.tonnes, 'tonnes soulevées']);
     if (D.failles) ch.push([D.failles, 'Failles fermées']);
-    if (D.serie > 1) ch.push([D.serie, 'jours de suite, au mieux']);
+    if (D.serie > 1 && sty !== 'b') ch.push([D.serie, 'jours de suite, au mieux']);
     ch.push([D.compagnons.length + 1, 'compagnons de route']);
+    if (sty === 'b' && D.record) ch.splice(Math.min(2, ch.length), 0, [D.record.val, D.record.unite + ' · ' + esc(D.record.ex), 'TON RECORD']);
     ch = ch.slice(0, 5);
-    var fonds = ['victoire_duo', 'sur_epaule', 'mardi_matin', 'dos_a_dos', 'encoches'];
+    var fonds = sty === 'b' ? ['victoire_duo', 'fin_monde', 'sur_epaule', 'dos_a_dos', 'encoches'] : ['victoire_duo', 'sur_epaule', 'mardi_matin', 'dos_a_dos', 'encoches'];
     var pc = 26 / ch.length;
     ch.forEach(function (c, i) {
       add(102.5 + i * pc, 102.5 + (i + 1) * pc, S + fonds[i] + '.webp', i % 2 ? 'cc-pan' : 'cc-zoom',
-        '<div class="cc-chiffre"><div class="cc-num" data-c="' + c[0] + '">0</div><div class="cc-lib">' + c[1] + '</div></div>', { sombre: true, fondu: 0.5 });
+        '<div class="cc-chiffre">' + (c[2] ? '<div class="cc-sur" style="color:#fbbf24;margin-bottom:8px">' + c[2] + '</div>' : '') + '<div class="cc-num" data-c="' + c[0] + '">0</div><div class="cc-lib">' + c[1] + '</div></div>', { sombre: true, fondu: sty === 'b' ? 1.2 : 0.5 });
     });
     add(128.5, 139.8, S + 'rang_sss_ancre.webp', 'cc-monte', '<div class="cc-final"><div class="cc-sur">NIVEAU ' + D.niveau + '</div><div class="cc-lettre cc-orl">' + RANGS[D.rang] + '</div><div class="cc-sous">Rang atteint</div></div>', { sombre: true });
     // Outro
@@ -130,6 +157,7 @@
     + '#' + ID + '{position:fixed;inset:0;z-index:100002;background:#000;color:#fff;overflow:hidden;font-family:inherit;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity 1s;}'
     + '#' + ID + '.cc-on{opacity:1}'
     + '#' + ID + ' .cc-plan{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}'
+    + '#' + ID + '.cc-sty-b .cc-plan{transition-duration:1.5s}'
     + '#' + ID + ' .cc-plan.cc-vis{opacity:1;pointer-events:auto}'
     + '#' + ID + ' .cc-img{position:absolute;inset:0;background-size:cover;background-position:50% 40%;background-repeat:no-repeat;will-change:transform}'
     + '#' + ID + ' .cc-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.85) 82%,#000 100%)}'
@@ -140,6 +168,8 @@
     + '@keyframes ccMonte{from{background-position:50% 100%;transform:scale(1.1)}to{background-position:50% 15%;transform:scale(1.02)}}'
     + '#' + ID + ' .cc-vis .cc-zoom{animation:ccZoom 7s ease-out both}'
     + '#' + ID + ' .cc-vis .cc-lent{animation:ccLent 22s ease-out both}'
+    + '@keyframes ccDoux{from{transform:scale(1.03)}to{transform:scale(1.1)}}'
+    + '#' + ID + ' .cc-vis .cc-doux{animation:ccDoux 9s ease-out both}'
     + '#' + ID + ' .cc-vis .cc-pan{animation:ccPan 10s ease-in-out both}'
     + '#' + ID + ' .cc-vis .cc-monte{animation:ccMonte 9s ease-in-out both}'
     // bandes noires
@@ -181,8 +211,8 @@
     + '#' + ID + ' .cc-final .cc-sur{color:#fbbf24}'
     // Failles
     + '#' + ID + ' .cc-boss{position:absolute;left:50%;bottom:calc(9% + 20px);width:min(64vw,300px);transform:translateX(-50%);z-index:3;filter:drop-shadow(0 0 22px rgba(0,0,0,.9))}'
-    + '@keyframes ccBoss{0%{opacity:0;transform:translateX(-50%) scale(1.25)}25%{opacity:1;transform:translateX(-50%) scale(1)}70%{opacity:1;filter:brightness(1)}100%{opacity:.15;transform:translateX(-50%) scale(.94) translateY(10px);filter:grayscale(1) brightness(.4)}}'
-    + '#' + ID + ' .cc-vis .cc-boss{animation:ccBoss 2s ease-out both}'
+    + '@keyframes ccBoss{0%{opacity:0;transform:translateX(-50%) scale(1.15)}22%{opacity:1;transform:translateX(-50%) scale(1)}72%{opacity:1;filter:brightness(1)}100%{opacity:.15;transform:translateX(-50%) scale(.94) translateY(10px);filter:grayscale(1) brightness(.4)}}'
+    + '#' + ID + ' .cc-vis .cc-boss{animation:ccBoss 2.9s ease-out both}'
     + '#' + ID + ' .cc-compteur{position:absolute;left:0;right:0;top:calc(9% + 18px);text-align:center;z-index:6;opacity:0;transition:opacity .5s}'
     + '#' + ID + ' .cc-compteur.cc-vis{opacity:1}'
     + '#' + ID + ' .cc-compteur b{display:block;font-family:var(--font-display),sans-serif;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px #000}'
@@ -210,28 +240,81 @@
     + '#' + ID + ' .cc-fin.cc-e2 .cc-f2{animation:ccLettres 3s cubic-bezier(.2,.8,.2,1) both}'
     + '#' + ID + ' .cc-fin.cc-e3 .cc-f3{animation:ccMonteT 1s ease-out both}'
     + '#' + ID + ' .cc-fin.cc-e4 .cc-go{animation:ccMonteT .8s ease-out both;pointer-events:auto}'
+    // piste B : noms des Failles, Quatre Épreuves
+    + '#' + ID + ' .cc-nomlieu{position:absolute;left:0;right:0;top:calc(9% + 84px);text-align:center;font-size:15px;font-weight:800;text-shadow:0 2px 10px #000;z-index:6;padding:0 20px}'
+    + '#' + ID + ' .cc-quatre{position:absolute;left:7%;right:7%;top:calc(9% + 20px);bottom:42%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4%;z-index:3}'
+    + '#' + ID + ' .cc-sb{position:relative;opacity:0}'
+    + '#' + ID + ' .cc-sb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}'
+    + '#' + ID + ' .cc-sb i{position:absolute;inset:15%;border-radius:50%;filter:blur(24px);opacity:.5}'
+    + '@keyframes ccSbV{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}'
+    + '@keyframes ccSbT{to{opacity:.35;filter:grayscale(1) brightness(.5);transform:scale(.94) translateY(8px)}}'
+    + '#' + ID + ' .cc-vis .cc-sb{animation:ccSbV .5s ease-out both,ccSbT 1.2s ease-in forwards}'
+    // piste C : cadre (images larges entières sur fond flou), grain, poussière d'or, balayage de lumière
+    + '#' + ID + ' .cc-flou{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.45) saturate(1.2)}'
+    + '#' + ID + '.cc-sty-c .cc-large .cc-img{background-size:contain;background-position:50% 42%}'
+    // v2050 (piste B) : image large entière en hauteur dans une bande, bords fondus dans son propre fond flou
+    + '#' + ID + '.cc-sty-b .cc-large .cc-img{top:18%;bottom:auto;height:42%;background-size:cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}'
+    + '#' + ID + '.cc-sty-b .cc-large .cc-voile{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 60%,rgba(0,0,0,.75) 85%,#000 100%)}'
+    + '#' + ID + '.cc-sty-b .cc-sombre.cc-large .cc-voile{background:rgba(0,0,0,.5)}'
+    + '#' + ID + '.cc-sty-c .cc-large .cc-voile{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 58%,rgba(0,0,0,.9) 84%,#000 100%)}'
+    + '@keyframes ccGrainC{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}'
+    + '#' + ID + ' .cc-grainC{position:absolute;inset:-10%;z-index:4;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27140%27 height=%27140%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%272%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");animation:ccGrainC .5s steps(4) infinite;mix-blend-mode:overlay}'
+    + '@keyframes ccOr{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-55vh);opacity:0}}'
+    + '#' + ID + ' .cc-or-p{position:absolute;bottom:8%;width:3px;height:3px;border-radius:50%;background:#fde68a;box-shadow:0 0 6px #fbbf24;z-index:4;pointer-events:none;animation:ccOr linear infinite;opacity:0}'
+    + '#' + ID + ' .cc-poussiere{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity 2s}'
+    + '#' + ID + ' .cc-poussiere.cc-vis{opacity:1}'
+    + '@keyframes ccBal{from{transform:translateX(-120%) skewX(-18deg);opacity:.0}30%{opacity:.55}to{transform:translateX(220%) skewX(-18deg);opacity:0}}'
+    + '#' + ID + ' .cc-bal{position:absolute;top:0;bottom:0;left:0;width:45%;z-index:6;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(253,230,138,.28),rgba(255,255,255,.18),transparent);opacity:0}'
+    + '#' + ID + ' .cc-bal.cc-go-bal{animation:ccBal 1.1s ease-out both}'
+    + '#' + ID + '.cc-sty-c .cc-chiffre:before,#' + ID + '.cc-sty-c .cc-chiffre:after{content:"";display:block;height:1px;max-width:220px;margin:14px auto;background:linear-gradient(90deg,transparent,#fbbf24,transparent)}'
+    // piste A : battement
+    + '#' + ID + '.cc-sty-a .cc-plan.cc-vis .cc-img{scale:var(--cc-pouls,1)}'
     + '@media(prefers-reduced-motion:reduce){#' + ID + ' *{animation-duration:.01s!important;animation-delay:0s!important}}';
 
+  // v2050 : images plus larges que hautes (montrées dans une bande, sans couper les personnages)
+  var LARGES = /(inscription_a_deux|malgre_tout|rang_s_porte|rang_ss_personne|rang_sss_ancre|quatre_epreuves|victoire_duo|sur_epaule|mardi_matin|dos_a_dos|encoches|lacets|rencontre_)/;
+  // point de cadrage par image (là où sont les visages)
+  var FOCUS = { inscription_a_deux: '50% 30%', malgre_tout: '50% 30%', lacets: '50% 45%', rang_s_porte: '50% 40%', quatre_epreuves: '35% 40%', victoire_duo: '50% 25%', sur_epaule: '50% 30%', dos_a_dos: '50% 35%', encoches: '45% 30%', rang_sss_ancre: '50% 45%',
+    rencontre_marcus: '50% 30%', rencontre_kira: '50% 30%', rencontre_elise: '50% 30%', rencontre_yuna: '50% 30%', rencontre_chen: '50% 30%', intro_beat1: '50% 40%', intro_beat4: '45% 45%', intro_faille2: '50% 45%', fin_main: '50% 40%', fin_aube: '50% 40%' };
+  function cadrage(img, large) { var n = String(img).replace(/^.*\//, '').replace(/\.webp.*$/, ''); return FOCUS[n] || (large ? '50% 35%' : '50% 40%'); }
   var enCours = false;
   function jouer(opts) {
     opts = opts || {};
     if (enCours || document.getElementById(ID)) return;
     enCours = true;
     if (!document.getElementById('awkCheminCss')) { var st = document.createElement('style'); st.id = 'awkCheminCss'; st.textContent = CSS; document.head.appendChild(st); }
-    var D = donnees(), L = plans(D);
+    var sty = opts.style || window._awkCheminStyle || 'b';   // v2050 : piste B choisie ; 'avant' = rendu v2049
+    if (sty === 'avant') sty = '';
+    var D = donnees(), L = plans(D, sty);
     var o = document.createElement('div');
     o.id = ID; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Cinématique : ton chemin');
     o.setAttribute('data-emoji-keep', '');
     var html = '';
     L.forEach(function (p, i) {
-      html += '<div class="cc-plan' + (p.sombre ? ' cc-sombre' : '') + '" data-p="' + i + '"' + (p.fondu != null ? ' style="transition-duration:' + p.fondu + 's"' : '') + '>'
-        + '<div class="cc-img ' + p.kb + '" style="background-image:url(' + p.img + '),url(images/story/fin_aube.webp)"></div><div class="cc-voile"></div>' + p.html + '</div>';
+      var large = sty === 'b' && LARGES.test(p.img);
+      if (large) p.kb = 'cc-lent';
+      else if (sty === 'b' && p.kb !== 'cc-lent' && !p.flash) p.kb = 'cc-doux';   // pas de panoramique : le cadrage reste sur les visages
+      html += '<div class="cc-plan' + (p.sombre ? ' cc-sombre' : '') + (large ? ' cc-large' : '') + '" data-p="' + i + '"' + (p.fondu != null ? ' style="transition-duration:' + p.fondu + 's"' : '') + '>'
+        + (sty === 'c' || (large && sty === 'b') ? '<div class="cc-flou" style="background-image:url(' + p.img + ')"></div>' : '')
+        + '<div class="cc-img ' + p.kb + '" style="background-image:url(' + p.img + ')' + (large ? '' : ',url(images/story/fin_aube.webp)') + ';background-position:' + cadrage(p.img, large) + ';transform-origin:' + cadrage(p.img, large) + '"></div><div class="cc-voile"></div>' + p.html + '</div>';
     });
+    if (sty === 'c') {
+      var gp = ''; for (var g = 0; g < 26; g++) gp += '<i class="cc-or-p" style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;--dx:' + ((Math.random() - 0.5) * 80).toFixed(0) + 'px;animation-duration:' + (5 + Math.random() * 6).toFixed(1) + 's;animation-delay:' + (Math.random() * 6).toFixed(1) + 's"></i>';
+      html += '<div class="cc-poussiere">' + gp + '</div><div class="cc-grainC"></div><div class="cc-bal"></div>';
+    }
     html += '<div class="cc-compteur"><b>0</b><span>FAILLES FERMÉES</span></div><div class="cc-flash"></div>'
       + '<div class="cc-bande cc-haut"></div><div class="cc-bande cc-bas"></div><div class="cc-barre"><i></i></div>'
       + '<button type="button" class="cc-passer" data-cc="passer">Passer</button>';
     o.innerHTML = html;
+    if (sty) o.classList.add('cc-sty-' + sty);
     document.body.appendChild(o);
+    // piste C : les images plus larges que hautes s'affichent entières sur leur propre fond flou
+    if (sty === 'c') L.forEach(function (p, i) {
+      var im = new Image();
+      im.onload = function () { if (im.naturalWidth > im.naturalHeight * 1.1) { var el = o.querySelector('.cc-plan[data-p="' + i + '"]'); if (el) { el.classList.add('cc-large'); el.querySelector('.cc-img').style.backgroundImage = 'url(' + p.img + ')'; } } };
+      im.src = p.img;
+    });
+    var poussiere = o.querySelector('.cc-poussiere'), bal = o.querySelector('.cc-bal');
     var ovfAvant = document.body.style.overflow; document.body.style.overflow = 'hidden';
     requestAnimationFrame(function () { o.classList.add('cc-on'); });
 
@@ -252,6 +335,7 @@
     function maintenant() {
       var n = performance.now();
       if (typeof window._awkCheminT === 'number') return window._awkCheminT;   // tests
+      if (typeof window._awkCheminSaut === 'number') { base -= window._awkCheminSaut * 1000; try { if (a && audioOk) a.currentTime += window._awkCheminSaut; } catch (e) { _e(e); } window._awkCheminSaut = null; }   // tests : avancer
       if (a && audioOk && !a.ended) {
         if (a.paused) { if (tFige == null) tFige = (n - base) / 1000; base = n - tFige * 1000; return tFige; }
         tFige = null;
@@ -277,10 +361,20 @@
         cour = i;
         for (var j = 0; j < plansEl.length; j++) plansEl[j].classList.toggle('cc-vis', j === i);
         var p = L[i];
+        if (bal && !p.faille && i > 0) { bal.classList.remove('cc-go-bal'); void bal.offsetWidth; bal.classList.add('cc-go-bal'); }
         if (p.flash) { flash.style.transition = 'none'; flash.style.opacity = '.9'; void flash.offsetWidth; flash.style.transition = 'opacity 1.4s'; flash.style.opacity = '0'; }
         try { if (p.flash && navigator.vibrate) navigator.vibrate([30, 40, 80]); } catch (e) { _e(e); }
       }
       var p2 = L[cour] || {};
+      if (poussiere) poussiere.classList.toggle('cc-vis', t >= 55.9 && !(t >= 92.4 && t < 102.5));
+      // piste A : les images battent au tempo dans les refrains, éclair léger à chaque mesure
+      if (sty === 'a') {
+        var refr = (t >= 55.9 && t < 74.5) || (t >= 102.5 && t < 139.8) || (t >= 46.6 && t < 55.9);
+        var bt = (t - 0.23) / (60 / 103.36), ph = bt - Math.floor(bt);
+        o.style.setProperty('--cc-pouls', refr ? (1 + 0.022 * Math.exp(-ph * 7)).toFixed(4) : '1');
+        var mesure = Math.floor(bt / 4);
+        if (refr && mesure !== tick._m && Math.floor(bt) % 4 === 0) { tick._m = mesure; flash.style.transition = 'none'; flash.style.opacity = '.18'; void flash.offsetWidth; flash.style.transition = 'opacity .45s'; flash.style.opacity = '0'; }
+      }
       // compteur des Failles pendant le montage des décors
       cpt.classList.toggle('cc-vis', !!p2.faille && D.failles > 0);
       if (p2.faille) { var k2 = Math.max(0, Math.min(1, (t - 30) / 11)); cptNum.textContent = nb(Math.round(D.failles * k2)); }
