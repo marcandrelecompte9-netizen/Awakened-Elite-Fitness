@@ -850,6 +850,7 @@
       + '</div>';
     ov.querySelector('button').onclick = function () { ov.remove(); try { if (typeof switchTab === 'function') switchTab('game'); } catch (e) { _awkE(e); } };
     document.body.appendChild(ov);
+    window._awakFinaleVerrou = 0;   // v2048 : l'écran de défaite (dans la file) prend le relais
   }
   window.awakFinalDefaite = defaiteFinale;
 
@@ -919,6 +920,7 @@
         <button onclick="document.getElementById('awakFinalVictoryOverlay').remove();if(typeof switchTab==='function')switchTab('game');" style="width:100%;padding:16px;background:linear-gradient(135deg,#fbbf24,#dc2626);border:none;border-radius:14px;color:#1a0e0e;font-family:'Rajdhani',sans-serif;font-size:1em;font-weight:900;letter-spacing:2px;cursor:pointer;text-transform:uppercase;box-shadow:0 8px 30px rgba(251,191,36,0.3);">Retour</button>
       </div>`;
     document.body.appendChild(ov);
+    window._awakFinaleVerrou = 0;   // v2048 : l'écran de victoire (dans la file) prend le relais
     window._awakChuteFaite = false;   // prochaine victoire : la chute rejouera
     window._awakFinaleFaite = false;
     window._awakFinEssai = false;

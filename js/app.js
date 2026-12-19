@@ -134,15 +134,29 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                 'awakSystemCardOverlay','heroReactionOverlay','awakCompanionMeetingOverlay',
                 'awakEveilOverlay','awakRankUpOverlay','awakLevelUpOverlay',
                 'awakCharLevelUpOverlay','awakEpicIntroOverlay','missionStoryOverlay',
-                'awakFinalStoryOverlay','awakFinalVictoryOverlay','awakVisiteOverlay','awakEvtEchappe','awakSubBossVaincuOverlay','awakSeuilOverlay','awakLootChestOverlay','awakCompanionRiftOverlay','awakNarrativeRiftOverlay','awakStatPointsModal','dropModal','awakCineFinaleOverlay'];
+                'awakFinalStoryOverlay','awakFinalVictoryOverlay','awakVisiteOverlay','awakEvtEchappe','awakSubBossVaincuOverlay','awakSeuilOverlay','awakLootChestOverlay','awakCompanionRiftOverlay','awakNarrativeRiftOverlay','awakStatPointsModal','dropModal','awakCineFinaleOverlay','awakFinalChute','awakFinale','awakFinalDefaite'];
             const queue = [];
             let poll = null;
             let running = false;   // true pendant qu'on relance une scène de la file
 
+            // v2048 : verrou posé par completeWorkout au combat final, levé quand l'écran de
+            // victoire ou de défaite apparaît (lui-même dans CINE_IDS). Sécurité : levé aussi
+            // si aucune scène de la fin n'est à l'écran 12 s après.
+            function finEnCours() {
+                const t = window._awakFinaleVerrou;
+                if (!t) return false;
+                if (Date.now() - t < 12000) return true;
+                if (document.getElementById('awakFinalChute') || document.getElementById('awakFinale')) return true;
+                window._awakFinaleVerrou = 0;
+                return false;
+            }
             function anyOpen() {
                 // v1413 : l'écran de fin de séance est LE moment de la récompense : les
                 // scènes (histoire, rang, Faille spéciale…) attendent le retour à l'Accueil.
                 try { if (window.AwakFin && window.AwakFin.bloque()) return true; } catch (e) { _awkE(e); }
+                // v2048 : fin du combat final (chute → cinématique → victoire, ou défaite) : rien
+                // ne s'ouvre avant l'écran final (rang, histoire, Faille de compagnon s'y mêlaient).
+                if (finEnCours()) return true;
                 for (let i = 0; i < CINE_IDS.length; i++) {
                     if (document.getElementById(CINE_IDS[i])) return true;
                 }
@@ -6407,7 +6421,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         let isVibOff   = localStorage.getItem('fitproVibOff') === 'true';
         let useKg      = localStorage.getItem('fitproUseKg') === 'true'; // false par défaut → lbs
         // Les poids sont STOCKÉS en kg ; ces helpers convertissent pour l'affichage selon useKg.
-        function fmtWeightVal(kg) { const v = parseFloat(kg) || 0; return useKg ? Math.round(v * 10) / 10 : Math.round(v * 2.20472 * 10) / 10; }
+        function fmtWeightVal(kg) { const v = parseFloat(kg) || 0; return useKg ? Math.round(v * 10) / 10 : Math.round(v * 2.20462 * 10) / 10; }
         function weightUnit() { return useKg ? 'kg' : 'lbs'; }
         let sessionMode        = localStorage.getItem('fitproSessionMode') || 'home';
         let activeLocationId   = localStorage.getItem('fitproActiveLocation') || 'home';
@@ -19992,7 +20006,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
                             const date = new Date(record0.date).toLocaleDateString('fr-FR');
                             // v1311 : affiché dans l'unité actuelle (enregistré dans l'unité de saisie)
                             const _u0 = record0.unit || (useKg ? 'kg' : 'lbs'), _uA = useKg ? 'kg' : 'lbs';
-                            const _cv = (v) => _u0 === _uA ? v : Math.round(_u0 === 'kg' ? v * 2.20472 : v * 0.453592);
+                            const _cv = (v) => _u0 === _uA ? v : Math.round(_u0 === 'kg' ? v * 2.20462 : v * 0.453592);
                             const record = Object.assign({}, record0, { oneRM: _cv(record0.oneRM), weight: _cv(record0.weight) });
                             return `
                                 <div style="background: rgba(255,255,255,0.04); padding: 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-left: 4px solid #ef4444;">
@@ -23378,7 +23392,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const w = m && parseFloat(m.weight); if (!w) return null;
             const u = useKg ? 'kg' : 'lbs';
             if (!m.unit || m.unit === u) return w;
-            return Math.round((m.unit === 'kg' ? w * 2.20472 : w * 0.453592) * 10) / 10;
+            return Math.round((m.unit === 'kg' ? w * 2.20462 : w * 0.453592) * 10) / 10;
         }
         window.awakMesurePoids = awakMesurePoids;
 
@@ -23459,7 +23473,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=2047" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=2048" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -24368,7 +24382,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 try {
                     const _up = getUserProfile() || {};
                     const _bw = document.getElementById('frcBodyweight');
-                    if (_bw && !_bw.value && _up.weight) _bw.value = Math.round(useKg ? _up.weight : _up.weight * 2.20472);
+                    if (_bw && !_bw.value && _up.weight) _bw.value = Math.round(useKg ? _up.weight : _up.weight * 2.20462);
                     const _sx = document.getElementById('frcSex');
                     if (_sx && !_sx.dataset.touche && (_up.sex === 'homme' || _up.sex === 'femme')) _sx.value = _up.sex;
                 } catch (e) { _awkE(e); }
@@ -25402,7 +25416,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=2047" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=2048" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26197,7 +26211,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2047)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2048)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -29657,7 +29671,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // Sans conversion, le volume de fin (calculé avec la nouvelle unité) était faux
             // (100 lb devenaient 100 kg).
             try {
-                const f = useKg ? (1 / 2.20472) : 2.20472;
+                const f = useKg ? (1 / 2.20462) : 2.20462;
                 let conv = false;
                 Object.values(_currentSessionSets || {}).forEach(l => (l || []).forEach(x => {
                     const w = parseFloat(x.weight);
@@ -31764,7 +31778,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
             // v1971 : voile allégé et image en cover (on voit le dos entier, plus seulement l'épaule)
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2047");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2048");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -39317,6 +39331,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // 👑 COMBAT FINAL : si c'était l’Effaceur, marquer la victoire pour l'épilogue
             const _wasFinalBoss = currentWorkout && currentWorkout._isFinalBoss;
             window._awakFinSansFile = !!_wasFinalBoss;   // v1413 : la victoire finale ne fait pas la file
+            if (_wasFinalBoss) window._awakFinaleVerrou = Date.now();   // v2048 : rien par-dessus la fin
             window._awakSeanceFinieIci = true;            // v1413 : visite de l'Accueil remise à la prochaine ouverture
             // v1480 : victoire SEULEMENT s'il est tombé ; sinon défaite, tout est à refaire
             // v1487 : la victoire exige la PREUVE qu'il est tombé (_bossVaincu, posé au coup
@@ -39771,7 +39786,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=2047';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=2048';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -46142,7 +46157,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.2047';
+                    let ver = 'v0.95.2048';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46320,7 +46335,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=2047" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=2048" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46411,7 +46426,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=2047);'
+                       +   'background-image:url(images/miroir_vide.webp?v=2048);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46478,7 +46493,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2047);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2048);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48839,7 +48854,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2047");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2048");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.
