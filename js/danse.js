@@ -137,7 +137,7 @@
     if (_au) return _au;
     _au = new Audio(); _au.preload = 'auto';
     try { _au.setAttribute('playsinline', ''); } catch (e) { _e(e); }
-    _au.addEventListener('ended', function () { if (!_veut) return; chansonSuivante(); jouer(); });
+    _au.addEventListener('ended', function () { if (!_veut) return; _figeA = 0; chansonSuivante(); jouer(); });
     _au.addEventListener('error', function () { if (_veut) passerAuSecours(); });
     chansonSuivante();
     return _au;
@@ -175,14 +175,34 @@
       if (muet()) return;
       _veut = true;
       if (_secours) { synthe(true); return; }
-      lecteur(); _joue = true; jouer();
+      lecteur(); _joue = true;
+      if (!_au.paused) { _bloque = false; indice(); return; }   // déjà en lecture (sortie de statue) : pas de play() hors toucher
+      jouer();
     } else {
       _veut = false; _joue = false; _bloque = false; indice();
       try { if (_au) _au.pause(); } catch (e) { _e(e); }
       if (_secours) synthe(false);
     }
   }
-  function nouvelleChanson() { _secours = false; if (_au) { try { _au.pause(); } catch (e) { _e(e); } chansonSuivante(); } }
+  function nouvelleChanson() { _secours = false; _fige = false; if (_au) { try { _au.pause(); _au.muted = false; } catch (e) { _e(e); } chansonSuivante(); } }
+
+  // v2063 : « STATUE ! » ne fait plus pause()/play(). Sur Android, la reprise (lancée par le minuteur,
+  // pas par un toucher) restait muette. La chanson continue de jouer EN SOURDINE pendant la statue,
+  // puis on la remet à l'endroit où elle était et on remet le son : pour l'enfant, c'est une pause,
+  // mais aucun play() n'est demandé hors d'un toucher.
+  var _fige = false, _figeA = 0;
+  function figer() {
+    if (_secours || !_au) { musique(false); return; }
+    if (!_fige) { _fige = true; try { _figeA = _au.currentTime; } catch (e) { _figeA = 0; } }
+    try { _au.muted = true; } catch (e) { _e(e); }
+  }
+  function degeler() {
+    if (_secours || !_au) { musique(true); return; }
+    if (_fige) { try { _au.currentTime = _figeA; } catch (e) { _e(e); } }
+    _fige = false;
+    try { _au.muted = false; } catch (e) { _e(e); }
+    musique(true);
+  }
 
   // ── Écrans ──
   var FOND = 'position:fixed;inset:0;z-index:11500;overflow-y:auto;background:radial-gradient(circle at 50% 12%,#3b1f5f,#0b1220 70%);'
@@ -333,7 +353,7 @@
     } else if (P.phase === 'danse') {
       if (P.resteEtape <= 0) {
         P.phase = 'statue'; P.resteEtape = hasard(3, 5);
-        musique(false); sfx('boing');
+        figer(); sfx('boing');
         try { if (navigator.vibrate) navigator.vibrate(120); } catch (e) { /* rien */ }
         scene(); dire('Statue !');
         return;
@@ -342,7 +362,7 @@
       if (P.resteEtape <= 0) {
         P.statues++; P.phase = 'danse'; P.resteEtape = hasard(8, 16);
         var avant = P.style; while (P.style === avant) P.style = STYLES[hasard(0, STYLES.length - 1)];
-        musique(true); sfx('go'); scene(); dire('On danse ! ' + P.style + ' !');
+        degeler(); sfx('go'); scene(); dire('On danse ! ' + P.style + ' !');
         return;
       }
       sfx('tic');
@@ -358,6 +378,7 @@
     var o = document.getElementById('awkDansePlay'); if (o) o.classList.toggle('pause', P.pause);
     if (P.pause) musique(false);
     else if (P.mode === 'pas' || P.phase === 'danse') musique(true);
+    else { musique(true); figer(); }   // reprise pendant une statue : relancée (toucher) mais en sourdine
   }
   function arreter() { clearInterval(_tic); _tic = null; musique(false); fermer('awkDansePlay'); }
   function quitter() { arreter(); P = null; }
@@ -387,7 +408,7 @@
 
   window.AwakDanse = {
     ouvrir: ouvrir, fermer: function () { fermer('awkDanse'); }, lancer: lancer, pause: pause, finir: finir, quitter: quitter,
-    _etat: function () { return P ? { mode: P.mode, reste: P.reste, actif: P.actif, i: P.i, phase: P.phase, pause: P.pause, musique: _joue, secours: _secours, chanson: _au ? String(_au.src).split('/').pop() : '', temps: _au ? Math.round(_au.currentTime * 10) / 10 : 0, enLecture: !!(_au && !_au.paused), bloque: _bloque } : null; },
+    _etat: function () { return P ? { mode: P.mode, reste: P.reste, actif: P.actif, i: P.i, phase: P.phase, pause: P.pause, musique: _joue, secours: _secours, chanson: _au ? String(_au.src).split('/').pop() : '', temps: _au ? Math.round(_au.currentTime * 10) / 10 : 0, enLecture: !!(_au && !_au.paused), bloque: _bloque, sourdine: !!(_au && _au.muted) } : null; },
     _son: function () { rattraper(); }, _avancer: function (s) { for (var k = 0; k < s; k++) tic(); }
   };
 })();
