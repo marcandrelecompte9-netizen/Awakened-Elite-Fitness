@@ -739,10 +739,29 @@
     }
   }
 
+  // v2049 : CHANSON DE LA CINÉMATIQUE « TON CHEMIN » (après les scènes de fin). Lecture unique,
+  // même règles que la musique de fin ; chanson(null) l'arrête en fondu. Renvoie l'élément audio
+  // (pour caler les images sur currentTime) ou null si la musique du jeu est coupée.
+  var chA = null;
+  function chanson(src) {
+    if (!src) {
+      if (chA && !chA.paused) { var x = chA, de = x.volume, t0 = Date.now(); var iv = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / 1200); try { x.volume = Math.max(0, de * (1 - k)); } catch (e) { _awkE(e); } if (k >= 1) { clearInterval(iv); try { x.pause(); } catch (e) { _awkE(e); } } }, 50); }
+      return null;
+    }
+    var r = reglages();
+    if (r.externe || !r.jeu || !(volCible() > 0)) return null;
+    try { if (audio && !audio.paused) pause(); } catch (e) { _awkE(e); }
+    try { if (finA && !finA.paused) { if (finFondu) clearInterval(finFondu); finA.pause(); } } catch (e) { _awkE(e); }
+    if (!chA || chA.getAttribute('data-src') !== src) { chA = new Audio(src); chA.setAttribute('data-src', src); chA.preload = 'auto'; try { chA.setAttribute('playsinline', ''); } catch (e) { _awkE(e); } }
+    chA.loop = false; chA.volume = volCible();
+    try { chA.currentTime = 0; } catch (e) { _awkE(e); }
+    return chA;
+  }
+
   function zenLibre(on) {
     libreZen = !!on;
     if (on) { if (liste().length && reglages().auto) { preparerFile(); jouerIndex(0); } }
     else arreter();
   }
-  window.AwakMusique = { zenLibre: zenLibre, finAventure: finAventure, basculer: function () { if (libreZen && !courant()) { preparerFile(); jouerIndex(0); return; } basculer(); }, intensifier: intensifier, climaxFinal: climaxFinal, _audio: function () { return audio; }, ajouterPerso: ajouterPerso, retirerPerso: retirerPerso, perso: function () { return PERSO.slice(); }, liste: liste, tous: function () { return AWAK_MUSIQUES.slice(); }, lecture: lecture, pause: pause, suivante: suivante, precedente: precedente, arreter: arreter, reglages: reglages, rendreReglages: rendreReglages, joue: function () { return !!(audio && !audio.paused); }, courant: courant };
+  window.AwakMusique = { zenLibre: zenLibre, finAventure: finAventure, chanson: chanson, basculer: function () { if (libreZen && !courant()) { preparerFile(); jouerIndex(0); return; } basculer(); }, intensifier: intensifier, climaxFinal: climaxFinal, _audio: function () { return audio; }, ajouterPerso: ajouterPerso, retirerPerso: retirerPerso, perso: function () { return PERSO.slice(); }, liste: liste, tous: function () { return AWAK_MUSIQUES.slice(); }, lecture: lecture, pause: pause, suivante: suivante, precedente: precedente, arreter: arreter, reglages: reglages, rendreReglages: rendreReglages, joue: function () { return !!(audio && !audio.paused); }, courant: courant };
 })();

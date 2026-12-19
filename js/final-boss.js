@@ -917,6 +917,7 @@
             </div>
           </div>
         </div>
+        <button onclick="if(window.AwakCineChemin)AwakCineChemin.jouer();" style="width:100%;padding:13px;margin-bottom:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(251,191,36,0.35);border-radius:14px;color:#fde68a;font-family:'Rajdhani',sans-serif;font-size:0.95em;font-weight:700;letter-spacing:1px;cursor:pointer;">Revoir mon chemin</button>
         <button onclick="document.getElementById('awakFinalVictoryOverlay').remove();if(typeof switchTab==='function')switchTab('game');" style="width:100%;padding:16px;background:linear-gradient(135deg,#fbbf24,#dc2626);border:none;border-radius:14px;color:#1a0e0e;font-family:'Rajdhani',sans-serif;font-size:1em;font-weight:900;letter-spacing:2px;cursor:pointer;text-transform:uppercase;box-shadow:0 8px 30px rgba(251,191,36,0.3);">Retour</button>
       </div>`;
     document.body.appendChild(ov);
@@ -1029,7 +1030,19 @@
       var s = scenes[si];
       if (li < s.lignes.length - 1) { li++; rendreTexte(); return; }
       if (si < scenes.length - 1) { si++; li = 0; poserImage(scenes[si].img); rendreTexte(); return; }
-      parcoursFinal();
+      cheminPuisChiffres();
+    }
+    // v2049 : après les 7 scènes, la cinématique « Ton chemin » (chanson + vrai parcours du
+    // joueur), puis l'écran des chiffres avec « A new dawn » qui revient.
+    var cheminJoue = false;
+    function cheminPuisChiffres() {
+      if (cheminJoue || !window.AwakCineChemin) { parcoursFinal(); return; }
+      cheminJoue = true;
+      try { if (window.AwakMusique && AwakMusique.finAventure) AwakMusique.finAventure(false); } catch (e) { _awkE(e); }
+      AwakCineChemin.jouer({ apres: function () {
+        parcoursFinal();
+        try { if (!fini && window.AwakMusique && AwakMusique.finAventure) AwakMusique.finAventure(true); } catch (e) { _awkE(e); }
+      } });
     }
     function parcoursFinal() {
       var ch = _chiffresFin();
