@@ -86,6 +86,25 @@
       });
       if (D.record) D.record.unite = (typeof window.useKg !== 'undefined' && window.useKg === false) ? 'lb' : 'kg';
     } catch (e) { _e(e); }
+    // v2054 : SOUVENIRS = images des scènes d'histoire que le joueur a vraiment vécues (dans l'ordre du jeu)
+    D.souvenirs = [];
+    try {
+      var EXCL = /(nabdano|n70_avant_fin|face_effacement|monde_efface|\/fb_|\/fin_|quatre_epreuves|rencontre|lacets|malgre_tout|inscription_a_deux|intro_|rang_|victoire)/;
+      var vusS = {}, tous = [];
+      (window.STORY_EVENTS || []).forEach(function (ev) {
+        var c = ev && ev.content, img = c && c.image;
+        if (!img || img.indexOf('images/story/') !== 0 || EXCL.test(img) || vusS[img]) return;
+        var vu = false; try { vu = localStorage.getItem('awakStoryEvt_' + ev.id) === '1'; } catch (e) { _e(e); }
+        var titre = c.title || ''; try { if (typeof window.awakHerosTexte === 'function') titre = window.awakHerosTexte(titre); } catch (e) { _e(e); }
+        vusS[img] = 1; tous.push({ img: img, titre: sansEmoji(titre), vu: vu });
+      });
+      var vecus = tous.filter(function (x) { return x.vu; });
+      // trop peu de scènes vécues (essai) → on complète avec les scènes du jeu, dans l'ordre
+      var src = vecus.length >= 10 ? vecus : vecus.concat(tous.filter(function (x) { return !x.vu; }));
+      var n = Math.min(10, src.length);
+      for (var q = 0; q < n; q++) D.souvenirs.push(src[Math.round(q * (src.length - 1) / Math.max(1, n - 1))]);
+      if (vecus.length < 10) D.souvenirs.sort(function (a, b) { return tous.indexOf(a) - tous.indexOf(b); });
+    } catch (e) { _e(e); }
     try { D.part = (localStorage.getItem('fitproAvatarGender') || 'homme') === 'femme' ? 'Esen' : 'Nyra'; } catch (e) { _e(e); }
     return D;
   }
@@ -111,7 +130,7 @@
     add(25.2, 30, S + 'intro_faille2.webp', 'cc-monte', leg('', 'Les Failles s\'ouvrent', ''));
     var t = 30, pas = 11.8 / D.lieux.length;
     D.lieux.forEach(function (th, i) {
-      var nomL = sty === 'b' && D.nomsLieux[th] ? '<div class="cc-nomlieu">' + esc(D.nomsLieux[th]) + '</div>' : '';
+      var nomL = '';   // v2053 : pas de nom de Faille sous le compteur (demandé par Marc-André)
       add(t, t + pas, 'images/failles/' + th + '.webp', i % 2 ? 'cc-pan' : 'cc-zoom', '<img class="cc-boss" src="images/Monstres/boss_' + th + '.webp" alt="" draggable="false" onerror="this.remove()">' + nomL, { faille: true, fondu: 0.8 });
       t += pas;
     });
@@ -121,11 +140,18 @@
     // Refrain : jusqu'à l'Effaceur
     if (sty === 'b') {
       var SB = [['sousboss_cavalier', '#f59e0b'], ['sousboss_colosse', '#94a3b8'], ['sousboss_ombre', '#a855f7'], ['sousboss_siphon', '#dc2626']];
-      add(55.9, 60.6, S + 'quatre_epreuves.webp', 'cc-pan', '<div class="cc-quatre">' + SB.map(function (m, k) { return '<div class="cc-sb" style="animation-delay:' + (0.2 + k * 0.58).toFixed(2) + 's,' + (2.6 + k * 0.3).toFixed(2) + 's"><i style="background:' + m[1] + '"></i><img src="images/Monstres/' + m[0] + '.webp" alt="" draggable="false"></div>'; }).join('') + '</div>' + leg('', 'Les Quatre Épreuves', 'quatre questions, quatre réponses'), { sombre: true });
-    } else add(55.9, 60.6, S + 'quatre_epreuves.webp', 'cc-pan', leg('', 'Les Quatre Épreuves', 'toutes passées'));
-    add(60.6, 65.2, S + 'fb_prologue.webp', 'cc-monte', leg('AU BOUT DE LA ROUTE', 'L\'Effaceur', '', 'cc-rouge'));
-    add(65.2, 69.9, S + 'fb_climax.webp', 'cc-zoom', '', { flash: true });
-    add(69.9, 74.5, S + 'fin_chute.webp', 'cc-zoom', leg('', 'Il est tombé', '', 'cc-or'));
+      var SV = D.souvenirs || [];
+      function souv(t0, t1, k, avecTitre) { var x = SV[k]; if (!x) return false; add(t0, t1, x.img, 'cc-lent', avecTitre && x.titre ? leg('', '', esc(x.titre), 'cc-souv') : '', { fondu: 1.4 }); return true; }
+      if (!souv(55.9, 60.6, 0, true)) add(55.9, 60.6, S + 'victoire_duo.webp', 'cc-lent', '');
+      if (!souv(60.6, 65.2, 1, true)) add(60.6, 65.2, S + 'sur_epaule.webp', 'cc-lent', '');
+      add(65.2, 69.9, S + 'quatre_epreuves.webp', 'cc-pan', '<div class="cc-quatre">' + SB.map(function (m, k) { return '<div class="cc-sb" style="animation-delay:' + (0.2 + k * 0.58).toFixed(2) + 's,' + (2.6 + k * 0.3).toFixed(2) + 's"><i style="background:' + m[1] + '"></i><img src="images/Monstres/' + m[0] + '.webp" alt="" draggable="false"></div>'; }).join('') + '</div>' + leg('', 'Les Quatre Épreuves', 'quatre questions, quatre réponses'), { sombre: true });
+      add(69.9, 74.5, S + 'fin_chute.webp', 'cc-zoom', leg('', 'L\'Effaceur est tombé', '', 'cc-or'));
+    } else {
+      add(55.9, 60.6, S + 'quatre_epreuves.webp', 'cc-pan', leg('', 'Les Quatre Épreuves', 'toutes passées'));
+      add(60.6, 65.2, S + 'fb_prologue.webp', 'cc-monte', leg('AU BOUT DE LA ROUTE', 'L\'Effaceur', '', 'cc-rouge'));
+      add(65.2, 69.9, S + 'fb_climax.webp', 'cc-zoom', '', { flash: true });
+      add(69.9, 74.5, S + 'fin_chute.webp', 'cc-zoom', leg('', 'Il est tombé', '', 'cc-or'));
+    }
     // Pont musical : le monde revient, ceux qui sont venus
     if (!(sty === 'b' && D.compagnons.length)) add(74.5, 83.3, S + 'fin_monde.webp', 'cc-monte', leg('DEPUIS LE ' + (D.date ? esc(D.date).toUpperCase() : 'PREMIER JOUR'), '<span data-c="' + D.jours + '">0</span> jours', 'pour en arriver là'));
     if (sty === 'b' && D.compagnons.length) {
@@ -138,7 +164,9 @@
     if (!(sty === 'b' && D.compagnons.length)) add(83.3, 92.4, S + (D.compagnons.length ? 'fin_compagnons.webp' : 'victoire_duo.webp'), D.compagnons.length ? 'cc-monte' : 'cc-pan',
       leg('À TES CÔTÉS', esc(D.part), D.compagnons.length ? '' : 'du premier au dernier jour') + (D.compagnons.length ? faces : ''));
     // Pont chanté : calme
-    add(92.4, 102.5, S + 'fin_main.webp', 'cc-lent', '', { fondu: 1.6 });
+    if (sty === 'b' && D.souvenirs && D.souvenirs.length >= 5) {
+      [2, 3, 4].forEach(function (k, j) { var x = D.souvenirs[k]; add(92.4 + j * 3.37, 92.4 + (j + 1) * 3.37, x.img, 'cc-lent', x.titre ? leg('', '', esc(x.titre), 'cc-souv') : '', { fondu: 1.4 }); });
+    } else add(92.4, 102.5, S + 'fin_main.webp', 'cc-lent', '', { fondu: 1.6 });
     // Refrain final : les chiffres
     var ch = [];
     if (D.seances) ch.push([D.seances, 'séances']);
@@ -153,7 +181,8 @@
     var fonds = sty === 'b' ? ['victoire_duo', 'fin_monde', 'sur_epaule', 'dos_a_dos', 'encoches'] : ['victoire_duo', 'sur_epaule', 'mardi_matin', 'dos_a_dos', 'encoches'];
     var pc = 26 / ch.length;
     ch.forEach(function (c, i) {
-      add(102.5 + i * pc, 102.5 + (i + 1) * pc, S + fonds[i] + '.webp', i % 2 ? 'cc-pan' : 'cc-zoom',
+      var fondS = (sty === 'b' && D.souvenirs && D.souvenirs[5 + i]) ? D.souvenirs[5 + i].img : S + fonds[i] + '.webp';
+      add(102.5 + i * pc, 102.5 + (i + 1) * pc, fondS, i % 2 ? 'cc-pan' : 'cc-zoom',
         '<div class="cc-chiffre">' + (c[2] ? '<div class="cc-sur" style="color:#fbbf24;margin-bottom:8px">' + c[2] + '</div>' : '') + '<div class="cc-num" data-c="' + c[0] + '">0</div><div class="cc-lib">' + c[1] + '</div></div>', { sombre: true, fondu: sty === 'b' ? 1.2 : 0.5 });
     });
     add(128.5, 139.8, S + 'rang_sss_ancre.webp', 'cc-monte', '<div class="cc-final"><div class="cc-sur">NIVEAU ' + D.niveau + '</div><div class="cc-lettre cc-orl">' + RANGS[D.rang] + '</div><div class="cc-sous">Rang atteint</div></div>', { sombre: true });
@@ -199,6 +228,7 @@
     + '#' + ID + ' .cc-vis .cc-sur{animation:ccMonteT .7s ease-out .3s both}'
     + '#' + ID + ' .cc-vis .cc-gros{animation:ccMonteT .8s ease-out .6s both}'
     + '#' + ID + ' .cc-vis .cc-sous{animation:ccMonteT .8s ease-out 1.1s both}'
+    + '#' + ID + ' .cc-souv .cc-sous{font-size:16px;font-style:italic;color:#e2e8f0;letter-spacing:.3px}'
     + '#' + ID + ' .cc-sys .cc-sur,#' + ID + ' .cc-sys .cc-gros{color:#60a8f0}'
     + '#' + ID + ' .cc-rouge .cc-gros{color:#fca5a5;text-shadow:0 0 26px rgba(220,38,38,.7),0 3px 14px #000}'
     + '#' + ID + ' .cc-or .cc-gros{color:#fde68a;text-shadow:0 0 30px rgba(251,191,36,.7),0 3px 14px #000}'
@@ -281,7 +311,7 @@
     + '@media(prefers-reduced-motion:reduce){#' + ID + ' *{animation-duration:.01s!important;animation-delay:0s!important}}';
 
   // v2050 : images plus larges que hautes (montrées dans une bande, sans couper les personnages)
-  var LARGES = /(inscription_a_deux|malgre_tout|rang_s_porte|rang_ss_personne|rang_sss_ancre|quatre_epreuves|victoire_duo|sur_epaule|mardi_matin|dos_a_dos|encoches|lacets|rencontre_)/;
+  var LARGES = /\/(ancre_definition|au_bout_du_couloir|autres_signaux|bandes|boulangerie_faille|cailloux|carnet|carte_rallumee|ce_qui_reste|chambre|chanson|chanson_retrouvee|chen_systeme|cocasse_1|cocasse_2|cocasse_3|cocasse_4|cocasse_5|cocasse_6|cocasse_7|cocasse_8|coin_photo|court_de_lettres|dernier_stock|deuxieme_lampadaire|dispute|dos_a_dos|echo|economie_energie|elise_veille|encoches|esen_rit|face_effacement|face_porte|faux_systeme|fin_ancre|fin_echo|garcon_parc|inscription_a_deux|intro_duo_entrainement_large|intro_duo_separes_large|kira_traces|lacets|le_nom|ligne_de_trop|malgre_tout|marchand|marchand_client|marcus_sac|mardi_matin|moment_suspendu|monde_efface|mur_propre|murmure|n11_deux_silences|n21_question|n23_grimaces|n27_photo_esen|n3_regles_duo|n41_promesse|n4_sentir_failles|n55_esen_tient|n57_caillou_rendu|n5_boulangerie|n70_avant_fin|n7_pari|nyra_sans_blague|offre|photo_ilia|quatre_epreuves|rang_s_porte|rang_ss_personne|rang_sss_ancre|rencontre|rencontre_1|rencontre_2|rencontre_3|rencontre_4|rencontre_5|rencontre_6|rencontre_7|rencontre_8|rencontre_chen|rencontre_elise|rencontre_kira|rencontre_marcus|rencontre_yuna|repos|repos_avant_faille|retour_borne_esen|retour_borne_nyra|seuil|sur_epaule|systeme_revelation|un_visage_revient|une_question|victoire|victoire_duo|voix_familiere|yuna_noyau)\.webp/;   // v2054 : toutes les images d'histoire plus larges que hautes
   // point de cadrage par image (là où sont les visages)
   var FOCUS = { inscription_a_deux: '50% 30%', malgre_tout: '50% 30%', lacets: '50% 45%', rang_s_porte: '50% 40%', quatre_epreuves: '35% 40%', victoire_duo: '50% 25%', sur_epaule: '50% 30%', dos_a_dos: '50% 35%', encoches: '45% 30%', rang_sss_ancre: '50% 45%',
     rencontre_marcus: '50% 30%', rencontre_kira: '50% 30%', rencontre_elise: '50% 30%', rencontre_yuna: '50% 30%', rencontre_chen: '50% 30%', intro_beat1: '50% 40%', intro_beat4: '45% 45%', intro_faille2: '50% 45%', fin_main: '50% 40%', fin_aube: '50% 40%' };
@@ -305,7 +335,7 @@
       else if (sty === 'b' && p.kb !== 'cc-lent' && !p.flash) p.kb = 'cc-doux';   // pas de panoramique : le cadrage reste sur les visages
       html += '<div class="cc-plan' + (p.sombre ? ' cc-sombre' : '') + (large ? ' cc-large' : '') + '" data-p="' + i + '"' + (p.fondu != null ? ' style="transition-duration:' + p.fondu + 's"' : '') + '>'
         + (sty === 'c' || (large && sty === 'b') ? '<div class="cc-flou" style="background-image:url(' + p.img + ')"></div>' : '')
-        + '<div class="cc-img ' + p.kb + '" style="background-image:url(' + p.img + ')' + (large ? '' : ',url(images/story/fin_aube.webp)') + ';background-position:' + cadrage(p.img, large) + ';transform-origin:' + cadrage(p.img, large) + '"></div><div class="cc-voile"></div>' + p.html + '</div>';
+        + '<div class="cc-img ' + p.kb + '" style="background-image:url(' + p.img + ')' + '' + ';background-position:' + cadrage(p.img, large) + ';transform-origin:' + cadrage(p.img, large) + '"></div><div class="cc-voile"></div>' + p.html + '</div>';
     });
     if (sty === 'c') {
       var gp = ''; for (var g = 0; g < 26; g++) gp += '<i class="cc-or-p" style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;--dx:' + ((Math.random() - 0.5) * 80).toFixed(0) + 'px;animation-duration:' + (5 + Math.random() * 6).toFixed(1) + 's;animation-delay:' + (Math.random() * 6).toFixed(1) + 's"></i>';
@@ -323,6 +353,8 @@
       im.onload = function () { if (im.naturalWidth > im.naturalHeight * 1.1) { var el = o.querySelector('.cc-plan[data-p="' + i + '"]'); if (el) { el.classList.add('cc-large'); el.querySelector('.cc-img').style.backgroundImage = 'url(' + p.img + ')'; } } };
       im.src = p.img;
     });
+    // v2053 : images préchargées (sans image de secours : celle de la fin apparaissait au début pendant le chargement)
+    var _pre = L.map(function (p) { var im = new Image(); im.decoding = 'async'; im.src = p.img; return im; });
     var poussiere = o.querySelector('.cc-poussiere'), bal = o.querySelector('.cc-bal');
     var ovfAvant = document.body.style.overflow; document.body.style.overflow = 'hidden';
     requestAnimationFrame(function () { o.classList.add('cc-on'); });
