@@ -3953,9 +3953,9 @@
                     let _chanceB = dropChanceByGrade[grade] || 0.4;
                     try { const _ce = (typeof getActiveCurseEffects === 'function') ? getActiveCurseEffects() : null; if (_ce && _ce.lootMalus > 0) _chanceB *= (1 - _ce.lootMalus); } catch (e) { _awkE(e); }
                     if (Math.random() < _chanceB) {
-                        let riftPool = EQUIPMENT_DATABASE.filter(i => i.riftOnly && i.rarity === pickRarity);
+                        let riftPool = (typeof EQUIPMENT_DATABASE !== 'undefined' ? EQUIPMENT_DATABASE : []).filter(i => i.riftOnly && i.rarity === pickRarity);
                         // Repli : si pas d'item riftOnly de cette rareté, élargir au pool général de la rareté
-                        if (!riftPool.length) riftPool = EQUIPMENT_DATABASE.filter(i => i.rarity === pickRarity);
+                        if (!riftPool.length) riftPool = (typeof EQUIPMENT_DATABASE !== 'undefined' ? EQUIPMENT_DATABASE : []).filter(i => i.rarity === pickRarity);
                         if (riftPool.length) {
                             const won = riftPool[Math.floor(Math.random() * riftPool.length)];
                             const inv = getInventory();

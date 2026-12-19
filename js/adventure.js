@@ -26,6 +26,22 @@ try {
     });
 } catch (e) { _awkE(e); }
 
+// v2064 : si data/items.js n'a pas pu se charger (réseau coupé pendant une
+// mise à jour), EQUIPMENT_DATABASE n'existe pas et tout le calcul des stats
+// plantait (« EQUIPMENT_DATABASE is not defined »). On lit la base par ce
+// garde-fou (liste vide en attendant) et on retente une fois le chargement.
+function _eqDb() {
+    return (typeof EQUIPMENT_DATABASE !== 'undefined' && Array.isArray(EQUIPMENT_DATABASE)) ? EQUIPMENT_DATABASE : [];
+}
+try {
+    if (typeof EQUIPMENT_DATABASE === 'undefined' && !window._awkItemsRetente) {
+        window._awkItemsRetente = true;
+        var _sc = document.createElement('script');
+        _sc.src = 'data/items.js?r=' + Date.now();
+        document.head.appendChild(_sc);
+    }
+} catch (e) { _awkE(e); }
+
 // RARITIES locaux (étendus) — indépendants de items.js
 const RARITIES = {
     common:    { id:'common',    label:'E', labelFull:'Commun',     color:'#94a3b8', bg:'rgba(148,163,184,0.10)', glow:'rgba(148,163,184,0.18)', dropRate:0.60 },
@@ -87,9 +103,9 @@ function getDailyDrops() {
     } catch(e) { return { date:awakJourLocal(), count:0 }; }
 }
 function saveDailyDrops(d) { localStorage.setItem(ADVENTURE_STORAGE.dailyDrops, JSON.stringify(d)); }
-function getItemById(id) { return EQUIPMENT_DATABASE.find(i => i.id === id) || null; }
+function getItemById(id) { return _eqDb().find(i => i.id === id) || null; }
 function getRarityInfo(id) { return RARITIES[id] || RARITIES.common; }
-function getSetById(id) { return EQUIPMENT_SETS[id] || null; }
+function getSetById(id) { return (typeof EQUIPMENT_SETS !== 'undefined' && EQUIPMENT_SETS[id]) || null; }
 
 // ── EQUIP ────────────────────────────────────────────────────────────────
 // ── Rang chasseur et rang item sur la même échelle ────────────────────
@@ -524,7 +540,7 @@ function tryEquipmentDrop(muscle, workoutQuality) {
         const inv = getInventory();
         const hasTome = inv.some(e => e.itemId === 'tome_of_awakening');
         if (hasClass && !hasTome && Math.random() < 0.005) {
-            const tome = EQUIPMENT_DATABASE.find(i => i.id === 'tome_of_awakening');
+            const tome = _eqDb().find(i => i.id === 'tome_of_awakening');
             if (tome) {
                 inv.unshift({ itemId: tome.id, obtainedAt: new Date().toISOString(), id: Date.now() });
                 saveInventory(inv);
@@ -657,7 +673,7 @@ function tryEquipmentDrop(muscle, workoutQuality) {
     // ── Sélection de l'item ──────────────────────────────────────────
     // Les items 'riftOnly' ne droppent QUE dans les Failles (pas en séance normale).
     const allowRiftOnly = (typeof arguments !== 'undefined' && arguments.length > 0 && arguments[arguments.length-1] === 'rift');
-    const dbPool = EQUIPMENT_DATABASE.filter(i => allowRiftOnly ? true : !i.riftOnly);
+    const dbPool = _eqDb().filter(i => allowRiftOnly ? true : !i.riftOnly);
     const candidates = dbPool.filter(i =>
         i.rarity === rarity && (i.muscle === muscle || i.muscle === 'Corps entier')
     );
@@ -1970,10 +1986,10 @@ window.getPlayerEquipStats   = getPlayerEquipStats;
 // Retourne { item, rarity, isSpecial } ou null.
 function grantGuaranteedLegendary(muscle) {
     try {
-        const pool = EQUIPMENT_DATABASE.filter(i =>
+        const pool = _eqDb().filter(i =>
             i.rarity === 'legendary' && (!muscle || i.muscle === muscle || i.muscle === 'Corps entier')
         );
-        const fallback = EQUIPMENT_DATABASE.filter(i => i.rarity === 'legendary');
+        const fallback = _eqDb().filter(i => i.rarity === 'legendary');
         const chosen = (pool.length ? pool : fallback);
         if (!chosen.length) return null;
         const item = chosen[Math.floor(Math.random() * chosen.length)];
@@ -2001,7 +2017,7 @@ function awakCoffreObjet(tierId) {
         idx = Math.min(idx, hr + 2, order.length - 1);
         let pool = [];
         for (let j = idx; j >= 0 && !pool.length; j--) {
-            pool = EQUIPMENT_DATABASE.filter(i => i.rarity === order[j] && !i.riftOnly && i.id !== 'tome_of_awakening');
+            pool = _eqDb().filter(i => i.rarity === order[j] && !i.riftOnly && i.id !== 'tome_of_awakening');
             if (pool.length) idx = j;
         }
         if (!pool.length) return null;
