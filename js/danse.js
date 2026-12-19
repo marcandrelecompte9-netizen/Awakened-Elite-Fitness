@@ -146,9 +146,30 @@
     try {
       _au.volume = volume();
       var p = _au.play();
-      if (p && p.catch) p.catch(function (er) { if (_veut && !(er && er.name === 'AbortError')) passerAuSecours(); });
+      if (p && p.then) p.then(function () { _bloque = false; indice(); }).catch(function (er) {
+        if (!_veut || (er && er.name === 'AbortError')) return;
+        // v2060 : téléphone qui refuse play() hors d'un toucher (Android, reprise après « STATUE ! ») :
+        // on NE passe PAS au synthé (lui aussi bloqué hors toucher, il restait muet jusqu'à la fin) ;
+        // la chanson repart au prochain toucher de l'écran (rattraper) et un indice le dit.
+        if (er && er.name === 'NotAllowedError') { _bloque = true; indice(); return; }
+        passerAuSecours();
+      });
     } catch (e) { _e(e); passerAuSecours(); }
   }
+  var _bloque = false;
+  function indice() {
+    var el = document.getElementById('awkDzSon'); if (!el) return;
+    el.style.display = (_bloque && _veut) ? 'block' : 'none';
+  }
+  // Au moindre toucher pendant la danse : relance la chanson si elle devait jouer mais est arrêtée
+  // (refus du téléphone, ou pause imposée par le système, ex. la voix du renard sur Android).
+  function rattraper() {
+    try {
+      if (!P || P.pause || !_veut || _secours || !_au || !_au.paused) return;
+      jouer();
+    } catch (e) { _e(e); }
+  }
+  ['touchend', 'click', 'pointerup', 'keydown'].forEach(function (ev) { document.addEventListener(ev, rattraper, true); });
   function musique(on) {
     if (on) {
       if (muet()) return;
@@ -156,7 +177,7 @@
       if (_secours) { synthe(true); return; }
       lecteur(); _joue = true; jouer();
     } else {
-      _veut = false; _joue = false;
+      _veut = false; _joue = false; _bloque = false; indice();
       try { if (_au) _au.pause(); } catch (e) { _e(e); }
       if (_secours) synthe(false);
     }
@@ -245,6 +266,7 @@
       +   '<div style="display:flex;align-items:center;gap:6px;font-size:18px;font-weight:900;color:#fff;">' + ico('chrono', 18, '#fde68a') + '<span id="awkDzTotal">' + fmt(P.reste) + '</span></div>'
       + '</div>'
       + '<div id="awkDzScene" style="position:relative;"></div>'
+      + '<div id="awkDzSon" onclick="AwakDanse._son()" style="display:none;margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(250,204,21,0.12);border:2px solid rgba(250,204,21,0.45);font-size:17px;font-weight:900;color:#fde68a;cursor:pointer;">Touche ici pour remettre la musique</div>'
       + '<button onclick="AwakDanse.finir()" style="width:100%;min-height:62px;font-size:20px;margin:14px 0 10px;' + GROS + '">On a fini !</button>'
       + '<div style="display:flex;gap:8px;">'
       +   '<button onclick="AwakDanse.pause()" id="awkDzPause" style="flex:1;min-height:50px;border-radius:16px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:900;color:#fff;background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.18);">Pause</button>'
@@ -296,6 +318,8 @@
 
   function tic() {
     if (!P || P.pause) return;
+    // v2060 : la chanson doit jouer mais s'est arrêtée toute seule (Android) → on la relance
+    try { if (_veut && !_secours && _au && _au.paused && !_au.ended && !_bloque) jouer(); } catch (e) { _e(e); }
     P.actif++; P.reste--; P.resteEtape--;
     var t = document.getElementById('awkDzTotal'); if (t) t.textContent = fmt(P.reste);
     if (P.reste <= 0) { finir(); return; }
@@ -363,7 +387,7 @@
 
   window.AwakDanse = {
     ouvrir: ouvrir, fermer: function () { fermer('awkDanse'); }, lancer: lancer, pause: pause, finir: finir, quitter: quitter,
-    _etat: function () { return P ? { mode: P.mode, reste: P.reste, actif: P.actif, i: P.i, phase: P.phase, pause: P.pause, musique: _joue, secours: _secours, chanson: _au ? String(_au.src).split('/').pop() : '', temps: _au ? Math.round(_au.currentTime * 10) / 10 : 0, enLecture: !!(_au && !_au.paused) } : null; },
-    _avancer: function (s) { for (var k = 0; k < s; k++) tic(); }
+    _etat: function () { return P ? { mode: P.mode, reste: P.reste, actif: P.actif, i: P.i, phase: P.phase, pause: P.pause, musique: _joue, secours: _secours, chanson: _au ? String(_au.src).split('/').pop() : '', temps: _au ? Math.round(_au.currentTime * 10) / 10 : 0, enLecture: !!(_au && !_au.paused), bloque: _bloque } : null; },
+    _son: function () { rattraper(); }, _avancer: function (s) { for (var k = 0; k < s; k++) tic(); }
   };
 })();
