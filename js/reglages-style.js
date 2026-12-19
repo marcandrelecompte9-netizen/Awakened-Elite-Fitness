@@ -4,7 +4,7 @@
    contenu) : ce fichier ajoute seulement, à chaque ouverture de
    l'onglet, une pastille (ou une photo) devant chaque titre, une
    carte du profil en haut et des intertitres de groupe.
-   Piste A « liste groupée » choisie ; window._awkRegStyle = 'b' | 'c' | 'avant' = autres rendus.
+   Piste B « pastilles + profil » choisie (v2047, après la A) ; window._awkRegStyle = 'a' | 'c' | 'avant' = autres rendus.
    ============================================================ */
 (function () {
   'use strict';
@@ -130,7 +130,7 @@
   function habiller() {
     var tab = document.getElementById('settingsTab');
     if (!tab) return;
-    var st = window._awkRegStyle || 'a';   // piste A choisie par Marc-André
+    var st = window._awkRegStyle || 'b';   // v2047 : piste B choisie par Marc-André (après la A)
     nettoyer(tab);
     if (st === 'avant') return;
     css();
