@@ -39332,6 +39332,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const _wasFinalBoss = currentWorkout && currentWorkout._isFinalBoss;
             window._awakFinSansFile = !!_wasFinalBoss;   // v1413 : la victoire finale ne fait pas la file
             if (_wasFinalBoss) window._awakFinaleVerrou = Date.now();   // v2048 : rien par-dessus la fin
+            // v2052 : la chute (ou la défaite) part tout de suite (avant : 2,5 s de « Bravo » qui
+            // disparaissait aussitôt) ; l'écran « Bravo » se voit en sortant de la victoire.
             window._awakSeanceFinieIci = true;            // v1413 : visite de l'Accueil remise à la prochaine ouverture
             // v1480 : victoire SEULEMENT s'il est tombé ; sinon défaite, tout est à refaire
             // v1487 : la victoire exige la PREUVE qu'il est tombé (_bossVaincu, posé au coup
@@ -39344,14 +39346,14 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const _pctR = Math.max(1, Math.round(_fbReste / (currentWorkout._bossHpMax || 1) * 100));
                 const _plch = !!currentWorkout._bossPlancher;
                 const _mort = !!currentWorkout._joueurMort;
-                try { setTimeout(() => window.awakFinalDefaite(_pctR, _plch, _mort), 2500); } catch (e) { _awkE(e); }
+                try { setTimeout(() => window.awakFinalDefaite(_pctR, _plch, _mort), 0); } catch (e) { _awkE(e); }
             } else if (_wasFinalBoss && currentWorkout._essaiDev) {
                 // v1482 : essai du mode développeur → visuels de victoire, rien d'enregistré
                 window._awakFinEssai = true;
-                try { setTimeout(() => awakShowFinalBossVictory(), 2500); } catch(e) { _awkE(e); }
+                try { setTimeout(() => awakShowFinalBossVictory(), 0); } catch(e) { _awkE(e); }
             } else if (_wasFinalBoss && typeof awakOnFinalBossComplete === 'function') {
                 try { awakOnFinalBossComplete(); } catch(e) { _awkE(e); }
-                try { setTimeout(() => awakShowFinalBossVictory(), 2500); } catch(e) { _awkE(e); }
+                try { setTimeout(() => awakShowFinalBossVictory(), 0); } catch(e) { _awkE(e); }
             }
             clearActiveWorkoutState(); // Nettoyer l'état de séance persisté
             // 👥 SÉANCE À PLUSIEURS : enregistrer la séance chez chaque
