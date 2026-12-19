@@ -26775,7 +26775,8 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
         // (rang, monstre, PV restants, jours avant rupture) et à 1 tap.
         function awakRenderListeFailles() {
             let rifts = [];
-            try { rifts = (awakRiftsLoad() || []).filter(r => !r.completed && r.state !== 'exploded'); } catch (e) { _awkE(e); }
+            // v2054 : l'Abysse n'a plus sa ligne ici, elle est dans sa propre carte « Descente infinie » (avant : 2 cadres pour la même chose)
+            try { rifts = (awakRiftsLoad() || []).filter(r => !r.completed && r.state !== 'exploded' && !r.isAbyss); } catch (e) { _awkE(e); }
             if (!rifts.length) return '';
             const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
             const ico = (n, px, c) => (window.AwakIcon && AwakIcon.get) ? AwakIcon.get(n, px, c) : '';
@@ -32162,23 +32163,45 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             } catch(e) { _awkE(e); }
 
             // ── 🕳️ L'ABYSSE — descente infinie (apparaît après l’Effaceur vaincu) ──
+            // v2054 : un seul cadre. Le palier en cours (monstre, PV) est dans la carte,
+            // la Faille d'Abysse n'a plus de ligne à part dans la liste des Failles.
             try {
                 if (typeof awakAbyssUnlocked === 'function' && awakAbyssUnlocked()) {
                     const record = (typeof awakAbyssRecord === 'function') ? awakAbyssRecord() : 0;
                     const next = ((typeof awakAbyssDepth === 'function') ? awakAbyssDepth() : 0) + 1;
-                    const cardAbyss = document.createElement('div');
-                    cardAbyss.style.cssText = 'margin-top:10px;background:linear-gradient(135deg,rgba(124,58,237,0.16),rgba(15,10,30,0.4));border:1.5px solid rgba(124,58,237,0.45);border-radius:16px;padding:16px;cursor:pointer;position:relative;overflow:hidden;';
-                    cardAbyss.onclick = function(){ if (typeof awakOpenAbyss === 'function') awakOpenAbyss(); };
-                    cardAbyss.innerHTML = `
-                        <div style="display:flex;align-items:center;gap:13px;">
-                            <div style="font-size:2.4em;flex-shrink:0;">🕳️</div>
-                            <div style="flex:1;min-width:0;">
-                                <div style="font-family:'Rajdhani',sans-serif;font-size:0.62em;letter-spacing:2px;color:#a78bfa;font-weight:700;text-transform:uppercase;">Descente infinie</div>
-                                <div style="font-family:'Rajdhani',sans-serif;font-size:1.2em;font-weight:700;color:#fff;letter-spacing:1px;">L'Abysse</div>
-                                <div style="font-size:0.74em;color:#94a3b8;margin-top:2px;">Palier ${next} à affronter · Record : ${record}</div>
-                            </div>
-                            <div style="font-size:1.4em;color:#a78bfa;flex-shrink:0;">▾</div>
-                        </div>`;
+                    let ar = null;
+                    try {
+                        ar = (awakRiftsLoad() || []).find(r => r.isAbyss && !r.completed) || null;
+                        if (!ar && typeof awakCheckAbyss === 'function') ar = awakCheckAbyss();
+                    } catch (e) { _awkE(e); }
+                    const col = '#a78bfa';
+                    const w = ar && ar.waves && ar.waves[0];
+                    const bossNom = w ? String(w.name || '') : '';
+                    const pct = (w && w.hpMax) ? Math.max(0, Math.min(100, Math.round(Math.max(0, w.hpCurrent == null ? w.hpMax : w.hpCurrent) / w.hpMax * 100))) : 100;
+                    let mon = '';
+                    try { mon = (bossNom && window.AwakRiftVis && AwakRiftVis.monstre) ? AwakRiftVis.monstre(bossNom, '#7c3aed', 100, false) : ''; } catch (e) { _awkE(e); }
+                    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+                    const palier = (ar && ar.abyssDepth) || next;
+                    const cardAbyss = document.createElement('button');
+                    cardAbyss.type = 'button';
+                    cardAbyss.style.cssText = 'margin-top:10px;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:106px;text-align:left;cursor:pointer;font-family:inherit;color:#e2e8f0;'
+                        + 'padding:12px 12px 12px ' + (mon ? '114px' : '16px') + ' !important;border-radius:16px;overflow:hidden;border:1.5px solid rgba(124,58,237,0.45);'
+                        + 'background:radial-gradient(circle at 56px 50%,rgba(124,58,237,0.25),transparent 120px),linear-gradient(135deg,rgba(124,58,237,0.16),rgba(15,10,30,0.4)) !important;box-shadow:none;';
+                    cardAbyss.onclick = function () {
+                        if (ar && typeof awakOpenRiftBriefing === 'function') awakOpenRiftBriefing(ar.id);
+                        else if (typeof awakOpenAbyss === 'function') awakOpenAbyss();
+                    };
+                    cardAbyss.innerHTML =
+                        (mon ? '<div style="position:absolute;left:0;top:0;bottom:0;width:130px;display:flex;align-items:center;justify-content:center;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,#000 55%,transparent 100%);pointer-events:none;filter:drop-shadow(0 0 12px rgba(124,58,237,0.5));">' + mon + '</div>' : '')
+                        + '<div style="position:relative;flex:1;min-width:0;">'
+                        +   '<div style="font-family:\'Rajdhani\',sans-serif;font-size:0.62em;letter-spacing:2px;color:' + col + ';font-weight:700;text-transform:uppercase;">Descente infinie · Palier ' + palier + '</div>'
+                        +   '<div style="font-family:\'Rajdhani\',sans-serif;font-size:1.2em;font-weight:700;color:#fff;letter-spacing:1px;">L\'Abysse</div>'
+                        +   '<div style="font-size:0.72em;color:#94a3b8;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (bossNom ? esc(bossNom) + ' · ' : '') + 'Record : ' + record + '</div>'
+                        +   (w ? '<div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;margin-top:7px;"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#7c3aedaa,' + col + ');border-radius:99px;"></div></div>'
+                            + '<div style="font-size:0.62em;color:#7c8aa0;margin-top:4px;font-weight:700;">PV ' + pct + ' %</div>' : '')
+                        + '</div>'
+                        + '<div style="position:relative;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(167,139,250,0.13);border:1px solid rgba(167,139,250,0.47);">'
+                        +   ((window.AwakIcon && AwakIcon.get) ? AwakIcon.get('epee', 16, col) : '') + '</div>';
                     tab.appendChild(cardAbyss);
                 }
             } catch(e) { _awkE(e); }
