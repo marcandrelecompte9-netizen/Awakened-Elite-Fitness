@@ -410,8 +410,8 @@
     + 'body.awk-enfant.in-session #awakSuivantBtn > span:first-child{font-size:20px!important;font-weight:900!important;color:#fff!important;letter-spacing:0!important;text-transform:none!important;}'
     + 'body.awk-enfant.in-session #exerciseView #exerciseName{font-size:28px!important;color:#fff!important;}'
     + 'body.awk-enfant.in-session #awkKidConsigne{display:block;}'
-    + '#awkKidConsigne{display:none;margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(56,189,248,0.1);border:2px solid rgba(56,189,248,0.35);color:#e0f2fe;font-size:17px;font-weight:800;line-height:1.35;text-align:center;}'
-    + '#awkKidConsigne.avec-renard{display:none;text-align:left;}body.awk-enfant.in-session #awkKidConsigne.avec-renard{display:block;}'
+    + '#awkKidConsigne{display:none;margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(56,189,248,0.1);border:2px solid rgba(56,189,248,0.35);color:#e0f2fe;font-size:17px;font-weight:800;line-height:1.35;text-align:center;}'
+    + '#awkKidConsigne.avec-renard{display:none;text-align:left;}body.awk-enfant.in-session #exerciseVisualFrame + #awkKidConsigne{margin-bottom:110px;}body.awk-enfant.in-session #awkKidConsigne.avec-renard{display:block;}'
     + '@keyframes awkRenardSaut{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-22px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}'
     + '@keyframes awkRenardEntre{from{transform:scale(0.4) translateY(40px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}'
     + 'body:has(#awkKidFin) .toast-container{display:none!important;}'
@@ -1204,7 +1204,11 @@
       encourager(ex);
       var nomEl = document.getElementById('exerciseName'); if (!nomEl) return;
       var c = document.getElementById('awkKidConsigne');
-      if (!c) { c = document.createElement('div'); c.id = 'awkKidConsigne'; nomEl.parentNode.insertBefore(c, nomEl.nextSibling); }
+      if (!c) { c = document.createElement('div'); c.id = 'awkKidConsigne'; }
+      // v2061 : sous l'image (demandé par Marc-André) ; avant : sous le nom
+      var img = document.getElementById('exerciseVisualFrame');
+      if (img && img.parentNode === nomEl.parentNode) { if (img.nextSibling !== c) img.parentNode.insertBefore(c, img.nextSibling); }
+      else if (c.parentNode !== nomEl.parentNode) nomEl.parentNode.insertBefore(c, nomEl.nextSibling);
       // v2059 : consigne détaillée (étapes numérotées + astuce), plus une seule phrase
       var fi = (window.AwakConsignesEnfant && AwakConsignesEnfant.pour(ex)) || { t: (ex && ex.instructions && ex.instructions[0]) || '', e: [], a: '' };
       var t = fi.t || '';
