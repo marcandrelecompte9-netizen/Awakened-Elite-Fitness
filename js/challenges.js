@@ -3,6 +3,14 @@
 // "Le Système" impose des défis. Échec = conséquences.
 // ═══════════════════════════════════════════════════════════════════════
 
+// v2041 : getAdventureEnabled vit dans adventure.js (IIFE, exporté en fin de
+// fichier). Si ce fichier n'est pas chargé ou plante avant l'export, un appel
+// direct levait « getAdventureEnabled is not defined » au lancement.
+function _chAdvOn() {
+    try { return typeof window.getAdventureEnabled === 'function' && !!window.getAdventureEnabled(); }
+    catch (e) { return false; }
+}
+
 const CHALLENGE_STORAGE = {
     active:    'fitpro_active_challenge',
     history:   'fitpro_challenge_history',
@@ -982,7 +990,7 @@ function applyChallengeReward(challenge) {
 
 
 function generateChallenge() {
-    if (!getAdventureEnabled()) return null;
+    if (!_chAdvOn()) return null;
 
     // 🔒 Les défis du Système n'apparaissent qu'à partir du rang D (niveau 6),
     // pour ne pas décourager les nouveaux chasseurs (rang E).
@@ -1097,7 +1105,7 @@ function isChallengeCompleted(challenge) {
 
 // ── Appelé après chaque séance pour vérifier ──────────────────────────
 function checkChallengeOnWorkoutComplete() {
-    if (!getAdventureEnabled()) return;
+    if (!_chAdvOn()) return;
     const challenge = getActiveSystemChallenge();
     if (!challenge || challenge.status !== 'active') return;
 
@@ -1143,7 +1151,7 @@ function failChallenge(challenge) {
 
 // ── Check au démarrage de l'app ────────────────────────────────────────
 function checkExpiredChallengeOnLoad() {
-    if (!getAdventureEnabled()) return;
+    if (!_chAdvOn()) return;
     const challenge = getActiveSystemChallenge();
     if (!challenge || challenge.status !== 'active') return;
     if (isChallengeExpired(challenge) && !isChallengeCompleted(challenge)) {
@@ -1343,7 +1351,7 @@ function showChallengeResultModal(challenge, success, message, penaltyData, rewa
 // RENDU UI — Section défi dans l'onglet aventure
 // ═══════════════════════════════════════════════════════════════════════
 function renderChallengeSection() {
-    if (!getAdventureEnabled()) return '';
+    if (!_chAdvOn()) return '';
 
     // 🔒 Cacher toute la section des défis avant le rang D (niveau 6),
     // pour ne pas décourager les nouveaux chasseurs.
@@ -1508,7 +1516,7 @@ function startChallengeTimer() {
 // de relancer le tirage en rouvrant l'app. Pour forcer un défi (tests),
 // utiliser forceNewChallenge().
 function maybeRollSystemChallenge(force) {
-    if (!getAdventureEnabled()) return;
+    if (!_chAdvOn()) return;
     checkExpiredChallengeOnLoad();
 
     // 🎲 UN SEUL TIRAGE PAR JOUR (v849)
@@ -1545,7 +1553,7 @@ window.maybeRollSystemChallenge = maybeRollSystemChallenge;
 
 // ── Init ────────────────────────────────────────────────────────────────
 function initChallengeSystem() {
-    if (!getAdventureEnabled()) return;
+    if (!_chAdvOn()) return;
     // Chargement à froid : tirage immédiat (sans cooldown)…
     maybeRollSystemChallenge(true);
     // …puis on écoute les REPRISES de l'app (PWA revenant au premier plan) pour
@@ -1786,7 +1794,7 @@ function dismissSystemMessage(el) {
 // ── Planificateur de messages aléatoires ─────────────────────────────
 // Apparaît 1 à 3 fois par session, à des intervalles imprévisibles
 function startSystemRandomMessages() {
-    if (!getAdventureEnabled()) return;
+    if (!_chAdvOn()) return;
 
     function scheduleNext() {
         // Intervalle aléatoire entre 2 et 8 minutes

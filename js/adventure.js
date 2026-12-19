@@ -4,6 +4,10 @@ if (typeof window.awakJourLocal !== 'function') window.awakJourLocal = function 
 // ═══════════════════════════════════════════════════════════════════════
 (function() {
 'use strict';
+// v2041 : exporté dès le début (déclaration hissée) pour rester disponible
+// même si une ligne plus bas plante avant l'export de fin de fichier.
+window.getAdventureEnabled = getAdventureEnabled;
+window.setAdventureEnabled = setAdventureEnabled;
 
 // 🚹🚺 Icônes SVG silhouette homme / femme (pour le bouton de changement d'avatar)
 const GENDER_SVG = {
