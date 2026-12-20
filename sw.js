@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2074';
+const CACHE_NAME = 'awakened-v2075';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -116,11 +116,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2074',
-  './icons/icon-192.png?v=2074',
-  './icons/icon-512.png?v=2074',
-  './icons/icon-192-maskable.png?v=2074',
-  './icons/icon-512-maskable.png?v=2074',
+  './manifest.json?v=2075',
+  './icons/icon-192.png?v=2075',
+  './icons/icon-512.png?v=2075',
+  './icons/icon-192-maskable.png?v=2075',
+  './icons/icon-512-maskable.png?v=2075',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -312,7 +312,9 @@ function cleImage(url) { return url.split('?')[0]; }
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 2065, fichiers: [
+const IMAGES_REMPLACEES = { rev: 2075, fichiers: [
+  // v2075 : images d'exercices 411-420 refaites (413 Tire-bouchon, 414 Towel Pull-Up grip et 416 Tractions pronation pas reçues)
+  './images/exercises/Tirage_vertical_large.webp', './images/exercises/Tire_Flip__retourné_de_pneu_.webp', './images/exercises/Traction_sur_barre_fixe.webp', './images/exercises/Tractions_supination.webp', './images/exercises/Treadmill_HIIT.webp', './images/exercises/Treadmill_Incline_Walk.webp', './images/exercises/Treadmill_Sprint.webp',
   // v2065 : images d'exercices 401-410 refaites (401 Straight Arm Pushdown et 404 T-Bar Row machine pas reçues)
   './images/exercises/Swiss_Ball_Crunch.webp', './images/exercises/Swiss_Ball_Pike.webp', './images/exercises/Tapis_roulant_intervalles.webp', './images/exercises/Thruster.webp', './images/exercises/Upright_Row_haltères.webp', './images/exercises/Tirage_nuque_prise_large.webp', './images/exercises/Tirage_poulie_basse_câble.webp', './images/exercises/Tirage_unilatéral_câble.webp',
   // v2040 : images d'exercices 391-400 refaites (396 Stair Climbing et 397 StairMaster pas reçues)

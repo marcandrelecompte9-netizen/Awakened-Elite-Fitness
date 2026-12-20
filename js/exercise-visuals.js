@@ -2012,7 +2012,14 @@ var EXERCISE_IMAGES_V3 = {
   "Tirage menton": "Upright_Row_haltères.webp",
   "Tirage nuque poulie haute": "Tirage_nuque_prise_large.webp",
   "Tirage poulie basse câble": "Tirage_poulie_basse_câble.webp",
-  "Tirage unilatéral câble": "Tirage_unilatéral_câble.webp"
+  "Tirage unilatéral câble": "Tirage_unilatéral_câble.webp",
+  "Tirage vertical large": "Tirage_vertical_large.webp",
+  "Tire Flip (retourné de pneu)": "Tire_Flip__retourné_de_pneu_.webp",
+  "Traction sur barre fixe": "Traction_sur_barre_fixe.webp",
+  "Tractions supination": "Tractions_supination.webp",
+  "Treadmill HIIT": "Treadmill_HIIT.webp",
+  "Treadmill Incline Walk": "Treadmill_Incline_Walk.webp",
+  "Treadmill Sprint": "Treadmill_Sprint.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
