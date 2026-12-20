@@ -330,6 +330,14 @@
       }
       return;
     }
+    // v2069 : Effaceur déjà vaincu → demander avant de relancer le combat
+    // (avant, toucher la carte lançait le combat aussitôt).
+    if (!essai && !(opts && opts.confirme) && isFinalDefeated() && typeof window.showConfirm === 'function') {
+      window.showConfirm('Tu as déjà vaincu l’Effaceur. Veux-tu l’affronter de nouveau ? Le combat commence dès que tu confirmes.',
+        function () { startFinalBoss(Object.assign({}, opts || {}, { confirme: true })); }, null,
+        { title: 'REJOUER LE COMBAT FINAL', subtitle: 'L’Effaceur', confirmLabel: 'Affronter', cancelLabel: 'Pas maintenant' });
+      return;
+    }
     // v2033 : la cinématique « vers l'Effaceur » passe avant le premier combat si elle n'a pas été vue
     if (!essai && !(opts && opts.apresCine) && !isFinalDefeated() && window.AwakCineFinale && !window.AwakCineFinale.vue()) {
       window.AwakCineFinale.jouer({ direct: true });
