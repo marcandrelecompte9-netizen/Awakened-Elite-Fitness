@@ -308,6 +308,32 @@
     + '#' + ID + '.cc-sty-c .cc-chiffre:before,#' + ID + '.cc-sty-c .cc-chiffre:after{content:"";display:block;height:1px;max-width:220px;margin:14px auto;background:linear-gradient(90deg,transparent,#fbbf24,transparent)}'
     // piste A : battement
     + '#' + ID + '.cc-sty-a .cc-plan.cc-vis .cc-img{scale:var(--cc-pouls,1)}'
+    // v2072 : pistes de rendu des images larges (window._awkCheminPiste) — 'd' photos qui s'empilent,
+    // 'e' mosaïque (3 images l'une sous l'autre), 'f' pellicule qui monte. Base : piste B.
+    + '#' + ID + ' .cc-table{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at 50% 40%,#1c1915 0%,#0a0908 70%)}'
+    + '#' + ID + '.cc-p-e .cc-table,#' + ID + '.cc-p-f .cc-table{background:radial-gradient(ellipse at 50% 40%,#111827 0%,#030306 72%)}'
+    + '#' + ID + '.cc-pile-on .cc-table{opacity:1}'
+    + '#' + ID + ' .cc-plan.cc-pil{z-index:var(--z,1)}'
+    + '#' + ID + ' .cc-plan.cc-pile{opacity:1}'
+    + '#' + ID + ' .cc-pil .cc-flou{display:none}'
+    + '#' + ID + '[class*="cc-p-"] .cc-large.cc-pil .cc-voile{background:linear-gradient(180deg,transparent 0%,transparent 66%,rgba(0,0,0,.82) 84%,#000 100%)}'
+    + '#' + ID + ' .cc-pile:not(.cc-vis) .cc-voile,#' + ID + ' .cc-pile:not(.cc-vis) .cc-leg{opacity:0;transition:opacity .6s}'
+    + '#' + ID + ' .cc-pile:not(.cc-vis) .cc-img{filter:brightness(.55)}'
+    + '#' + ID + '[class*="cc-p-"] .cc-large.cc-pil .cc-img{-webkit-mask-image:none;mask-image:none;background-size:cover;transition:filter 1s,top 1.4s cubic-bezier(.3,.7,.2,1)}'
+    // d : photos
+    + '#' + ID + '.cc-p-d .cc-large.cc-pil .cc-img{left:5%;right:5%;bottom:auto;top:var(--top,28%);height:auto;aspect-ratio:16/10;border:7px solid #f3eee3;border-bottom-width:26px;border-radius:2px;box-shadow:0 22px 44px rgba(0,0,0,.75);transform:rotate(var(--rot,0deg))}'
+    + '@keyframes ccPose{from{opacity:0;transform:translateY(-40px) scale(1.18) rotate(0deg)}to{opacity:1;transform:rotate(var(--rot,0deg))}}'
+    + '#' + ID + '.cc-p-d .cc-large.cc-pil.cc-anim .cc-img{animation:ccPose 1s cubic-bezier(.2,.8,.2,1) both}'
+    // e : mosaïque
+    + '#' + ID + '.cc-p-e .cc-large.cc-pil .cc-img{left:0;right:0;bottom:auto;top:calc(10% + var(--slot,0) * 26.4%);height:26%;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}'
+    + '@keyframes ccGlisse{from{opacity:0;transform:translateX(calc(var(--dir,1) * 40%))}to{opacity:1;transform:none}}'
+    + '#' + ID + '.cc-p-e .cc-large.cc-pil.cc-anim .cc-img{animation:ccGlisse 1.1s cubic-bezier(.2,.8,.2,1) both}'
+    + '#' + ID + '.cc-p-e .cc-large.cc-pil .cc-leg{bottom:calc(9% + 14px)}'
+    // f : pellicule
+    + '#' + ID + '.cc-p-f .cc-large.cc-pil .cc-img{left:3%;right:3%;bottom:auto;top:calc(29% - var(--r,0) * 40%);height:auto;aspect-ratio:16/10;border:solid #0b0b0d;border-width:12px 22px;border-image:repeating-linear-gradient(180deg,#0b0b0d 0 7px,#d6d3cc 7px 14px,#0b0b0d 14px 21px) 0 22 / 12px 22px;box-shadow:0 0 0 1px #222,0 20px 50px rgba(0,0,0,.8)}'
+    + '#' + ID + '.cc-p-f .cc-large.cc-pil .cc-img,#' + ID + '.cc-p-f .cc-large.cc-pil.cc-anim .cc-img{animation:none}'
+    + '@keyframes ccMonteF{from{opacity:0;transform:translateY(46vh)}to{opacity:1;transform:none}}'
+    + '#' + ID + '.cc-p-f .cc-large.cc-pil.cc-anim.cc-neuf .cc-img{animation:ccMonteF 1.5s cubic-bezier(.3,.7,.2,1) both}'
     + '@media(prefers-reduced-motion:reduce){#' + ID + ' *{animation-duration:.01s!important;animation-delay:0s!important}}';
 
   // v2050 : images plus larges que hautes (montrées dans une bande, sans couper les personnages)
@@ -323,6 +349,9 @@
     enCours = true;
     if (!document.getElementById('awkCheminCss')) { var st = document.createElement('style'); st.id = 'awkCheminCss'; st.textContent = CSS; document.head.appendChild(st); }
     var sty = opts.style || window._awkCheminStyle || 'b';   // v2050 : piste B choisie ; 'avant' = rendu v2049
+    var piste = opts.piste || window._awkCheminPiste || 'd';   // v2072 : 'd' photos (choisie par Marc-André) | 'e' mosaïque | 'f' pellicule | 'non' = bande v2050
+    if (piste === 'non') piste = '';
+    if (sty !== 'b') piste = '';   // les pistes de photos ne vont qu'avec le rendu B
     if (sty === 'avant') sty = '';
     var D = donnees(), L = plans(D, sty);
     var o = document.createElement('div');
@@ -333,7 +362,9 @@
       var large = sty === 'b' && LARGES.test(p.img);
       if (large) p.kb = 'cc-lent';
       else if (sty === 'b' && p.kb !== 'cc-lent' && !p.flash) p.kb = 'cc-doux';   // pas de panoramique : le cadrage reste sur les visages
-      html += '<div class="cc-plan' + (p.sombre ? ' cc-sombre' : '') + (large ? ' cc-large' : '') + '" data-p="' + i + '"' + (p.fondu != null ? ' style="transition-duration:' + p.fondu + 's"' : '') + '>'
+      var pil = piste && large && !p.sombre && !/cc-rangE|cc-echelle|cc-final|cc-titre/.test(p.html);
+      var stPil = pil ? '--rot:' + ((i % 2 ? 1 : -1) * (1.5 + (i * 7 % 5) * 0.6)).toFixed(1) + 'deg;--top:' + (24 + (i * 11 % 4) * 2.5) + '%;' : '';
+      html += '<div class="cc-plan' + (p.sombre ? ' cc-sombre' : '') + (large ? ' cc-large' : '') + (pil ? ' cc-pil' : '') + '" data-p="' + i + '" style="' + stPil + (p.fondu != null ? 'transition-duration:' + p.fondu + 's' : '') + '">'
         + (sty === 'c' || (large && sty === 'b') ? '<div class="cc-flou" style="background-image:url(' + p.img + ')"></div>' : '')
         + '<div class="cc-img ' + p.kb + '" style="background-image:url(' + p.img + ')' + '' + ';background-position:' + cadrage(p.img, large) + ';transform-origin:' + cadrage(p.img, large) + '"></div><div class="cc-voile"></div>' + p.html + '</div>';
     });
@@ -344,8 +375,10 @@
     html += '<div class="cc-compteur"><b>0</b><span>FAILLES FERMÉES</span></div><div class="cc-flash"></div>'
       + '<div class="cc-bande cc-haut"></div><div class="cc-bande cc-bas"></div><div class="cc-barre"><i></i></div>'
       + '<button type="button" class="cc-passer" data-cc="passer">Passer</button>';
+    if (piste) html = '<div class="cc-table"></div>' + html;
     o.innerHTML = html;
     if (sty) o.classList.add('cc-sty-' + sty);
+    if (piste) o.classList.add('cc-p-' + piste);
     document.body.appendChild(o);
     // piste C : les images plus larges que hautes s'affichent entières sur leur propre fond flou
     if (sty === 'c') L.forEach(function (p, i) {
@@ -386,6 +419,21 @@
     }
 
     var cour = -1, fini = false, raf = 0, rangVu = -1, etapeFin = 0;
+    // v2072 : les images larges qui se suivent restent à l'écran (photos, mosaïque, pellicule)
+    var pile = [];
+    function lacher(j) { var el = plansEl[j]; el.classList.remove('cc-pile'); setTimeout(function () { if (!el.classList.contains('cc-pile') && !el.classList.contains('cc-vis')) el.style.removeProperty('--z'); }, 1600); }
+    function empiler(i) {
+      var el = plansEl[i];
+      if (!el.classList.contains('cc-pil')) { pile.forEach(lacher); pile = []; o.classList.remove('cc-pile-on'); return; }
+      o.classList.add('cc-pile-on');
+      if (piste === 'e' && pile.length >= 3) { pile.forEach(lacher); pile = []; }
+      el.style.setProperty('--slot', pile.length % 3); el.style.setProperty('--dir', pile.length % 2 ? -1 : 1);
+      pile.push(i);
+      var max = piste === 'd' ? 5 : piste === 'f' ? 2 : 3;
+      while (pile.length > max) lacher(pile.shift());
+      el.classList.add('cc-neuf'); setTimeout(function () { el.classList.remove('cc-neuf'); }, 1600);
+      pile.forEach(function (j, k) { var r = pile.length - 1 - k, e2 = plansEl[j]; e2.classList.add('cc-pile'); e2.style.setProperty('--r', r); e2.style.setProperty('--z', Math.max(1, 4 - r)); });
+    }
     function compte(el, t0, dur, t) {
       var v = +el.getAttribute('data-c') || 0, k = Math.max(0, Math.min(1, (t - t0) / dur));
       k = 1 - Math.pow(1 - k, 3);
@@ -404,6 +452,7 @@
         // v2051 : le mouvement de l'image reste sur le plan qui s'efface (avant : retiré avec cc-vis,
         // l'image reprenait d'un coup sa taille pendant le fondu = saccade) ; il repart sur le nouveau.
         plansEl[i].classList.remove('cc-anim'); void plansEl[i].offsetWidth; plansEl[i].classList.add('cc-anim');
+        if (piste) empiler(i);
         var p = L[i];
         if (bal && !p.faille && i > 0) { bal.classList.remove('cc-go-bal'); void bal.offsetWidth; bal.classList.add('cc-go-bal'); }
         if (p.flash) { flash.style.transition = 'none'; flash.style.opacity = '.9'; void flash.offsetWidth; flash.style.transition = 'opacity 1.4s'; flash.style.opacity = '0'; }
