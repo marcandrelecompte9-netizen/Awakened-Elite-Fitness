@@ -187,7 +187,7 @@
     });
     add(128.5, 139.8, S + 'rang_sss_ancre.webp', 'cc-monte', '<div class="cc-final"><div class="cc-sur">NIVEAU ' + D.niveau + '</div><div class="cc-lettre cc-orl">' + RANGS[D.rang] + '</div><div class="cc-sous">Rang atteint</div></div>', { sombre: true });
     // Outro
-    add(139.8, DUREE + 60, S + 'fin_aube.webp', 'cc-lent', '<div class="cc-fin"><p class="cc-f1">Le monde ne s\'efface plus.</p><div class="cc-f2">AWAKENED</div><p class="cc-f3">Chaque séance a compté.</p><button type="button" class="cc-go" data-cc="fin">Continuer</button></div>', { fondu: 1.4, outro: true });
+    add(139.8, DUREE + 60, S + 'fin_route.webp', 'cc-lent', '<div class="cc-fin"><p class="cc-f1">Le monde ne s\'efface plus.</p><div class="cc-f2">AWAKENED</div><p class="cc-f3">Chaque séance a compté.</p><button type="button" class="cc-go" data-cc="fin">Continuer</button></div>', { fondu: 1.4, outro: true });
     return P;
   }
 
