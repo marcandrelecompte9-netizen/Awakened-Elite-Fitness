@@ -1072,7 +1072,7 @@
     }
     function parcoursFinal() {
       var ch = _chiffresFin();
-      fond.innerHTML = ''; poserImage('fin_aube'); fond.style.transition = 'opacity 1s'; fond.style.opacity = '0.4';
+      fond.innerHTML = ''; poserImage('fin_route');   /* v2074 : même image que la fin de « Ton chemin » */ fond.style.transition = 'opacity 1s'; fond.style.opacity = '0.4';
       bas.parentNode.querySelector('.af-passer') && bas.parentNode.querySelector('.af-passer').remove();
       bas.style.top = '0'; bas.style.alignItems = 'center'; bas.style.overflowY = 'auto';
       bas.innerHTML = '<div style="max-width:420px;width:100%;text-align:center;margin:auto 0;">'
