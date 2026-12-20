@@ -885,7 +885,12 @@
   // Écran de victoire épique du combat final.
   function showFinalBossVictory() {
     // v1479 : d'abord la CHUTE de l'Effaceur, puis l'épilogue, puis la victoire
-    if (!window._awakChuteFaite) { window._awakChuteFaite = true; chuteEffaceur(showFinalBossVictory); return; }
+    // v2070 : piste B, la chute ouvre le film des scènes de fin (js/cine-fin.js)
+    if (!window._awakChuteFaite) {
+      window._awakChuteFaite = true;
+      if (_finStyle() === 'b' && window.AwakCineFin) window._awakChuteDansFilm = true;
+      else { chuteEffaceur(showFinalBossVictory); return; }
+    }
     // v1504 : LA FIN se joue en cinématique (7 scènes + ton parcours) AVANT l'écran de
     // victoire. La scène « L'Ancre » est marquée vue (journal), sans être réaffichée.
     if (!window._awakFinaleFaite) {
@@ -1005,6 +1010,7 @@
     l.push([P.noms.length, 'compagnon' + (P.noms.length > 1 ? 's' : '') + ' à tes côtés']);
     return l;
   }
+  function _finStyle() { return window._awkFinStyle || 'b'; }   // v2070 : 'a' | 'b' | 'c' | 'avant'
   function finaleCinematique(apres) {
     var scenes = _scenesFin(), si = 0, li = 0;
     var dejaVue = false;
@@ -1093,8 +1099,14 @@
       setTimeout(function () { ov.remove(); if (typeof apres === 'function') apres(); }, 700);
     }
     var bp = ov.querySelector('.af-passer'); if (bp) bp.onclick = function () { parcoursFinal(); };
-    poserImage(scenes[0].img);
-    rendreTexte();
+    // v2070 : les 7 scènes en cinématique (sous-titres qui défilent seuls), puis « Ton chemin »
+    if (_finStyle() !== 'avant' && window.AwakCineFin) {
+      var avecChute = !!window._awakChuteDansFilm; window._awakChuteDansFilm = false;
+      AwakCineFin.jouer({ hote: ov, style: _finStyle(), chute: avecChute, passer: dejaVue, apres: cheminPuisChiffres, onPasser: parcoursFinal });
+    } else {
+      poserImage(scenes[0].img);
+      rendreTexte();
+    }
     try { if (window.AwakMusique && AwakMusique.finAventure) AwakMusique.finAventure(true); } catch (e) { _awkE(e); }   // v2035
     try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) { _awkE(e); }
   }
