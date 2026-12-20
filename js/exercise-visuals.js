@@ -2004,7 +2004,15 @@ var EXERCISE_IMAGES_V3 = {
   "Squats au poids du corps": "Squats_au_poids_du_corps.webp",
   "Step-Up sur banc": "Step-Up_sur_banc.webp",
   "Step-ups": "Step-ups.webp",
-  "Stiff Leg Deadlift": "Stiff_Leg_Deadlift.webp"
+  "Stiff Leg Deadlift": "Stiff_Leg_Deadlift.webp",
+  "Swiss Ball Crunch": "Swiss_Ball_Crunch.webp",
+  "Swiss Ball Pike": "Swiss_Ball_Pike.webp",
+  "Tapis roulant intervalles": "Tapis_roulant_intervalles.webp",
+  "Thruster": "Thruster.webp",
+  "Tirage menton": "Upright_Row_haltères.webp",
+  "Tirage nuque poulie haute": "Tirage_nuque_prise_large.webp",
+  "Tirage poulie basse câble": "Tirage_poulie_basse_câble.webp",
+  "Tirage unilatéral câble": "Tirage_unilatéral_câble.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
