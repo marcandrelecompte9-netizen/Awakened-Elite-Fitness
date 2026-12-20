@@ -310,15 +310,23 @@
       return;
     }
     var mm = Math.floor(L.reste / 60), ss = L.reste % 60;
-    // v2058 : le lecteur se redessine chaque seconde ; on garde l'image du même étirement
-    // (sinon l'animation début / fin repartait de zéro à chaque seconde).
-    var vieille = o.querySelector('.awk-el-corps .awk-el-img');
-    if (vieille && vieille.getAttribute('data-n') !== String(e.name)) vieille = null;
+    // v2068 : chaque seconde, on ne change QUE le minuteur. Avant (v2058), tout était
+    // redessiné et l'image remise en place : déplacer l'image dans la page relance
+    // l'animation CSS, qui restait donc bloquée sur « Début ».
+    var cle = L.i + '|' + L.cote + '|' + (L.pause ? 1 : 0);
+    var corps = o.querySelector('.awk-el-corps'), tps = corps && corps.querySelector('.awk-el-temps');
+    if (tps && corps.getAttribute('data-cle') === cle) {
+      tps.textContent = mm + ':' + (ss < 10 ? '0' : '') + ss;
+      return;
+    }
+    var vieille = corps && corps.getAttribute('data-cle') && corps.getAttribute('data-cle').split('|').slice(0, 2).join('|') === L.i + '|' + L.cote
+      ? corps.querySelector('.awk-el-img') : null;   // pause / reprise : même étirement
+    corps.setAttribute('data-cle', cle);
     o.querySelector('.awk-el-corps').innerHTML =
         '<div style="font-size:0.76em;color:#8b95a5;font-weight:700;text-align:center;margin-bottom:4px;">' + (L.i + 1) + ' / ' + L.liste.length + (e.bilateral ? ' · ' + (L.cote === 1 ? 'côté droit' : 'côté gauche') : '') + '</div>'
       + '<div style="font-size:1.25em;font-weight:800;color:#fff;text-align:center;margin-bottom:12px;">' + esc(e.name) + '</div>'
       + imageDe(e)
-      + '<div style="font-size:2.6em;font-weight:800;color:' + (L.pause ? '#64748b' : '#60a8f0') + ';text-align:center;font-variant-numeric:tabular-nums;">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</div>'
+      + '<div class="awk-el-temps" style="font-size:2.6em;font-weight:800;color:' + (L.pause ? '#64748b' : '#60a8f0') + ';text-align:center;font-variant-numeric:tabular-nums;">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</div>'
       + '<ul style="margin:12px 0 0;padding-left:18px;color:#cbd5e1;font-size:0.84em;line-height:1.55;">' + (e.instructions || []).slice(0, 6).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
     if (vieille) { var neuve = o.querySelector('.awk-el-corps .awk-el-img'); if (neuve) neuve.replaceWith(vieille); }
     var bp = o.querySelector('.awk-el-pause'); if (bp) bp.textContent = L.pause ? 'Reprendre' : 'Pause';
