@@ -2027,6 +2027,20 @@ window.awakImg21 = function (src) {
   try { f = decodeURIComponent(f); } catch (e) { _awkE(e); }
   return EXERCISE_IMAGES_V2_11.indexOf(f) >= 0;
 };
+// v2066 : l'exercice a une nouvelle image 2:1 animée (début | fin) ?
+// Sert à préférer les étirements animés tant que les anciennes images néon ne sont pas refaites.
+window.awakImgAnimee = function (ex) {
+  try {
+    var s = ex && (EXERCISE_IMAGES[ex._baseName || ex.name] || EXERCISE_IMAGES[ex.name]);
+    return !!(s && window.awakImg21(s));
+  } catch (e) { return false; }
+};
+// Garde les éléments animés de la liste s'il y en a, sinon la liste entière.
+window.awakPreferAnimes = function (l) {
+  if (!Array.isArray(l) || !l.length) return l;
+  var a = l.filter(window.awakImgAnimee);
+  return a.length ? a : l;
+};
 // v1651 : images carrées où le personnage DEBOUT occupe toute la hauteur — cadre 2:3 (sinon tête ou pieds coupés)
 var EXERCISE_IMAGES_V2_23 = ['Towel_Door_Row.webp', 'Standing_Side_Crunch.webp'];
 window.EXERCISE_IMAGES_V2_23 = EXERCISE_IMAGES_V2_23;

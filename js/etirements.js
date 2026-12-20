@@ -144,7 +144,7 @@
       if (rel) out.push(rel);
       // b) étirement : avec accessoire de préférence, sinon au poids du corps
       var et = hasard(duMuscle.filter(function (e) { return e._genre !== 'r' && avecAcc(e); }))
-            || hasard(duMuscle.filter(sansAcc));
+            || hasard(window.awakPreferAnimes ? window.awakPreferAnimes(duMuscle.filter(sansAcc)) : duMuscle.filter(sansAcc));   // v2066 : image animée d'abord
       if (et && out.indexOf(et) < 0) out.push(et);
     });
     return out.map(function (e) {
