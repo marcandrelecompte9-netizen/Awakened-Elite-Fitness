@@ -1010,7 +1010,7 @@
     l.push([P.noms.length, 'compagnon' + (P.noms.length > 1 ? 's' : '') + ' à tes côtés']);
     return l;
   }
-  function _finStyle() { return window._awkFinStyle || 'b'; }   // v2070 : 'a' | 'b' | 'c' | 'avant'
+  function _finStyle() { return window._awkFinStyle || 'avant'; }   // v2071 : retour aux pages (Marc-André) ; 'a' | 'b' | 'c' = film v2070
   function finaleCinematique(apres) {
     var scenes = _scenesFin(), si = 0, li = 0;
     var dejaVue = false;
