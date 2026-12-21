@@ -2019,7 +2019,13 @@ var EXERCISE_IMAGES_V3 = {
   "Tractions supination": "Tractions_supination.webp",
   "Treadmill HIIT": "Treadmill_HIIT.webp",
   "Treadmill Incline Walk": "Treadmill_Incline_Walk.webp",
-  "Treadmill Sprint": "Treadmill_Sprint.webp"
+  "Treadmill Sprint": "Treadmill_Sprint.webp",
+  "Tricep Pushdown corde": "Tricep_Pushdown_corde.webp",
+  "TRX Atomic Push-up": "TRX_Atomic_Push-up.webp",
+  "TRX Hamstring Curl": "TRX_Hamstring_Curl.webp",
+  "TRX Pike": "TRX_Pike.webp",
+  "TRX pistol squat": "TRX_pistol_squat.webp",
+  "TRX Push-up": "TRX_Push_up.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
