@@ -565,6 +565,11 @@
                     });
                     r._hpV1800 = 1; ch = true;
                 });
+                // v2079 : Failles tirées au sort déjà ouvertes, un rang au-dessus → même adoucissement
+                (l || []).forEach(r => {
+                    if (!r || r.completed || r._adouci || r._initiation || r.narrativeId || r.isCompanionRift || !Array.isArray(r.waves) || !/^rift_\d+_\d+$/.test(r.id || '')) return;
+                    if (awakAdoucirPlus1(r, awakGetRank().id)) ch = true;
+                });
                 if (ch) { try { localStorage.setItem(key, JSON.stringify(l)); } catch (e) { _awkE(e); } }
                 return l;
             } catch(e) { return []; }
@@ -1111,6 +1116,21 @@
             return isBoss ? n * (AWAK_HP_SCALE_BOSS[rank] || 2.2) : n;
         }
         window.awakRiftHpScale = awakRiftHpScale;
+        // v2079 : Faille un rang AU-DESSUS du joueur, aux rangs E et D. Avant : 97 % de défaites
+        // en E et 77 % en D, même avec l'Arbre et les compagnons (simulation). Cible : environ
+        // 1 sur 3, toujours plus dure qu'une Faille de son rang. Clé = rang du JOUEUR.
+        // Les ripostes de ces Failles passent aussi de ×1,35 à ×1,15 (awakBossCounterAttack).
+        const AWAK_ADOUCI_PLUS1 = { E: 0.4, D: 0.55 };
+        function awakAdoucirPlus1(rift, rangJoueur) {
+            const R = ['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'], f = AWAK_ADOUCI_PLUS1[rangJoueur];
+            if (!f || !rift || rift.isAssaut || rift._adouci || R.indexOf(rift.rank) !== R.indexOf(rangJoueur) + 1) return false;
+            rift.waves.forEach(w => {
+                w.hpMax = Math.max(1, Math.round(w.hpMax * f));
+                w.hpCurrent = w.hpCurrent > 0 ? Math.max(1, Math.round(w.hpCurrent * f)) : 0;
+            });
+            rift._adouci = 1;
+            return true;
+        }
 
         function awakGenerateRift(forceRank) {
             const playerRank = awakGetRank();
@@ -1244,7 +1264,7 @@
                 });
             }
 
-            return {
+            const _nouvelle = {
                 id: 'rift_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
                 createdAt: Date.now(),
                 expiresAt: Date.now() + lifetimeDays * 24 * 60 * 60 * 1000,
@@ -1264,6 +1284,8 @@
                 attempts: 0,
                 completed: false
             };
+            if (!forceRank) awakAdoucirPlus1(_nouvelle, playerRank.id);
+            return _nouvelle;
         }
 
         /**
