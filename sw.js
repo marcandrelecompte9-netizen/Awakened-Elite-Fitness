@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2076';
+const CACHE_NAME = 'awakened-v2077';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -116,11 +116,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2076',
-  './icons/icon-192.png?v=2076',
-  './icons/icon-512.png?v=2076',
-  './icons/icon-192-maskable.png?v=2076',
-  './icons/icon-512-maskable.png?v=2076',
+  './manifest.json?v=2077',
+  './icons/icon-192.png?v=2077',
+  './icons/icon-512.png?v=2077',
+  './icons/icon-192-maskable.png?v=2077',
+  './icons/icon-512-maskable.png?v=2077',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -400,11 +400,15 @@ self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
       // Cache chaque asset individuellement pour qu'un 404 ne fasse pas échouer toute l'install
-      return Promise.allSettled(
-        ASSETS.map(url => cache.add(url).catch(err => {
-          console.warn('[SW] Asset non mis en cache:', url, err);
-        }))
-      );
+      // v2077 : mais un fichier de code coupé par le RÉSEAU annule l'installation → l'ancienne
+      // version, complète, reste en place (avant : elle était effacée, l'app ne s'ouvrait plus hors ligne)
+      return Promise.all(ASSETS.map(url => fetch(estImage(url) ? url : new Request(url, { cache: 'no-cache' })).then(r => {
+        if (r.ok) return cache.put(url, r);
+        console.warn('[SW] Asset non mis en cache:', url, r.status);
+      }).catch(err => {
+        if (isCodeFile(url)) throw err;
+        console.warn('[SW] Asset non mis en cache:', url, err);
+      })));
     }).then(() => self.skipWaiting())
   );
 });
@@ -439,6 +443,59 @@ function prechargerUI() {
   }))).catch(() => {});
 }
 
+// ── v2077 : RÉSEAU QUI NE RÉPOND PAS (sous-sol, gym) ──
+// Avant : le code attendait le réseau sans limite → l'app ne s'ouvrait jamais, alors
+// qu'hors ligne elle s'ouvrait. Maintenant, après DELAI_RESEAU, la copie locale prend
+// le relais, mais seulement une copie de la MÊME version (jamais un index.html d'un
+// build avec les fichiers d'un autre).
+const VERSION = CACHE_NAME.replace(/^\D+/, '');
+const DELAI_RESEAU = 3000;
+let reseauMuetJusqua = 0;   // une attente ratée → les fichiers suivants n'attendent pas à leur tour
+function estPageApp(req) {
+  if (req.mode !== 'navigate') return false;
+  const p = new URL(req.url).pathname, base = new URL(self.registration.scope).pathname;
+  return p === base || p === base + 'index.html';
+}
+function copieLocale(req) {
+  return caches.open(CACHE_NAME).then(c => {
+    if (estPageApp(req)) return c.match('./index.html');
+    return c.match(req).then(r => {
+      if (r) return r;
+      return new URL(req.url).searchParams.get('v') === VERSION ? c.match(req, { ignoreSearch: true }) : null;
+    });
+  });
+}
+function garderCode(req, r) {
+  if (!estPageApp(req)) return caches.open(CACHE_NAME).then(c => c.put(req, r));
+  // La page d'un build plus récent n'est pas gardée ici : ses fichiers arrivent avec le prochain service worker
+  return r.clone().text().then(t => t.indexOf('js/app.js?v=' + VERSION + '"') < 0 ? null
+    : caches.open(CACHE_NAME).then(c => c.put('./index.html', r)));
+}
+async function repondreCode(e) {
+  const req = e.request;
+  const local = await copieLocale(req).catch(() => null);
+  if (local && Date.now() < reseauMuetJusqua) return local;
+  const reseau = fetch(req).then(r => {
+    if (r && r.status === 200) {
+      const garde = garderCode(req, r.clone()).catch(() => {});
+      // Avec une copie locale, on attend le fichier COMPLET (le réseau peut se figer au milieu)
+      if (local) return garde.then(() => r);
+    }
+    return r;
+  });
+  if (!local) {
+    return reseau.catch(() => caches.match(req).then(c => c || caches.match(req, { ignoreSearch: true })).then(c => {
+      if (c) return c;
+      if (req.mode === 'navigate') return caches.match('./index.html');
+      return new Response('', { status: 503, statusText: 'Offline' });
+    }));
+  }
+  let minuteur;
+  const delai = new Promise(ok => { minuteur = setTimeout(() => { reseauMuetJusqua = Date.now() + 20000; ok(local); }, DELAI_RESEAU); });
+  return Promise.race([reseau.then(r => (r && r.status >= 500) ? local : r).catch(() => local), delai])
+    .then(r => { clearTimeout(minuteur); return r; });
+}
+
 // Fetch — network-first for code (HTML/JS/CSS), cache-first for assets
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
@@ -453,26 +510,10 @@ self.addEventListener('fetch', e => {
   // → les modifications de code apparaissent immédiatement
   // Toute NAVIGATION (ouverture de l'app) est traitée comme du code : on veut
   // toujours la dernière page, avec repli sur le cache si hors ligne.
+  // v2077 : le contrôle de connexion de « Forcer la mise à jour » doit toucher le vrai réseau
+  if (url.indexOf('_ping=') >= 0) return;
   if (isCodeFile(url) || e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request)
-        .then(response => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
-          }
-          return response;
-        })
-        .catch(() => {
-          // Offline : retourner du cache. v1586 : repli SANS le ?v=NNNN (le précache
-          // garde « js/app.js » alors que la page demande « js/app.js?v=NNNN »)
-          return caches.match(e.request).then(cached => cached || caches.match(e.request, { ignoreSearch: true })).then(cached => {
-            if (cached) return cached;
-            if (e.request.mode === 'navigate') return caches.match('./index.html');
-            return new Response('', { status: 503, statusText: 'Offline' });
-          });
-        })
-    );
+    e.respondWith(repondreCode(e));
     return;
   }
 
