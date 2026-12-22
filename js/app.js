@@ -15524,11 +15524,12 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
         // Suggestion appliquée aux séries restantes de la grille (avant : aux champs cachés)
         window.awakAppliquerSuggestion = function (w, r) {
             try {
-                for (let i = currentSetNumber - 1; i < _gridVals.length; i++) {
+                for (let i = Math.max(currentSetNumber - 1, warmupSetsCount); i < _gridVals.length; i++) {   // v2078 : pas sur l'échauffement
                     if (!_gridVals[i]) continue;
                     _gridVals[i].w = String(w);
                     if (r > 0) _gridVals[i].r = r;
                 }
+                _awkEchauffSuivre(warmupSetsCount);
                 renderSetsGrid();
                 showToast('Charge appliquée : ' + w + ' ' + weightUnit(), 'info', 1500);
             } catch (e) { _awkE(e); }
@@ -15581,7 +15582,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             try {
                 if (!(exercise._chargeAffichee > 0)) {
                     const sug = getProgressiveSuggestion(exKey);
-                    if (sug && sug.type === 'weight' && sug.suggestedW > 0) wTravail = sug.suggestedW;
+                    if (sug && sug.type === 'weight' && sug.suggestedW > 0) { wTravail = sug.suggestedW; if (sug.repsDepart) rTravail = sug.repsDepart; }
                     else if (sug && sug.type === 'reps' && sug.suggestedReps > 0) rTravail = sug.suggestedReps;
                 }
             } catch (e) { _awkE(e); }
@@ -15621,6 +15622,65 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
 
         window._gridSetVal = function (i, field, val) {
             if (_gridVals[i]) _gridVals[i][field] = val;
+            if (field === 'w') _awkEchauffSuivre(i);
+        };
+
+        // ── v2078 : SÉRIES D'ÉCHAUFFEMENT (E1, E2) avant la charge de travail ──
+        // Le moteur les gérait déjà (hors XP, volume et records), mais plus rien ne permettait
+        // d'en ajouter. Un bouton au-dessus des séries, calculé sur la charge de la 1re série.
+        function _awkEchauffPermis() {
+            const ex = currentWorkout && currentWorkout.exercises ? currentWorkout.exercises[currentExerciseIndex] : null;
+            if (!ex || !_gridEnabled() || completedSets.length || _awakSansCharge(ex)) return false;
+            if (currentWorkout._isFinalBoss || currentWorkout._isAssaut || currentWorkout._discipline) return false;
+            if (ex.type === 'warmup' || ex.type === 'stretch') return false;
+            if (window.AwakYouth && AwakYouth.isChild && AwakYouth.isChild()) return false;
+            return !(window.AwakSS && typeof AwakSS.inGroup === 'function' && AwakSS.inGroup());
+        }
+        // Séries proposées pour une charge W (unité affichée) ; nb imposé quand elles sont déjà là
+        function _awkEchauffSeries(W, nb) {
+            const ex = currentWorkout.exercises[currentExerciseIndex];
+            const db = exerciseDatabase.find(e => e.name === (ex._baseName || ex.name));
+            const eq = [].concat((db && db.equipment) || ex.equipment || []);
+            const barre = eq.includes('Barre') && !eq.includes('Haltères') ? (useKg ? 20 : 45) : 0;
+            const pas = useKg ? 2.5 : 5;
+            if (!(W >= (useKg ? 10 : 20)) || W <= barre) return [];
+            const n = nb || (W >= (barre ? barre * 2 : (useKg ? 20 : 40)) ? 2 : 1);
+            const L = (n === 2 ? [[0.5, 8], [0.75, 4]] : [[0.6, 8]])
+                .map(x => ({ w: Math.max(barre, Math.round(W * x[0] / pas) * pas), r: x[1] }));
+            return nb ? L : L.filter((x, i) => x.w > 0 && x.w < W && (!i || x.w > L[i - 1].w));
+        }
+        // La charge de la 1re série change → l'échauffement suit, sauf s'il a été réglé à la main
+        function _awkEchauffSuivre(i) {
+            try {
+                if (i < warmupSetsCount) { if (_gridVals[i]) _gridVals[i].main = true; return; }
+                if (i !== warmupSetsCount || !_awkEchauffPermis()) return;
+                if (warmupSetsCount) {
+                    const L = _awkEchauffSeries(parseFloat(_gridVals[i].w), warmupSetsCount);
+                    const lignes = document.querySelectorAll('#setsGridPanel .awk-grid-ligne');
+                    L.forEach((x, k) => {
+                        if (!_gridVals[k] || _gridVals[k].main) return;
+                        _gridVals[k].w = x.w;
+                        const inp = lignes[k] && lignes[k].querySelector('input'); if (inp) inp.value = x.w;
+                    });
+                }
+                const h = document.getElementById('awkEchauff'); if (h) h.innerHTML = _awkEchauffHTML();
+            } catch (e) { _awkE(e); }
+        }
+        function _awkEchauffHTML() {
+            if (warmupSetsCount) return '<button type="button" onclick="_awkEchauffBasculer()">Retirer l\'échauffement</button>';
+            const L = _awkEchauffSeries(parseFloat((_gridVals[0] || {}).w));
+            if (!L.length) return '';
+            return '<button type="button" onclick="_awkEchauffBasculer()"><b>+ Échauffement</b> ' + L.map(x => x.w + ' ' + weightUnit() + ' × ' + x.r).join(' · ') + '</button>';
+        }
+        window._awkEchauffBasculer = function () {
+            if (!_awkEchauffPermis()) return;
+            if (warmupSetsCount) { _gridVals.splice(0, warmupSetsCount); warmupSetsCount = 0; }
+            else {
+                const L = _awkEchauffSeries(parseFloat((_gridVals[0] || {}).w));
+                if (!L.length) return;
+                _gridVals = L.concat(_gridVals); warmupSetsCount = L.length;
+            }
+            updateSetIndicator();
         };
 
         // ➖➕ Boutons de pas de la grille : pas de clavier entre deux séries.
@@ -15645,8 +15705,9 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             }
             const n = Math.max(0, Math.round((cur + sens * pas) * 10) / 10);
             v[f] = String(n);
+            if (f === 'w') _awkEchauffSuivre(i);
             // Le poids suit sur les séries suivantes encore identiques ou vides
-            if (f === 'w') {
+            if (f === 'w' && i >= warmupSetsCount) {
                 for (let k = i + 1; k < _gridVals.length; k++) {
                     const w = _gridVals[k]; if (!w) break;
                     if (w.w === '' || w.w == null || parseFloat(w.w) === cur) w.w = String(n); else break;
@@ -15869,7 +15930,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             panel.innerHTML = '<div style="font-size:0.72em;color:#cbd5e1;font-weight:600;line-height:1.45;margin-bottom:9px;text-align:center;">'
                 + (_ssMode ? 'Fais ta série, puis touche <b style="color:#93c5fd;">✓</b>.'
                            : '<b style="color:#93c5fd;">✓</b> après chaque série, le repos démarre seul <span style="color:#8d9cb1;">· ou <b>Suivant</b> pour tout valider</span>')
-                + '</div>' + notePoids + rows;
+                + '</div>' + notePoids + (_awkEchauffPermis() ? '<div id="awkEchauff">' + _awkEchauffHTML() + '</div>' : '') + rows;
             panel.style.display = 'block';
             if (classicGrid) classicGrid.style.display = 'none';
             if (classicBtn) classicBtn.style.display = 'none';
@@ -15952,7 +16013,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             const total = totalSetsPlanned + warmupSetsCount;
             const isWarmup = currentSetNumber <= warmupSetsCount;
             if (isWarmup) {
-                el.innerHTML = `🔥 ÉCHAUFFEMENT EN COURS`;
+                el.innerHTML = 'Échauffement';
                 el.style.color = '#fbbf24';
             } else {
                 el.innerHTML = 'Tes séries';
@@ -15963,7 +16024,7 @@ window.awakJourLocal = window.awakJourLocal || function (d) { var x = d ? new Da
             if (dotsEl) {
                 let dotsHTML = '';
                 // Dots d'échauffement (jaune)
-                for (let i = 1; i <= warmupSetsCount; i++) {
+                for (let i = 1; i <= (_gridEnabled() ? 0 : warmupSetsCount); i++) {   // v2078 : la grille montre déjà E1, E2
                     const isDone = i < currentSetNumber;
                     const isCurrent = i === currentSetNumber;
                     const bg = isDone ? 'rgba(251,191,36,0.15)' : isCurrent ? 'linear-gradient(135deg,#fbbf24,#f59e0b)' : 'rgba(251,191,36,0.05)';
@@ -23496,7 +23557,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 container.innerHTML =
                     '<div style="position:relative;overflow:hidden;border-radius:14px;padding:16px 16px 16px 92px;margin-bottom:10px;'
                   +   'background:linear-gradient(135deg,rgba(96,168,240,0.14),rgba(13,20,34,0.4));border:1px solid rgba(96,168,240,0.28);">'
-                  +   '<img src="images/body/body_face.webp?v=2077" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
+                  +   '<img src="images/body/body_face.webp?v=2078" alt="" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);height:88%;width:auto;opacity:0.7;'
                   +     'filter:grayscale(1) brightness(1.3) drop-shadow(0 0 10px rgba(96,168,240,0.6));">'
                   +   '<div style="font-family:var(--font-display),sans-serif;font-size:1.02em;font-weight:900;color:#fff;">Prends tes premières mesures</div>'
                   +   '<div style="font-size:0.76em;color:#a9b6c8;line-height:1.45;margin-top:4px;">Deux minutes avec un ruban. Dans un mois, tu verras ce que la balance ne montre pas.</div>'
@@ -24527,26 +24588,45 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             // Dernière séance jugée « trop dure » : on ne pousse pas plus lourd
             try { const rs = JSON.parse(localStorage.getItem(window._cleProfilLecture ? window._cleProfilLecture('awakRessenti') : 'awakRessenti') || 'null'); if (rs && rs.val === 'dur' && Date.now() - rs.t < 10 * 86400000) return null; } catch (e) { _awkE(e); }
 
+            // v2078 : jamais plus lourd pendant une décharge, ni si la dernière séance a été notée très dure
+            if (typeof awakDeloadActive === 'function' && awakDeloadActive()) return null;
+            const _ch = getLoadSuggestion(exerciseName);
+            if (_ch && _ch.action === 'decrease') return null;
+
+            // v2078 : « prêt à monter » = haut de la fourchette visée atteint (5 × 5 → 5, 6-8 → 8).
+            // Avant : 10 répétitions exigées partout, donc jamais de hausse en force.
+            // Moins de 18 ans : toujours 10 répétitions avant d'alourdir.
+            let seuil = 10, bas = 0;
+            try {
+                const _ex = currentWorkout && currentWorkout.exercises ? currentWorkout.exercises[currentExerciseIndex] : null;
+                const _age = window.AwakYouth && AwakYouth._ageOf ? AwakYouth._ageOf(getCurrentProfileId()) : null;
+                if (_ex && (_ex._baseName || _ex.name) === exerciseName && !(_age > 0 && _age < 18)) {
+                    const m = _awakRepsFourchette(_ex).match(/^\s*(\d+)(?:\s*(?:-|–|à)\s*(\d+))?(?:\s*reps?)?\s*$/i);
+                    const haut = m ? parseInt(m[2] || m[1], 10) : 0;
+                    if (haut >= 3 && haut < 10) { seuil = haut; bas = parseInt(m[1], 10); }
+                }
+            } catch (e) { _awkE(e); }
+
             const last3 = history.slice(-3);
             const allSameWeight = last3.every(p => p.weight === last3[0].weight);
             const avgReps = last3.reduce((s, p) => s + p.reps, 0) / 3;
             const minReps = Math.min(...last3.map(p => p.reps));
 
-            // Suggest +weight if 3 sessions with same weight & avg reps >= target (12)
-            if (allSameWeight && last3[0].weight > 0 && minReps >= 10) {
+            // Suggest +weight if 3 sessions with same weight & reps >= seuil
+            if (allSameWeight && last3[0].weight > 0 && minReps >= seuil) {
                 // ⚖️ Les performances sont stockées en KG. On raisonne donc en kilos
                 // (les paliers d'incrément ci-dessous sont calibrés en kg), puis on
                 // CONVERTIT au moment de l'affichage — sinon on montrerait la valeur
                 // kg avec l'étiquette « lbs ».
                 const currentKg   = last3[0].weight;
-                const inc         = currentKg < 10 ? 1 : currentKg < 30 ? 2.5 : 5;
+                const inc         = currentKg < 10 ? 1 : (currentKg < 30 || bas) ? 2.5 : 5;   // peu de reps = lourd → petit pas
                 const suggestedKg = Math.round((currentKg + inc) * 2) / 2;
                 // v1311 : en lb, palier de 5 lb (avant : 115,7 lbs, impossible à charger)
                 const _sugAff = useKg ? fmtWeightVal(suggestedKg) : Math.max(Math.round(fmtWeightVal(currentKg) / 5) * 5 + 5, Math.round(fmtWeightVal(suggestedKg) / 5) * 5);
                 return { type: 'weight',
                          currentW:   useKg ? fmtWeightVal(currentKg) : Math.round(fmtWeightVal(currentKg)),
                          suggestedW: _sugAff,
-                         currentKg, suggestedKg,
+                         currentKg, suggestedKg, repsDepart: bas,
                          unit: useKg ? 'kg' : 'lbs', avgReps: Math.round(avgReps) };
             }
             // Suggest +reps if weight is bodyweight (0) and avg reps progressing
@@ -24563,7 +24643,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             if (!suggestion) { banner.style.display = 'none'; return; }
 
             if (suggestion.type === 'weight') {
-                banner.innerHTML = `<strong>Prêt à monter</strong> — 3 séances à ${suggestion.currentW} ${suggestion.unit} (moy. ${suggestion.avgReps} reps). Essaie <strong>${suggestion.suggestedW} ${suggestion.unit}</strong> aujourd'hui${_gridEnabled() ? ' : c\'est déjà dans tes séries.' : ' !'}`;
+                banner.innerHTML = `<strong>Prêt à monter</strong> — 3 séances à ${suggestion.currentW} ${suggestion.unit} (moy. ${suggestion.avgReps} reps). Essaie <strong>${suggestion.suggestedW} ${suggestion.unit}</strong> aujourd'hui${suggestion.repsDepart ? ', en visant ' + suggestion.repsDepart + ' reps' : ''}${_gridEnabled() ? ' : c\'est déjà dans tes séries.' : ' !'}`;
             } else {
                 banner.innerHTML = `<strong>Prêt à monter</strong> — Moy. ${suggestion.avgReps} reps. Vise <strong>${suggestion.suggestedReps} reps</strong>${_gridEnabled() ? ' : c\'est déjà dans tes séries.' : ' cette série !'}`;
             }
@@ -25454,7 +25534,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 +       '<rect width="2.2" height="5" fill="' + COUL_DOULEUR + '" fill-opacity="0.85"/></pattern>'
                 +     window._awakMasqueCorps(img).defs
                 +     '</defs>'
-                +     '<image href="' + img + '?v=2077" x="0" y="0" width="200" height="298" '
+                +     '<image href="' + img + '?v=2078" x="0" y="0" width="200" height="298" '
                 +       'preserveAspectRatio="none" opacity="0.9"/>'
                 +     '<g mask="url(#' + window._awakMasqueCorps(img).id + ')">' + svgZones + '</g>'
                 +   '</svg>'
@@ -26249,7 +26329,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     if (host.dataset.fondCale === cle) return;
                     host.dataset.fondCale = cle;
                     const G = H + _haut;   // bas visible de l'image
-                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2077)';
+                    host.style.backgroundImage = 'linear-gradient(180deg,rgba(7,8,11,0.70) 0px,rgba(7,8,11,0.58) ' + Math.round(G * 0.3) + 'px,rgba(7,8,11,0.62) ' + Math.round(G * 0.8) + 'px,#07080b ' + G + 'px,#07080b 100%), url(images/libre_bg_salon.webp?v=2078)';
                     host.style.backgroundSize = '100% 100%, auto ' + H + 'px';
                     host.style.backgroundPosition = '0 0, center ' + _haut + 'px';
                 } catch (e) { _awkE(e); }
@@ -31817,7 +31897,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 // chemin. Changer le NOM force une ressource réellement nouvelle.
                 ? 'images/card_bg_femme_v2.webp' : 'images/card_bg_homme_v2.webp';
             // v1971 : voile allégé et image en cover (on voit le dos entier, plus seulement l'épaule)
-            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2077");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
+            cardProfile.style.cssText = 'background-color:#000;background-image:linear-gradient(100deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.35) 40%,rgba(0,0,0,0) 65%), url("' + _cardBg + '?v=2078");background-size:cover,cover;background-position:center,70% top;background-repeat:no-repeat,no-repeat;color:white;overflow:hidden;border:1px solid '+rankColor+'45;box-shadow:0 0 24px '+rankColor+'14;padding:20px;margin-bottom:14px;position:relative;';
 
             const _cornB = (pos) => `<div style="position:absolute;${pos};width:13px;height:13px;border:2px solid ${rankColor}cc;${pos.includes('top')?'border-bottom:none;':'border-top:none;'}${pos.includes('left')?'border-right:none;':'border-left:none;'}pointer-events:none;z-index:2;"></div>`;
 
@@ -39896,7 +39976,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                         if (imgTag) {
                             // 🏆 Victoire : illustration COMMUNE (Esen + Nyra ensemble),
                             // quel que soit le héros choisi.
-                            imgTag.src = 'images/story/victoire_duo.webp?v=2077';
+                            imgTag.src = 'images/story/victoire_duo.webp?v=2078';
                             imgTag.alt = 'Esen et Nyra';
                         }
                         heroImg.style.display = 'block';
@@ -46267,7 +46347,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 const v = document.getElementById('termVersion');
                 const c = document.getElementById('termCount');
                 if (v) {
-                    let ver = 'v0.95.2077';
+                    let ver = 'v0.95.2078';
                     try {
                         const el = document.querySelector('[data-app-version]');
                         if (el && el.textContent) ver = el.textContent.trim();
@@ -46445,7 +46525,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
               // v1393 : hauteur réservée (aspect-ratio) — sinon l'image recréée
               // n'a aucune hauteur le temps d'un décodage, le formulaire saute
               // de ~160 px et le toucher sur le champ suivant tombe à côté.
-              +   '<img src="images/body/body_face.webp?v=2077" alt="" width="784" height="1168" '
+              +   '<img src="images/body/body_face.webp?v=2078" alt="" width="784" height="1168" '
               +     'style="width:100%;height:auto;aspect-ratio:784/1168;display:block;opacity:0.6;filter:grayscale(1) brightness(1.3) drop-shadow(0 0 12px rgba(96,168,240,0.55));">'
               +   pts + zones
               +   '<div id="awakMesureLabel" style="position:absolute;left:0;right:0;bottom:-16px;'
@@ -46536,7 +46616,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                 centre = '<div onclick="takeProgressPhoto()" style="cursor:pointer;position:relative;'
                        +   'border-radius:14px;overflow:hidden;min-height:280px;'
                        +   'background-color:#05070c;'
-                       +   'background-image:url(images/miroir_vide.webp?v=2077);'
+                       +   'background-image:url(images/miroir_vide.webp?v=2078);'
                        +   'background-size:contain;background-position:center;'
                        +   'background-repeat:no-repeat;display:flex;align-items:center;'
                        +   'justify-content:center;text-align:center;padding:30px 20px;">'
@@ -46603,7 +46683,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
                     '<div class="card" style="padding:12px 14px;">'
                   +   '<div style="display:flex;align-items:center;gap:12px;">'
                   +     '<div onclick="takeProgressPhoto()" style="flex-shrink:0;width:52px;height:64px;border-radius:11px;cursor:pointer;'
-                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2077);background-size:cover;background-position:center;'
+                  +       'background-color:#05070c;background-image:url(images/miroir_vide.webp?v=2078);background-size:cover;background-position:center;'
                   +       'border:1px solid rgba(96,168,240,0.3);"></div>'
                   +     '<div style="flex:1;min-width:0;">'
                   +       '<div style="font-size:0.92em;font-weight:900;color:#fff;">Suivi corporel</div>'
@@ -48964,7 +49044,7 @@ ${(routine.muscles && routine.muscles.length) ? `                        <button
             const sheet = document.createElement('div');
             // 📖 Texture d'interface en fond, maintenue très discrète par le
             // voile pour que le texte du récit reste parfaitement lisible.
-            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2077");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
+            sheet.style.cssText = 'background-color:#0D0D0D;background-image:linear-gradient(180deg,rgba(13,13,13,0.55),rgba(13,13,13,0.80)), url("images/journal_bg.webp?v=2078");background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,repeat-y;border-radius:20px 20px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:85vh;overflow-y:auto;';
             // 🚪 PORTE NARRATIVE : si l'histoire est bloquée parce qu'une Faille
             // narrative n'a pas été fermée, il faut le DIRE. Sans ça, le joueur
             // voit simplement l'histoire s'arrêter et croit à un bug.

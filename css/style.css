@@ -9272,3 +9272,9 @@ body.dark-mode.in-session.awk-en-faille.awk-cbs-a #exerciseView .workout-main-ca
 #awakEtirLibre .awak-anim .awak-ph-lbl .a { animation: awakPhA 3.2s ease-in-out infinite; }
 #awakEtirLibre .awak-anim .awak-ph-lbl .b { animation: awakPhB 3.2s ease-in-out infinite; color: #93c5fd; }
 @media (prefers-reduced-motion: reduce) { #awakEtirLibre .awak-anim * { animation: none !important; } }
+
+/* v2078 : séries d'échauffement (bouton au-dessus de la grille de séries) */
+#awkEchauff { padding: 0 16px 8px; }
+#awkEchauff:empty { display: none; }
+#awkEchauff button { width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 11px; cursor: pointer; text-align: center; font-size: 13px; font-weight: 600; color: #a3b1c2; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+#awkEchauff button b { color: #93c5fd; margin-right: 6px; }
