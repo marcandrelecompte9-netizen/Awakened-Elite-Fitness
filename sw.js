@@ -2,7 +2,7 @@
 // Enables full offline support and PWA installation
 // Strategy: network-first for code files (HTML/JS/CSS), cache-first for assets (images/fonts)
 
-const CACHE_NAME = 'awakened-v2079';
+const CACHE_NAME = 'awakened-v2080';
 // v1586 : images d'exercices dans un cache DURABLE, jamais vidé à une mise à jour
 // (avant : chaque déploiement les effaçait → retéléchargées, absentes hors ligne)
 const IMG_CACHE = 'awakened-images';
@@ -116,11 +116,11 @@ const ASSETS = [
   './js/pain-mode.js',
   './js/recovery-mode.js',
   './data/items.js',
-  './manifest.json?v=2079',
-  './icons/icon-192.png?v=2079',
-  './icons/icon-512.png?v=2079',
-  './icons/icon-192-maskable.png?v=2079',
-  './icons/icon-512-maskable.png?v=2079',
+  './manifest.json?v=2080',
+  './icons/icon-192.png?v=2080',
+  './icons/icon-512.png?v=2080',
+  './icons/icon-192-maskable.png?v=2080',
+  './icons/icon-512-maskable.png?v=2080',
   // icon-1024.png : asset de soumission aux stores, volontairement hors du
   // précache (487 Ko). Reste dans manifest.json, récupérable à la demande.
   './images/banner_v4.webp',
@@ -312,7 +312,9 @@ function cleImage(url) { return url.split('?')[0]; }
 // sinon le téléphone garde l'ancienne (ex. silhouette « Ton corps » décalée de ses zones).
 // Ajouter ici tout fichier remplacé, et monter « rev ».
 // v1730 : nouvelle bannière d'accueil et nouvelles icônes (logo) — même nom de fichier.
-const IMAGES_REMPLACEES = { rev: 2076, fichiers: [
+const IMAGES_REMPLACEES = { rev: 2080, fichiers: [
+  // v2080 : images d'exercices 431-440 refaites (431 TRX Row, 432 TRX sprinter start, 433 TRX Squat, 434 TRX Y-fly et 439 Turkish Get-Up pas reçues)
+  './images/exercises/Tuck_front_lever__tenue_.webp', './images/exercises/Tuck_Jump__saut_groupé_.webp', './images/exercises/Tuck_planche__tenue_.webp', './images/exercises/Tuck_planche_avancée__tenue_.webp', './images/exercises/V_ups.webp',
   // v2076 : images d'exercices 421-430 refaites (421 Tricep Machine dips, 424 TRX Chest Press, 428 TRX planche et 430 TRX rollout pas reçues)
   './images/exercises/Tricep_Pushdown_corde.webp', './images/exercises/TRX_Atomic_Push-up.webp', './images/exercises/TRX_Hamstring_Curl.webp', './images/exercises/TRX_Pike.webp', './images/exercises/TRX_pistol_squat.webp', './images/exercises/TRX_Push_up.webp',
   // v2075 : images d'exercices 411-420 refaites (413 Tire-bouchon, 414 Towel Pull-Up grip et 416 Tractions pronation pas reçues)

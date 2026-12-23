@@ -2025,7 +2025,12 @@ var EXERCISE_IMAGES_V3 = {
   "TRX Hamstring Curl": "TRX_Hamstring_Curl.webp",
   "TRX Pike": "TRX_Pike.webp",
   "TRX pistol squat": "TRX_pistol_squat.webp",
-  "TRX Push-up": "TRX_Push_up.webp"
+  "TRX Push-up": "TRX_Push_up.webp",
+  "Tuck front lever (tenue)": "Tuck_front_lever__tenue_.webp",
+  "Tuck Jump (saut groupé)": "Tuck_Jump__saut_groupé_.webp",
+  "Tuck planche (tenue)": "Tuck_planche__tenue_.webp",
+  "Tuck planche avancée (tenue)": "Tuck_planche_avancée__tenue_.webp",
+  "V-ups": "V_ups.webp"
 };
 window.EXERCISE_IMAGES_V3 = EXERCISE_IMAGES_V3;
 Object.keys(EXERCISE_IMAGES_V3).forEach(function (n) {
